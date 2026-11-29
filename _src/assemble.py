@@ -136,15 +136,10 @@ if __name__ == '__main__':
     old['resources'].sort(key=lambda r: r['date'], reverse=True)
 
     out.sort(key=lambda a: a['date'] + ' ' + (a.get('time') or ''), reverse=True)
-    # 기사 판정(11/2~): 기사 JSON 의 "verdict" 또는 news/verdicts.json {"기사 id": {"v": "try|watch|hype", "why": "한 줄 이유"}}
-    #  try=써볼 만해요 · watch=지켜보세요 · hype=과장이에요. 소송·사건처럼 써 볼 대상이 없는 기사는 비워 둔다. 규칙은 BRIEF.md 2-2장.
-    VERD = J('verdicts.json') if os.path.exists(N + 'verdicts.json') else {}
+    # 기사 판정(써볼 만해요·지켜보세요·과장이에요, 11/2~)은 11/29 사용자 결정으로 뺐다("판정이라는 것 자체가 이상하다").
+    #  기사 JSON 에 "verdict" 가 남아 있어도 사이트·주간 메일에 싣지 않는다. 새 기사에는 쓰지 않는다.
     for a in out:
-        v = a.get('verdict') or VERD.get(a['id'])
-        if not v: continue
-        assert v.get('v') in ('try', 'watch', 'hype') and 15 <= len(v.get('why') or '') <= 90, (a['id'], 'verdict 형식: {"v": try|watch|hype, "why": 15~90자}')
-        style_check(a['id'] + ' 판정', [v['why']])
-        a['verdict'] = {'v': v['v'], 'why': v['why']}
+        a.pop('verdict', None)
     # 이런 분께 추천합니다(11/5~): 기사 JSON 의 "who" 또는 news/audience.json {"기사 id": "읽으면 좋을 사람"}. 제목 아래 한 줄.
     #  명사구 한 줄(8~45자, 마침표 없음). 예: "맥에서 포스트맨과 클로드 코드·코덱스를 함께 쓰는 개발자". 2026-11-06 기사부터 필수. 규칙은 BRIEF.md.
     # 제목은 짧게, 아래 한 줄 부제(11/7 사용자 확정): 제목 28자 이내, 부제 25~72자·마침표 없음. 11/7 기사부터 검사. 규칙은 BRIEF.md.
