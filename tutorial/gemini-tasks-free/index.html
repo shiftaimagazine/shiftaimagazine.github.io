@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>제미나이 태스크, 한국에서 무료로 쓰는 5단계 (매일 아침 요약·가격 알림) · SHIFT AI 튜토리얼</title>
+<meta name="description" content="구글이 제미나이의 '태스크(Tasks)'를 한국에서 Google AI 구독 없이 쓸 수 있게 열었습니다. 채팅을 태스크로 바꾸고 할 일을 한 줄로 적으면, 메일 정리나 가격 확인처럼 매일 하던 일을 정해 둔 때에 제미나이가 처리합니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/gemini-tasks-free/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="제미나이 태스크, 한국에서 무료로 쓰는 5단계 (매일 아침 요약·가격 알림) · SHIFT AI 튜토리얼">
+<meta property="og:description" content="구글이 제미나이의 '태스크(Tasks)'를 한국에서 Google AI 구독 없이 쓸 수 있게 열었습니다. 채팅을 태스크로 바꾸고 할 일을 한 줄로 적으면, 메일 정리나 가격 확인처럼 매일 하던 일을 정해 둔 때에 제미나이가 처리합니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/gemini-tasks-free/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-gemini-tasks-free.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=29c748eb"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-11-29T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "제미나이 태스크, 한국에서 무료로 쓰는 5단계 (매일 아침 요약·가격 알림)", "description": "구글이 제미나이의 '태스크(Tasks)'를 한국에서 Google AI 구독 없이 쓸 수 있게 열었습니다. 채팅을 태스크로 바꾸고 할 일을 한 줄로 적으면, 메일 정리나 가격 확인처럼 매일 하던 일을 정해 둔 때에 제미나이가 처리합니다.", "image": ["https://shiftaimagazine.com/og/t-gemini-tasks-free.jpg"], "datePublished": "2026-11-29T09:00:00+09:00", "dateModified": "2026-11-29T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/gemini-tasks-free/", "articleSection": "튜토리얼 · 업무", "keywords": "Gemini", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/", "https://support.google.com/gemini/answer/17094507?hl=ko"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "제미나이 태스크, 한국에서 무료로 쓰는 5단계 (매일 아침 요약·가격 알림)", "item": "https://shiftaimagazine.com/tutorial/gemini-tasks-free/"}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=29c748eb">
+</head>
+<body data-route="t-gemini-tasks-free" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 4개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+      <a href="/weekly/" data-sub="weekly">주간 판정</a>
+      <a href="/verdict/" data-sub="verdict">판정 모아보기</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/about/#verdict-how" data-sub="about-verdict">판정 기준</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 업무&nbsp;·&nbsp;입문</span>
+    <h1><span class="tphw"><span class="tph">제미나이 태스크,</span> <span class="tph">한국에서 무료로 쓰는 5단계 (매일 아침 요약⁠⁠·가격&nbsp;알림)</span></span></h1><p class="deck">구글이 제미나이의 '태스크⁠(Tasks)'를 한국에서 Google AI 구독 없이 쓸 수 있게 열었습니다. 채팅을 태스크로 바꾸고 할 일을 한 줄로 적으면, 메일 정리나 가격 확인처럼 매일 하던 일을 정해 둔 때에 제미나이가 처리합니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.11.29</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;6분</span><span class="dot"></span><span>STEP 5개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=Gemini">Gemini</a></div>
+    <figure class="lead-fig"><img src="img/ph/gemini-tasks.webp" alt="" fetchpriority="high"><figcaption>구글코리아 블로그 '제미나이에게 업무를 맡겨보세요' 첫 화면&nbsp;· SHIFT 직접&nbsp;캡처</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>STEP 5개&nbsp;· 따라 하는 데&nbsp;10분</span></div>
+      <ol><li><a href="#s1"><span>STEP 1</span>무료로 쓸 수 있는지 확인하기</a></li><li><a href="#s2"><span>STEP 2</span>조건 세 가지&nbsp;맞추기</a></li><li><a href="#s3"><span>STEP 3</span>채팅을 태스크로&nbsp;바꾸기</a></li><li><a href="#s4"><span>STEP 4</span>할 일과 실행할 때를 한 줄로&nbsp;쓰기</a></li><li><a href="#s5"><span>STEP 5</span>자주 하는 일부터 맡기고 결과 확인하기</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>제미나이 앱 홈 화면 위 토글을 '채팅'에서 '태스크'로 바꿉니다. 웹과 Mac 앱은 입력창 아래 '태스크'를 누릅니다.</li><li>할 일과 실행할 때를 한 줄로 적습니다. 예: 매일 아침 7시에 뉴스레터를 요약하고 오늘 일정을 정리해&nbsp;줘.</li><li>만 18세 이상, 개인 Google 계정, 기록 사용 설정이 필요합니다. 전화 걸기⁠·결제 같은 고급 기능은 미국에서 먼저 열립니다.</li></ol><div class="ql"><a href="https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/" target="_blank" rel="noopener">구글코리아 블로그: 제미나이에게 업무를 맡겨보세요&nbsp;↗</a><a href="https://support.google.com/gemini/answer/17094507?hl=ko" target="_blank" rel="noopener">Gemini 앱 고객센터: Gemini 앱에서 작업 및 워크플로 관리하기&nbsp;↗</a></div></div>
+    <details class="master"><summary><b>통째로 맡기는 프롬프트</b><span>Gemini에 붙여 넣으면 이 글의 단계를 대신 진행합니다</span></summary><div class="pr"><div class="pt">역할: 너는 내 아침 업무를 정리해 주는 비서야.
+일정: 매일 오전 7시에 실행해 줘.
+할 일:
+1)&nbsp;지난 24시간 동안 받은 뉴스레터를 하나에 세 줄씩 요약해 줘.
+2)&nbsp;오늘 캘린더 일정을 시간 순서로 정리해 줘.
+3)&nbsp;답장이 필요해 보이는 메일만 골라 보낸 사람과 한 줄 내용으로 알려 줘.
+제약: 메일을 보내거나 지우거나 보관하지 말고, 읽고 정리만 해. 메일에 없는 내용은 지어내지 마.
+출력: 위 세 가지를 제목으로 나눈 짧은&nbsp;목록.</div><button class="copy dark" data-copy="역할: 너는 내 아침 업무를 정리해 주는 비서야.
+일정: 매일 오전 7시에 실행해 줘.
+할 일:
+1) 지난 24시간 동안 받은 뉴스레터를 하나에 세 줄씩 요약해 줘.
+2) 오늘 캘린더 일정을 시간 순서로 정리해 줘.
+3) 답장이 필요해 보이는 메일만 골라 보낸 사람과 한 줄 내용으로 알려 줘.
+제약: 메일을 보내거나 지우거나 보관하지 말고, 읽고 정리만 해. 메일에 없는 내용은 지어내지 마.
+출력: 위 세 가지를 제목으로 나눈 짧은 목록.">복사하기</button></div></details>
+    <div class="prep"><div><b>필요한 것</b>제미나이 앱(휴대폰⁠·Mac) 또는 gemini.google.com&nbsp;· 개인 Google&nbsp;계정</div><div><b>걸리는 시간</b>10분</div><div><b>왜 필요한가요</b>Gemini 앱 고객센터 기준으로 태스크는 다른 많은 나라에서 Google AI Pro나 Ultra 구독이 있어야 쓰는 기능입니다. 구글코리아 블로그는 2026년 11월 18일 이 기능을 한국을 포함한 6개국에 무료로 순차 제공한다고 밝혔습니다. 아침마다 같은 순서로 하던 메일 정리나 가격 확인을 한 번 맡겨 두면 그 시간을 다른 일에 쓸 수 있습니다.</div></div>
+    <div class="intro">이 글은 2026년 11월 28일에 확인한 구글코리아 블로그 '제미나이에게 업무를 맡겨보세요'(2026년 11월 18일)⁠와 Gemini 앱 고객센터 '작업 및 워크플로 관리하기'를 바탕으로 정리했습니다. 무료 제공은 순차적이라 아직 태스크가 보이지 않는 계정도 있습니다. SHIFT 릴스 '유료였던 제미나이 태스크, 이제 한국에선 무료예요' 편에서 다룬 내용입니다.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h3><span class="sn">STEP 1</span>무료로 쓸 수 있는지 확인하기<small>1분</small></h3>
+        <p class="d">한국은 Google AI 구독 없이 쓸 수 있는 6개국에 들어갑니다.</p>
+        <figure class="tfig"><img src="img/ph/gemini-tasks-1.webp" alt="구글코리아 블로그 본문. '미국, 한국, 일본, 캐나다, 호주, 인도의 등 6개국 수억 명의 이용자에게 무료로 순차 제공됩니다' 문장에 빨간 상자" loading="lazy"><figcaption>구글코리아 블로그 '제미나이에게 업무를 맡겨보세요'(2026-11-18)&nbsp;· 한국 포함 6개국 무료 순차&nbsp;제공</figcaption></figure>
+        <div class="how">구글코리아 블로그는 제미나이 4 하이드로젠 모델을 기반으로 한 태스크를 미국, 한국, 일본, 캐나다, 호주, 인도 등 6개국 이용자에게 무료로 순차 제공한다고 밝혔습니다. 순차 제공이라 계정마다 열리는 때가 다릅니다. 앱을 최신 판으로 업데이트한 뒤 홈 화면에 '채팅'과 '태스크'를 고르는 토글이 있는지&nbsp;봅니다.</div>
+        <p class="tp">Gemini 앱 고객센터 기준으로 다른 나라에서는 Google AI Pro나 Ultra 구독이 있어야 쓸 수 있습니다(유럽 경제 지역, 나이지리아, 스위스, 영국은 구독해도 아직&nbsp;안&nbsp;됨).</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h3><span class="sn">STEP 2</span>조건 세 가지&nbsp;맞추기<small>2분</small></h3>
+        <p class="d">만 18세 이상, 개인 Google 계정, 기록 사용 설정이 필요합니다.</p>
+        <figure class="tfig"><img src="img/ph/gemini-tasks-2.webp" alt="Gemini 앱 고객센터 '필요한 항목'. 만 18세 이상, 개인 Google 계정, 기록 사용 설정, 대한민국 등에서 구독 없이 사용 문장에 빨간 상자" loading="lazy"><figcaption>Gemini 앱 고객센터 '작업 및 워크플로 관리하기'&nbsp;· 필요한 항목과 구독 없이 쓰는 나라 (2026-11-28&nbsp;확인)</figcaption></figure>
+        <div class="how">고객센터 '필요한 항목'에 따르면 직장이나 학교 Google 계정으로 로그인하면 태스크를 쓸 수 없습니다. 회사 계정으로 제미나이를 쓰고 있다면 개인 계정으로 바꿔 로그인합니다. 기록 설정이 꺼져 있으면 고객센터의 '기록' 링크로 들어가&nbsp;켭니다.</div>
+        <p class="tp">태스크는 제미나이 모바일 앱, Mac용 제미나이 앱, 웹(gemini.google.com)⁠에서만 됩니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h3><span class="sn">STEP 3</span>채팅을 태스크로&nbsp;바꾸기<small>1분</small></h3>
+        <p class="d">같은 입력창에서 모드만 바꾸면&nbsp;됩니다.</p>
+        <figure class="tfig"><img src="img/ph/gemini-tasks-3.webp" alt="구글코리아 블로그 '지금 바로 사용해 보세요'. 홈 화면 상단 토글을 '채팅(Chat)'에서 '태스크(Task)'로 전환하라는 문장에 빨간 상자" loading="lazy"><figcaption>구글코리아 블로그&nbsp;· 제미나이를 열고 홈 화면 위 토글을 채팅에서 태스크로 바꾼 뒤 할 일을 알려 주라고 안내합니다</figcaption></figure>
+        <div class="how">휴대폰 제미나이 앱은 홈 화면 위쪽 토글을 '채팅⁠(Chat)'에서 '태스크⁠(Task)'로 바꿉니다. 웹과 Mac 앱은 입력창 아래에서 '태스크'를 누릅니다. 무엇부터 맡길지 모르겠다면 태스크 입력창에 '설정'이나 '시작'이라고만 써도 제미나이가 대화로 첫 태스크를 같이 만들어&nbsp;줍니다.</div>
+        <p class="tp">화면에 따라 '태스크'가 '작업'으로 보일 수 있습니다. 구글 블로그의 그림 설명은 '작업'으로 적혀 있습니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h3><span class="sn">STEP 4</span>할 일과 실행할 때를 한 줄로&nbsp;쓰기<small>3분</small></h3>
+        <p class="d">언제 할지까지 적으면 일정으로 걸려 정해 둔 때에 다시 실행됩니다.</p>
+        <figure class="tfig"><img src="img/ph/gemini-tasks-4.webp" alt="Gemini 앱 고객센터 '태스크 만들기'. '텍스트 상자 아래에서 태스크를 클릭합니다'와 실행 시점을 알려 줄 수 있다는 문장에 빨간 상자" loading="lazy"><figcaption>Gemini 앱 고객센터&nbsp;· 웹에서는 입력창 아래 태스크를 누르고, 실행할 시간이나 이벤트를 함께 알려 줄 수 있습니다</figcaption></figure>
+        <div class="how">할 일을 적을 때 '매일 아침 7시에'처럼 시간을 함께 쓰거나 '이 메일이 오면'처럼 조건을 붙입니다. 고객센터는 특정 시간이나 특정 이벤트가 끝난 뒤처럼 태스크를 실행할 시점을 제미나이에게 알려 줄 수 있다고 안내합니다. 파일이 필요하면 '+'에서 파일 업로드나 Drive에서 추가를 고릅니다.</div>
+        <p class="tp">일정은 태스크 대화목록에서 일시중지하거나 다시 켤 수 있습니다.</p><p class="tp">한 번에 태스크는 15개까지 돌고, 이미 15개가 돌고 있으면 일정이 실행되지 않습니다.</p>
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">매일 아침 7시에 지난 하루 받은 뉴스레터를 세 줄씩 요약하고 오늘 일정을 시간 순서로 정리해 줘. 메일은 보내거나 지우지&nbsp;마.</div><button class="copy dark" data-copy="매일 아침 7시에 지난 하루 받은 뉴스레터를 세 줄씩 요약하고 오늘 일정을 시간 순서로 정리해 줘. 메일은 보내거나 지우지 마.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h3><span class="sn">STEP 5</span>자주 하는 일부터 맡기고 결과 확인하기<small>3분</small></h3>
+        <p class="d">구글이 든 예시부터 시작하면 결과가 맞는지 보기 쉽습니다.</p>
+        <figure class="tfig"><img src="img/ph/gemini-tasks-5.webp" alt="Gemini 앱 고객센터 예시 목록. '시간 절약'(뉴스레터 요약·할 일 목록·수신 거부)과 '비용 절감'(항공편·호텔 가격 알림)에 빨간 상자" loading="lazy"><figcaption>Gemini 앱 고객센터&nbsp;· 태스크로 맡길 수 있는 일의 예 (2026-11-28&nbsp;확인)</figcaption></figure>
+        <div class="how">고객센터가 든 예시는 뉴스레터 요약⁠·보관, 휴가 뒤 급한 할 일 목록 만들기, 이메일 수신 거부, 항공편⁠·호텔 가격을 지켜보다 예산 안으로 떨어지면 알림 보내기, 출처가 달린 자료를 모아 PDF⁠·문서⁠·스프레드시트로 만들기입니다. 처음 며칠은 결과를 직접 열어 보고, 원하는 형식이 아니면 같은 대화에 고칠 점을 더 적습니다. 제미나이는 진행 상황을 그대로 두고 태스크를 고칩니다.</div>
+        <p class="tp">메일 보내기, 데이터 삭제, 구매, 양식 제출, 로그인 전에는 제미나이가 먼저 확인을 받습니다.</p><p class="tp">고객센터는 민감한 작업은 일정으로 걸지 말고, 로그인⁠·결제 정보는 태스크 대화에 직접 쓰지 말라고 안내합니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>날짜와 조건은 2026년 11월 28일에 확인한 구글코리아 블로그와 Gemini 앱 고객센터 기준입니다.</li><li>무료 제공은 순차적이라 아직 태스크 토글이 보이지 않을 수 있습니다.</li><li>업체에 전화 걸기, 결제 같은 고급 기능은 미국에서 먼저 열립니다.</li><li>직장⁠·학교 Google 계정으로는 아직 쓸 수 없습니다.</li><li>사용량에는 한도가 있어 하루에 맡기는 태스크 수와 복잡도에 따라 달라집니다. 한도에 가까워지면 제미나이가 알려&nbsp;줍니다.</li><li>고객센터는 이 기능을 실험 버전이라고 적고 있습니다. 중요한 결과는 직접 확인하세요.</li></ul></div>
+    <div class="src"><b>공식 자료</b><a href="https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/" target="_blank" rel="noopener">구글코리아 블로그: 제미나이에게 업무를 맡겨보세요&nbsp;· https://blog.google/intl⁠/⁠ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/</a><a href="https://support.google.com/gemini/answer/17094507?hl=ko" target="_blank" rel="noopener">Gemini 앱 고객센터: Gemini 앱에서 작업 및 워크플로 관리하기&nbsp;· https://support.google.com/gemini/answer/17094507?hl=ko</a></div>
+    
+    
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/gemini-tasks-free/" data-copy="https://shiftaimagazine.com/tutorial/gemini-tasks-free/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%20%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4%20%ED%83%9C%EC%8A%A4%ED%81%AC%2C%20%ED%95%9C%EA%B5%AD%EC%97%90%EC%84%9C%20%EB%AC%B4%EB%A3%8C%EB%A1%9C%20%EC%93%B0%EB%8A%94%205%EB%8B%A8%EA%B3%84%20(%EB%A7%A4%EC%9D%BC%20%EC%95%84%EC%B9%A8%20%EC%9A%94%EC%95%BD%C2%B7%EA%B0%80%EA%B2%A9%20%EC%95%8C%EB%A6%BC)&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Fgemini-tasks-free%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/custom-gpt-migration/"><img class="thumb" src="img/cover/t-custom-gpt-migration.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">업무&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">ChatGPT 맞춤&nbsp;GPT,</span> <span class="tph">12월 11일 종료 전에 옮기는 5단계 (플러그인⁠⁠·프로젝트)</span></span></h3><p>OpenAI가 ChatGPT 속 맞춤 GPT(맞춤형 GPT)⁠를 2026년 12월 11일에 종료합니다. 내가 만든 GPT는 플러그인으로 옮기는 버튼을 누르거나, 버튼이 아직 없으면 지시문을 새 프로젝트에 붙여 넣는 방법으로 그대로 이어 쓰면&nbsp;됩니다.</p><div class="meta"><span>2026.11.28</span><span class="dot"></span><span>STEP 5개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;6분</span></div></div></a></div></div>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 판정과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a><a href="/weekly/">주간 판정</a><a href="/verdict/">AI 판정</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=29c748eb" defer=""></script>
+<script src="/assets/app.js?v=29c748eb" defer=""></script>
+
+
+</body></html>
