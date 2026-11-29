@@ -89,7 +89,7 @@ try:
     for h in pv(hc):
         p = h['path']; k = ('첫 화면' if p == '/' else '무료 도구' if p.startswith('/tools/') else '튜토리얼' if p.startswith('/tutorial') else '칼럼' if p.startswith('/column') else
              '뉴스·기사' if p.startswith('/news') else '데일리' if p.startswith('/daily') else 'AI 사전' if p.startswith('/dict') else '프롬프트 모음' if p.startswith('/prompts')
-             else '판정' if p.startswith(('/verdict', '/weekly', '/vs')) else 'AI 길잡이' if p.startswith('/guide') else '기타')
+             else 'AI 서비스 비교' if p.startswith('/vs') else 'AI 길잡이' if p.startswith('/guide') else '기타')
         kind[k] += cnt(h)
     say('== 종류별 조회수: ' + ' · '.join(f'{k} {v:,}' for k, v in kind.most_common()))
     say('')
