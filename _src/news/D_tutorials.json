@@ -7156,6 +7156,147 @@
     "tag": "SHIFT AI 무료 정리본",
     "line": "제미나이 태스크, 한국에서 무료로 쓰기"
    }
+  },
+  {
+   "id": "t-sonniss-gdc-sfx",
+   "date": "2026-11-30",
+   "cat": "영상·이미지",
+   "tool": [
+    "Claude"
+   ],
+   "kind": "steps",
+   "level": "입문",
+   "time": "15분",
+   "tools": "웹 브라우저 · 압축 풀기 프로그램 · (선택) Claude·ChatGPT 같은 AI 채팅",
+   "title": "게임 효과음 200GB, 상업용으로 무료로 받는 법 (Sonniss GDC 묶음 연도별 정리)",
+   "deck": "효과음 사이트 Sonniss는 2015년부터 해마다 GDC(게임 개발자 회의) 때 효과음 묶음을 무료로 풉니다. 공식 아카이브의 2015~2024 묶음 8개가 207GB, 2026 묶음이 7.47GB입니다. 상업용으로 쓸 수 있고 출처 표시도 필요 없습니다.",
+   "why": "무료 효과음을 받았다가 '비상업적 이용만', '출처 표시 필수' 조건 때문에 게임에 못 넣는 일이 많습니다. Sonniss 묶음은 공식 라이선스에서 상업용 사용, 출처 표시 없이 사용, 프로젝트 수 제한 없이 평생 사용을 허락합니다. 소리를 고를 때는 파일 목록을 AI 채팅에 붙여 필요한 소리만 골라 달라고 하면 수백 개를 하나씩 들어 보지 않아도 됩니다.",
+   "intro": "이 글은 2026년 11월 29일에 직접 열어 본 Sonniss 공식 GDC 아카이브(sonniss.com/gameaudiogdc), GDC 2026 묶음 페이지(gdc.sonniss.com), 라이선스 페이지를 바탕으로 정리했습니다. SHIFT 릴스 '게임 만든다면, 효과음 200GB가 공짜예요' 편에서 다룬 내용입니다.",
+   "quick": {
+    "lines": [
+     "2026 묶음은 gdc.sonniss.com 에서 5개 파일(7.47GB)로 받습니다. 구글 드라이브 미러와 공식 토렌트도 있습니다.",
+     "2015~2024 묶음 8개(207GB)는 같은 페이지의 'Browse the GDC Archive'에서 받습니다. 2025년 묶음은 없고 2026에 합쳐졌습니다.",
+     "상업용 사용과 출처 표시 없이 사용은 됩니다. 효과음 파일을 그대로 파는 것과 AI·머신러닝 학습에 쓰는 것은 금지입니다."
+    ],
+    "links": [
+     [
+      "Sonniss GDC 2026 Game Audio Bundle",
+      "https://gdc.sonniss.com/"
+     ],
+     [
+      "Sonniss GDC 아카이브(2015~2024)",
+      "https://sonniss.com/gameaudiogdc/"
+     ],
+     [
+      "Sonniss GDC 묶음 라이선스",
+      "https://sonniss.com/gdc-bundle-license/"
+     ]
+    ]
+   },
+   "master": {
+    "tool": "Claude",
+    "prompt": "아래는 효과음 묶음의 파일 목록이야. 한 줄에 파일 하나씩 있어.\n내가 만드는 게임: [예: 2D 공포 탈출 게임]\n필요한 장면: [예: 문이 쾅 닫힐 때, 괴물이 다가올 때, 갑자기 놀래킬 때]\n1) 장면마다 어울리는 파일을 목록에서만 골라 줘. 목록에 없는 파일 이름은 지어내지 마.\n2) 파일 이름을 그대로 적고, 왜 골랐는지 한 줄씩 붙여 줘.\n3) 장면마다 2~3개씩, 어울리는 게 없으면 '없음'이라고 적어 줘.\n\n[파일 목록 붙여넣기]"
+   },
+   "items": [
+    {
+     "h": "라이선스부터 확인하기",
+     "time": "2분",
+     "d": "상업용으로 쓸 수 있고 출처 표시도 필요 없습니다.",
+     "how": "Sonniss 아카이브 첫 화면은 모든 소리가 로열티 없이 상업용으로 쓸 수 있고 출처 표시가 필요 없으며 프로젝트 수 제한 없이 평생 쓸 수 있다고 적고 있습니다. 라이선스 페이지는 개인·상업 프로젝트에서 쓰고 고쳐 쓸 수 있고 복사해 나눠 주는 것도 된다고 적고 있습니다.",
+     "more": [
+      "효과음 파일을 받은 그대로 파는 것은 안 됩니다. 게임이나 영상 같은 내 작품 안에 넣어 파는 것은 됩니다.",
+      "라이선스 문서는 'the #GameAudioGDC bundle'을 대상으로 적혀 있습니다. 연도별 묶음마다 다른 조건이 붙어 있는지는 받은 압축 파일 안의 안내도 함께 보세요."
+     ],
+     "img": {
+      "src": "img/ph/sonniss-gdc-1.webp",
+      "alt": "Sonniss GDC 아카이브 첫 화면. 'All of the sounds are royalty free and commercially usable. No attribution is required and you can use them on an unlimited number of projects for the rest of your lifetime.' 문장에 빨간 상자",
+      "cap": "Sonniss 공식 GDC 아카이브 · 상업용 가능, 출처 표시 불필요, 프로젝트 수 무제한 (2026-11-29 확인)"
+     }
+    },
+    {
+     "h": "2026 묶음 받기 (7.47GB)",
+     "time": "5분",
+     "d": "gdc.sonniss.com 에서 5개 압축 파일로 받습니다.",
+     "how": "gdc.sonniss.com 아래쪽 'PRIMARY DOWNLOAD'에서 Sonniss.com-GDC2026-GameAudioBundle 1of5부터 5of5까지 다섯 파일을 받습니다. 받기가 느리면 'MIRROR 1 - GOOGLE DRIVE'나 'OFFICIAL TORRENT'를 씁니다. 다섯 파일을 한 폴더에 두고 압축을 풉니다.",
+     "more": [
+      "2026 묶음은 17개 업체 라이브러리에서 고른 347개 파일입니다. 각 라이브러리 전체가 아니라 일부 샘플입니다."
+     ],
+     "img": {
+      "src": "img/ph/sonniss-gdc-2.webp",
+      "alt": "gdc.sonniss.com 첫 문단. '#GDC2026 we are giving away 7.47GB+ of high-quality sound effects' 의 7.47GB+ 에 빨간 상자",
+      "cap": "Sonniss GDC 2026 묶음 페이지 · 7.47GB 이상, 출처 표시 없이 무제한 (2026-11-29 확인)"
+     }
+    },
+    {
+     "h": "2015~2024 묶음은 아카이브에서 받기",
+     "time": "5분",
+     "d": "8개 묶음을 모두 합치면 207GB라 필요한 해만 골라 받는 편이 좋습니다.",
+     "how": "sonniss.com/gameaudiogdc 의 'GDC Game Audio Bundles, 2015 to 2024'에서 해마다 '+'를 누르면 받는 곳이 열립니다. 2025년 묶음은 없고 그해 준비한 소리는 2026 묶음에 들어갔습니다.",
+     "more": [
+      "연도별 용량(공식 아카이브 표기): 2024 23.5GB(9부분) · 2021~2023 38.7GB(14부분) · 2020 48.2GB(14부분) · 2019 26.2GB(8부분) · 2018 29.3GB(8부분) · 2017 19.2GB(9부분) · 2016 12.9GB(6부분) · 2015 9.0GB(5부분).",
+      "전부 받으면 2026 묶음까지 약 214GB라 외장 하드나 넉넉한 저장 공간을 먼저 확인하세요."
+     ],
+     "img": {
+      "src": "img/ph/sonniss-gdc-3.webp",
+      "alt": "Sonniss 아카이브의 'GDC Game Audio Bundles, 2015 to 2024' 목록. 해마다 부분 수와 용량에 빨간 상자",
+      "cap": "Sonniss 공식 GDC 아카이브 · 2015~2024 묶음 8개와 용량 (2026-11-29 확인)"
+     }
+    },
+    {
+     "h": "받기 전에 파일 목록을 AI로 골라 보기",
+     "time": "3분",
+     "d": "'View the Track List'의 파일 목록을 AI 채팅에 붙이면 필요한 소리만 골라 줍니다.",
+     "how": "gdc.sonniss.com 의 'View the Track List'를 누르면 2026 묶음의 파일 이름·라이브러리·업체가 적힌 표가 열립니다. 표의 파일 이름 열을 복사해 AI 채팅에 붙이고 만드는 게임과 필요한 장면을 적어 골라 달라고 합니다. SHIFT 가 347줄 전체를 Claude에 넣고 '이 목록에서 공포 게임에 쓸 소리만 골라 줘'라고 한 번 물었을 때, 늑대인간 으르렁(Creature Werewolf Growl), 문 쾅쾅(Metal Bangs, Banging On Doors), 죽음의 휘슬(Aztec Death Whistle Drone)을 포함해 12개를 골랐습니다.",
+     "prompt": "이 목록에서 공포 게임에 쓸 소리만 골라 줘. 목록에 있는 파일 이름 그대로 적고, 왜 골랐는지 한 줄씩 붙여 줘.",
+     "more": [
+      "AI가 고른 이름이 실제 목록에 있는지 압축을 푼 폴더에서 한 번 검색해 확인하세요.",
+      "파일 목록을 AI에 붙이는 것은 소리를 찾는 일입니다. 효과음 파일 자체를 AI 학습에 쓰는 것은 라이선스가 금지합니다."
+     ],
+     "img": {
+      "src": "img/ph/sonniss-gdc-4.webp",
+      "alt": "gdc.sonniss.com 의 'View the Track List' 버튼에 빨간 상자. 옆에 'Read the Licence Agreement' 버튼과 'Everything is royalty-free and commercially usable.' 문장",
+      "cap": "gdc.sonniss.com · 파일 목록(Track List)과 라이선스 버튼 (2026-11-29 확인)"
+     }
+    },
+    {
+     "h": "쓰기 전에 지킬 것 두 가지",
+     "time": "1분",
+     "d": "효과음을 받은 그대로 팔지 말고 AI 학습에도 쓰지 말아야 합니다.",
+     "how": "아카이브와 2026 묶음 페이지는 이 효과음이 게임·영화·TV·인터랙티브 프로젝트 같은 미디어 제작용이며 AI·머신러닝 학습에 쓰는 것은 라이선스로 금지한다고 적고 있습니다. 효과음만 모아 다시 파는 것도 안 됩니다.",
+     "more": [
+      "더 많은 소리가 필요하면 Sonniss 스토어에서 같은 업체의 전체 라이브러리를 살 수 있습니다."
+     ],
+     "img": {
+      "src": "img/ph/sonniss-gdc-5.webp",
+      "alt": "Sonniss 아카이브의 'Important' 안내. 미디어 제작용으로만 라이선스되며 AI/ML 학습은 금지라는 문장에 빨간 상자",
+      "cap": "Sonniss 공식 GDC 아카이브 · AI·머신러닝 학습 금지 안내 (2026-11-29 확인)"
+     }
+    }
+   ],
+   "limits": [
+    "용량과 조건은 2026년 11월 29일에 확인한 Sonniss 공식 페이지 기준입니다.",
+    "묶음은 각 라이브러리의 일부 샘플이라 원하는 소리가 다 들어 있지는 않습니다.",
+    "라이선스 문서는 'the #GameAudioGDC bundle'을 대상으로 적혀 있습니다. 연도별 조건이 다른지 받은 파일 안 안내도 확인하세요.",
+    "SHIFT 의 AI 고르기 실험은 2026 묶음 목록으로 한 번 돌린 결과입니다. 고른 파일은 직접 들어 보고 쓰세요."
+   ],
+   "sources": [
+    [
+     "Sonniss GDC 2026 Game Audio Bundle",
+     "https://gdc.sonniss.com/"
+    ],
+    [
+     "Sonniss: Royalty Free Sound Effects Archive: GameAudioGDC",
+     "https://sonniss.com/gameaudiogdc/"
+    ],
+    [
+     "Sonniss GDC Bundle License",
+     "https://sonniss.com/gdc-bundle-license/"
+    ]
+   ],
+   "cover": {
+    "tag": "SHIFT AI 무료 정리본",
+    "line": "게임 효과음 200GB, 상업용 무료로 받기"
+   }
   }
  ]
 }
