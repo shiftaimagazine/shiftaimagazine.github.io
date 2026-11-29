@@ -660,5 +660,17 @@
   "credit": "이미지: OpenAI",
   "alt": "오픈AI 챗GPT 요금제 안내 페이지",
   "auto": true
+ },
+ "2026-11-30-claude-sonnet-45-retire": {
+  "src": "img/ph/2026-11-30-claude-sonnet-45-retire.webp",
+  "credit": "이미지: Anthropic",
+  "alt": "앤트로픽 클로드 모델 종료 안내 문서",
+  "auto": true
+ },
+ "2026-11-30-gemini-4-december-price": {
+  "src": "img/ph/2026-11-30-gemini-4-december-price.webp",
+  "credit": "이미지: Google",
+  "alt": "구글 제미나이 4 카본 발표 페이지",
+  "auto": true
  }
 }
