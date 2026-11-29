@@ -1,0 +1,78 @@
+SHIFT AI 주간 방문 통계  2026-11-23 ~ 2026-11-29 (한국 시간)  · 비교: 2026-11-16 ~ 2026-11-22
+
+== 페이지 조회수: 183 (지난주 106, +73%)
+== 전체 합계(/stats/total): 362 = 페이지 조회 183 + 이벤트 179  (위 페이지 조회수와 같아야 맞음)
+   날짜별: 11-23 58 · 11-24 34 · 11-25 45 · 11-26 80 · 11-27 89 · 11-28 40 · 11-29 16 · 11-30 0
+   [진단] /stats/hits?limit=100&daily=true&start=2026-11-22T15%3A00%3A00Z&end=2026-11-29T15%3A00%3A00Z → 404 b'{"error":"not found"}'
+   [진단] 대체 요청 ['end', 'limit', 'start'] 로 목록 99개 받음
+== 많이 본 페이지 상위 20 (조회수 · 지난주 대비)
+      25    +19%  /  SHIFT AI(시프트 AI) — 오늘의 AI 뉴스와 내 일에 쓰는 법, 무료 AI 도구
+      12      새로  /tutorial/free-game-dev-assets  게임 만들 때 쓰는 무료 자료 459개, 상업용만 골라 쓰는 4단계 · SHIFT AI 튜
+      11   +175%  /tools  무료 AI 도구 11가지 — 설치·가입 없이 브라우저에서 바로 · SHIFT AI
+      10   +150%  /dict/lean  린(Lean) 뜻 — 쉽게 풀이한 AI 용어 · SHIFT AI 사전
+       9    +50%  /tutorial/claude-animation-styles  클로드로 만드는 애니메이션 스타일 10가지, 프롬프트 모음 · SHIFT AI 튜토리얼
+       8      새로  /daily/2026-11-27  2026년 11월 27일 AI 데일리 뉴스 — 워크스페이스 에이전트는 MCP로만, 챗GPT
+       8    +60%  /tutorial/skills-researcher  연구자·대학원생이 깔아 두면 좋은 AI 스킬 7개, 문헌 조사·통계·논문 쓰기·동료 평가까
+       6      새로  /tutorial/hallmark-design-skill  AI 티 나는 웹페이지, 무료 스킬 Hallmark로 바꾸는 5단계 (테마 50개) · S
+       4    +33%  /column/korean-ai-models  하이퍼클로바X·엑사원·카나나·솔라·A.X, 국산 AI 모델 한 번에 정리 · SHIFT A
+       4      새로  /tutorial/skills-marketer  마케터가 깔아 두면 좋은 AI 스킬 7개, 카피·SEO·캠페인·브랜드 검수까지 · SHIF
+       4   +100%  /dict/copilot  코파일럿(Copilot) 뜻 — 쉽게 풀이한 AI 용어 · SHIFT AI 사전
+       4   +300%  /tutorial/meeting-interpreter  영어 회의, 이제 못 알아들어도 됩니다. 무료 실시간 크롬 번역 · SHIFT AI 튜토리
+       3   +200%  /tutorial/skills-creator  유튜버·크리에이터가 깔아 두면 좋은 AI 스킬 7개, 내 말투 학습·훅·썸네일·영상 제작까
+       3   +200%  /news  AI 뉴스 — 오늘의 인공지능 소식 · SHIFT AI
+       3   +200%  /about  소개 · SHIFT AI
+       2      새로  /tutorial/custom-gpt-migration  ChatGPT 맞춤 GPT, 12월 11일 종료 전에 옮기는 5단계 (플러그인·프로젝트) 
+       2      새로  /tools/photo-mosaic  사진 얼굴 모자이크 무료 — 얼굴 자동으로 찾아 가리기, 번호판 모자이크(업로드 없이) ·
+       2      새로  /dict/ai-security-institute-aisi  AI 안전연구소(AI Security Institute (AISI)) 뜻 — 쉽게 풀이한 
+       2      새로  /news/2026-11-05-google-school-ai-controls-guided-learning  제미나이, K-12 학생 계정은 기본으로 꺼진다 · SHIFT AI
+       2      새로  /daily/2026-11-22  2026년 11월 22일 AI 데일리 뉴스 — 시그널의 AI 화면 읽기 차단, 인클링 2 
+== 종류별 조회수: 튜토리얼 59 · AI 사전 33 · 첫 화면 25 · 기타 19 · 뉴스·기사 15 · 데일리 12 · 무료 도구 9 · 칼럼 5 · 판정 3 · AI 길잡이 3
+
+== 행동(이벤트) 이번 주 · 지난주
+-- 무료 도구 사용(페이지에서 처음 넣거나 누름): 4 (지난주 0)
+         2  /tools/image-resize/
+         1  /tools/prompt/
+         1  /tools/
+-- 무료 도구 실행 버튼: 1 (지난주 0)
+         1  /tools/interpreter/
+-- 무료 도구 결과 가져감(복사·저장): 0 (지난주 0)
+-- 프롬프트 복사: 4 (지난주 4)
+         2  /tutorial/skills-researcher/
+         1  /tutorial/free-game-dev-assets/
+         1  /tutorial/skills-data/
+-- 링크 복사: 0 (지난주 0)
+-- 무료 대체 프로그램 찾음: 0 (지난주 0)
+-- 대체 프로그램 못 찾음: 0 (지난주 0)
+-- 기사 끝 '함께 보면 좋은 콘텐츠' 클릭(간 곳): 0 (지난주 0)
+-- AI 사전 '바로 써 보기' 클릭(간 곳): 0 (지난주 0)
+-- 밖으로 나간 링크(사이트): 6 (지난주 4)
+         2  tmhsdigital.github.io
+         1  huggingface.co
+         1  youtube.com
+         1  github.com
+         1  instagram.com
+-- 틀린 곳 알려 주기 누름: 0 (지난주 0)
+
+== 들어온 곳 상위 20 (조회수)
+     138  Google
+     120  (직접 들어옴·알 수 없음)
+      18  shiftaimagazine.com
+      11  m.search.daum.net/search
+       9  shiftaimagazine.com/tools
+       8  instagram.com
+       5  www.instagram.com
+       4  l.instagram.com
+       4  search.daum.net/search
+       4  www.youtube.com
+       4  play.shiftaimagazine.com
+       3  bing.com
+       3  m.search.daum.net
+       3  m.search.daum.net/nate
+       3  www.perplexity.ai
+       3  litt.ly
+       3  shiftaimagazine.com/news
+       3  shiftaimagazine.com/search
+       2  YouTube
+       2  www.bing.com
+
+== 화면 크기: 휴대폰 35% · 태블릿·작은 노트북 3% · 컴퓨터 46% · 큰 모니터 16%
