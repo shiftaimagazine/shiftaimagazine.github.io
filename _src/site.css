@@ -1524,8 +1524,8 @@ header .btn.pill:hover{filter:brightness(.97)}
 :root[data-theme="dark"] .annc{background:#1E2024!important;color:#EDEDED!important;border-bottom:1px solid #2A2D31!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .annc .nb{background:#D06A58!important;color:#111111!important}}
 :root[data-theme="dark"] .annc .nb{background:#D06A58!important;color:#111111!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .annc .go,.annc:hover .go{color:#EDEDED!important}}
-:root[data-theme="dark"] .annc .go,.annc:hover .go{color:#EDEDED!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .annc .go,:root:not([data-theme="light"]) .annc:hover .go{color:#EDEDED!important}}
+:root[data-theme="dark"] .annc .go,:root[data-theme="dark"] .annc:hover .go{color:#EDEDED!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sub-in a[aria-current="page"]{color:#FFFFFF}}
 :root[data-theme="dark"] .sub-in a[aria-current="page"]{color:#FFFFFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pdnote{color:#111111}}
@@ -1564,7 +1564,9 @@ footer .fbrand img{height:44px;width:auto}
 .hs2{position:relative;display:flex;align-items:center;width:100%;max-width:600px;height:62px;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);text-align:left}
 .hs2 input{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border:0;border-radius:999px;background:transparent;padding:0 120px 0 24px;font:inherit;font-size:17px;color:var(--ink);outline:none}
 .hs2:focus-within{box-shadow:0 0 0 4px rgba(162,59,44,.16)}
-.hs2-hint{position:absolute;left:24px;right:120px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;font-size:17px;color:#8A8A8A;pointer-events:none;white-space:nowrap;overflow:hidden;transition:opacity .2s}
+.hs2-hint{position:absolute;left:24px;right:120px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;font-size:17px;color:#6E6E6E;pointer-events:none;white-space:nowrap;overflow:hidden;transition:opacity .2s}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hs2-hint{color:#8A8A8A}}
+:root[data-theme="dark"] .hs2-hint{color:#8A8A8A}
 .hs2 input:focus~.hs2-hint,.hs2 input:not(:placeholder-shown)~.hs2-hint{opacity:0}
 .hs2 .roll{display:inline-block;height:1.5em;line-height:1.5em;overflow:hidden}
 .hs2 .roll>span{display:flex;flex-direction:column;animation:h2Roll 8s cubic-bezier(.7,0,.3,1) infinite}

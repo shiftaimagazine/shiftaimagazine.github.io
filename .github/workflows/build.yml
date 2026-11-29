@@ -30,7 +30,7 @@ jobs:
           node-version: '20'
       - name: 도구 설치
         run: |
-          pip install pillow==11.0.0 requests==2.32.3
+          pip install pillow==11.0.0 requests==2.32.5
           npm install --no-save --no-package-lock playwright@1.48.2
           mkdir -p ~/.local/share/fonts   # 원문 화면 캡처용 한글 글꼴
           curl -sfL -o ~/.local/share/fonts/NotoSansKR.ttf "https://github.com/google/fonts/raw/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf" && fc-cache -f >/dev/null || echo "글꼴 받기 실패(캡처 한글이 깨질 수 있음)"
