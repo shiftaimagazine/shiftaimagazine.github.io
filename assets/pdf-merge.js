@@ -83,7 +83,7 @@ async function thumbs(){
   syncSel();
   try{
     if(!pdfjs){ pdfjs = await import("/lib/pdfjs/pdf.min.js"); pdfjs.GlobalWorkerOptions.workerSrc = "/lib/pdfjs/pdf.worker.min.js"; }
-    const doc = thumbDoc = await pdfjs.getDocument({data: f.bytes.slice(0), cMapUrl:"/lib/pdfjs/cmaps/", cMapPacked:true}).promise;
+    const doc = thumbDoc = await pdfjs.getDocument({data: f.bytes.slice(0), cMapUrl:"/lib/pdfjs/cmaps/", cMapPacked:true, isEvalSupported:false}).promise;
     const q = []; let running = false;
     const run = async ()=>{ if(running) return; running = true;
       while(q.length && thumbDoc===doc){ const el = q.shift(); try{ const pg = await doc.getPage(+el.dataset.p), v1 = pg.getViewport({scale:1}), s = 220/v1.width, vp = pg.getViewport({scale:s});
