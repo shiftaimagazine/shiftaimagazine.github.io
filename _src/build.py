@@ -204,7 +204,10 @@ if GC_CODE:
     open(OUT + 'assets/stats.js', 'w').write('(function(){if(navigator.webdriver||location.hostname!=="shiftaimagazine.com"||Date.now()<Date.parse("' + GC_START + '"))return;'
         'var f=(new URLSearchParams(location.search).get("utm_source")||new URLSearchParams(location.search).get("from")||"").toLowerCase(),M={th:"threads",threads:"threads",ig:"instagram",instagram:"instagram",reels:"instagram",reel:"instagram",yt:"youtube",youtube:"youtube",shorts:"youtube"};'
         'if(M[f])window.goatcounter={referrer:"https://www."+M[f]+".com/"};'
-        'var s=document.createElement("script");s.async=true;s.dataset.goatcounter="' + GC_URL + '/count";s.src="/lib/goatcounter/count.js";document.head.appendChild(s)})();\n')
+        'var go=function(){var s=document.createElement("script");s.async=true;s.dataset.goatcounter="' + GC_URL + '/count";s.src="/lib/goatcounter/count.js";document.head.appendChild(s)};'
+        # 보안 점검(11/29): 구독 확정 링크(/subscribe/?t=…)의 토큰 앞부분은 이메일 주소를 base64 로 담고 있다. count.js 는 주소의 ?뒤(location.search)를 통째로 보내므로,
+        # 이 페이지에서는 app.js 가 주소에서 토큰을 지운 뒤(DOMContentLoaded 는 defer 스크립트가 다 돈 다음) 세게 한다 → 이메일이 통계 서버로 가지 않는다.
+        'if(location.pathname.indexOf("/subscribe")===0&&new URLSearchParams(location.search).has("t"))document.addEventListener("DOMContentLoaded",go);else go()})();\n')
 ANALYTICS = '<script defer src="/assets/stats.js"></script>\n' if GC_CODE else ''
 # 콘텐츠 보안 정책(CSP): GitHub Pages 는 응답 머리를 못 바꾸므로 <meta> 로 건다. 우리 서버·구글 글꼴·통계 주소 밖으로는 스크립트를 불러오거나 데이터를 보내지 못한다.
 #  'wasm-unsafe-eval' = 글자 인식(tesseract)·HEIC 변환의 WebAssembly, blob: = 그 작업용 워커. 페이지 안 <script> 는 JSON-LD(실행 안 되는 데이터)뿐.
