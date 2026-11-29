@@ -67,6 +67,7 @@
 - [메모릴라, 문서 모음을 16토큰으로](https://shiftaimagazine.com/news/2026-11-16-stanford-memorilla-16-tokens/): 스탠퍼드대 등 연구진이 문서 모음 전체를 읽어 질문마다 메모리 토큰 16개로 줄여 주는 모듈 메모릴라(Memorilla)를 공개했습니다. 언어 모델은 그대로 두고 모듈만 학습합니다.
 
 ## 튜토리얼
+- [게임 효과음 200GB, 상업용으로 무료로 받는 법 (Sonniss GDC 묶음 연도별 정리)](https://shiftaimagazine.com/tutorial/sonniss-gdc-sfx/): 효과음 사이트 Sonniss는 2015년부터 해마다 GDC(게임 개발자 회의) 때 효과음 묶음을 무료로 풉니다. 공식 아카이브의 2015~2024 묶음 8개가 207GB, 2026 묶음이 7.47GB입니다. 상업용으로 쓸 수 있고 출처 표시도 필요 없습니다.
 - [제미나이 태스크, 한국에서 무료로 쓰는 5단계 (매일 아침 요약·가격 알림)](https://shiftaimagazine.com/tutorial/gemini-tasks-free/): 구글이 제미나이의 '태스크(Tasks)'를 한국에서 Google AI 구독 없이 쓸 수 있게 열었습니다. 채팅을 태스크로 바꾸고 할 일을 한 줄로 적으면, 메일 정리나 가격 확인처럼 매일 하던 일을 정해 둔 때에 제미나이가 처리합니다.
 - [ChatGPT 맞춤 GPT, 12월 11일 종료 전에 옮기는 5단계 (플러그인·프로젝트)](https://shiftaimagazine.com/tutorial/custom-gpt-migration/): OpenAI가 ChatGPT 속 맞춤 GPT(맞춤형 GPT)를 2026년 12월 11일에 종료합니다. 내가 만든 GPT는 플러그인으로 옮기는 버튼을 누르거나, 버튼이 아직 없으면 지시문을 새 프로젝트에 붙여 넣는 방법으로 그대로 이어 쓰면 됩니다.
 - [AI 티 나는 웹페이지, 무료 스킬 Hallmark로 바꾸는 5단계 (테마 50개)](https://shiftaimagazine.com/tutorial/hallmark-design-skill/): Hallmark는 클로드 코드 같은 코딩 에이전트가 웹페이지를 만들 때 쓰는 무료 디자인 스킬입니다. 설치 명령 한 줄을 넣고 만들 페이지를 한 문장으로 적으면 테마 50개 가운데 내용에 맞는 것을 골라 페이지를 만들고 이미 만든 페이지도 다시 디자인해 줍니다.
