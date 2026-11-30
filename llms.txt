@@ -67,6 +67,7 @@
 - [AI 쓴 랜섬웨어 N0n, 피해자는 20곳 남짓](https://shiftaimagazine.com/news/2026-11-16-bitdefender-n0n-ai-ransomware/): 보안업체 비트디펜더가 11월 10일 낸 위협 보고서에 따르면 신생 랜섬웨어 조직 N0n은 AI 도구에 7,000달러 넘게 썼고, 유출 사이트의 피해자 100여 곳 중 실제 자료로 확인되는 곳은 20곳 남짓입니다.
 
 ## 튜토리얼
+- [게임 캐릭터 동작 2천 개, 무료로 받아 쓰는 법 (Adobe Mixamo 정리)](https://shiftaimagazine.com/tutorial/mixamo-free-motion/): Adobe가 운영하는 Mixamo는 걷기·뛰기·공격 같은 3D 캐릭터 동작을 무료로 받는 사이트입니다. 2026년 11월 30일에 본 동작 목록은 동작 팩을 포함해 2,484개였습니다. Adobe ID만 있으면 되고 게임 같은 상업 프로젝트에 써도 됩니다.
 - [게임 효과음 200GB, 상업용으로 무료로 받는 법 (Sonniss GDC 묶음 연도별 정리)](https://shiftaimagazine.com/tutorial/sonniss-gdc-sfx/): 효과음 사이트 Sonniss는 2015년부터 해마다 GDC(게임 개발자 회의) 때 효과음 묶음을 무료로 풉니다. 공식 아카이브의 2015~2024 묶음 8개가 207GB, 2026 묶음이 7.47GB입니다. 상업용으로 쓸 수 있고 출처 표시도 필요 없습니다.
 - [제미나이 태스크, 한국에서 무료로 쓰는 5단계 (매일 아침 요약·가격 알림)](https://shiftaimagazine.com/tutorial/gemini-tasks-free/): 구글이 제미나이의 '태스크(Tasks)'를 한국에서 Google AI 구독 없이 쓸 수 있게 열었습니다. 채팅을 태스크로 바꾸고 할 일을 한 줄로 적으면, 메일 정리나 가격 확인처럼 매일 하던 일을 정해 둔 때에 제미나이가 처리합니다.
 - [ChatGPT 맞춤 GPT, 12월 11일 종료 전에 옮기는 5단계 (플러그인·프로젝트)](https://shiftaimagazine.com/tutorial/custom-gpt-migration/): OpenAI가 ChatGPT 속 맞춤 GPT(맞춤형 GPT)를 2026년 12월 11일에 종료합니다. 내가 만든 GPT는 플러그인으로 옮기는 버튼을 누르거나, 버튼이 아직 없으면 지시문을 새 프로젝트에 붙여 넣는 방법으로 그대로 이어 쓰면 됩니다.

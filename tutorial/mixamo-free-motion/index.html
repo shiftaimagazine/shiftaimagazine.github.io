@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>게임 캐릭터 동작 2천 개, 무료로 받아 쓰는 법 (Adobe Mixamo 정리) · SHIFT AI 튜토리얼</title>
+<meta name="description" content="Adobe가 운영하는 Mixamo는 걷기·뛰기·공격 같은 3D 캐릭터 동작을 무료로 받는 사이트입니다. 2026년 11월 30일에 본 동작 목록은 동작 팩을 포함해 2,484개였습니다. Adobe ID만 있으면 되고 게임 같은 상업 프로젝트에 써도 됩니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/mixamo-free-motion/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="게임 캐릭터 동작 2천 개, 무료로 받아 쓰는 법 (Adobe Mixamo 정리) · SHIFT AI 튜토리얼">
+<meta property="og:description" content="Adobe가 운영하는 Mixamo는 걷기·뛰기·공격 같은 3D 캐릭터 동작을 무료로 받는 사이트입니다. 2026년 11월 30일에 본 동작 목록은 동작 팩을 포함해 2,484개였습니다. Adobe ID만 있으면 되고 게임 같은 상업 프로젝트에 써도 됩니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/mixamo-free-motion/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-mixamo-free-motion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=8c9f8be7"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-12-01T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "게임 캐릭터 동작 2천 개, 무료로 받아 쓰는 법 (Adobe Mixamo 정리)", "description": "Adobe가 운영하는 Mixamo는 걷기·뛰기·공격 같은 3D 캐릭터 동작을 무료로 받는 사이트입니다. 2026년 11월 30일에 본 동작 목록은 동작 팩을 포함해 2,484개였습니다. Adobe ID만 있으면 되고 게임 같은 상업 프로젝트에 써도 됩니다.", "image": ["https://shiftaimagazine.com/og/t-mixamo-free-motion.jpg"], "datePublished": "2026-12-01T09:00:00+09:00", "dateModified": "2026-12-01T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/mixamo-free-motion/", "articleSection": "튜토리얼 · 영상·이미지", "keywords": "Claude", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://www.mixamo.com/", "https://helpx.adobe.com/kr/creative-cloud/faq/mixamo-faq.html"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "게임 캐릭터 동작 2천 개, 무료로 받아 쓰는 법 (Adobe Mixamo 정리)", "item": "https://shiftaimagazine.com/tutorial/mixamo-free-motion/"}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=8c9f8be7">
+</head>
+<body data-route="t-mixamo-free-motion" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 4개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+      <a href="/weekly/" data-sub="weekly">주간 판정</a>
+      <a href="/verdict/" data-sub="verdict">판정 모아보기</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/about/#verdict-how" data-sub="about-verdict">판정 기준</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 영상⁠·이미지&nbsp;·&nbsp;입문</span>
+    <h1><span class="tphw"><span class="tph">게임 캐릭터 동작&nbsp;2천&nbsp;개,</span> <span class="tph">무료로 받아 쓰는 법 (Adobe Mixamo&nbsp;정리)</span></span></h1><p class="deck">Adobe가 운영하는 Mixamo는 걷기⁠·뛰기⁠·공격 같은 3D 캐릭터 동작을 무료로 받는 사이트입니다. 2026년 11월 30일에 본 동작 목록은 동작 팩을 포함해 2,484개였습니다. Adobe ID만 있으면 되고 게임 같은 상업 프로젝트에 써도&nbsp;됩니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.12.01</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;6분</span><span class="dot"></span><span>STEP 6개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=Claude">Claude</a></div>
+    <figure class="lead-fig"><img src="img/ph/mixamo.webp" alt="" fetchpriority="high"><figcaption>mixamo.com 동작 미리보기 화면&nbsp;· SHIFT 직접&nbsp;캡처</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>STEP 6개&nbsp;· 따라 하는 데&nbsp;15분</span></div>
+      <ol><li><a href="#s1"><span>STEP 1</span>개인 Adobe ID로 로그인하기</a></li><li><a href="#s2"><span>STEP 2</span>동작을 검색하고 미리&nbsp;보기</a></li><li><a href="#s3"><span>STEP 3</span>받기</a></li><li><a href="#s4"><span>STEP 4</span>내 캐릭터에&nbsp;입히기</a></li><li><a href="#s5"><span>STEP 5</span>필요한 동작을 AI로&nbsp;뽑기</a></li><li><a href="#s6"><span>STEP 6</span>쓰기 전에 확인할&nbsp;것</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>mixamo.com 에 개인 Adobe ID로 로그인하면 무료입니다. Creative Cloud 구독은 필요 없습니다.</li><li>Animations 에서 영어로 검색해 미리 보고 받습니다. 걷기⁠·뛰기는 'In Place'를 켜면 제자리에서 움직입니다.</li><li>학교⁠·회사용(Enterprise⁠·Federated) Adobe ID로는 쓸 수 없고, 자동 뼈대는 두 발로 걷는 사람 모양 캐릭터만&nbsp;됩니다.</li></ol><div class="ql"><a href="https://www.mixamo.com/" target="_blank" rel="noopener">Mixamo ↗</a><a href="https://helpx.adobe.com/kr/creative-cloud/faq/mixamo-faq.html" target="_blank" rel="noopener">Adobe 공식 Mixamo FAQ⁠(한국어)&nbsp;↗</a></div></div>
+    <details class="master"><summary><b>통째로 맡기는 프롬프트</b><span>Claude에 붙여 넣으면 이 글의 단계를 대신 진행합니다</span></summary><div class="pr"><div class="pt">내가 만드는 게임: [예: 위에서 내려다보는 좀비 생존 게임]
+주인공이 하는 일: [예: 걷기, 숨기, 총 쏘기, 맞기, 쓰러지기]
+Mixamo(mixamo.com)⁠에서 검색할 동작 검색어를 영어로 8~12개 뽑아 줘.
+1)&nbsp;검색어는 1~3단어로 짧게.
+2)&nbsp;검색어마다 한국어 뜻과 게임에서 쓰는 장면을 한 줄씩 붙여 줘.
+3)&nbsp;꼭 필요한 동작부터 순서대로&nbsp;적어&nbsp;줘.</div><button class="copy dark" data-copy="내가 만드는 게임: [예: 위에서 내려다보는 좀비 생존 게임]
+주인공이 하는 일: [예: 걷기, 숨기, 총 쏘기, 맞기, 쓰러지기]
+Mixamo(mixamo.com)에서 검색할 동작 검색어를 영어로 8~12개 뽑아 줘.
+1) 검색어는 1~3단어로 짧게.
+2) 검색어마다 한국어 뜻과 게임에서 쓰는 장면을 한 줄씩 붙여 줘.
+3) 꼭 필요한 동작부터 순서대로 적어 줘.">복사하기</button></div></details>
+    <div class="prep"><div><b>필요한 것</b>웹 브라우저&nbsp;· 개인 Adobe ID⁠(무료)&nbsp;·&nbsp;(선택) Claude⁠·ChatGPT 같은 AI&nbsp;채팅</div><div><b>걸리는 시간</b>15분</div><div><b>왜 필요한가요</b>3D 캐릭터를 만들어도 걷기 하나를 움직이려면 키프레임을 한 장씩 찍어야 해서 처음 게임을 만드는 사람은 여기서 자주 막힙니다. Mixamo에서는 모션 캡처로 만든 동작을 미리 보고 골라 받습니다. 두 발로 걷는 사람 모양 캐릭터를 올리면 뼈대도 자동으로 넣어 줍니다. 무슨 동작이 필요한지 모를 때는 AI 채팅에 게임 설명을 주고 검색어를 뽑아 달라고 하면 목록을 하나씩 뒤지지 않아도&nbsp;됩니다.</div></div>
+    <div class="intro">이 글은 2026년 11월 30일에 직접 열어 본 mixamo.com 동작 목록⁠·미리보기 화면과 Adobe 공식 Mixamo FAQ⁠(한국어)⁠를 바탕으로 정리했습니다. SHIFT 릴스 '게임 만든다면, 캐릭터 동작 2천 개 넘게 공짜예요' 편에서 다룬 내용입니다.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h3><span class="sn">STEP 1</span>개인 Adobe ID로 로그인하기<small>2분</small></h3>
+        <p class="d">무료지만 계정 종류는 먼저 확인해야&nbsp;합니다.</p>
+        <figure class="tfig"><img src="img/ph/mixamo-1.webp" alt="Adobe 공식 Mixamo FAQ. 'Adobe ID를 보유한 모든 사용자가 무료로' 문장과 'Enterprise 및 Federated ID로는 Mixamo를 사용할 수 없습니다' 문장에 빨간 상자" loading="lazy"><figcaption>Adobe 공식 Mixamo FAQ&nbsp;· 무료 이용과 계정 제한 (2026-11-30&nbsp;확인)</figcaption></figure>
+        <div class="how">Adobe 공식 FAQ는 Adobe ID가 있는 사용자라면 누구나 Mixamo를 무료로 쓸 수 있고 Creative Cloud 구독이 필요 없다고 적고 있습니다. mixamo.com 오른쪽 위 'Log in'으로 들어가고, 계정이 없으면 'Sign up'에서 만듭니다.</div>
+        <p class="tp">같은 FAQ에 Enterprise⁠·Federated ID로는 Mixamo를 쓸 수 없다고 나옵니다. 학교나 회사가 나눠 준 Adobe 계정이 여기에 해당할 수 있으니, 그럴 때는 개인 계정을 따로 만드세요.</p><p class="tp">동작 목록과 미리보기는 로그인하지 않아도 볼 수 있어서(2026-11-30&nbsp;확인) 먼저 둘러보고 계정을 만들어도&nbsp;됩니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h3><span class="sn">STEP 2</span>동작을 검색하고 미리&nbsp;보기<small>5분</small></h3>
+        <p class="d">검색어는 영어로 넣습니다.</p>
+        <figure class="tfig"><img src="img/ph/mixamo-2.webp" alt="mixamo.com Animations 화면. 검색창, 'Zombie Walk' 검색 표시, 오른쪽 미리보기 설정의 'In Place' 체크에 빨간 상자" loading="lazy"><figcaption>mixamo.com&nbsp;· Zombie Walk 검색과 In Place 설정 (2026-11-30&nbsp;확인)</figcaption></figure>
+        <div class="how">위쪽 'Animations'를 누르고 검색창에 zombie walk, sword, dance 처럼 영어로 칩니다. 결과 칸을 누르면 오른쪽 화면에서 기본 캐릭터가 그 동작을 보여 줍니다. 걷기⁠·뛰기처럼 이동하는 동작은 오른쪽 설정에서 'In Place'를 켜면 캐릭터가 앞으로 나가지 않고 제자리에서 움직여 게임에 넣기 편합니다.</div>
+        <p class="tp">오른쪽 설정의 Stride, Overdrive, Trim, Mirror 같은 값을 바꾸면 받기 전에 동작을 조금 손봅니다.</p><p class="tp">왼쪽 아래에 숫자(예: 24, 12)⁠가 붙은 칸은 동작 여러 개를 묶은 팩입니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h3><span class="sn">STEP 3</span>받기<small>3분</small></h3>
+        <p class="d">오른쪽 위 주황색 버튼으로 받습니다.</p>
+        <figure class="tfig"><img src="img/ph/mixamo-3.webp" alt="mixamo.com 미리보기 오른쪽의 주황색 DOWNLOAD 버튼과 UPLOAD CHARACTER 버튼에 빨간 상자" loading="lazy"><figcaption>mixamo.com&nbsp;· DOWNLOAD와 UPLOAD CHARACTER 버튼 (2026-11-30&nbsp;확인)</figcaption></figure>
+        <div class="how">동작을 정했으면 로그인한 상태에서 오른쪽 위 'DOWNLOAD'를 누릅니다. 받기 설정 창이 뜨면 쓰는 프로그램에 맞게 파일 형식 같은 항목을 고르고 받습니다.</div>
+        <p class="tp">Adobe FAQ는 Mixamo에 마지막으로 쓴 캐릭터만 보관된다고 적고 있습니다. 받은 파일과 뼈대를 넣은 캐릭터는 내 컴퓨터에 따로 저장해&nbsp;두세요.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h3><span class="sn">STEP 4</span>내 캐릭터에&nbsp;입히기<small>3분</small></h3>
+        <p class="d">두 발로 걷는 사람 모양 캐릭터라면 뼈대를 자동으로 넣어&nbsp;줍니다.</p>
+        <figure class="tfig"><img src="img/ph/mixamo-4.webp" alt="mixamo.com 소개 화면의 'Automatic Character Rigging'. 'Upload your custom character to Mixamo and get an automatically rigged full human skeleton' 문장에 빨간 상자" loading="lazy"><figcaption>mixamo.com 소개 화면&nbsp;· 자동 캐릭터 리깅 (2026-11-30&nbsp;확인)</figcaption></figure>
+        <div class="how">'UPLOAD CHARACTER'로 내 3D 캐릭터 파일을 올리면 Mixamo가 사람 뼈대를 자동으로 넣어 줍니다. mixamo.com 소개 화면은 올린 캐릭터에 맞춘 사람 뼈대를 자동으로 만들어 바로 움직일 수 있게 해 준다고 적고 있습니다. 뼈대가 들어가면 고른 동작을 내 캐릭터에 입혀 본 뒤 받으면&nbsp;됩니다.</div>
+        <p class="tp">Adobe FAQ에 따르면 자동 리깅과 동작 목록은 두 발로 걷는 휴머노이드 캐릭터에만 맞고, 동물이나 자동차 같은 물체는 안&nbsp;됩니다.</p><p class="tp">머리⁠·몸통⁠·팔⁠·다리가 구별되는 캐릭터여야 한다는 요구 사항도 같은 FAQ에 있습니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h3><span class="sn">STEP 5</span>필요한 동작을 AI로&nbsp;뽑기<small>2분</small></h3>
+        <p class="d">게임 설명만 주면 Mixamo 검색어 목록이 나옵니다.</p>
+        <figure class="tfig"><img src="img/ph/mixamo-5.webp" alt="mixamo.com 에서 'Firing Rifle'로 검색한 화면. 검색어 표시와 'Showing 14 results'에 빨간 상자, 오른쪽에 기본 캐릭터가 소총 쏘는 자세" loading="lazy"><figcaption>mixamo.com&nbsp;· AI가 뽑은 검색어 'firing rifle' 검색 결과 (2026-11-30&nbsp;확인)</figcaption></figure>
+        <div class="how">SHIFT 가 Claude에 '총 쏘는 게임 주인공 기본 동작, Mixamo 검색어로 8개만 줘'라고 한 번 물었을 때 idle, walking, running, crouch walk, jump, firing rifle, hit reaction, dying 8개가 나왔습니다. 2026년 11월 30일에 mixamo.com 에서 8개를 모두 검색해 보니 전부 결과가 있었고, firing rifle 은 14개가 나왔습니다.</div>
+        <p class="tp">검색 결과가 없으면 더 짧은 단어(예: crouch walk 대신 crouch)⁠로 다시 찾아보세요.</p>
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">총 쏘는 게임 주인공 기본 동작, Mixamo 검색어로 8개만&nbsp;줘</div><button class="copy dark" data-copy="총 쏘는 게임 주인공 기본 동작, Mixamo 검색어로 8개만 줘">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s6"><div class="tb">
+        <h3><span class="sn">STEP 6</span>쓰기 전에 확인할&nbsp;것<small>1분</small></h3>
+        <p class="d">게임⁠·영상⁠·그림 같은 작품 안에 넣어 쓰는 용도입니다.</p>
+        <figure class="tfig"><img src="img/ph/mixamo-6.webp" alt="Adobe 공식 Mixamo FAQ. '개인, 상업 및 비영리 프로젝트용 로열티 프리 캐릭터 및 애니메이션' 문장과 '비디오 게임 제작'에 빨간 상자" loading="lazy"><figcaption>Adobe 공식 Mixamo FAQ&nbsp;· 쓸 수 있는 프로젝트 (2026-11-30&nbsp;확인)</figcaption></figure>
+        <div class="how">Adobe FAQ는 개인⁠·상업⁠·비영리 프로젝트에 캐릭터와 애니메이션을 로열티 없이 쓸 수 있다고 하고, 일러스트⁠·그래픽 아트, 3D 인쇄 캐릭터, 영화 제작, 비디오 게임 제작을 예로 듭니다. 받은 동작 파일만 따로 나눠 주거나 에셋으로 파는 일은 이 안내에 나오지 않으니 하지 않는 편이 안전합니다.</div>
+        <p class="tp">자세한 조건은 mixamo.com 아래쪽 'Terms of Use'(Adobe 이용 약관)⁠에서 확인하세요.</p>
+        
+        
+        
+        
+        
+        
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>동작 수와 화면은 2026년 11월 30일에 본 mixamo.com 기준입니다. 2,484개는 목록에 보이는 칸 수(동작 팩 포함)⁠입니다.</li><li>Adobe 공식 Mixamo FAQ⁠(한국어) 페이지의 마지막 업데이트 날짜는 2022년 11월 28일입니다.</li><li>SHIFT 의 AI 검색어 실험은 한 번 돌린 결과입니다. 받은 동작은 내 게임에서 직접 움직여 보고&nbsp;쓰세요.</li></ul></div>
+    <div class="src"><b>공식 자료</b><a href="https://www.mixamo.com/" target="_blank" rel="noopener">Mixamo&nbsp;· https://www.mixamo.com/</a><a href="https://helpx.adobe.com/kr/creative-cloud/faq/mixamo-faq.html" target="_blank" rel="noopener">Adobe Mixamo 일반 질문⁠(FAQ)&nbsp;· https://helpx.adobe.com⁠/⁠kr/creative-cloud/faq/mixamo-faq.html</a></div>
+    
+    
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/mixamo-free-motion/" data-copy="https://shiftaimagazine.com/tutorial/mixamo-free-motion/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%20%EA%B2%8C%EC%9E%84%20%EC%BA%90%EB%A6%AD%ED%84%B0%20%EB%8F%99%EC%9E%91%202%EC%B2%9C%20%EA%B0%9C%2C%20%EB%AC%B4%EB%A3%8C%EB%A1%9C%20%EB%B0%9B%EC%95%84%20%EC%93%B0%EB%8A%94%20%EB%B2%95%20(Adobe%20Mixamo%20%EC%A0%95%EB%A6%AC)&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Fmixamo-free-motion%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/sonniss-gdc-sfx/"><img class="thumb" src="img/cover/t-sonniss-gdc-sfx.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">영상⁠·이미지&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">게임 효과음 200GB,</span> <span class="tph">상업용으로 무료로 받는 법 (Sonniss GDC 묶음 연도별&nbsp;정리)</span></span></h3><p>효과음 사이트 Sonniss는 2015년부터 해마다 GDC(게임 개발자 회의) 때 효과음 묶음을 무료로 풉니다. 공식 아카이브의 2015~2024&nbsp;묶음 8개가 207GB, 2026 묶음이&nbsp;7.47GB입니다. 상업용으로 쓸 수 있고 출처 표시도 필요 없습니다.</p><div class="meta"><span>2026.11.30</span><span class="dot"></span><span>STEP 5개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;7분</span></div></div></a></div></div>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 판정과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a><a href="/weekly/">주간 판정</a><a href="/verdict/">AI 판정</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=8c9f8be7" defer=""></script>
+<script src="/assets/app.js?v=8c9f8be7" defer=""></script>
+
+
+</body></html>
