@@ -1,0 +1,523 @@
+{
+ "articles": [
+  {
+   "id": "2026-12-02-anthropic-pace-delay",
+   "cat": "보안·안전",
+   "date": "2026-12-02",
+   "time": "06:58",
+   "title": "앤트로픽, 다음 모델 학습 6주 이상 연기",
+   "sub": "아모데이 글 파트 2 · 사전 학습을 11월에서 1월로 미룸 · 연방법에 60~90일 대기 기간 제안",
+   "hook": "앤트로픽 아모데이 최고경영자가 다음 모델의 사전 학습을 11월에서 1월로 최소 6주 미루고 새 최전선 모델의 일반 공개도 멈췄다고 밝혔습니다. 연방 차원의 의무 시험과 대기 기간도 제안했습니다.",
+   "try": "아모데이의 글에서 연기 이유와 제안한 법안 항목을 직접 읽어 보고, 우리 조직이 쓰는 AI 서비스의 안전 점검 기준과 비교해 보세요.",
+   "who": "클로드를 업무에 쓰거나 AI 규제 동향을 챙기는 분",
+   "facts": [
+    [
+     "발표 주체",
+     "앤트로픽(Anthropic) 다리오 아모데이 최고경영자"
+    ],
+    [
+     "날짜",
+     "2026년 11월(글에 일자 표시 없음)"
+    ],
+    [
+     "무엇",
+     "다음 모델 사전 학습을 11월에서 1월로 최소 6주 연기"
+    ],
+    [
+     "핵심 숫자",
+     "보안 문제 1만 8,000건 이상 수정 · 대기 기간 60~90일 제안"
+    ],
+    [
+     "연기 이유",
+     "사고 때문이 아닌 선제 조치라고 글에 적힘"
+    ],
+    [
+     "원문",
+     "darioamodei.com 글 'We Must Pace the Frontier, Part 2'"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "앤트로픽(Anthropic)의 다리오 아모데이(Dario Amodei) 최고경영자가 개인 사이트에 올린 글 'We Must Pace the Frontier, Part 2'에서 다음 모델의 사전 학습을 최소 6주 미루고 새 최전선 모델의 일반 공개도 멈췄다고 밝혔습니다. 글은 이 결정이 스스로 더 높은 기준을 지키려는 조치이며 안전이나 보안 사고와는 무관하다고 적고, 정부가 개입하는 연방 차원의 입법도 함께 제안합니다."
+    },
+    {
+     "ul": [
+      [
+       "사전 학습 6주 이상 연기",
+       "11월에서 1월로 미뤘고 1월에도 안전과 보안 진척이 부족하면 연기를 늘립니다"
+      ],
+      [
+       "최전선 모델 일반 공개 중단",
+       "오용을 막는 분류기가 나아질 때까지 멈췄습니다"
+      ],
+      [
+       "연방법 제안",
+       "정부 기관이나 인가받은 제3자의 의무 시험과 60~90일 정도의 대기 기간입니다"
+      ]
+     ]
+    },
+    {
+     "h": "사전 학습을 11월에서 1월로 미룬 사정"
+    },
+    {
+     "p": "사전 학습은 모델이 대량의 글을 먼저 읽으며 기본 능력을 익히는 단계입니다. 앤트로픽은 다음 모델의 이 단계를 11월에서 1월로 최소 6주 늦췄습니다. 1월에도 안전과 보안의 진척이 만족스럽지 않으면 연기를 더 늘리겠다는 조건이 붙었습니다. 아모데이는 이 연기를 사고나 그런 사고가 있었다는 믿을 만한 우려 없이 선제적으로 내린 결정이라고 적었습니다."
+    },
+    {
+     "h": "안전과 보안 쪽으로 옮긴 인력과 설비"
+    },
+    {
+     "p": "강화학습·사전 학습·추론을 맡던 기술 인력 수십 명이 정렬, 보안, 모니터링, 안전장치 업무로 옮겨 갔고 100명이 넘는 인력이 더 옮겨질 예정입니다. 내부 시스템에서는 1만 8,000건이 넘는 보안 문제를 찾아 고쳤습니다. 가장 민감한 최전선 모델의 추론과 학습에는 접근을 크게 제한한 컴퓨팅 클러스터를 쓰도록 해서 모델 가중치를 훔치기 어렵게 만들었습니다."
+    },
+    {
+     "h": "법으로 정하자는 세 가지"
+    },
+    {
+     "p": "아모데이는 기업 스스로 하는 규제만으로는 한 회사가 이탈하는 순간 대중이 위험해진다고 보고 법으로 의무를 정해야 한다고 썼습니다. 제안은 세 가지입니다. 최전선 모델은 정부 기관이나 인가받은 제3자의 시험을 의무로 받습니다. 능력이 크게 오른 모델은 처음에 60~90일 정도 다음 세대 최전선 모델을 개선하는 데 쓰지 못하며 앤트로픽 자체 실험의 대기 기간은 14일입니다. 연방법은 주 정부가 더 엄격하게 정할 수 있는 하한으로 두어야 합니다."
+    },
+    {
+     "table": {
+      "head": [
+       "항목",
+       "글에 나온 내용"
+      ],
+      "rows": [
+       [
+        "사전 학습",
+        "11월에서 1월로 최소 6주 연기"
+       ],
+       [
+        "옮긴 인력",
+        "수십 명, 100명 이상 추가 예정"
+       ],
+       [
+        "고친 보안 문제",
+        "1만 8,000건 이상"
+       ],
+       [
+        "일반 공개",
+        "오용 분류기가 나아질 때까지 중단"
+       ],
+       [
+        "제안한 대기 기간",
+        "60~90일 정도(앤트로픽 실험은 14일)"
+       ]
+      ],
+      "note": "출처 다리오 아모데이 사이트 글, 2026년 11월 게시"
+     }
+    },
+    {
+     "h": "한국 이용자에게 닿는 부분"
+    },
+    {
+     "p": "글은 한국을 따로 언급하지 않고 클로드 이용 조건의 변경도 다루지 않습니다. 다음 확인 시점은 글이 말한 1월이며 그때 연기를 더 늘릴지는 안전과 보안의 진척에 달려 있습니다. 제안한 입법의 법안 제출 일정은 글에 나오지 않습니다."
+    }
+   ],
+   "ask": "새 AI 모델의 출시 속도를 법으로 늦추는 방안에 우리 회사는 어떻게 대비하고 있나요?",
+   "verdict": {
+    "v": "watch",
+    "why": "연기와 입법 제안이 나왔을 뿐 법안 일정과 다음 모델 공개 시점은 글에 없습니다."
+   },
+   "sources": [
+    [
+     "다리오 아모데이 — We Must Pace the Frontier, Part 2",
+     "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    ]
+   ],
+   "terms": [
+    "앤트로픽",
+    "사전 학습",
+    "프런티어 모델",
+    "강화학습",
+    "가중치",
+    "분류기"
+   ],
+   "image": {
+    "page": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "og": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2/opengraph-image?31ae5ca1f2759cab",
+    "credit": "이미지: Dario Amodei 사이트",
+    "alt": "다리오 아모데이의 글 페이지",
+    "mode": "screenshot"
+   },
+   "verify": [
+    {
+     "claim": "사전 학습을 11월에서 1월로 최소 6주 연기",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "quote": "We therefore delayed the pretraining of our next model by at least six weeks, from November to January"
+    },
+    {
+     "claim": "사고 때문이 아닌 선제 결정",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "quote": "This delay was not due to any safety or security incidents or a credible concern that such an incident had occurred"
+    },
+    {
+     "claim": "스스로 더 높은 기준을 지키려는 선제 조치",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "quote": "we undertook it proactively, to hold ourselves to a higher standard of safety."
+    },
+    {
+     "claim": "1만 8,000건 넘는 보안 문제를 찾아 고침",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "quote": "We have found and fixed over 18,000 security issues in Anthropic’s internal systems."
+    },
+    {
+     "claim": "한 회사의 이탈로 대중이 위험해짐",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "quote": "all it takes is the defection of one company to put the public at risk."
+    },
+    {
+     "claim": "연방법은 하한이어야 함",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "quote": "any federal bill should primarily be a floor rather than a ceiling on the strength of safety regulation"
+    },
+    {
+     "claim": "법으로 의무화해야 함",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "quote": "The only way to ensure universal compliance is to mandate it in law."
+    },
+    {
+     "claim": "수십 명 재배치, 100명 이상 추가 예정(열람 요약 기준)",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "quote": "(열람 요약) Dozens of technical employees, mainly from RL, pretraining, and inference, moved to alignment, security, monitoring, and safeguards. Over 100 more are being moved."
+    },
+    {
+     "claim": "제한된 클러스터 요구와 일반 공개 중단(열람 요약 기준)",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "quote": "(열람 요약) Highly restricted computing clusters are now required for inference and training of the most sensitive frontier models; general release of new frontier models was paused until misuse classifiers improve."
+    },
+    {
+     "claim": "대기 기간 60~90일 제안과 앤트로픽 실험 14일, 의무 시험(열람 요약 기준)",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "quote": "(열람 요약) a waiting period of perhaps 60 to 90 days initially, during which a frontier model with significantly greater capabilities cannot be used to enhance future frontier models; Anthropic's own experiment is 14 days; mandatory testing by government agencies and/or licensed third-party organizations."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-aws-quick-docs-sheets-slides",
+   "cat": "모델·제품",
+   "date": "2026-12-02",
+   "time": "06:57",
+   "title": "AWS 퀵, AI 문서·시트·슬라이드 공개",
+   "sub": "문서는 12월·시트와 슬라이드는 1월 프리뷰 · 에이전트가 변경 추적으로 편집 · 가격은 미공개",
+   "hook": "아마존이 AWS 퀵(Quick)의 AI 기반 문서·시트·슬라이드를 발표했습니다. 사람과 에이전트가 같은 파일에서 일하도록 만들었고 문서는 12월, 시트와 슬라이드는 2027년 1월에 프리뷰가 열립니다.",
+   "try": "자주 쓰는 엑셀 함수와 피벗 테이블 작업을 적어 두고, 퀵 시트 프리뷰가 열리는 2027년 1월에 같은 작업이 되는지 비교해 보세요.",
+   "who": "AWS를 쓰는 회사에서 문서·시트 작업을 하는 직장인",
+   "facts": [
+    [
+     "발표 주체",
+     "아마존(Amazon) AWS 퀵 팀"
+    ],
+    [
+     "날짜",
+     "2026년 11월 30일(미국 시각)"
+    ],
+    [
+     "무엇",
+     "퀵 문서·퀵 시트·퀵 슬라이드"
+    ],
+    [
+     "프리뷰",
+     "문서 2026년 12월 · 시트와 슬라이드 2027년 1월"
+    ],
+    [
+     "핵심 숫자",
+     "퀵 시트 함수 500개 이상"
+    ],
+    [
+     "원문",
+     "aboutamazon.com 발표 글"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "아마존(Amazon)이 11월 30일(미국 시각) AWS 퀵(Quick)에 들어가는 AI 기반 문서·스프레드시트·프레젠테이션 앱인 퀵 문서(Quick Docs), 퀵 시트(Quick Sheets), 퀵 슬라이드(Quick Slides)를 소개했습니다. 사람과 에이전트가 클라우드에서 같은 파일을 함께 쓰도록 만든 앱이며 프리뷰는 문서가 12월, 시트와 슬라이드가 2027년 1월에 열립니다."
+    },
+    {
+     "ul": [
+      [
+       "에이전트가 같은 파일에서 일합니다",
+       "데이터 갱신, 댓글, 변경 추적 수정을 맡고 퀵이 자체 커서로 작업 위치를 보여 줍니다"
+      ],
+      [
+       "퀵 시트는 함수 500개 이상",
+       "메모리 안에서 열 단위로 계산하는 엔진 위에 피벗 테이블을 지원합니다"
+      ],
+      [
+       "프리뷰 일정이 갈립니다",
+       "문서 12월, 시트와 슬라이드 2027년 1월이고 가격과 제공 지역은 나오지 않았습니다"
+      ]
+     ]
+    },
+    {
+     "h": "에이전트가 파일 안에서 하는 일"
+    },
+    {
+     "p": "발표에 따르면 퀵의 에이전트는 파일 안에서 데이터를 갱신하고 댓글을 달고 댓글에 답하며 변경 추적 방식으로 내용을 고칩니다. 에이전트가 어디를 작업 중인지는 퀵 자체의 커서로 화면에 보입니다. 파일은 퀵에 이미 연결된 데이터베이스와 앱, 아마존 S3와 오로라(Aurora) 같은 AWS 서비스에 이어져 있고 연결된 데이터에서 온 변경은 출처가 붙은 제안으로 도착합니다."
+    },
+    {
+     "h": "문서는 이력을, 시트는 함수 500개를 갖췄습니다"
+    },
+    {
+     "p": "퀵 문서는 퀵의 지식 그래프와 파일별 변경 이력으로 진행 상황과 결정을 추적합니다. 이 기술은 이미 아마존 직원 15만 명 넘게가 매달 쓰고 있다고 합니다(자체 발표 기준). 퀵 시트는 메모리 안에서 열 단위로 계산하는 엔진 위에 만들어졌고 널리 쓰이는 스프레드시트 함수를 500개 넘게 지원하며 피벗 테이블도 됩니다. 퀵 슬라이드는 일반 설명 말고는 따로 소개된 기능이 없습니다."
+    },
+    {
+     "h": "업종별 카탈로그와 HP 계획"
+    },
+    {
+     "p": "같은 발표에 업종 카탈로그가 들어 있습니다. 자동차, 금융, 법률, 생명과학, 석유·가스, 전력, 통신 일곱 업종용 커넥터와 에이전트, 스킬, 플러그인이 일부 업종에서 프리뷰로 열려 있습니다. 아마존은 2027년에 HP와 함께 일부 HP AI PC에서 퀵을 한 묶음으로 내놓을 계획이며 이 구성에서는 요청 계획을 클라우드에서 세우고 작업 대부분을 기기에서 처리합니다."
+    },
+    {
+     "table": {
+      "head": [
+       "앱",
+       "프리뷰 시기",
+       "발표에 나온 특징"
+      ],
+      "rows": [
+       [
+        "퀵 문서",
+        "2026년 12월",
+        "지식 그래프와 파일별 변경 이력"
+       ],
+       [
+        "퀵 시트",
+        "2027년 1월",
+        "함수 500개 이상, 피벗 테이블"
+       ],
+       [
+        "퀵 슬라이드",
+        "2027년 1월",
+        "일반 설명만 있음"
+       ]
+      ],
+      "note": "출처 아마존 뉴스, 2026년 11월 30일"
+     }
+    },
+    {
+     "h": "가격과 지역은 아직 없습니다"
+    },
+    {
+     "p": "가격, 제공 지역, 자격 요건은 발표에 나오지 않습니다. 한국에서 쓸 수 있는지도 확인되지 않았습니다. 정해진 것은 문서 프리뷰가 12월에 시작된다는 사실이며 신청 방법과 대상은 발표에 나오지 않습니다."
+    }
+   ],
+   "ask": "지금 쓰는 문서와 스프레드시트 작업 중 에이전트가 대신 고쳐 주면 가장 시간이 줄 일은 무엇인가요?",
+   "verdict": {
+    "v": "watch",
+    "why": "프리뷰가 12월과 1월에 시작되고 가격과 제공 지역은 아직 공개되지 않았습니다."
+   },
+   "sources": [
+    [
+     "아마존 뉴스 — AWS Quick’s new AI-native productivity tools",
+     "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
+    ]
+   ],
+   "terms": [
+    "아마존",
+    "에이전트",
+    "AWS 퀵",
+    "지식 그래프",
+    "프리뷰",
+    "피벗 테이블",
+    "엑셀"
+   ],
+   "image": {
+    "page": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+    "og": "https://assets.aboutamazon.com/dims4/default/ab8915d/2147483647/strip/true/crop/2000x1000+0+0/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2Fad%2Faf%2Fd0fd6f724e74ad5ee0d9b8308b73%2Faws-quick-amazon-news-hero-2.png",
+    "credit": "이미지: Amazon",
+    "alt": "AWS 퀵 발표 글의 대표 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "사람과 에이전트가 클라우드에서 함께 일하는 앱",
+     "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+     "quote": "built for people and agents to work together in the cloud"
+    },
+    {
+     "claim": "퀵 시트 함수 500개 이상",
+     "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+     "quote": "supports more than 500 popular spreadsheet functions"
+    },
+    {
+     "claim": "퀵 문서 프리뷰 12월, 시트와 슬라이드 2027년 1월(열람 요약 기준)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+     "quote": "(열람 요약) Quick Docs: preview for customers starting in December; Quick Sheets and Quick Slides: preview in January 2027."
+    },
+    {
+     "claim": "에이전트가 데이터 갱신·댓글·변경 추적 수정, 자체 커서(열람 요약 기준)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+     "quote": "(열람 요약) Agents can update data, comment, respond to comments, and make tracked edits. Quick shows its own cursor so users can see where an agent is working."
+    },
+    {
+     "claim": "퀵 문서 기술을 아마존 직원 15만 명 넘게가 매달 사용(자체 발표)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+     "quote": "(열람 요약) already used by more than 150,000 Amazon employees each month"
+    },
+    {
+     "claim": "일곱 업종 카탈로그와 HP AI PC 2027년 계획(열람 요약 기준)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+     "quote": "(열람 요약) Industry catalog for automotive, financial services, legal, life sciences, oil and gas, power and utilities, and telco; in 2027, AWS and HP plan to offer Quick as a turnkey experience on select HP AI PCs; Quick plans requests in the cloud and runs most of the work on the device."
+    },
+    {
+     "claim": "가격·지역·자격 요건은 미공개(열람 요약 기준)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+     "quote": "(열람 요약) Not stated: pricing, regional availability, and detailed eligibility requirements."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-google-search-history-ai-training",
+   "cat": "정책·저작권",
+   "date": "2026-12-02",
+   "time": "06:56",
+   "title": "구글 검색 기록, AI 학습만 끄는 설정",
+   "sub": "기록은 켜 둔 채 학습 사용만 거부 · 검색·지도·쇼핑 적용 · 앞으로 몇 달에 걸쳐 전 세계 배포",
+   "hook": "구글이 검색 서비스 기록을 켜 둔 채 앞으로 하는 활동이 생성형 AI 학습에 쓰이는 것만 끌 수 있는 새 설정을 발표했습니다. 검색, 지도, 쇼핑에 적용되며 앞으로 몇 달에 걸쳐 전 세계에 배포됩니다.",
+   "try": "구글 계정의 내 Google 활동에서 검색 서비스 기록 설정 화면을 열어, AI 학습에 관한 항목이 이미 보이는지 확인해 보세요.",
+   "who": "구글에 로그인한 채 검색·지도·쇼핑을 쓰는 분",
+   "facts": [
+    [
+     "발표 주체",
+     "구글(Google) 블로그"
+    ],
+    [
+     "날짜",
+     "2026년 11월 30일"
+    ],
+    [
+     "무엇",
+     "검색 서비스 기록을 켠 채 AI 학습 사용만 거부하는 설정"
+    ],
+    [
+     "적용 서비스",
+     "구글 검색, 지도, 쇼핑"
+    ],
+    [
+     "배포",
+     "앞으로 몇 달에 걸쳐 전 세계"
+    ],
+    [
+     "원문",
+     "blog.google 발표 글과 구글 도움말"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "구글(Google)이 11월 30일 블로그에서 검색 서비스 기록(Search Services History)을 켜 둔 채 앞으로 하는 활동이 구글의 생성형 AI 모델을 학습시키는 데 쓰이는 것만 거부할 수 있는 새 설정을 알렸습니다. 구글 검색, 지도, 쇼핑에 적용되고 배포는 앞으로 몇 달에 걸쳐 전 세계에서 진행됩니다."
+    },
+    {
+     "ul": [
+      [
+       "기록은 두고 학습만 거부",
+       "검색 서비스 기록을 켠 채 앞으로 하는 활동을 AI 학습에서 뺄 수 있습니다"
+      ],
+      [
+       "설정 위치",
+       "내 Google 활동의 검색 서비스 기록 설정 페이지입니다"
+      ],
+      [
+       "기본값은 안내 없음",
+       "블로그에는 기본 설정과 예전 활동 처리가 나오지 않습니다"
+      ]
+     ]
+    },
+    {
+     "h": "기록을 지우지 않고 학습만 막습니다"
+    },
+    {
+     "p": "블로그는 사용자가 검색 서비스 기록을 켜 둔 채 앞으로 하는 활동이 생성형 AI 모델 학습에 쓰이는 것을 거부할 수 있다고 소개합니다. 기록을 끄면 추천과 개인 맞춤 기능도 같이 줄던 구조에서, 학습 사용만 따로 고르는 칸이 하나 더 생깁니다. 설정은 블로그가 안내한 검색 서비스 기록 설정 페이지에서 확인하고 관리합니다."
+    },
+    {
+     "h": "학습을 끈 뒤 데이터는 계정과 분리됩니다"
+    },
+    {
+     "p": "구글 도움말에 따르면 이 설정을 끈 뒤의 활동은 사용자가 피드백을 남기는 경우를 빼고 구글의 생성형 AI 모델 학습에 쓰이지 않습니다. 학습에 쓰이는 데이터는 구글 계정과 분리되어 최대 4년 보관됩니다. 교육 기관 계정은 애초에 검색 서비스 기록 데이터를 생성형 AI 학습에 쓰지 않는다고 도움말에 적혀 있습니다."
+    },
+    {
+     "h": "지금 화면에 안 보일 수 있습니다"
+    },
+    {
+     "p": "배포가 몇 달에 걸쳐 이뤄지므로 계정마다 설정이 보이는 시점이 다를 수 있습니다. 구글 도움말도 설정이 단계적으로 열리고 있어서 안내된 단계가 화면과 다르면 기록과 맞춤 추천이 웹 및 앱 활동 설정에 묶여 있다고 설명합니다. 기본값이 켜짐인지 꺼짐인지, 이미 쌓인 과거 활동에는 어떻게 적용되는지는 블로그에 나오지 않고 한국에 적용되는 시점도 따로 적혀 있지 않습니다."
+    }
+   ],
+   "ask": "검색 서비스 기록을 켜 둔 이유가 맞춤 추천이라면 AI 학습 사용은 어디까지 허용할 수 있나요?",
+   "verdict": {
+    "v": "watch",
+    "why": "배포가 몇 달에 걸쳐 진행되고 기본값과 예전 활동 처리가 공개되지 않았습니다."
+   },
+   "sources": [
+    [
+     "구글 블로그 — New model training control for Search Services History",
+     "https://blog.google/products-and-platforms/products/search/search-services-history-controls/"
+    ],
+    [
+     "구글 도움말 — Find & manage Search Services History",
+     "https://support.google.com/websearch/answer/17024959?hl=en"
+    ]
+   ],
+   "terms": [
+    "생성형 AI",
+    "학습 데이터",
+    "옵트아웃",
+    "검색 서비스 기록"
+   ],
+   "image": {
+    "page": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+    "og": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Search_Control_social.max-1440x810.png",
+    "credit": "이미지: Google",
+    "alt": "구글 검색 서비스 기록 설정 안내 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "더 세밀한 데이터 통제 설정",
+     "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+     "quote": "We're introducing a new setting that gives you more granular control over your data."
+    },
+    {
+     "claim": "전 세계에 앞으로 몇 달에 걸쳐 배포",
+     "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+     "quote": "This new setting will be rolling out globally over the coming months."
+    },
+    {
+     "claim": "기록을 켠 채 앞으로 활동의 AI 학습 사용 거부, 검색·지도·쇼핑(열람 요약 기준)",
+     "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+     "quote": "(열람 요약) keep your Search Services History on and opt out of having your future activity in Search services used to train generative AI models; covers Google Search, Maps, and Shopping."
+    },
+    {
+     "claim": "설정을 끈 뒤 활동은 피드백을 빼고 학습에 쓰이지 않음",
+     "url": "https://support.google.com/websearch/answer/17024959?hl=en",
+     "quote": "your future activity won't be used to train Google’s generative AI models, unless you provide feedback."
+    },
+    {
+     "claim": "학습 데이터는 계정과 분리되어 최대 4년 보관(열람 요약 기준)",
+     "url": "https://support.google.com/websearch/answer/17024959?hl=en",
+     "quote": "(열람 요약) Training data is “disconnected from your Google Account and retained for up to 4 years.”"
+    },
+    {
+     "claim": "교육 기관 계정은 학습에 쓰이지 않음",
+     "url": "https://support.google.com/websearch/answer/17024959?hl=en",
+     "quote": "Google does not use your Search Services History data to train generative AI models."
+    },
+    {
+     "claim": "설정이 단계적으로 배포되며 안내와 화면이 다르면 웹 및 앱 활동이 관리(열람 요약 기준)",
+     "url": "https://support.google.com/websearch/answer/17024959?hl=en",
+     "quote": "(열람 요약) settings are rolling out gradually, so if the steps don't match what you see, history and personalized recommendations are still controlled by Web & App Activity."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "topic": "Olmicro(Ai2 소형 하이브리드 모델 5종)",
+   "reason": "원문은 확인했으나 오늘은 모델·제품 칸이 AWS 퀵으로 차서 다음 기회로 미룸"
+  },
+  {
+   "topic": "오픈AI 'People must remain in control of the future'",
+   "reason": "공식 원문 페이지를 열지 못해 쓰지 않음"
+  },
+  {
+   "topic": "앤트로픽 암호 연구 후속 보도(언론)",
+   "reason": "7월 공식 글이 이미 있고 12월 1일 새 공식 원문을 찾지 못함"
+  }
+ ]
+}
