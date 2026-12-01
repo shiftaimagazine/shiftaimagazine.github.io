@@ -47,8 +47,10 @@ function skew(B, W, H){   // 가로 투영이 가장 뾰족해지는 각도(도)
 async function prepare(bmp, onStep){
   let w = bmp.width, h = bmp.height, k = 1; const L = Math.max(w,h);
   if(L < 1400) k = Math.min(2.5, 2400/L); else if(L > 3600) k = 3600/L;
-  let c = document.createElement("canvas"); c.width = Math.round(w*k); c.height = Math.round(h*k);
-  let x = c.getContext("2d", {willReadFrequently:true}); x.fillStyle = "#fff"; x.fillRect(0,0,c.width,c.height); x.imageSmoothingQuality = "high"; x.drawImage(bmp, 0, 0, c.width, c.height);
+  // 표 테두리가 사진 끝에 닿게 자른 사진은 선과 글자를 거의 못 읽어서, 둘레에 흰 여백을 두른다
+  const dw = Math.round(w*k), dh = Math.round(h*k), pad = Math.round(Math.max(48, Math.max(dw,dh)*0.04));
+  let c = document.createElement("canvas"); c.width = dw + pad*2; c.height = dh + pad*2;
+  let x = c.getContext("2d", {willReadFrequently:true}); x.fillStyle = "#fff"; x.fillRect(0,0,c.width,c.height); x.imageSmoothingQuality = "high"; x.drawImage(bmp, pad, pad, dw, dh);
   onStep("기울기를 재는 중…");
   let g = grayOf(c), B = binarize(g, c.width, c.height);
   const ang = skew(B, c.width, c.height);
