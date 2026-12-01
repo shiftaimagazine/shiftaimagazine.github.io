@@ -672,5 +672,23 @@
   "credit": "이미지: Google",
   "alt": "구글 제미나이 4 카본 발표 페이지",
   "auto": true
+ },
+ "2026-12-02-anthropic-pace-delay": {
+  "src": "img/ph/2026-12-02-anthropic-pace-delay.webp",
+  "credit": "화면: darioamodei.com",
+  "alt": "다리오 아모데이의 글 페이지",
+  "auto": true
+ },
+ "2026-12-02-aws-quick-docs-sheets-slides": {
+  "src": "img/ph/2026-12-02-aws-quick-docs-sheets-slides.webp",
+  "credit": "이미지: Amazon",
+  "alt": "AWS 퀵 발표 글의 대표 이미지",
+  "auto": true
+ },
+ "2026-12-02-google-search-history-ai-training": {
+  "src": "img/ph/2026-12-02-google-search-history-ai-training.webp",
+  "credit": "이미지: Google",
+  "alt": "구글 검색 서비스 기록 설정 안내 이미지",
+  "auto": true
  }
 }
