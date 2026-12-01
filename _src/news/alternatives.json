@@ -495,10 +495,10 @@
      "good_for": "타임라인 기반 일반 영상 편집",
      "ai_features": null,
      "sources": [
-      "https://kdenlive.org/en/about/",
+      "https://kdenlive.org/about/",
       "https://kdenlive.org/download/"
      ],
-     "checked": "2026-11-02"
+     "checked": "2026-12-01"
     },
     {
      "name": "CapCut 무료 플랜(캡컷)",
@@ -997,7 +997,7 @@
       "https://chatgpt.com/ko-KR/pricing/",
       "https://chatgpt.com/download"
      ],
-     "checked": "2026-11-02"
+     "checked": "2026-12-01"
     },
     {
      "name": "Claude 무료 플랜",
@@ -1020,7 +1020,7 @@
       "https://claude.com/pricing",
       "https://claude.com/download"
      ],
-     "checked": "2026-11-02"
+     "checked": "2026-12-01"
     },
     {
      "name": "Gemini 무료",
@@ -1034,7 +1034,7 @@
      ],
      "korean_ui": true,
      "opens_files": [],
-     "free_limits": "Flash-Lite 모델, 5시간마다 갱신되는 사용량·주간 한도",
+     "free_limits": "제미나이 4 하이드로젠 모델, 5시간마다 갱신되는 사용량·주간 한도",
      "good_for": "검색·요약·이미지 생성",
      "ai_features": "이미지 생성·수정, Deep Research",
      "sources": [
@@ -1042,7 +1042,7 @@
       "https://gemini.google/kr/subscriptions/?hl=ko",
       "https://apps.apple.com/kr/app/id6477489729"
      ],
-     "checked": "2026-11-02"
+     "checked": "2026-12-01"
     }
    ]
   },

@@ -1,5 +1,5 @@
 {
- "asof": "2026-10-27",
+ "asof": "2026-12-01",
  "note": "표준 요금(실시간 호출) 기준, 100만 토큰당 달러. 일괄 처리(Batch) 할인·무료 사용량·세금 제외.",
  "fx": {
   "rate": 1324.3,
@@ -8,6 +8,26 @@
   "url": "https://kmbco.com/kor/rate/financial_rate.do"
  },
  "models": [
+  {
+   "provider": "OpenAI",
+   "name": "GPT-6.2 Astra",
+   "id": "gpt-6.2-astra",
+   "tier": "최상위",
+   "in": 8,
+   "cached": 0.4,
+   "out": 40,
+   "url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+   "provider": "OpenAI",
+   "name": "GPT-6.2 Sol",
+   "id": "gpt-6.2-sol",
+   "tier": "상위",
+   "in": 2,
+   "cached": 0.1,
+   "out": 10,
+   "url": "https://developers.openai.com/api/docs/pricing"
+  },
   {
    "provider": "OpenAI",
    "name": "GPT-6 Astra",
@@ -78,6 +98,16 @@
   },
   {
    "provider": "Anthropic",
+   "name": "Claude Fable 5.2",
+   "id": "claude-fable-5-2",
+   "tier": "최상위",
+   "in": 8,
+   "cached": 0.2,
+   "out": 40,
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  {
+   "provider": "Anthropic",
    "name": "Claude Fable 5.1",
    "id": "claude-fable-5-1",
    "tier": "최상위",
@@ -122,6 +152,37 @@
     "note": "입력 10만 토큰 초과"
    },
    "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  {
+   "provider": "Google",
+   "name": "Gemini 4 Carbon",
+   "id": "gemini-4-carbon",
+   "tier": "최상위",
+   "in": 4,
+   "cached": 0.2,
+   "out": 20,
+   "url": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  {
+   "provider": "Google",
+   "name": "Gemini 4 Neon",
+   "id": "gemini-4-neon",
+   "tier": "상위",
+   "in": 3,
+   "cached": 0.15,
+   "out": 15,
+   "url": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  {
+   "provider": "Google",
+   "name": "Gemini 4 Hydrogen",
+   "id": "gemini-4-hydrogen",
+   "tier": "중간",
+   "in": 1.5,
+   "cached": 0.075,
+   "out": 7.5,
+   "free": true,
+   "url": "https://ai.google.dev/gemini-api/docs/pricing"
   },
   {
    "provider": "Google",
