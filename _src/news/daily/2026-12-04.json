@@ -1,0 +1,534 @@
+{
+ "articles": [
+  {
+   "id": "2026-12-04-chatgpt-dots-plus",
+   "cat": "모델·제품",
+   "date": "2026-12-04",
+   "time": "06:42",
+   "title": "챗GPT 플러스에 도트 비서 추가",
+   "sub": "항상 켜 두는 AI 비서 · 플러스·프로·비즈니스에 전 세계 제공 · 월렛 결제는 미국만",
+   "hook": "오픈AI가 12월 2일(미국 시각) 항상 켜져 있는 AI 비서 도트(dots)를 챗GPT 플러스까지 넓혔습니다. 플러스·프로·비즈니스에 전 세계 제공되고 사용량은 임시로 늘렸습니다.",
+   "try": "챗GPT 플러스 이상이라면 도트의 프라이버시 센터에서 접근 범위부터 살펴보고, 가격 확인처럼 반복하는 일 하나를 맡겨 보세요.",
+   "who": "챗GPT 플러스·프로로 반복 업무를 맡기려는 직장인",
+   "facts": [
+    [
+     "발표 주체",
+     "오픈AI(OpenAI)"
+    ],
+    [
+     "날짜",
+     "2026년 12월 2일(미국 시각)"
+    ],
+    [
+     "무엇",
+     "항상 켜져 있는 개인 비서 에이전트 도트(dots)를 플러스까지 확대"
+    ],
+    [
+     "제공 대상",
+     "플러스·프로·비즈니스 스탠더드·프리미엄(전 세계), 엔터프라이즈는 기본으로 켜짐"
+    ],
+    [
+     "핵심 조건",
+     "월렛 결제는 미국 플러스·프로 한정 · 엔터프라이즈 무료 체험 2027년 1월 13일까지"
+    ],
+    [
+     "원문",
+     "openai.com 발표 글과 시스템 카드"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "오픈AI(OpenAI)가 12월 2일(미국 시각) 항상 켜져 있는 개인 비서 에이전트 도트(dots)를 챗GPT 플러스까지 넓혔습니다. 9월에 처음 나온 도트는 사용자의 선호를 배우고 부탁받기 전에 먼저 도움을 제안하는 비서이며 이제 플러스·프로·비즈니스 요금제에서 전 세계에 제공됩니다."
+    },
+    {
+     "ul": [
+      [
+       "플러스부터 쓸 수 있습니다",
+       "플러스·프로·비즈니스 스탠더드·프리미엄에 전 세계 제공되고 엔터프라이즈는 기본으로 켜집니다"
+      ],
+      [
+       "클라우드 컴퓨터에서 대신 일합니다",
+       "웹사이트와 앱을 사용자 대신 쓰고 이메일 발송 같은 행동은 승인을 받습니다"
+      ],
+      [
+       "사용량은 요금제 허용량에 포함됩니다",
+       "플러스·프로·비즈니스는 사용량을 임시로 늘렸고 도트가 시작한 코덱스 작업도 허용량에서 빠집니다"
+      ]
+     ]
+    },
+    {
+     "h": "웹사이트와 앱을 대신 쓰는 비서"
+    },
+    {
+     "p": "도트는 클라우드 컴퓨터에서 돌아가며 웹사이트와 앱을 사용자 대신 씁니다. 오픈AI가 든 예는 요금이 오른 청구서 찾기, 환불이나 가격 보상 요청, 아파트 매물 감시, 봉사 근무 시간 조정입니다. 이메일과 캘린더는 구글·마이크로소프트·아이클라우드에서, 파일은 구글 드라이브에서 가져오고 오픈테이블·인스타카트·도어대시·월마트·베스트바이 같은 파트너가 이름에 올랐습니다. 플러그인 디렉터리에는 1만 개가 넘는 플러그인이 있습니다."
+    },
+    {
+     "h": "로그인은 승인 뒤에 채우고 결제는 미국만"
+    },
+    {
+     "p": "로그인은 1패스워드(1Password) 보관함이나 챗GPT 패스워드 매니저에 저장된 정보로 채울 수 있으며 사용자 승인을 거칩니다. 결제는 챗GPT 월렛(ChatGPT Wallet)으로 하는데 아메리칸 익스프레스·체이스·마스터카드·비자와 함께 만든 이 기능은 미국의 플러스·프로 사용자에게만 열려 있습니다. 구매마다 사용자가 승인하고 카드 정보는 도트와 판매자 모두에게 보이지 않습니다."
+    },
+    {
+     "h": "시스템 카드가 적은 모델과 시험 결과"
+    },
+    {
+     "p": "오픈AI가 함께 낸 시스템 카드에 따르면 플러스용 도트는 주로 GPT-6.2 솔(Sol)로 움직입니다. 직장 업무를 가정한 시험에서 심각한 부적절 행동이 나온 실행은 0.41%였고 GPT-6 아스트라(Astra)보다 낮으며 GPT-6.1 테라(Terra)보다는 조금 높았습니다(자체 발표 기준). 이메일 발송이나 구매 같은 행동 전에는 승인을 받는 확인 정책이 있고 도트가 접근하는 정보와 활동을 관리하는 프라이버시 센터도 새로 생겼습니다."
+    },
+    {
+     "table": {
+      "head": [
+       "항목",
+       "원문에 나온 내용"
+      ],
+      "rows": [
+       [
+        "제공 요금제",
+        "플러스·프로·비즈니스 스탠더드·프리미엄(전 세계), 엔터프라이즈 기본 켜짐"
+       ],
+       [
+        "쓰는 곳",
+        "챗GPT·슬랙·음성 통화(챗GPT 또는 애플 카플레이), 아이메시지·RCS 문자(프로 일부)"
+       ],
+       [
+        "월렛 결제",
+        "미국 플러스·프로"
+       ],
+       [
+        "엔터프라이즈",
+        "2027년 1월 13일까지 무료 체험, 1월 14일부터 과금"
+       ]
+      ],
+      "note": "출처 오픈AI 발표 글, 2026년 12월 2일"
+     }
+    },
+    {
+     "h": "유럽 확대와 아직 없는 것"
+    },
+    {
+     "p": "유럽경제지역(EEA)·영국·스위스로 제공을 넓히는 중이고 도트 전용 이메일 주소는 곧 나옵니다. 회의 보조는 개발 중입니다. 한국어 지원과 한국에서의 쓰임은 원문에 따로 적혀 있지 않습니다."
+    }
+   ],
+   "ask": "반복해서 하는 확인 업무 가운데 비서가 먼저 알려 주면 좋겠다고 생각한 일이 있나요?",
+   "verdict": {
+    "v": "watch",
+    "why": "한국어 지원이 원문에 없고 효과는 오픈AI 자체 시험과 고객 후기로만 확인됩니다."
+   },
+   "sources": [
+    [
+     "오픈AI — Bringing dots to more people in ChatGPT",
+     "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+    ],
+    [
+     "오픈AI 배포 안전 허브 — Expanding Dots to ChatGPT Plus 시스템 카드",
+     "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus"
+    ]
+   ],
+   "terms": [
+    "도트",
+    "챗GPT",
+    "오픈AI",
+    "에이전트",
+    "GPT-6"
+   ],
+   "image": {
+    "page": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+    "og": "https://images.ctfassets.net/kftzwdyauwt9/5Nf5FAzYqmj5rzIShrUEd0/2f12133e0414e412e9894da98bc095bb/SEO_card.png?w=1600&h=900&fit=fill",
+    "credit": "이미지: OpenAI",
+    "alt": "오픈AI의 도트 확대 발표 글 대표 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "플러스·프로·비즈니스에 전 세계 제공(열람 요약)",
+     "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+     "quote": "(열람 요약) Available worldwide on ChatGPT Plus, Pro, Business Standard, and Business Premium; enabled by default on ChatGPT Enterprise."
+    },
+    {
+     "claim": "항상 켜진 비서, 부탁 전에 도움 제안",
+     "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+     "quote": "remarkably capable, proactive personal assistants that can take on ongoing responsibilities"
+    },
+    {
+     "claim": "도트는 9월에 처음 소개됨(열람 요약)",
+     "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+     "quote": "(열람 요약) They were introduced in September, and the model family has since been expanded."
+    },
+    {
+     "claim": "월렛은 미국 플러스·프로, 구매마다 승인, 카드 정보 비공개(열람 요약)",
+     "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+     "quote": "(열람 요약) ChatGPT Wallet, built with American Express, Chase, Mastercard, and Visa, is available to Plus and Pro users in the U.S.; the user approves every purchase, and card details stay private from both the dot and the merchant."
+    },
+    {
+     "claim": "엔터프라이즈 무료 체험 2027년 1월 13일까지, 1월 14일 과금(열람 요약)",
+     "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+     "quote": "(열람 요약) Enterprise: free trial with no additional charge through January 13, 2027; billing begins January 14."
+    },
+    {
+     "claim": "플러그인 1만 개 이상(열람 요약)",
+     "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+     "quote": "(열람 요약) The plugin directory lists \"10,000+ plugins.\""
+    },
+    {
+     "claim": "플러스용 도트는 주로 GPT-6.2 솔(열람 요약)",
+     "url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus",
+     "quote": "(열람 요약) Dots for ChatGPT Plus are mainly powered by GPT-6.2 Sol."
+    },
+    {
+     "claim": "직장 업무 시험에서 심각한 부적절 행동 0.41%(열람 요약)",
+     "url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus",
+     "quote": "(열람 요약) GPT-6.2 Sol had high-severity improper actions in 0.41% of rollouts. That was better than GPT-6 Astra and slightly worse than GPT-6.1 Terra."
+    },
+    {
+     "claim": "플러스·프로·비즈니스는 사용량을 임시로 늘리고 도트가 시작한 코덱스·챗GPT 작업은 허용량에 포함(열람 요약)",
+     "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+     "quote": "(열람 요약) Included with Plus, Pro, and Business plans \"with temporarily extended usage.\" Codex or ChatGPT Work tasks started by a dot count toward the plan's usage allowance."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-pqc-joint-statement",
+   "cat": "보안·안전",
+   "date": "2026-12-04",
+   "time": "06:41",
+   "title": "빅테크 8곳, 양자내성암호 전환 촉구",
+   "sub": "아마존·애플·구글·앤트로픽·오픈AI 등 공동 성명 · 미 정부 성명 지지 · 전환 기한은 없음",
+   "hook": "아마존·앤트로픽·애플·구글·마이크로소프트·오픈AI 등 8곳이 12월 2일(미국 시각) 양자내성암호(PQC)로 옮겨 가는 일을 가능한 한 빨리 하자는 공동 성명을 냈습니다. 전환 기한은 성명에 없습니다.",
+   "try": "우리 회사 보안 담당자에게 서비스가 쓰는 암호 방식과 NIST 양자내성암호로 옮길 계획이 있는지 문의해 보세요.",
+   "who": "회사 서버와 서비스의 암호화·보안을 맡은 IT 담당자",
+   "facts": [
+    [
+     "발표 주체",
+     "아마존·앤트로픽·애플·클라우드플레어·구글·마이크로소프트·오픈AI·오라클"
+    ],
+    [
+     "날짜",
+     "2026년 12월 2일(미국 시각)"
+    ],
+    [
+     "무엇",
+     "양자내성암호(PQC) 전환 촉구 공동 성명"
+    ],
+    [
+     "정부 쪽",
+     "ONCD·NSA·CISA가 같은 날 성명, 즉각적이고 광범위한 위협은 아니라고 판단"
+    ],
+    [
+     "기한",
+     "성명에 제시 없음"
+    ],
+    [
+     "원문",
+     "오픈AI·앤트로픽 뉴스룸, NSA 보도자료"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "아마존·앤트로픽·애플·클라우드플레어·구글·마이크로소프트·오픈AI·오라클 8곳이 12월 2일(미국 시각) 양자 컴퓨터 이후에도 안전한 암호로 옮겨 가는 일을 서두르자는 공동 성명을 냈습니다. 같은 날 미국 정부가 낸 성명을 지지하는 내용이며 그 배경에는 AI 모델의 발전이 지금 쓰는 암호에 영향을 준다는 정부의 판단이 있습니다."
+    },
+    {
+     "ul": [
+      [
+       "8개 회사가 공동 성명",
+       "아마존·앤트로픽·애플·클라우드플레어·구글·마이크로소프트·오픈AI·오라클이 이름을 올렸습니다"
+      ],
+      [
+       "NIST 표준 알고리즘으로 전환",
+       "미국 정부 지침이 권하는 NIST 양자내성암호 표준 알고리즘을 가능한 한 빨리 도입하자는 내용입니다"
+      ],
+      [
+       "정부는 당장의 위협은 아니라고 판단",
+       "ONCD·NSA·CISA는 AI 발전이 현재의 암호에 즉각적이고 광범위한 위협은 아니라고 봅니다"
+      ]
+     ]
+    },
+    {
+     "h": "성명이 서두르라고 한 것"
+    },
+    {
+     "p": "회사들의 성명은 짧습니다. 미국 정부의 지침을 강하게 지지하며 조직들이 NIST의 양자내성암호(PQC) 표준에 있는 알고리즘을 쓰도록 하고 그 전환을 가능한 한 빨리 앞당기라는 내용입니다. 인터넷 전반에서 조직과 정부가 이 변화를 실행하도록 돕고 있다고도 적었습니다. 전환 기한이나 구체적인 기술 절차는 성명에 나오지 않습니다."
+    },
+    {
+     "h": "정부 성명이 배경으로 든 AI의 수학 풀이"
+    },
+    {
+     "p": "ONCD(국가사이버국장실)·NSA·CISA가 같은 날 낸 성명은 미국 기업의 최전선 모델이 이전에 풀리지 않던 수학 문제 일부를 풀었다고 적었습니다. 성명이 초지능(SI)의 발전이라고 부르는 이 문제 해결 능력은 통신과 디지털 기반 시설을 지키는 암호 체계에 실제로 영향을 줍니다. 미국 AI 기업이 공개한 발견 가운데에는 현재 쓰이는 일부 암호의 안전과 관련된 것도 있습니다. 다만 기관들은 해당 기업들과 협의한 뒤 이 발전이 현재의 암호에 즉각적이고 광범위한 위협은 아니라고 판단했습니다."
+    },
+    {
+     "h": "6월 행정명령과 업계 조율"
+    },
+    {
+     "p": "정부 성명은 6월에 서명된 행정명령 14412호 '고급 암호 공격으로부터 국가 보호(Securing the Nation Against Advanced Cryptographic Attacks)'를 언급하며 이 명령이 양자내성암호 준비를 앞당기려는 것이라고 설명합니다. 이후 정부는 이 노력을 더 서둘러 왔습니다. AI 개발사·클라우드 사업자·반도체 설계와 제조사·핵심 기반 시설 운영자를 조율하는 중이고 에너지·의료·금융·통신 사업자가 시스템을 업그레이드하는 데 필요한 정보와 역량을 얻도록 돕겠다고 합니다."
+    },
+    {
+     "h": "두 성명에 없는 것"
+    },
+    {
+     "p": "전환 시한은 어느 성명에도 정해져 있지 않습니다. 정부 성명은 '양자내성으로 가기 위한 즉각 조치(Immediate Actions to Push Toward Post-Quantum)' 문서와 NSA의 양자내성암호 자료실을 링크로 걸었고 한국 기관이나 기업에 대한 언급은 없습니다."
+    }
+   ],
+   "ask": "우리 조직이 쓰는 서비스의 암호 방식을 누가 점검하고 있는지 알고 있나요?",
+   "verdict": {
+    "v": "watch",
+    "why": "전환 기한과 절차가 성명에 없어 조직이 당장 할 일은 정해지지 않았습니다."
+   },
+   "sources": [
+    [
+     "오픈AI — Joint statement on transition to post-quantum cryptography",
+     "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+    ],
+    [
+     "앤트로픽 — Joint statement on transition to post-quantum cryptography",
+     "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    ],
+    [
+     "NSA — ONCD·NSA·CISA 공동 성명(최근 암호·사이버 보안 능력의 발전)",
+     "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+    ]
+   ],
+   "terms": [
+    "양자내성암호",
+    "앤트로픽",
+    "오픈AI"
+   ],
+   "image": {
+    "page": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+    "og": "https://images.ctfassets.net/kftzwdyauwt9/4i5JSEfHzmpKdlymmK1xpy/956a70024fcb0287d1a456f6718c8625/Post-quantum-cryptography-floral-SEO.png?w=1600&h=900&fit=fill",
+    "credit": "이미지: OpenAI",
+    "alt": "양자내성암호 전환 공동 성명 대표 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "서명 8곳(열람 요약)",
+     "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+     "quote": "(열람 요약) Signatories: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle."
+    },
+    {
+     "claim": "NIST PQC 표준 알고리즘 도입과 전환 가속(열람 요약)",
+     "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+     "quote": "(열람 요약) Support for U.S. government guidance urging organizations to adopt the algorithms in NIST's Post-Quantum Cryptography (PQC) standards, and to \"accelerate the migration as soon as possible.\""
+    },
+    {
+     "claim": "인터넷 전반에서 조직·정부의 전환을 돕고 있음",
+     "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+     "quote": "working to support organizations and governments in implementing this change across the internet"
+    },
+    {
+     "claim": "기한·구체 절차 없음(열람 요약)",
+     "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+     "quote": "(열람 요약) The page names no migration deadline, target year, or specific technical steps."
+    },
+    {
+     "claim": "정부 성명 날짜와 발표 기관(열람 요약)",
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+     "quote": "(열람 요약) Press release dated Dec. 2, 2026. Issuers: Office of the National Cyber Director (ONCD), National Security Agency (NSA), and Cybersecurity and Infrastructure Security Agency (CISA)."
+    },
+    {
+     "claim": "즉각적이고 광범위한 위협은 아님",
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+     "quote": "do not present an immediate and widespread threat to that cryptography."
+    },
+    {
+     "claim": "산업과 정부가 서둘러 인프라를 업그레이드해야 함",
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+     "quote": "it is incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure"
+    },
+    {
+     "claim": "최전선 모델이 풀리지 않던 수학 문제 일부를 풂(열람 요약)",
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+     "quote": "(열람 요약) Frontier models from U.S. companies have solved some previously unsolved mathematics problems; these problem-solving capabilities have real implications for the digital security systems."
+    },
+    {
+     "claim": "행정명령 14412호는 6월 서명(열람 요약)",
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+     "quote": "(열람 요약) Executive Order 14412, \"Securing the Nation Against Advanced Cryptographic Attacks,\" signed by President Trump in June."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-aws-claude-on-premises",
+   "cat": "비즈니스·일자리",
+   "date": "2026-12-04",
+   "time": "06:40",
+   "title": "클로드, 기업 데이터센터 안에서 돌린다",
+   "sub": "AWS AI 팩토리로 사내 설치 · 베드록 추론이 고객 보안 경계 안에서 · 매니지드 에이전트는 프리뷰",
+   "hook": "아마존웹서비스(AWS)가 12월 2일(미국 시각) 클로드를 고객 데이터센터 안에서 쓰는 방식을 처음 내놓았습니다. AI 팩토리에서 베드록을 거쳐 쓰고 프롬프트와 응답은 고객의 보안 경계 안에서 처리됩니다.",
+   "try": "데이터를 외부로 내보내기 어려운 조직에 있다면 앤트로픽 담당 팀에 AI 팩토리의 제공 지역과 도입 조건을 문의해 보세요.",
+   "who": "민감한 데이터 때문에 AI 도입이 막힌 기업의 IT·보안 담당자",
+   "facts": [
+    [
+     "발표 주체",
+     "아마존웹서비스(AWS)와 앤트로픽(Anthropic)"
+    ],
+    [
+     "날짜",
+     "2026년 12월 2일(미국 시각)"
+    ],
+    [
+     "무엇",
+     "AWS AI 팩토리에서 아마존 베드록으로 클로드를 고객 데이터센터에서 제공"
+    ],
+    [
+     "제공 모델",
+     "클로드 오퍼스·소네트·하이쿠, 페이블은 지역에 따라 다름"
+    ],
+    [
+     "조건",
+     "승인된 지역에 한정 · 가격·구축 기간은 공개되지 않음"
+    ],
+    [
+     "원문",
+     "아마존 뉴스, AWS 공지, 앤트로픽 안내"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "아마존웹서비스(AWS)가 12월 2일(미국 시각) 클로드 모델을 고객사 데이터센터 안에서 쓰는 방식을 처음으로 내놓았습니다. AWS AI 팩토리(AI Factories) 안에서 아마존 베드록(Amazon Bedrock)을 통해 클로드를 쓰며 프롬프트와 응답은 고객의 보안 경계 밖으로 나가지 않습니다."
+    },
+    {
+     "ul": [
+      [
+       "고객 데이터센터에서 추론",
+       "AWS가 설치하고 운영하며 고객은 공간과 전력을 제공합니다"
+      ],
+      [
+       "클로드 오퍼스·소네트·하이쿠",
+       "페이블은 지역에 따라 접근이 달라집니다"
+      ],
+      [
+       "매니지드 에이전트는 프리뷰",
+       "베드록용 클로드 매니지드 에이전트가 같은 날 프리뷰로 열렸습니다"
+      ]
+     ]
+    },
+    {
+     "h": "추론은 사내에서 운영은 AWS가"
+    },
+    {
+     "p": "AI 팩토리는 AWS가 고객 데이터센터 안에 설치하고 운영하는 전용 AI 설비입니다. 하드웨어는 AWS 트레이니엄(Trainium)과 엔비디아 GPU, 고속 네트워크, 저장소와 데이터베이스로 이뤄지며 고객이 공간과 전력을 맡습니다. 앤트로픽 안내에는 냉각도 고객 몫으로 적혀 있습니다. 사용법은 AWS 리전의 베드록과 같은 API이고 새 모델도 AWS 리전에 나올 때 함께 들어옵니다."
+    },
+    {
+     "h": "운영자도 데이터를 볼 수 없게 막았다는 설명"
+    },
+    {
+     "p": "AWS 니트로(Nitro) v7의 제로 오퍼레이터 액세스가 트레이니엄과 엔비디아 GPU에 적용되어 AWS 운영자도 민감한 데이터에 접근할 수 없도록 설계됐습니다(AWS 자체 설명). 고객 데이터는 앤트로픽과 공유되지 않고 모델 학습에도 쓰이지 않습니다. 에이전트의 접근 권한은 AWS IAM으로 제어하며 에이전트 기억과 세션 기록은 베드록에, 도구와 코드는 고객의 AWS 계정에서 돌아갑니다."
+    },
+    {
+     "h": "규제 산업과 데이터 주권이 먼저 쓰려는 곳"
+    },
+    {
+     "p": "앤트로픽 안내는 전용 컴퓨팅이 필요하거나 규제 산업에 속하거나 데이터 주권 법규 때문에 데이터를 사내에 둬야 하는 기업을 대상으로 꼽고 칩 제조사와 트레이딩 회사, 국가 기관을 예로 듭니다. 튀르키예의 악뱅크(Akbank), 브라질의 포를렉스(Forlex)와 페트로브라스(Petrobras)가 도입을 검토하거나 계획하는 고객으로 나옵니다. 악뱅크는 시스템과 데이터가 있어야 할 위치에 관한 현지 규정을 들어 AI 팩토리를 자국 안에 주권 인프라를 만들 기회로 보았습니다."
+    },
+    {
+     "h": "한국에서 쓸 수 있는지는 원문에 없습니다"
+    },
+    {
+     "p": "제공은 승인된 지역에 한정되고 관심 있는 고객은 앤트로픽 담당 팀에 문의해야 합니다. 한국이 승인 지역에 들어가는지는 어느 원문에도 적혀 있지 않으며 가격과 용량, 구축 기간도 공개되지 않았습니다. 앤트로픽의 엔터프라이즈 프런티어 세이프가드(Enterprise Frontier Safeguards)는 공개 베타입니다. AWS 공지에는 클로드와 함께 오픈AI 모델도 AI 팩토리에서 제공한다고 적혀 있지만 아마존 뉴스 글은 클로드만 다룹니다."
+    }
+   ],
+   "ask": "우리 조직의 데이터가 회사 밖 서버로 나가지 못하는 이유가 규정 때문인지 내부 정책 때문인지 알고 있나요?",
+   "verdict": {
+    "v": "watch",
+    "why": "제공 지역·가격·구축 기간이 원문에 없고 매니지드 에이전트는 프리뷰입니다."
+   },
+   "sources": [
+    [
+     "아마존 뉴스 — AWS와 앤트로픽, 클로드를 AI 팩토리로 온프레미스에",
+     "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents"
+    ],
+    [
+     "AWS — AI 팩토리, 앤트로픽·오픈AI 모델 제공",
+     "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+    ],
+    [
+     "앤트로픽 — Run Claude on premises via AWS AI Factories",
+     "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories"
+    ]
+   ],
+   "terms": [
+    "온프레미스",
+    "아마존 베드록",
+    "데이터 주권",
+    "트레이니엄",
+    "앤트로픽",
+    "클로드",
+    "페이블",
+    "엔비디아",
+    "에이전트"
+   ],
+   "image": {
+    "page": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+    "og": "https://assets.aboutamazon.com/dims4/default/6737e75/2147483647/strip/true/crop/1920x960+0+60/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F1b%2F05%2Fa06f017345269832c810cacb9d86%2Faws-anthropic-amazon-news.jpg",
+    "credit": "이미지: Amazon",
+    "alt": "AWS와 앤트로픽의 온프레미스 클로드 발표 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "클로드가 처음으로 AI 팩토리에서 온프레미스로 제공",
+     "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+     "quote": "For the first time, Claude models are available on-premises in AWS AI Factories, through Amazon Bedrock."
+    },
+    {
+     "claim": "추론이 고객 보안 경계 안에서 처리됨(열람 요약)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+     "quote": "(열람 요약) Inference, including prompts and completions, is processed inside the customer's security perimeter."
+    },
+    {
+     "claim": "매니지드 에이전트는 프리뷰(열람 요약)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+     "quote": "(열람 요약) Claude Managed Agents for Amazon Bedrock: available today in preview."
+    },
+    {
+     "claim": "트레이니엄·엔비디아 GPU, 니트로 v7 제로 오퍼레이터 액세스(열람 요약)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+     "quote": "(열람 요약) Hardware includes AWS Trainium and NVIDIA GPUs. Security is built on AWS Nitro v7, which provides Zero Operator Access for Trainium and NVIDIA GPUs."
+    },
+    {
+     "claim": "AWS가 설치·운영하고 고객이 공간과 전력 제공(열람 요약)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+     "quote": "(열람 요약) AI Factories are deployed and operated by AWS inside the customer's data center. The customer supplies the physical space and power."
+    },
+    {
+     "claim": "고객이 공간·전력·냉각 제공, 승인된 지역, 페이블은 지역별, 세이프가드 공개 베타(열람 요약)",
+     "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+     "quote": "(열람 요약) Customers provide the data center space, power, and cooling. Availability is limited to approved geographies. Claude Fable access varies by geography. Enterprise Frontier Safeguards are in public beta."
+    },
+    {
+     "claim": "고객 데이터는 앤트로픽과 공유되지 않고 학습에 쓰이지 않음(열람 요약)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+     "quote": "(열람 요약) Customer data is not shared with Anthropic, and neither AWS nor model providers use customer content to train models."
+    },
+    {
+     "claim": "악뱅크·포를렉스·페트로브라스 고객 언급(열람 요약)",
+     "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+     "quote": "(열람 요약) Named customers (exploring or planning adoption): Akbank (Türkiye), Forlex (Brazil), Petrobras (Brazil)."
+    },
+    {
+     "claim": "악뱅크의 주권 인프라 인용",
+     "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+     "quote": "AWS AI Factories as an important opportunity to build the sovereign infrastructure we need"
+    },
+    {
+     "claim": "AWS 공지는 오픈AI 모델도 AI 팩토리에서 제공한다고 적음",
+     "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+     "quote": "AWS AI Factories now offer Claude models from Anthropic and models from OpenAI through Amazon Bedrock"
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "topic": "인스타그램, 라벨 없는 사실적 AI 콘텐츠 추천 제외(12월 2일)",
+   "reason": "메타·인스타그램 공식 발표 원문을 찾지 못하고 언론 보도만 확인됨"
+  },
+  {
+   "topic": "구글 제미나이 4 라이브·라이브 번역(12월 2일)",
+   "reason": "공식 원문을 열어 확인하지 못했고 분류가 챗GPT 도트(모델·제품)와 겹침"
+  },
+  {
+   "topic": "아마존 에르고 오픈 웨이트 모델(12월 1일)",
+   "reason": "원문 공개가 36시간을 넘김"
+  }
+ ]
+}
