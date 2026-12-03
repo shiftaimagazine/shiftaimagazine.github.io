@@ -690,5 +690,23 @@
   "credit": "이미지: Google",
   "alt": "구글 검색 서비스 기록 설정 안내 이미지",
   "auto": true
+ },
+ "2026-12-04-chatgpt-dots-plus": {
+  "src": "img/ph/2026-12-04-chatgpt-dots-plus.webp",
+  "credit": "이미지: OpenAI",
+  "alt": "오픈AI의 도트 확대 발표 글 대표 이미지",
+  "auto": true
+ },
+ "2026-12-04-pqc-joint-statement": {
+  "src": "img/ph/2026-12-04-pqc-joint-statement.webp",
+  "credit": "이미지: OpenAI",
+  "alt": "양자내성암호 전환 공동 성명 대표 이미지",
+  "auto": true
+ },
+ "2026-12-04-aws-claude-on-premises": {
+  "src": "img/ph/2026-12-04-aws-claude-on-premises.webp",
+  "credit": "이미지: Amazon",
+  "alt": "AWS와 앤트로픽의 온프레미스 클로드 발표 이미지",
+  "auto": true
  }
 }
