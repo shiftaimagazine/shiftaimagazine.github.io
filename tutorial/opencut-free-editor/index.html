@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>캡컷 대신 쓰는 무료 오픈소스 편집기 OpenCut, 메뉴별 기능 정리 · SHIFT AI 튜토리얼</title>
+<meta name="description" content="OpenCut은 브라우저에서 바로 여는 무료 오픈소스 영상 편집기입니다. 가입 없이 열리고 자막·스티커·효과·전환 메뉴가 들어 있습니다. 2026년 12월 4일에 직접 열어 본 화면으로 메뉴마다 무엇을 하는지 정리했습니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/opencut-free-editor/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="캡컷 대신 쓰는 무료 오픈소스 편집기 OpenCut, 메뉴별 기능 정리 · SHIFT AI 튜토리얼">
+<meta property="og:description" content="OpenCut은 브라우저에서 바로 여는 무료 오픈소스 영상 편집기입니다. 가입 없이 열리고 자막·스티커·효과·전환 메뉴가 들어 있습니다. 2026년 12월 4일에 직접 열어 본 화면으로 메뉴마다 무엇을 하는지 정리했습니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/opencut-free-editor/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-opencut-free-editor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=b02b768f"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-12-04T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "캡컷 대신 쓰는 무료 오픈소스 편집기 OpenCut, 메뉴별 기능 정리", "description": "OpenCut은 브라우저에서 바로 여는 무료 오픈소스 영상 편집기입니다. 가입 없이 열리고 자막·스티커·효과·전환 메뉴가 들어 있습니다. 2026년 12월 4일에 직접 열어 본 화면으로 메뉴마다 무엇을 하는지 정리했습니다.", "image": ["https://shiftaimagazine.com/og/t-opencut-free-editor.jpg"], "datePublished": "2026-12-04T09:00:00+09:00", "dateModified": "2026-12-04T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/opencut-free-editor/", "articleSection": "튜토리얼 · 영상·이미지", "keywords": "OpenCut", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://opencut.app/", "https://github.com/OpenCut-app/OpenCut"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "캡컷 대신 쓰는 무료 오픈소스 편집기 OpenCut, 메뉴별 기능 정리", "item": "https://shiftaimagazine.com/tutorial/opencut-free-editor/"}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=b02b768f">
+</head>
+<body data-route="t-opencut-free-editor" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 4개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+      <a href="/weekly/" data-sub="weekly">주간 판정</a>
+      <a href="/verdict/" data-sub="verdict">판정 모아보기</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/about/#verdict-how" data-sub="about-verdict">판정 기준</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 영상⁠·이미지&nbsp;·&nbsp;입문</span>
+    <h1><span class="tphw"><span class="tph">캡컷 대신 쓰는 무료 오픈소스 편집기 OpenCut,</span> <span class="tph">메뉴별 기능&nbsp;정리</span></span></h1><p class="deck">OpenCut은 브라우저에서 바로 여는 무료 오픈소스 영상 편집기입니다. 가입 없이 열리고 자막⁠·스티커⁠·효과⁠·전환 메뉴가 들어 있습니다. 2026년 12월 4일에 직접 열어 본 화면으로 메뉴마다 무엇을 하는지 정리했습니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.12.04</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;6분</span><span class="dot"></span><span>STEP 7개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=OpenCut">OpenCut</a></div>
+    <figure class="lead-fig"><img src="img/ph/opencut.webp" alt="" fetchpriority="high"><figcaption>opencut.app 편집 화면&nbsp;· SHIFT 직접&nbsp;캡처</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>STEP 7개&nbsp;· 따라 하는 데&nbsp;10분</span></div>
+      <ol><li><a href="#s1"><span>STEP 1</span>어떤 편집기인가</a></li><li><a href="#s2"><span>STEP 2</span>가입 없이 프로젝트&nbsp;열기</a></li><li><a href="#s3"><span>STEP 3</span>화면 구성</a></li><li><a href="#s4"><span>STEP 4</span>자료⁠·텍스트⁠·스티커</a></li><li><a href="#s5"><span>STEP 5</span>효과⁠·전환⁠·보정</a></li><li><a href="#s6"><span>STEP 6</span>자막 메뉴</a></li><li><a href="#s7"><span>STEP 7</span>자르기와 내보내기</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>opencut.app 에 들어가 'New project'를 누르면 가입⁠·설치 없이 편집 화면이 열립니다.</li><li>왼쪽 아이콘 줄에 자료⁠·텍스트⁠·스티커⁠·효과⁠·전환⁠·자막⁠·보정 메뉴가 있고, 아래 타임라인에서 자른 뒤 오른쪽 위 'Export'로 내보냅니다.</li><li>아직 베타라 메뉴가 바뀔 수 있습니다. 자막 언어 목록에 한국어가 보이지 않았으니 한국어 자막은 직접 시험해 보고&nbsp;쓰세요.</li></ol><div class="ql"><a href="https://opencut.app/" target="_blank" rel="noopener">OpenCut 편집기&nbsp;↗</a><a href="https://github.com/OpenCut-app/OpenCut" target="_blank" rel="noopener">OpenCut GitHub&nbsp;↗</a></div></div>
+    
+    <div class="prep"><div><b>필요한 것</b>PC 웹 브라우저&nbsp;· 가입 필요&nbsp;없음</div><div><b>걸리는 시간</b>10분</div><div><b>왜 필요한가요</b>캡컷은 일부 자막⁠·효과에 PRO 표시가 붙어 있어 쓰려면 구독이 필요합니다. 짧은 영상을 자르고 자막이나 스티커를 넣는 정도라면 OpenCut으로도 해 볼 만합니다. 다만 아직 베타라서 어디에 무엇이 있는지부터 알고 시작해야 덜 헤맵니다.</div></div>
+    <div class="intro">이 글은 2026년 12월 4일에 직접 열어 본 opencut.app 화면과 GitHub 저장소(OpenCut-app/OpenCut) 소개를 바탕으로 정리했습니다. SHIFT 릴스 '캡컷 프로에 매달 돈 내고 있다면, 이건 공짜예요' 편에서 다룬 내용이고, 편집 순서보다 메뉴별 기능을 먼저 짚습니다.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h3><span class="sn">STEP 1</span>어떤 편집기인가<small>1분</small></h3>
+        <p class="d">브라우저에서 여는 무료 오픈소스 영상 편집기입니다.</p>
+        <figure class="tfig"><img src="img/ph/opencut-1.webp" alt="opencut.app 편집 화면 위에 뜬 'Welcome to OpenCut Beta!' 안내 창. 'the fully open source CapCut alternative' 문장에 빨간 상자" loading="lazy"><figcaption>opencut.app 첫 안내 창&nbsp;· 베타 표시 (2026-12-04&nbsp;확인)</figcaption></figure>
+        <div class="how">OpenCut은 GitHub 저장소 소개에 스스로를 '오픈소스 캡컷 대안'이라고 적어 둔 편집기입니다. 2026년 12월 4일 기준 GitHub 별은 약 9만 7천 개⁠(96.8k)⁠이고 MIT 라이선스로 공개돼 있습니다. 편집 화면을 처음 열면 'Welcome to OpenCut Beta!' 안내 창이 떠서 아직 베타라는 점을 알려&nbsp;줍니다.</div>
+        <p class="tp">베타라 메뉴 이름과 위치가 바뀔 수 있습니다. 이 글의 화면은 모두 2026년 12월 4일 opencut.app 기준입니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h3><span class="sn">STEP 2</span>가입 없이 프로젝트&nbsp;열기<small>1분</small></h3>
+        <p class="d">주소만 열면 바로 프로젝트 목록이 나옵니다.</p>
+        <figure class="tfig"><img src="img/ph/opencut-2.webp" alt="opencut.app 프로젝트 목록. 'No projects yet' 아래 'Create your first project' 버튼과 오른쪽 위 'New project' 버튼에 빨간 상자" loading="lazy"><figcaption>opencut.app&nbsp;· 프로젝트 목록과 새 프로젝트 버튼 (2026-12-04&nbsp;확인)</figcaption></figure>
+        <div class="how">opencut.app 에 들어가면 가입이나 설치 없이 프로젝트 목록(All projects)⁠이 열립니다. 오른쪽 위 'New project'나 가운데 'Create your first project'를 누르면 새 편집 화면이 열립니다. 빈 목록 아래에는 영상을 불러와 편집하고 내보내는 일을 'All privately'로 한다는 안내가 보입니다.</div>
+        <p class="tp">다른 컴퓨터에서 같은 프로젝트를 이어서 열 수 있는지는 확인하지 않았습니다. 중요한 작업은 내보낸 영상 파일을 따로 보관하세요.</p><p class="tp">왼쪽 아래 소식 칸에는 v0.3.0 업데이트(Masks, animation &amp; more)⁠가 떠 있었습니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h3><span class="sn">STEP 3</span>화면 구성<small>1분</small></h3>
+        <p class="d">편집 화면은 네 칸으로 나뉩니다.</p>
+        <figure class="tfig"><img src="img/ph/opencut-3.webp" alt="opencut.app 편집 화면. 왼쪽 아이콘 줄, 가운데 미리보기, 오른쪽 속성 칸, 아래 타임라인 네 곳에 빨간 상자" loading="lazy"><figcaption>opencut.app 편집 화면&nbsp;· 네 칸 구성 (2026-12-04&nbsp;확인)</figcaption></figure>
+        <div class="how">왼쪽에는 세로 아이콘 줄과 자료 칸⁠(Assets), 가운데에는 미리보기, 오른쪽에는 속성 칸, 아래에는 타임라인이 있습니다. 오른쪽 칸은 처음에 'It's empty here'라고 비어 있다가 타임라인에서 조각을 누르면 그 조각의 설정이 나옵니다.</div>
+        <p class="tp">미리보기 아래 'Fit'에서 보는 크기를 바꾸고, 오른쪽 끝 버튼으로 미리보기를 전체 화면으로 키웁니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h3><span class="sn">STEP 4</span>자료⁠⁠·텍스트⁠⁠·스티커<small>2분</small></h3>
+        <p class="d">왼쪽 위 세 메뉴로 넣을 것을 고릅니다.</p>
+        <figure class="tfig"><img src="img/ph/opencut-4.webp" alt="opencut.app 스티커 칸. 검색창, All·Flags·Shapes 분류, 국기와 도형 목록, 왼쪽 웃는 얼굴 아이콘에 빨간 상자" loading="lazy"><figcaption>opencut.app&nbsp;· 스티커 메뉴 (2026-12-04&nbsp;확인)</figcaption></figure>
+        <div class="how">맨 위 폴더 아이콘⁠(Assets) 칸에 영상⁠·사진⁠·소리 파일을 끌어다 놓거나 'Import'로 불러옵니다. 그 아래 T 아이콘은 텍스트, 웃는 얼굴 아이콘은 스티커입니다. 스티커 칸에는 검색창과 All⁠·Flags⁠·Shapes 분류가 있고 국기와 네모⁠·동그라미 같은 도형이 들어 있습니다.</div>
+        
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h3><span class="sn">STEP 5</span>효과⁠⁠·전환⁠⁠·보정<small>1분</small></h3>
+        <p class="d">효과, 전환, 보정이 각각 따로 된 메뉴입니다.</p>
+        <figure class="tfig"><img src="img/ph/opencut-5.webp" alt="opencut.app 왼쪽 아이콘 줄에서 효과·전환·보정 아이콘에 빨간 상자" loading="lazy"><figcaption>opencut.app&nbsp;· 효과⁠·전환⁠·보정 아이콘 (2026-12-04&nbsp;확인)</figcaption></figure>
+        <div class="how">왼쪽 아이콘 줄 가운데쯤에 효과(Effects), 전환(Transitions), 보정(Adjustment) 메뉴가 따로 있습니다. 아이콘을 누르면 스티커 메뉴처럼 왼쪽 칸에 그 메뉴의 목록이 열립니다.</div>
+        <p class="tp">캡컷에서 PRO 표시가 붙던 효과와 같은 종류가 다 있는지는 메뉴마다 직접 열어 확인하세요. 베타라 목록이 계속 늘고 있습니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s6"><div class="tb">
+        <h3><span class="sn">STEP 6</span>자막 메뉴<small>2분</small></h3>
+        <p class="d">CC 모양 아이콘에서 자막 언어를 고릅니다.</p>
+        <figure class="tfig"><img src="img/ph/opencut-6.webp" alt="opencut.app 자막(Captions) 칸의 Language 목록. Auto detect와 언어 목록, 왼쪽 CC 아이콘에 빨간 상자" loading="lazy"><figcaption>opencut.app&nbsp;· 자막 메뉴 언어 목록 (2026-12-04&nbsp;확인)</figcaption></figure>
+        <div class="how">CC 모양 아이콘(Captions)⁠을 누르면 자막 칸이 열리고 'Language'에서 언어를 고릅니다. 기본값은 Auto detect(자동 감지)⁠이고 목록에는 영어⁠·스페인어⁠·이탈리아어⁠·프랑스어⁠·독일어⁠·포르투갈어⁠·러시아어⁠·일본어⁠·중국어가 보였습니다.</div>
+        <p class="tp">화면에 보인 언어 목록에는 한국어가 없었습니다. 한국어 영상은 자동 감지로 자막이 제대로 나오는지 직접 시험해 보고&nbsp;쓰세요.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s7"><div class="tb">
+        <h3><span class="sn">STEP 7</span>자르기와 내보내기<small>2분</small></h3>
+        <p class="d">가위로 자르고 오른쪽 위 Export로 내보냅니다.</p>
+        <figure class="tfig"><img src="img/ph/opencut-7.webp" alt="opencut.app 편집 화면. 타임라인 도구 줄 맨 왼쪽 가위 아이콘과 오른쪽 위 Export 버튼에 빨간 상자" loading="lazy"><figcaption>opencut.app&nbsp;· 가위 도구와 Export 버튼 (2026-12-04&nbsp;확인)</figcaption></figure>
+        <div class="how">타임라인 위 도구 줄 맨 왼쪽의 가위 아이콘으로 조각을 나누고 필요 없는 부분을 지웁니다. 다 만들었으면 화면 오른쪽 위 파란 'Export' 버튼으로 영상 파일을 내보냅니다.</div>
+        <p class="tp">SHIFT 는 메뉴 화면만 확인했습니다. 긴 영상의 편집 속도나 내보낸 파일 화질은 따로 비교하지 않았습니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>화면과 메뉴 이름은 2026년 12월 4일 opencut.app 기준입니다. 베타라 바뀔 수 있습니다.</li><li>GitHub 별 수⁠(96.8k)⁠는 같은 날 저장소 화면 기준입니다.</li><li>자막 언어 목록은 화면에 보인 부분만 적었습니다.</li></ul></div>
+    <div class="src"><b>공식 자료</b><a href="https://opencut.app/" target="_blank" rel="noopener">OpenCut&nbsp;· https://opencut.app/</a><a href="https://github.com/OpenCut-app/OpenCut" target="_blank" rel="noopener">OpenCut GitHub 저장소&nbsp;· https://github.com/OpenCut-app/OpenCut</a></div>
+    
+    
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/opencut-free-editor/" data-copy="https://shiftaimagazine.com/tutorial/opencut-free-editor/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%20%EC%BA%A1%EC%BB%B7%20%EB%8C%80%EC%8B%A0%20%EC%93%B0%EB%8A%94%20%EB%AC%B4%EB%A3%8C%20%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4%20%ED%8E%B8%EC%A7%91%EA%B8%B0%20OpenCut%2C%20%EB%A9%94%EB%89%B4%EB%B3%84%20%EA%B8%B0%EB%8A%A5%20%EC%A0%95%EB%A6%AC&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Fopencut-free-editor%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/mixamo-free-motion/"><img class="thumb" src="img/cover/t-mixamo-free-motion.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">영상⁠·이미지&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">게임 캐릭터 동작&nbsp;2천&nbsp;개,</span> <span class="tph">무료로 받아 쓰는 법 (Adobe Mixamo&nbsp;정리)</span></span></h3><p>Adobe가 운영하는 Mixamo는 걷기⁠·뛰기⁠·공격 같은 3D 캐릭터 동작을 무료로 받는 사이트입니다. 2026년 11월 30일에 본 동작 목록은 동작 팩을 포함해 2,484개였습니다. Adobe ID만 있으면 되고 게임 같은 상업 프로젝트에 써도&nbsp;됩니다.</p><div class="meta"><span>2026.12.01</span><span class="dot"></span><span>STEP 6개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;6분</span></div></div></a></div></div>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 판정과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a><a href="/weekly/">주간 판정</a><a href="/verdict/">AI 판정</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=b02b768f" defer=""></script>
+<script src="/assets/app.js?v=b02b768f" defer=""></script>
+
+
+</body></html>
