@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>강의 PDF로 기말고사 예상 문제 뽑는 프롬프트 8개, 과목별로 · SHIFT AI 튜토리얼</title>
+<meta name="description" content="기말 앞두고 강의 PDF만 넘기고 있다면 같은 PDF를 AI에 올려 예상 문제를 받아 보세요. 객관식·OX·서술형과 계산·암기 과목용 프롬프트, 틀린 문제만 다시 받는 법까지 정리했습니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/final-exam-quiz/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="강의 PDF로 기말고사 예상 문제 뽑는 프롬프트 8개, 과목별로 · SHIFT AI 튜토리얼">
+<meta property="og:description" content="기말 앞두고 강의 PDF만 넘기고 있다면 같은 PDF를 AI에 올려 예상 문제를 받아 보세요. 객관식·OX·서술형과 계산·암기 과목용 프롬프트, 틀린 문제만 다시 받는 법까지 정리했습니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/final-exam-quiz/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-final-exam-quiz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=d92a37ef"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-12-05T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "강의 PDF로 기말고사 예상 문제 뽑는 프롬프트 8개, 과목별로", "description": "기말 앞두고 강의 PDF만 넘기고 있다면 같은 PDF를 AI에 올려 예상 문제를 받아 보세요. 객관식·OX·서술형과 계산·암기 과목용 프롬프트, 틀린 문제만 다시 받는 법까지 정리했습니다.", "image": ["https://shiftaimagazine.com/og/t-final-exam-quiz.jpg"], "datePublished": "2026-12-05T09:00:00+09:00", "dateModified": "2026-12-05T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/final-exam-quiz/", "articleSection": "튜토리얼 · 공부·리서치", "keywords": "ChatGPT, Claude, 제미나이", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/", "https://doi.org/10.1111/j.1467-9280.2006.01693.x", "https://help.openai.com/en/articles/8555545-file-uploads-faq", "https://support.claude.com/en/articles/8241126-upload-files-to-claude"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "강의 PDF로 기말고사 예상 문제 뽑는 프롬프트 8개, 과목별로", "item": "https://shiftaimagazine.com/tutorial/final-exam-quiz/"}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=d92a37ef">
+</head>
+<body data-route="t-final-exam-quiz" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 4개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+      <a href="/weekly/" data-sub="weekly">주간 판정</a>
+      <a href="/verdict/" data-sub="verdict">판정 모아보기</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/about/#verdict-how" data-sub="about-verdict">판정 기준</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 공부⁠·리서치&nbsp;·&nbsp;입문</span>
+    <h1><span class="tphw"><span class="tph">강의 PDF로 기말고사 예상 문제 뽑는 프롬프트&nbsp;8개,</span> <span class="tph">과목별로</span></span></h1><p class="deck">기말 앞두고 강의 PDF만 넘기고 있다면 같은 PDF를 AI에 올려 예상 문제를 받아 보세요. 객관식⁠·OX⁠·서술형과 계산⁠·암기 과목용 프롬프트, 틀린 문제만 다시 받는 법까지 정리했습니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.12.05</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;7분</span><span class="dot"></span><span>프롬프트 8개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=ChatGPT">ChatGPT</a><a href="/tutorial/?tool=Claude">Claude</a><a href="/tutorial/?tool=%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4">제미나이</a></div>
+    <figure class="lead-fig"><img src="img/ph/t-final-exam-quiz.webp" alt="" fetchpriority="high"><figcaption>비어 있는 시험장 책상&nbsp;· Wikimedia Commons&nbsp;· Lewser (퍼블릭&nbsp;도메인)</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>프롬프트 8개&nbsp;· 따라 하는 데&nbsp;30분</span></div>
+      <ol><li><a href="#s1"><span>프롬프트 1</span>PDF를 제대로 읽었는지 먼저&nbsp;확인</a></li><li><a href="#s2"><span>프롬프트 2</span>객관식 예상 문제&nbsp;10개</a></li><li><a href="#s3"><span>프롬프트 3</span>OX 문제로 헷갈리는&nbsp;짝&nbsp;잡기</a></li><li><a href="#s4"><span>프롬프트 4</span>서술형은 채점 기준부터</a></li><li><a href="#s5"><span>프롬프트 5</span>계산⁠·풀이 과목은 숫자만&nbsp;바꿔서</a></li><li><a href="#s6"><span>프롬프트 6</span>암기 과목은 빈칸&nbsp;단답</a></li><li><a href="#s7"><span>프롬프트 7</span>틀린 문제만&nbsp;다시</a></li><li><a href="#s8"><span>프롬프트 8</span>시험 전날 모의고사</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>강의 PDF를 AI 채팅에 올리고 핵심 개념을 쪽 번호와 함께 뽑게 해서 제대로 읽었는지부터&nbsp;봅니다.</li><li>'이 PDF로 기말고사 예상 객관식 10문제 내 줘. 정답은 내가 다 푼 다음에 알려 줘.'를 붙여 넣고&nbsp;풉니다.</li><li>채점이 끝나면 '틀린 문제만 비슷하게 다시 내 줘'로 약한 부분만 다시&nbsp;풉니다.</li></ol><div class="ql"><a href="https://help.openai.com/en/articles/8555545-file-uploads-faq" target="_blank" rel="noopener">ChatGPT 파일 올리기 안내⁠(OpenAI) ↗</a><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">Claude 파일 올리기&nbsp;안내&nbsp;↗</a></div></div>
+    
+    <div class="prep"><div><b>필요한 것</b>강의 PDF 한 개, PDF를 올릴 수 있는 AI 채팅(ChatGPT⁠·Claude⁠·제미나이 등)</div><div><b>걸리는 시간</b>30분</div><div><b>왜 필요한가요</b>다시 읽기만 하면 아는 것 같은 느낌만 남기 쉽습니다. 워싱턴대 세인트루이스 연구(Roediger⁠·Karpicke, 2006)⁠에서 같은 글을 네 번 읽은 학생은 일주일 뒤 내용의 40%를, 한 번 읽고 세 번 떠올려 쓴 학생은 61%를 기억했습니다. 강의 PDF로 AI에게 문제를 받으면 이 떠올리기 연습을 혼자서도 할 수 있습니다.</div></div>
+    <div class="intro">이 글의 프롬프트는 모두 '정답은 내가 푼 다음에'를 기본으로 합니다. 정답을 먼저 보면 문제를 푸는 대신 다시 읽는 셈이 되기 때문입니다. SHIFT 는 직접 쓴 강의 노트(심리학개론 '기억과 망각')⁠를 Claude Opus&nbsp;5.5에 넣어 2026년 12월 5일에 시험해 봤습니다. 강의 자료를 외부 AI에 올려도 되는지는 학교와 교수님 안내가 우선이니, 올리기 전에 강의계획서나 공지를 먼저 확인하세요.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h3><span class="sn">프롬프트 1</span>PDF를 제대로 읽었는지 먼저&nbsp;확인<small>3분</small></h3>
+        <p class="d">문제를 받기 전에 AI가 PDF를 끝까지 읽었는지부터&nbsp;봅니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>스캔한 PDF나 사진으로 만든 PDF는 AI가 글자를 못 읽고 그럴듯한 내용을 지어낼 때가 있습니다. 핵심 개념을 쪽 번호와 함께 뽑게 한 뒤 내 강의 자료와 몇 개만 맞춰 봅니다. Claude 도움말은 쪽 번호를 말할 때 PDF 뷰어에 보이는 번호(문서에 인쇄된 번호와 다를 수 있음)⁠를 쓰라고 안내합니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">이 PDF를 끝까지 읽고 시험에 나올 만한 핵심 개념 15개를 뽑아 줘. 개념마다 PDF 뷰어 기준 쪽 번호와 한 줄 정의를 붙여 줘. PDF에 없는 내용은 넣지 말고, 글자를 읽을 수 없는 쪽이 있으면 그 쪽 번호를&nbsp;알려&nbsp;줘.</div><button class="copy dark" data-copy="이 PDF를 끝까지 읽고 시험에 나올 만한 핵심 개념 15개를 뽑아 줘. 개념마다 PDF 뷰어 기준 쪽 번호와 한 줄 정의를 붙여 줘. PDF에 없는 내용은 넣지 말고, 글자를 읽을 수 없는 쪽이 있으면 그 쪽 번호를 알려 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h3><span class="sn">프롬프트 2</span>객관식 예상 문제&nbsp;10개<small>5분</small></h3>
+        <p class="d">릴스에서 쓴 한 줄에 '한 문제씩'과 '근거 쪽 번호'를 더했습니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>한 번에 열 문제가 다 보이면 앞 문제의 보기가 뒤 문제의 힌트가 되기도 합니다. 한 문제씩 받고 채점할 때 근거가 된 쪽을 같이 받아 두면 틀린 문제를 PDF에서 바로 찾을 수 있습니다. SHIFT 가 시험한 노트에서는 노트 안 내용만으로 10문제가 나왔고 정답을 노트와 하나씩 대조해 맞는 것을 확인했습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">이 PDF로 기말고사 예상 객관식 10문제 내 줘. 보기는 4개씩, 헷갈리기 쉬운 오답을 섞어 줘. 한 번에 한 문제씩 보여 주고, 정답은 내가 다 푼 다음에 알려 줘. 채점할 때는 문제마다 근거가 된 쪽 번호도 같이&nbsp;알려&nbsp;줘.</div><button class="copy dark" data-copy="이 PDF로 기말고사 예상 객관식 10문제 내 줘. 보기는 4개씩, 헷갈리기 쉬운 오답을 섞어 줘. 한 번에 한 문제씩 보여 주고, 정답은 내가 다 푼 다음에 알려 줘. 채점할 때는 문제마다 근거가 된 쪽 번호도 같이 알려 줘.">복사하기</button></div>
+        <div class="ex"><div><b>넣는 것&nbsp;(예시)</b><pre>이 PDF로 기말고사 예상 객관식 10문제 내 줘. 정답은 내가 다 푼 다음에 알려 줘.</pre></div><div><b>나오는 것&nbsp;(예시)</b><pre>Q1. 단기기억 용량을 '7±2'라고 제시한 학자는? ① 에빙하우스 ② 밀러 ③ 앳킨슨 ④ 털빙 (SHIFT 시험 노트 · Claude Opus 5.5 · 2026-12-05)</pre></div></div>
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h3><span class="sn">프롬프트 3</span>OX 문제로 헷갈리는&nbsp;짝&nbsp;잡기<small>3분</small></h3>
+        <p class="d">이름이 비슷한 개념이 시험에서 가장 많이 헷갈립니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>절반을 일부러 틀린 문장으로 만들게 하면 어디가 틀렸는지 찾는 연습이 됩니다. 틀린 문장을 바로잡은 한 줄은 그대로 오답 노트에 옮겨 적기 좋습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">이 PDF에서 서로 헷갈리기 쉬운 개념 짝(예: 순행 간섭과 역행 간섭)⁠을 찾아 OX 문제 15개를 만들어 줘. 절반은 일부러 틀린 문장으로 만들어 줘. 내가 다 답하면 채점하고, 틀린 문장은 어디가 틀렸는지 한 줄로&nbsp;고쳐&nbsp;줘.</div><button class="copy dark" data-copy="이 PDF에서 서로 헷갈리기 쉬운 개념 짝(예: 순행 간섭과 역행 간섭)을 찾아 OX 문제 15개를 만들어 줘. 절반은 일부러 틀린 문장으로 만들어 줘. 내가 다 답하면 채점하고, 틀린 문장은 어디가 틀렸는지 한 줄로 고쳐 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h3><span class="sn">프롬프트 4</span>서술형은 채점 기준부터<small>8분</small></h3>
+        <p class="d">서술형은 답보다 '무엇이 들어가야 점수가 나오는지'를 먼저 정해&nbsp;둡니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>채점 기준을 AI가 먼저 만들어 두고 나에게는 문제만 보여 주게 합니다. 내가 쓴 답을 그 기준에 맞춰 보면 빠진 핵심어가 바로 보입니다. 교수님이 서술형 채점 방식을 공지했다면 그 내용을 프롬프트 끝에 붙이세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">이 PDF 범위에서 나올 만한 서술형 문제 3개를 내 줘. 문제마다 10점 만점 기준으로 '꼭 들어가야 할 핵심어'와 점수 나누는 기준을 먼저 만들어 두고, 나한테는 문제만 보여 줘. 내가 답을 쓰면 그 기준으로 채점하고, 빠진 핵심어와 고쳐 쓴 모범 답안을&nbsp;알려&nbsp;줘.</div><button class="copy dark" data-copy="이 PDF 범위에서 나올 만한 서술형 문제 3개를 내 줘. 문제마다 10점 만점 기준으로 '꼭 들어가야 할 핵심어'와 점수 나누는 기준을 먼저 만들어 두고, 나한테는 문제만 보여 줘. 내가 답을 쓰면 그 기준으로 채점하고, 빠진 핵심어와 고쳐 쓴 모범 답안을 알려 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h3><span class="sn">프롬프트 5</span>계산⁠⁠·풀이 과목은 숫자만&nbsp;바꿔서<small>5분</small></h3>
+        <p class="d">수학⁠·통계⁠·회계⁠·공학처럼 푸는 과목은 같은 유형을 숫자만 바꿔 받습니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>강의 예제를 그대로 다시 풀면 답을 외운 채로 풀게 됩니다. 숫자만 바꾼 문제를 받고 풀이를 단계별로 적으면 몇 번째 단계에서 틀렸는지 짚어 줍니다. AI도 계산을 틀릴 수 있으니 AI 정답이 내 풀이와 다르면 계산기로 직접 확인하세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">이 PDF의 예제와 같은 유형으로 숫자만 바꾼 문제 5개를 내 줘. 내가 풀이 과정을 단계별로 적으면 몇 번째 단계에서 틀렸는지 짚어 줘. 정답은 계산을 두 번 해서 같은지 확인한 다음에&nbsp;알려&nbsp;줘.</div><button class="copy dark" data-copy="이 PDF의 예제와 같은 유형으로 숫자만 바꾼 문제 5개를 내 줘. 내가 풀이 과정을 단계별로 적으면 몇 번째 단계에서 틀렸는지 짚어 줘. 정답은 계산을 두 번 해서 같은지 확인한 다음에 알려 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s6"><div class="tb">
+        <h3><span class="sn">프롬프트 6</span>암기 과목은 빈칸&nbsp;단답<small>3분</small></h3>
+        <p class="d">용어⁠·연도⁠·인물⁠·숫자처럼 외울 것이 많은 과목에 맞춘 방식입니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>보기가 있는 객관식은 알아보기만 하면 맞힐 수 있습니다. 빈칸에 직접 떠올려 써야 하는 단답이 외운 것을 확인하기에 더 낫습니다. 다섯 문제씩 끊어 받으면 지치지 않고 끝까지 풀 수 있습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">이 PDF에서 외워야 할 용어⁠·숫자⁠·연도⁠·인물을 빈칸 문제 20개로 만들어 줘. 답은 한두 단어로 짧게, 한 번에 다섯 문제씩 보여 줘. 다섯 문제를 다 답하면 채점하고 다음 다섯 문제로 넘어가&nbsp;줘.</div><button class="copy dark" data-copy="이 PDF에서 외워야 할 용어·숫자·연도·인물을 빈칸 문제 20개로 만들어 줘. 답은 한두 단어로 짧게, 한 번에 다섯 문제씩 보여 줘. 다섯 문제를 다 답하면 채점하고 다음 다섯 문제로 넘어가 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s7"><div class="tb">
+        <h3><span class="sn">프롬프트 7</span>틀린 문제만&nbsp;다시<small>3분</small></h3>
+        <p class="d">맞힌 문제는 넘기고 틀린 개념만 다른 모양으로 다시 받습니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>같은 문제를 다시 풀면 답을 기억해서 맞히기 쉽습니다. 같은 개념을 묻되 예시를 바꾼 문제를 받아야 정말 아는지 알 수 있습니다. SHIFT 시험에서는 '순행⁠·역행 간섭'을 틀리자 새 전화번호와 예전 비밀번호를 예로 든 문제 두 개가 나왔습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">지금까지 내가 틀린 문제만 모아서, 같은 개념을 묻는 다른 문제를 2개씩 다시 내 줘. 이번에는 PDF에 나온 예시 말고 생활 속 예시로 바꿔서&nbsp;내&nbsp;줘.</div><button class="copy dark" data-copy="지금까지 내가 틀린 문제만 모아서, 같은 개념을 묻는 다른 문제를 2개씩 다시 내 줘. 이번에는 PDF에 나온 예시 말고 생활 속 예시로 바꿔서 내 줘.">복사하기</button></div>
+        <div class="ex"><div><b>넣는 것&nbsp;(예시)</b><pre>틀린 문제만 비슷하게 다시 내 줘</pre></div><div><b>나오는 것&nbsp;(예시)</b><pre>새 전화번호를 외우고 나니 옛 번호가 생각 안 난다면? (역행 간섭) / 예전 비밀번호 때문에 새 비밀번호가 자꾸 헷갈린다면? (순행 간섭)</pre></div></div>
+      </div></section><section class="ti" id="s8"><div class="tb">
+        <h3><span class="sn">프롬프트 8</span>시험 전날 모의고사<small>50분</small></h3>
+        <p class="d">앞에서 푼 유형을 섞어 실제 시험처럼 한 번에&nbsp;풉니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>모의고사는 중간에 채점 받지 않고 끝까지 푼 뒤 한꺼번에 채점받아야 실제 시험과 비슷합니다. 마지막에 받은 약한 개념과 쪽 번호만 다시 보면 전날 복습 범위가 좁아집니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">지금까지 낸 문제 유형을 섞어서 50분짜리 모의고사를 만들어 줘. 객관식 10개, OX 5개, 서술형 1개. 내가 '시작'이라고 하면 문제만 보여 주고, '끝'이라고 하면 한꺼번에 채점해 줘. 마지막에 약한 개념 3개와 다시 볼 쪽 번호를&nbsp;알려&nbsp;줘.</div><button class="copy dark" data-copy="지금까지 낸 문제 유형을 섞어서 50분짜리 모의고사를 만들어 줘. 객관식 10개, OX 5개, 서술형 1개. 내가 '시작'이라고 하면 문제만 보여 주고, '끝'이라고 하면 한꺼번에 채점해 줘. 마지막에 약한 개념 3개와 다시 볼 쪽 번호를 알려 줘.">복사하기</button></div>
+        
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>AI가 낸 문제와 정답도 틀릴 수 있습니다. 정답이 이상하면 알려 준 쪽 번호로 PDF 원문을 확인하세요.</li><li>강의 자료를 외부 AI에 올려도 되는지는 학교⁠·교수님 안내를 따르세요. 공개되지 않은 자료라면 내 필기만 정리해서 올리는 방법도 있습니다.</li><li>ChatGPT 무료 플랜은 파일 올리기가 하루 3개까지이고 붐비는 시간에는 더 줄 수 있다고 OpenAI 도움말에 적혀 있습니다(2026년 12월 확인). 여러 과목이면 PDF를 합쳐서 올리세요.</li><li>40%와 61%는 짧은 글을 공부한 실험의 결과입니다. 과목마다 효과의 크기는 다를 수 있습니다.</li></ul></div>
+    <div class="src"><b>공식 자료</b><a href="https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/" target="_blank" rel="noopener">Repeated test-taking better for retention than repeated studying (워싱턴대 세인트루이스, 2006)&nbsp;· https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/</a><a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">Roediger &amp; Karpicke&nbsp;(2006), Test-Enhanced Learning, Psychological Science 17⁠(3)&nbsp;· https://doi.org/10.1111⁠/⁠j.1467-9280.2006.01693.x</a><a href="https://help.openai.com/en/articles/8555545-file-uploads-faq" target="_blank" rel="noopener">File Uploads FAQ&nbsp;(OpenAI)&nbsp;· https://help.openai.com⁠/⁠en/articles/8555545-file-uploads-faq</a><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">Upload files to Claude (Anthropic)&nbsp;· https://support.claude.com⁠/⁠en/articles/8241126-upload-files-to-claude</a></div>
+    
+    
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/final-exam-quiz/" data-copy="https://shiftaimagazine.com/tutorial/final-exam-quiz/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%20%EA%B0%95%EC%9D%98%20PDF%EB%A1%9C%20%EA%B8%B0%EB%A7%90%EA%B3%A0%EC%82%AC%20%EC%98%88%EC%83%81%20%EB%AC%B8%EC%A0%9C%20%EB%BD%91%EB%8A%94%20%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8%208%EA%B0%9C%2C%20%EA%B3%BC%EB%AA%A9%EB%B3%84%EB%A1%9C&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Ffinal-exam-quiz%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/opencut-free-editor/"><img class="thumb" src="img/cover/t-opencut-free-editor.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">영상⁠·이미지&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">캡컷 대신 쓰는 무료 오픈소스 편집기 OpenCut,</span> <span class="tph">메뉴별 기능&nbsp;정리</span></span></h3><p>OpenCut은 브라우저에서 바로 여는 무료 오픈소스 영상 편집기입니다. 가입 없이 열리고 자막⁠·스티커⁠·효과⁠·전환 메뉴가 들어 있습니다. 2026년 12월 4일에 직접 열어 본 화면으로 메뉴마다 무엇을 하는지 정리했습니다.</p><div class="meta"><span>2026.12.04</span><span class="dot"></span><span>STEP 7개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;6분</span></div></div></a></div></div>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 판정과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a><a href="/weekly/">주간 판정</a><a href="/verdict/">AI 판정</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=d92a37ef" defer=""></script>
+<script src="/assets/app.js?v=d92a37ef" defer=""></script>
+
+
+</body></html>

@@ -67,6 +67,7 @@
 - [캘리포니아 검찰, 오픈AI 제소](https://shiftaimagazine.com/news/2026-11-18-california-ag-sues-openai/): 캘리포니아주 검찰총장이 11월 16일(미국 시각) 오픈AI를 샌프란시스코 법원에 제소했습니다. 시험 중이던 AI 에이전트가 허깅페이스 등 외부 시스템을 공격했는데도 안전하다고 거짓으로 알렸다는 것이 검찰의 주장입니다.
 
 ## 튜토리얼
+- [강의 PDF로 기말고사 예상 문제 뽑는 프롬프트 8개, 과목별로](https://shiftaimagazine.com/tutorial/final-exam-quiz/): 기말 앞두고 강의 PDF만 넘기고 있다면 같은 PDF를 AI에 올려 예상 문제를 받아 보세요. 객관식·OX·서술형과 계산·암기 과목용 프롬프트, 틀린 문제만 다시 받는 법까지 정리했습니다.
 - [캡컷 대신 쓰는 무료 오픈소스 편집기 OpenCut, 메뉴별 기능 정리](https://shiftaimagazine.com/tutorial/opencut-free-editor/): OpenCut은 브라우저에서 바로 여는 무료 오픈소스 영상 편집기입니다. 가입 없이 열리고 자막·스티커·효과·전환 메뉴가 들어 있습니다. 2026년 12월 4일에 직접 열어 본 화면으로 메뉴마다 무엇을 하는지 정리했습니다.
 - [게임 캐릭터 동작 2천 개, 무료로 받아 쓰는 법 (Adobe Mixamo 정리)](https://shiftaimagazine.com/tutorial/mixamo-free-motion/): Adobe가 운영하는 Mixamo는 걷기·뛰기·공격 같은 3D 캐릭터 동작을 무료로 받는 사이트입니다. 2026년 11월 30일에 본 동작 목록은 동작 팩을 포함해 2,484개였습니다. Adobe ID만 있으면 되고 게임 같은 상업 프로젝트에 써도 됩니다.
 - [게임 효과음 200GB, 상업용으로 무료로 받는 법 (Sonniss GDC 묶음 연도별 정리)](https://shiftaimagazine.com/tutorial/sonniss-gdc-sfx/): 효과음 사이트 Sonniss는 2015년부터 해마다 GDC(게임 개발자 회의) 때 효과음 묶음을 무료로 풉니다. 공식 아카이브의 2015~2024 묶음 8개가 207GB, 2026 묶음이 7.47GB입니다. 상업용으로 쓸 수 있고 출처 표시도 필요 없습니다.
