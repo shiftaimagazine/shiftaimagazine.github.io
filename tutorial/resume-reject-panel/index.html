@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>이력서 내기 전에, AI 탈락 심사단에게 먼저 보여 주는 프롬프트 8개 · SHIFT AI 튜토리얼</title>
+<meta name="description" content="서류에서 떨어져도 이유를 듣기 어렵습니다. 내기 전에 AI에게 떨어뜨리려는 심사위원 역할을 맡겨 약한 줄을 먼저 찾고, 빠진 숫자를 채워 결과가 보이는 문장으로 고치는 순서를 정리했습니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/resume-reject-panel/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="이력서 내기 전에, AI 탈락 심사단에게 먼저 보여 주는 프롬프트 8개 · SHIFT AI 튜토리얼">
+<meta property="og:description" content="서류에서 떨어져도 이유를 듣기 어렵습니다. 내기 전에 AI에게 떨어뜨리려는 심사위원 역할을 맡겨 약한 줄을 먼저 찾고, 빠진 숫자를 채워 결과가 보이는 문장으로 고치는 순서를 정리했습니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/resume-reject-panel/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-resume-reject-panel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=dbec85b5"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-12-07T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "이력서 내기 전에, AI 탈락 심사단에게 먼저 보여 주는 프롬프트 8개", "description": "서류에서 떨어져도 이유를 듣기 어렵습니다. 내기 전에 AI에게 떨어뜨리려는 심사위원 역할을 맡겨 약한 줄을 먼저 찾고, 빠진 숫자를 채워 결과가 보이는 문장으로 고치는 순서를 정리했습니다.", "image": ["https://shiftaimagazine.com/og/t-resume-reject-panel.jpg"], "datePublished": "2026-12-07T09:00:00+09:00", "dateModified": "2026-12-07T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/resume-reject-panel/", "articleSection": "튜토리얼 · 콘텐츠·커리어", "keywords": "ChatGPT, Claude, 제미나이", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-74-seconds/541582/", "https://help.openai.com/en/articles/7730893-data-controls-faq"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "이력서 내기 전에, AI 탈락 심사단에게 먼저 보여 주는 프롬프트 8개", "item": "https://shiftaimagazine.com/tutorial/resume-reject-panel/"}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=dbec85b5">
+</head>
+<body data-route="t-resume-reject-panel" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 4개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+      <a href="/weekly/" data-sub="weekly">주간 판정</a>
+      <a href="/verdict/" data-sub="verdict">판정 모아보기</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/about/#verdict-how" data-sub="about-verdict">판정 기준</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 콘텐츠⁠·커리어&nbsp;· 입문</span>
+    <h1><span class="tphw"><span class="tph">이력서 내기&nbsp;전에,</span> <span class="tph">AI 탈락 심사단에게 먼저 보여 주는 프롬프트&nbsp;8개</span></span></h1><p class="deck">서류에서 떨어져도 이유를 듣기 어렵습니다. 내기 전에 AI에게 떨어뜨리려는 심사위원 역할을 맡겨 약한 줄을 먼저 찾고, 빠진 숫자를 채워 결과가 보이는 문장으로 고치는 순서를 정리했습니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.12.07</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;6분</span><span class="dot"></span><span>프롬프트 8개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=ChatGPT">ChatGPT</a><a href="/tutorial/?tool=Claude">Claude</a><a href="/tutorial/?tool=%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4">제미나이</a></div>
+    <figure class="lead-fig"><img src="img/ph/t-resume-reject-panel.webp" alt="" fetchpriority="high"><figcaption>줄 노트에 만년필로 글을 쓰는 모습&nbsp;· Wikimedia Commons&nbsp;· Free-Photos&nbsp;(CC0)</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>프롬프트 8개&nbsp;· 따라 하는 데&nbsp;30분</span></div>
+      <ol><li><a href="#s1"><span>프롬프트 1</span>개인정보부터 지우기</a></li><li><a href="#s2"><span>프롬프트 2</span>심사위원 3명에게 탈락 이유&nbsp;듣기</a></li><li><a href="#s3"><span>프롬프트 3</span>채용 공고와 나란히&nbsp;놓기</a></li><li><a href="#s4"><span>프롬프트 4</span>빠진 숫자를 채워 결과 문장으로</a></li><li><a href="#s5"><span>프롬프트 5</span>직무에 맞는 심사위원으로&nbsp;바꾸기</a></li><li><a href="#s6"><span>프롬프트 6</span>지원 동기에 '왜 이 회사'를&nbsp;넣기</a></li><li><a href="#s7"><span>프롬프트 7</span>첫 화면 7초&nbsp;점검</a></li><li><a href="#s8"><span>프롬프트 8</span>면접 꼬리 질문 미리&nbsp;받기</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>이력서에서 이름⁠·연락처⁠·주소⁠·사진을 지우고 AI 채팅에 붙여 넣습니다.</li><li>'너는 이 이력서를 떨어뜨리려는 심사위원 3명이야. 각자 탈락 이유를 하나씩만 말해 줘. 숫자가 빠진 건 나한테 먼저 물어봐.'를&nbsp;씁니다.</li><li>AI가 되물으면 내 기록 속 진짜 숫자로 답하고, 고친 문장은 내 말투로 다시 다듬습니다.</li></ol><div class="ql"><a href="https://help.openai.com/en/articles/7730893-data-controls-faq" target="_blank" rel="noopener">ChatGPT 데이터 제어 안내⁠(OpenAI) ↗</a></div></div>
+    
+    <div class="prep"><div><b>필요한 것</b>내 이력서⁠·자기소개서(이름⁠·연락처 뺀 판), 지원할 채용 공고, AI 채팅&nbsp;하나</div><div><b>걸리는 시간</b>30분</div><div><b>왜 필요한가요</b>채용 담당자가 이력서를 처음 훑는 시간은 생각보다 짧습니다. 미국 채용 사이트 Ladders의 2018년 시선 추적 연구에서 첫 검토 시간은 평균&nbsp;7.4초였습니다. 그 짧은 시간에 걸리는 줄은 대개 누구나 쓰는 표현, 결과 없는 경험, 지원 이유가 없는 문장입니다. 혼자 읽으면 안 보이는 이 줄들을 AI가 심사위원 입장에서 먼저 짚어&nbsp;줍니다.</div></div>
+    <div class="intro">이 글의 기본 프롬프트는 칭찬 대신 탈락 이유를 묻습니다. 여기에 '숫자가 빠진 건 나한테 먼저 물어봐'를 붙여서 AI가 없는 성과를 지어내지 않게 합니다. SHIFT는 지어 쓴 가상 이력서(브랜드 마케팅 신입)⁠를 Claude Opus&nbsp;5.5에 넣어 2026년 12월 7일에 시험해 봤습니다. 붙여 넣기 전에 이름⁠·연락처⁠·주소⁠·사진은 꼭 지우세요.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h3><span class="sn">프롬프트 1</span>개인정보부터 지우기<small>3분</small></h3>
+        <p class="d">붙여 넣기 전에 나를 알아볼 수 있는 정보를 먼저&nbsp;뺍니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>이름은 '김OO'처럼 바꾸고, 전화번호⁠·메일⁠·주소⁠·생년월일⁠·사진은 지웁니다. 학교 이름이나 회사 이름이 꼭 필요하지 않다면 'OO대학교'로 바꿔도 탈락 이유를 듣는 데는 지장이 없습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">아래 이력서에서 이름⁠·연락처⁠·주소⁠·생년월일처럼 나를 알아볼 수 있는 정보가 남아 있으면 줄 번호로 알려 줘. 내용은 고치지&nbsp;마.</div><button class="copy dark" data-copy="아래 이력서에서 이름·연락처·주소·생년월일처럼 나를 알아볼 수 있는 정보가 남아 있으면 줄 번호로 알려 줘. 내용은 고치지 마.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h3><span class="sn">프롬프트 2</span>심사위원 3명에게 탈락 이유&nbsp;듣기<small>5분</small></h3>
+        <p class="d">릴스에서 쓴 한 줄입니다. 칭찬은 빼고 떨어뜨릴 이유만 듣습니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>심사위원을 인사팀⁠·현업 팀장⁠·임원처럼 서로 보는 곳이 다른 사람으로 두면 이유가 겹치지 않습니다. 이유를 '하나씩만' 받아야 고칠 곳이 분명해집니다. SHIFT 시험에서는 흔한 자기소개 문장, 결과 없는 경험, 지원 이유가 없는 점이 차례로 짚였습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">너는 이 이력서를 떨어뜨리려는 심사위원 3명이야(인사팀⁠·현업 팀장⁠·임원). 각자 탈락 이유를 하나씩만 말해 줘. 숫자가 빠진 건 나한테 먼저&nbsp;물어봐.</div><button class="copy dark" data-copy="너는 이 이력서를 떨어뜨리려는 심사위원 3명이야(인사팀·현업 팀장·임원). 각자 탈락 이유를 하나씩만 말해 줘. 숫자가 빠진 건 나한테 먼저 물어봐.">복사하기</button></div>
+        <div class="ex"><div><b>넣는 것&nbsp;(예시)</b><pre>너는 이 이력서를 떨어뜨리려는 심사위원 3명이야. 각자 탈락 이유를 하나씩만 말해 줘. 숫자가 빠진 건 나한테 먼저 물어봐.</pre></div><div><b>나오는 것&nbsp;(예시)</b><pre>인사팀: '소통을 좋아하고 성실한 사람'은 누구나 쓰는 말이라 이 사람만의 근거가 안 보여요 · 현업 팀장: 팔로워 1,200명은 숫자만 있고 무엇을 해서 얼마나 늘렸는지가 없어요 · 임원: 공모전 '참가'는 결과가 없고, 왜 우리 회사인지 한 줄도 없어요 / 질문: 처음 팔로워는 몇 명이었고, 몇 개월 동안 무엇을 했나요? (SHIFT 가상 이력서 · Claude Opus 5.5 · 2026-12-07)</pre></div></div>
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h3><span class="sn">프롬프트 3</span>채용 공고와 나란히&nbsp;놓기<small>5분</small></h3>
+        <p class="d">공고의 자격 요건⁠·우대 사항과 내 이력서를 한 줄씩 맞춰&nbsp;봅니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>공고 본문을 그대로 붙이면 내 이력서에 근거가 없는 요건이 바로 보입니다. 근거가 없는 줄을 억지로 채우지 말고, 가진 경험 중 가장 가까운 것을 고르세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">아래 채용 공고의 자격 요건과 우대 사항을 한 줄씩 나눠서, 내 이력서에서 근거가 되는 줄을 짝지어 줘. 근거가 없는 요건은 '없음'으로 표시해&nbsp;줘.</div><button class="copy dark" data-copy="아래 채용 공고의 자격 요건과 우대 사항을 한 줄씩 나눠서, 내 이력서에서 근거가 되는 줄을 짝지어 줘. 근거가 없는 요건은 '없음'으로 표시해 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h3><span class="sn">프롬프트 4</span>빠진 숫자를 채워 결과 문장으로<small>5분</small></h3>
+        <p class="d">'운영했다'를 '이만큼 바꿨다'로 고칩니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>AI가 되물으면 기록을 찾아 답합니다. 시작 숫자⁠·기간⁠·횟수 중 하나만 있어도 문장이 달라집니다. 기록에 없는 숫자는 '모름'이라고 답하고 그 줄은 숫자 없이 쓰게&nbsp;합니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">방금 짚은 줄을 내 답을 넣어 결과가 보이는 한 문장으로 고쳐 줘. 내가 말한 숫자만 쓰고, 계산한 값은 어떻게 계산했는지 괄호로&nbsp;적어&nbsp;줘.</div><button class="copy dark" data-copy="방금 짚은 줄을 내 답을 넣어 결과가 보이는 한 문장으로 고쳐 줘. 내가 말한 숫자만 쓰고, 계산한 값은 어떻게 계산했는지 괄호로 적어 줘.">복사하기</button></div>
+        <div class="ex"><div><b>넣는 것&nbsp;(예시)</b><pre>처음엔 300명이었고, 6개월 동안 릴스를 주 3회 올렸어요. 공모전은 본선(10팀)까지 갔어요.</pre></div><div><b>나오는 것&nbsp;(예시)</b><pre>학과 인스타그램을 6개월간 맡아 릴스를 주 3회 기획·제작해, 팔로워를 300명에서 1,200명으로 4배 늘렸습니다(1,200 ÷ 300). / 대학생 마케팅 공모전 본선 진출(10팀) (SHIFT 가상 이력서 · Claude Opus 5.5 · 2026-12-07)</pre></div></div>
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h3><span class="sn">프롬프트 5</span>직무에 맞는 심사위원으로&nbsp;바꾸기<small>3분</small></h3>
+        <p class="d">같은 이력서도 직무마다 보는 곳이 다릅니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>심사위원의 자리를 지원 직무로 바꿉니다. 마케팅은 성과 지표, 개발은 직접 만든 것과 맡은 범위, 디자인은 작업의 이유, 영업은 숫자와 관계를 먼저 봅니다. 직무 이름만 바꿔 넣으면&nbsp;됩니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">너는 [마케팅⁠/⁠개발/디자인⁠/⁠영업] 팀에서 신입을 뽑는 팀장이야. 이 이력서에서 이 직무에 안 맞아 보이는 줄 3개를 골라 이유를 한 줄씩&nbsp;말해&nbsp;줘.</div><button class="copy dark" data-copy="너는 [마케팅/개발/디자인/영업] 팀에서 신입을 뽑는 팀장이야. 이 이력서에서 이 직무에 안 맞아 보이는 줄 3개를 골라 이유를 한 줄씩 말해 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s6"><div class="tb">
+        <h3><span class="sn">프롬프트 6</span>지원 동기에 '왜 이 회사'를&nbsp;넣기<small>4분</small></h3>
+        <p class="d">어느 회사에 내도 되는 문장인지 점검합니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>회사 이름만 바꿔 다른 회사에 내도 되는 문장은 심사위원 눈에 금방 띕니다. 회사의 최근 제품⁠·서비스⁠·채용 공고 문장 중 내 경험과 이어지는 것 하나를 찾아 넣게&nbsp;하세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">내 지원 동기를 읽고, 회사 이름만 바꾸면 다른 회사에도 쓸 수 있는 문장을 표시해 줘. 아래 채용 공고 내용 중 내 경험과 이어지는 것 하나를 골라 그 문장을&nbsp;고쳐&nbsp;줘.</div><button class="copy dark" data-copy="내 지원 동기를 읽고, 회사 이름만 바꾸면 다른 회사에도 쓸 수 있는 문장을 표시해 줘. 아래 채용 공고 내용 중 내 경험과 이어지는 것 하나를 골라 그 문장을 고쳐 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s7"><div class="tb">
+        <h3><span class="sn">프롬프트 7</span>첫 화면 7초&nbsp;점검<small>2분</small></h3>
+        <p class="d">위에서 몇 줄만 읽고 넘겨도 남는 게 있는지&nbsp;봅니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>첫 검토가 짧다는 점을 거꾸로 이용합니다. 맨 위 다섯 줄만 보고 어떤 사람인지 한 문장으로 말해 달라고 하면, 첫인상이 의도한 것과 같은지 알 수 있습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">이 이력서의 맨 위 다섯 줄만 읽고, 이 지원자가 어떤 사람인지 한 문장으로 말해 줘. 그다음 그 다섯 줄에서 빼도 되는 단어를&nbsp;골라&nbsp;줘.</div><button class="copy dark" data-copy="이 이력서의 맨 위 다섯 줄만 읽고, 이 지원자가 어떤 사람인지 한 문장으로 말해 줘. 그다음 그 다섯 줄에서 빼도 되는 단어를 골라 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s8"><div class="tb">
+        <h3><span class="sn">프롬프트 8</span>면접 꼬리 질문 미리&nbsp;받기<small>3분</small></h3>
+        <p class="d">고친 이력서로 면접에서 나올 질문을 먼저 받아&nbsp;봅니다.</p>
+        
+        <div class="how"><b>이렇게 쓰세요</b>이력서에 숫자를 넣으면 면접에서 그 숫자를 파고드는 질문이 나옵니다. 질문마다 내 경험으로 답할 수 있는지 확인하고 답할 수 없는 줄은 이력서에서 빼는 편이 낫습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">고친 이력서를 보고 면접관이 물어볼 꼬리 질문 5개를 줘. 숫자와 맡은 역할을 파고드는 질문&nbsp;위주로.</div><button class="copy dark" data-copy="고친 이력서를 보고 면접관이 물어볼 꼬리 질문 5개를 줘. 숫자와 맡은 역할을 파고드는 질문 위주로.">복사하기</button></div>
+        
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>이름⁠·연락처⁠·주소⁠·생년월일⁠·사진은 지우고 붙여 넣으세요. ChatGPT는 설정 → 데이터 제어에서 '모두를 위한 모델 개선'을 끄면 새 대화가 학습에 쓰이지 않으며 임시 채팅도 학습에 쓰이지 않는다고 OpenAI 도움말에 적혀 있습니다(2026년 12월&nbsp;확인).</li><li>AI 심사는 연습용입니다. 실제 합격 기준은 회사와 직무마다 다르니 채용 공고의 자격 요건⁠·우대 사항을 기준으로 삼으세요.</li><li>없는 경험이나 숫자는 AI가 만들어 줘도 쓰지 않습니다. 면접에서 그 숫자를 물으면 답할 수 없습니다.</li><li>지원하는 회사가 자기소개서 작성 유의 사항을 따로 안내했다면 그 안내가 먼저입니다.</li><li>7.4초는 미국 채용 사이트 Ladders가 2018년에 채용 담당자를 대상으로 한 시선 추적 연구의 평균값입니다. 국내 기업이나 모든 직무에 그대로 들어맞는 숫자는 아닙니다.</li></ul></div>
+    <div class="src"><b>공식 자료</b><a href="https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-74-seconds/541582/" target="_blank" rel="noopener">Eye-Tracking Study 2018 (Ladders, HR Dive 보도)&nbsp;· https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-⁠74-seconds/541582/</a><a href="https://help.openai.com/en/articles/7730893-data-controls-faq" target="_blank" rel="noopener">Data Controls FAQ&nbsp;(OpenAI)&nbsp;· https://help.openai.com⁠/⁠en/articles/7730893-data-controls-faq</a></div>
+    
+    
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/resume-reject-panel/" data-copy="https://shiftaimagazine.com/tutorial/resume-reject-panel/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%20%EC%9D%B4%EB%A0%A5%EC%84%9C%20%EB%82%B4%EA%B8%B0%20%EC%A0%84%EC%97%90%2C%20AI%20%ED%83%88%EB%9D%BD%20%EC%8B%AC%EC%82%AC%EB%8B%A8%EC%97%90%EA%B2%8C%20%EB%A8%BC%EC%A0%80%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%8A%94%20%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8%208%EA%B0%9C&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Fresume-reject-panel%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/year-end-self-review/"><img class="thumb" src="img/cover/t-year-end-self-review.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">업무&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">연말 자기평가서,</span> <span class="tph">업무 메모로 AI 초안 쓰는 프롬프트&nbsp;8개</span></span></h3><p>1년 치 한 일이 기억 안 날 때 쓰는 순서입니다. 흩어진 기록을 모아 성과 3개를 뽑고, 숫자를 채우고, 회사 평가 항목과 내년 목표까지 프롬프트로 정리했습니다.</p><div class="meta"><span>2026.12.06</span><span class="dot"></span><span>프롬프트 8개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;6분</span></div></div></a></div></div>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 판정과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a><a href="/weekly/">주간 판정</a><a href="/verdict/">AI 판정</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=dbec85b5" defer=""></script>
+<script src="/assets/app.js?v=dbec85b5" defer=""></script>
+
+
+</body></html>
