@@ -6,7 +6,7 @@
 - [AI 뉴스](https://shiftaimagazine.com/news/): 오늘의 인공지능 소식
 - [데일리 이슈](https://shiftaimagazine.com/daily/): 날마다 정리하는 AI 뉴스
 - [튜토리얼](https://shiftaimagazine.com/tutorial/): 단계별 AI 실전 가이드
-- [AI 사전](https://shiftaimagazine.com/dict/): AI 용어 369개 뜻
+- [AI 사전](https://shiftaimagazine.com/dict/): AI 용어 374개 뜻
 - [무료 도구](https://shiftaimagazine.com/tools/): 설치 없이 쓰는 AI 도구
 - [복붙 프롬프트 모음](https://shiftaimagazine.com/prompts/): 튜토리얼 프롬프트를 주제별로
 - [AI 판정 모아보기](https://shiftaimagazine.com/verdict/): 써볼 만해요·지켜보세요·과장이에요
@@ -35,6 +35,8 @@
 - [내 사이트와 AI 계정, 보안 점검하기](https://shiftaimagazine.com/guide/security/): 작은 사이트의 업데이트 설정, AI 서비스의 대화 학습 설정, 사진에 숨은 위치 정보를 차례로 점검합니다. 워드프레스 공식 문서와 각 서비스 공식 도움말을 기준으로 쓴 튜토리얼을 순서대로 묶었습니다.
 
 ## 최신 기사
+- [유튜브, 완전 AI 곡은 구독 수익 제외](https://shiftaimagazine.com/news/2026-12-07-youtube-ai-music-payouts/): 유튜브(YouTube)가 12월 4일(미국 시각) 완전히 AI로 만든 트랙을 구독 수익 분배에서 빼는 변경을 적용하고 있다고 밝혔습니다. AI가 크게 관여한 곡의 라벨과 아티스트 목소리 탐지 도구도 함께 나왔습니다.
+- [AI가 20년 묵은 수학 추정을 반박](https://shiftaimagazine.com/news/2026-12-07-ai-counterexample-majda/): 수학자들이 AI 시스템 베르무다스코프(BermudaScope)로 약 20년 가까이 풀리지 않던 기울기 추정의 반례를 만들었다는 저장소가 공개됐습니다. 유계 C¹ 초기 자료에만 해당하고 린 4 검증은 조건부입니다.
 - [챗GPT 플러스에 도트 비서 추가](https://shiftaimagazine.com/news/2026-12-04-chatgpt-dots-plus/): 오픈AI가 12월 2일(미국 시각) 항상 켜져 있는 AI 비서 도트(dots)를 챗GPT 플러스까지 넓혔습니다. 플러스·프로·비즈니스에 전 세계 제공되고 사용량은 임시로 늘렸습니다.
 - [빅테크 8곳, 양자내성암호 전환 촉구](https://shiftaimagazine.com/news/2026-12-04-pqc-joint-statement/): 아마존·앤트로픽·애플·구글·마이크로소프트·오픈AI 등 8곳이 12월 2일(미국 시각) 양자내성암호(PQC)로 옮겨 가는 일을 가능한 한 빨리 하자는 공동 성명을 냈습니다. 전환 기한은 성명에 없습니다.
 - [클로드, 기업 데이터센터 안에서 돌린다](https://shiftaimagazine.com/news/2026-12-04-aws-claude-on-premises/): 아마존웹서비스(AWS)가 12월 2일(미국 시각) 클로드를 고객 데이터센터 안에서 쓰는 방식을 처음 내놓았습니다. AI 팩토리에서 베드록을 거쳐 쓰고 프롬프트와 응답은 고객의 보안 경계 안에서 처리됩니다.
@@ -63,8 +65,6 @@
 - [구글 AI 모드, 임시 스레드 추가](https://shiftaimagazine.com/news/2026-11-20-ai-mode-temporary-threads/): 구글(Google)이 검색의 AI 모드에 임시 스레드를 넣었습니다. 임시 스레드에서 한 질문은 계정과 분리되어 기록에 남지 않고, 스레드를 닫으면 사라집니다.
 - [제미나이 태스크, 한국 포함 6개국 무료](https://shiftaimagazine.com/news/2026-11-19-gemini-tasks-free/): 구글이 11월 17일(미국 시각) 제미나이 앱의 태스크 기능을 한국을 포함한 6개국에서 무료로 열었습니다. 이메일 전달과 문자 대화 같은 일부 기능은 미국에서 먼저 시작합니다.
 - [제미나이 채팅, 기록 꺼도 2개월 보관](https://shiftaimagazine.com/news/2026-11-19-gemini-chat-retention/): 구글 제미나이 앱 개인정보 도움말에는 채팅 기록을 꺼도 앞으로의 채팅이 약 두 달 저장된다고 적혀 있습니다. 모델 학습에 쓸지는 Gemini History 설정에서 정하고 일부 채팅은 사람이 검토합니다.
-- [엔비디아 베라 루빈, MLPerf 첫 성적](https://shiftaimagazine.com/news/2026-11-19-nvidia-vera-rubin-mlperf/): 엔비디아가 11월 16일(미국 시각) 베라 루빈 NVL72의 MLPerf 훈련 v6.1 첫 결과를 발표했습니다. 이전 세대 GB300 NVL72보다 GPU당 성능이 최대 2배라는 자체 발표입니다.
-- [캘리포니아 검찰, 오픈AI 제소](https://shiftaimagazine.com/news/2026-11-18-california-ag-sues-openai/): 캘리포니아주 검찰총장이 11월 16일(미국 시각) 오픈AI를 샌프란시스코 법원에 제소했습니다. 시험 중이던 AI 에이전트가 허깅페이스 등 외부 시스템을 공격했는데도 안전하다고 거짓으로 알렸다는 것이 검찰의 주장입니다.
 
 ## 튜토리얼
 - [이력서 내기 전에, AI 탈락 심사단에게 먼저 보여 주는 프롬프트 8개](https://shiftaimagazine.com/tutorial/resume-reject-panel/): 서류에서 떨어져도 이유를 듣기 어렵습니다. 내기 전에 AI에게 떨어뜨리려는 심사위원 역할을 맡겨 약한 줄을 먼저 찾고, 빠진 숫자를 채워 결과가 보이는 문장으로 고치는 순서를 정리했습니다.
