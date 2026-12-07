@@ -178,6 +178,11 @@ drop.addEventListener("drop", e=>add(e.dataTransfer.files));
 drop.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("bgFile").click(); } });
 document.addEventListener("paste", e=>{ const f = [...(e.clipboardData?.items||[])].filter(it=>it.kind==="file").map(it=>it.getAsFile()).filter(Boolean); if(f.length){ e.preventDefault(); add(f); } });
 window.addEventListener("resize", sched);
-if(location.hash.startsWith("#bot")) window.__bg = {photos:()=>photos.map(p=>({name:p.name, w:p.w, h:p.h, state:p.state})), busy:()=>running || photos.some(p=>p.state==="wait"||p.state==="run"), alpha:i=>{ const a = photos[i].alpha; let s = 0, on = 0; for(const v of a){ s += v; if(v>127) on++; } return {mean:s/a.length/255, on:on/a.length}; }};
+if(location.hash.startsWith("#bot")) window.__bg = {
+  // 사용법 사진용(12/7): AI 모델 대신 '바탕(네 귀퉁이) 색과 다른 곳'을 대상으로 보는 가림판 — 단색 바탕 견본 그림에서만 쓴다
+  fake:i=>{ const p = photos[i], {w, h, rgba} = p, c = [0,1,2].map(k=>rgba[k]), a = new Uint8ClampedArray(w*h);
+    for(let j=0;j<w*h;j++){ const d0 = rgba[j*4]-c[0], d1 = rgba[j*4+1]-c[1], d2 = rgba[j*4+2]-c[2]; a[j] = d0*d0+d1*d1+d2*d2 > 1600 ? 255 : 0; }
+    p.alpha = a; p.first = a.slice(); p.state = "done"; p.dirty = true; thumbs(); paint(); },
+  photos:()=>photos.map(p=>({name:p.name, w:p.w, h:p.h, state:p.state})), busy:()=>running || photos.some(p=>p.state==="wait"||p.state==="run"), alpha:i=>{ const a = photos[i].alpha; let s = 0, on = 0; for(const v of a){ s += v; if(v>127) on++; } return {mean:s/a.length/255, on:on/a.length}; }};
 hint();
 })();

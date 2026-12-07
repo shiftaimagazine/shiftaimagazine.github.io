@@ -1,0 +1,107 @@
+<main id="v-tool-qr-code">
+<article class="article tool">
+  <a class="back" href="/tools/">← 무료 도구</a>
+  <span class="cat">무료 도구 · QR 코드</span>
+  <h1>QR 코드 만들기 (링크·와이파이·연락처)</h1>
+  <p class="deck">링크·글, 와이파이 접속 정보, 연락처를 QR 코드 그림으로 만듭니다. 색과 모양을 고르고 가운데에 로고를 넣을 수 있으며, 만든 QR을 이 브라우저에서 다시 읽어 제대로 읽히는지 확인한 뒤 PNG·SVG로 저장합니다. 기간 제한이 없고 가입도 없습니다.</p>
+  <div class="tbadges"><span>무료</span><span>설치·가입 없음</span><span>기간 제한 없는 QR · 우리 서버를 거치지 않음</span></div>
+
+  <section class="tstep">
+    <h2><i>1</i>무엇을 담을까요</h2>
+    <div class="seg mini" role="radiogroup" aria-label="QR에 담을 것">
+      <label><input type="radio" name="qcKind" value="text" checked><span><b>링크·글</b></span></label>
+      <label><input type="radio" name="qcKind" value="wifi"><span><b>와이파이</b></span></label>
+      <label><input type="radio" name="qcKind" value="card"><span><b>연락처</b></span></label>
+    </div>
+    <div class="qcform" id="qcText">
+      <label class="qcfull">링크나 글 <textarea id="qcIn" rows="3" placeholder="https://shiftaimagazine.com" spellcheck="false"></textarea></label>
+      <p class="hint" id="qcUrlHint"></p>
+    </div>
+    <div class="qcform" id="qcWifi" hidden>
+      <label>와이파이 이름 <input type="text" id="qcSsid" autocomplete="off" placeholder="SHIFT_5G"></label>
+      <label>비밀번호 <input type="text" id="qcPass" autocomplete="off" placeholder="비밀번호 그대로"></label>
+      <label>보안 방식 <select id="qcSec"><option value="WPA">WPA·WPA2·WPA3 (대부분)</option><option value="WEP">WEP (오래된 공유기)</option><option value="nopass">비밀번호 없음</option></select></label>
+      <label class="inl"><input type="checkbox" id="qcHidden"> 숨긴 와이파이(이름이 목록에 안 보임)</label>
+      <p class="hint">휴대폰 카메라로 비추면 비밀번호를 치지 않고 바로 접속합니다. 와이파이 이름과 비밀번호는 대소문자와 띄어쓰기까지 공유기에 적힌 그대로 넣으세요.</p>
+    </div>
+    <div class="qcform" id="qcCard" hidden>
+      <label>이름 <input type="text" id="qcName" autocomplete="off" placeholder="김하늘"></label>
+      <label>휴대폰 <input type="text" id="qcTel" autocomplete="off" inputmode="tel" placeholder="010-1234-5678"></label>
+      <label>이메일 <input type="text" id="qcMail" autocomplete="off" inputmode="email" placeholder="name@example.com"></label>
+      <label>회사 <input type="text" id="qcOrg" autocomplete="off" placeholder="SHIFT 상회"></label>
+      <label>직함 <input type="text" id="qcTitle" autocomplete="off" placeholder="팀장"></label>
+      <label>웹사이트 <input type="text" id="qcUrl" autocomplete="off" placeholder="https://"></label>
+      <p class="hint">휴대폰으로 비추면 '연락처에 추가' 화면이 뜹니다. 명함 뒷면이나 행사 이름표에 넣기 좋습니다.</p>
+    </div>
+  </section>
+
+  <section class="tstep">
+    <h2><i>2</i>모양 고르기</h2>
+    <div class="trow">
+      <span class="meta">점 모양</span>
+      <div class="seg mini" role="radiogroup" aria-label="점 모양">
+        <label><input type="radio" name="qcDot" value="square" checked><span><b>네모</b></span></label>
+        <label><input type="radio" name="qcDot" value="round"><span><b>둥근 점</b></span></label>
+      </div>
+    </div>
+    <div class="trow">
+      <label class="inl">QR 색 <input type="color" id="qcFg" value="#111111"></label>
+      <label class="inl">바탕색 <input type="color" id="qcBg" value="#ffffff"></label>
+      <label class="inl"><input type="checkbox" id="qcClear"> 바탕 투명(PNG)</label>
+    </div>
+    <div class="trow">
+      <span class="meta">가운데 로고</span>
+      <label class="ghost qcfile">로고 그림 고르기<input type="file" id="qcLogo" accept="image/*"></label>
+      <button class="ghost" type="button" id="qcLogoOff" hidden>로고 빼기</button>
+    </div>
+    <div class="trow">
+      <span class="meta">망가져도 읽히는 정도</span>
+      <div class="seg mini" role="radiogroup" aria-label="오류 복원 수준">
+        <label><input type="radio" name="qcEc" value="L"><span><b>낮음</b></span></label>
+        <label><input type="radio" name="qcEc" value="M" checked><span><b>보통</b></span></label>
+        <label><input type="radio" name="qcEc" value="Q"><span><b>높음</b></span></label>
+        <label><input type="radio" name="qcEc" value="H"><span><b>가장 높음</b></span></label>
+      </div>
+    </div>
+    <p class="hint" id="qcEcHint">높을수록 일부가 가려지거나 더러워져도 읽히지만 점이 촘촘해집니다. 로고를 넣으면 '가장 높음'으로 바뀝니다.</p>
+  </section>
+
+  <section class="tstep">
+    <h2><i>3</i>확인하고 저장</h2>
+    <div class="qcout">
+      <div class="qcstage" id="qcStage"><canvas id="qcCanvas" role="img" aria-label="만든 QR 코드"></canvas></div>
+      <div class="qcside">
+        <p class="qcread" id="qcRead" aria-live="polite">내용을 넣으면 QR이 여기에 나옵니다.</p>
+        <p class="hint" id="qcInfo"></p>
+        <div class="trow">
+          <label class="inl">PNG 크기 <select id="qcPx"><option value="512">512픽셀</option><option value="1024" selected>1024픽셀</option><option value="2048">2048픽셀(인쇄)</option></select></label>
+        </div>
+        <div class="trow">
+          <button class="btn" type="button" id="qcPng" data-ev="tool-done:/tools/qr-code/" disabled>PNG 저장</button>
+          <button class="ghost" type="button" id="qcSvg" disabled>SVG 저장(인쇄·확대용)</button>
+          <button class="ghost" type="button" id="qcCopy" disabled>그림 복사</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="box">
+    <b>먼저 알아 둘 것</b>
+    <ul class="plain">
+      <li>여기서 만든 QR은 담은 내용이 그림 안에 그대로 들어가는 '정적 QR'입니다. 우리 서버를 거치지 않아서 기간이 끝나 멈추는 일이 없고, 누가 몇 번 찍었는지도 남지 않습니다. 대신 인쇄한 뒤에는 담은 주소를 바꿀 수 없습니다.</li>
+      <li>인쇄할 때는 가로세로 2cm보다 크게, 주변에 흰 여백을 두세요. 멀리서 찍게 할 포스터는 더 크게 뽑으세요.</li>
+      <li>저장하기 전에 위에 '읽힘'이 떴는지 보고, 휴대폰 카메라로도 한 번 비춰 보세요. 색을 연하게 하거나 바탕보다 밝게 하면 못 읽는 카메라가 많습니다.</li>
+      <li>QR 그림은 qrcode-generator(MIT 라이선스), 읽힘 확인은 jsQR(Apache-2.0)로 이 브라우저 안에서 만듭니다. 'QR Code'는 덴소 웨이브의 등록 상표입니다.</li>
+    </ul>
+    <p>다음 단계: 행사 안내문을 PDF로 묶으려면 <a href="/tools/jpg-to-pdf/">JPG → PDF 변환</a>을, 인스타 규격으로 자르려면 <a href="/tools/image-resize/">이미지 압축·인스타 규격 자르기</a>를 쓰세요.</p>
+  </div>
+  <section class="tfaq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>만든 QR 코드에 기간이 있나요?</summary><p>없습니다. 담은 주소나 글이 QR 그림 안에 그대로 들어가서 이 사이트가 없어져도 계속 읽힙니다. 다만 QR에 담은 웹사이트 주소가 닫히면 그 페이지는 열리지 않습니다.</p></details>
+    <details><summary>와이파이 QR은 어떻게 쓰나요?</summary><p>아이폰·갤럭시 기본 카메라로 QR을 비추면 '네트워크에 연결' 알림이 뜨고, 누르면 비밀번호를 치지 않고 접속합니다. 가게·사무실 벽이나 테이블에 붙여 두기 좋습니다.</p></details>
+    <details><summary>로고를 넣어도 읽히나요?</summary><p>로고를 넣으면 망가져도 읽히는 정도를 '가장 높음'으로 올리고 로고를 가운데 약 20% 크기로만 넣습니다. 그래도 로고 모양·색에 따라 안 읽힐 수 있어 저장하기 전에 이 브라우저에서 다시 읽어 보고 결과를 위에 보여 줍니다.</p></details>
+    <details><summary>PNG와 SVG는 무엇이 다른가요?</summary><p>PNG는 어디서나 열리는 그림 파일이고, SVG는 아무리 키워도 깨지지 않는 그림이라 현수막·포스터 인쇄에 좋습니다. 한글·워드에 넣을 때는 PNG가 편합니다.</p></details>
+    <details><summary>입력한 내용이 저장되나요?</summary><p>저장되지 않습니다. QR은 이 브라우저 안에서 그리고, 넣은 주소·비밀번호·연락처는 어디에도 보내지 않습니다.</p></details>
+  </section>
+</article>
+</main>

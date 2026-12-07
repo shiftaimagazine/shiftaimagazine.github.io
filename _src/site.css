@@ -1939,6 +1939,26 @@ html:not([data-tpane]) .ttabs{display:none}
 .tgend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:30px 0 8px;padding:16px 18px;background:var(--bg2);border-radius:12px}
 .tgend span{font-size:13.5px;color:var(--sub);flex:1;min-width:220px}
 @media (max-width:640px){.tgtxt h3{font-size:18px}.tgwhat{padding:14px}.tgend .btn{width:100%;text-align:center}}
+/* 사용법 강화(12/7): 걸리는 시간·준비물 · 막힐 때 · AI로 이어 하기 · 이어서 쓰면 좋은 도구 */
+.tgmeta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-4px 0 12px;font-size:14px;color:var(--text);line-height:1.55}
+.tgmeta span{display:inline-flex;gap:6px;align-items:baseline}
+.tgmeta b{font-size:12.5px;font-weight:800;color:var(--accent);flex:none}
+.tgtips,.tgai{margin-top:30px}
+.tgtips h3,.tgai h3{font-size:19px;margin:0 0 10px;color:var(--ink)}
+.tgtips dl{margin:0;display:grid;gap:8px}
+.tgtips dl > div{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg)}
+.tgtips dt{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.tgtips dt::before{content:"Q";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--bg2);color:var(--accent);font-size:12px;margin-right:8px;vertical-align:1px}
+.tgtips dd{margin:0;font-size:15px;line-height:1.7;color:var(--text)}
+.tgai > p{margin:0 0 10px;font-size:15px;line-height:1.7;color:var(--text)}
+.tgai .pr{background:#161616;color:#f1f1ee;border-radius:12px;padding:14px 18px 16px}
+.tgai .pr b{display:block;font-size:12.5px;opacity:.7;margin-bottom:6px}
+.tgai .pr .pt{font-size:15px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.tgai .copy.dark{background:transparent;color:#f1f1ee;border-color:rgba(255,255,255,.35)}
+.tgnext{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px}
+.tgnext b{font-size:13.5px;color:var(--sub);margin-right:4px;flex-basis:100%}
+.tgnext a{font-size:14px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;text-decoration:none;background:var(--bg)}
+.tgnext a:hover{border-color:var(--ink)}
 
 /* ---- 11/5~: 처음 오신 분 안내·이런 분께 추천·판정과 할 일 한 상자·본문 용어 풀이·휴대폰 메뉴 흐림 ---- */
 /* 홈 '처음 오셨나요?'·튜토리얼 목록 맨 위 입문 3편 */
@@ -2251,3 +2271,59 @@ footer .fsw p{margin:0;font-size:12.5px;color:#8A8A87}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .upwarn{background:#2a1513;color:#fecdca}}
 .upstage.zoom{display:block;overflow:auto;max-height:72vh}
 .upstage.zoom canvas{max-width:none}
+
+/* 증명사진·여권사진 규격 맞추기(12/7) — .zp* */
+.zpseg{grid-template-columns:repeat(2,1fr)}
+@media (max-width:640px){.zpseg{grid-template-columns:1fr}}
+.zpcustom input{width:80px;flex:none;min-width:0}
+.zpwrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.zpwrap{grid-template-columns:1fr}}
+.zpstage{display:flex;justify-content:center;background:var(--bg2);border-radius:12px;padding:8px}
+.zpstage canvas{display:block;max-width:100%;border-radius:2px;box-shadow:0 1px 6px rgba(0,0,0,.18);touch-action:none;cursor:grab}
+.zpstage canvas:active{cursor:grabbing}
+.zpstage canvas.pick{cursor:crosshair;outline:3px solid #e5484d;outline-offset:2px}
+.zpstage canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.zpcheck{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.5}
+.zpcheck li{display:flex;gap:8px;align-items:flex-start;color:var(--text)}
+.zpcheck li span{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;margin-top:1px}
+.zpcheck li.ok span{background:#1f8a4c}
+.zpcheck li.no span{background:#d4483b}
+.zpcheck li.zphow{font-size:12.5px;color:var(--sub)}
+.zpctl{display:grid;gap:10px;margin-bottom:6px}
+.zpctl input[type=range]{width:170px}
+.zpnudge{display:flex;gap:6px}
+.zpnudge button{min-width:40px;padding:6px 0;font-size:16px}
+.seg label.off{opacity:.45;cursor:not-allowed}
+
+/* QR 코드 만들기(12/7) — .qc* */
+.qcform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:12px}
+.qcform[hidden]{display:none}
+.qcform label{display:grid;gap:4px;font-size:13.5px;color:var(--sub)}
+.qcform label.inl{display:inline-flex;grid-column:1/-1}
+.qcform .qcfull,.qcform .hint{grid-column:1/-1}
+.qcform input[type=text],.qcform select,.qcform textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
+.qcform textarea{resize:vertical}
+@media (max-width:560px){.qcform{grid-template-columns:1fr}}
+#qcFg,#qcBg{width:44px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.qcfile{position:relative;cursor:pointer;font-size:14px}
+.qcfile input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.qcout{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.qcout{grid-template-columns:1fr}}
+.qcstage{display:flex;justify-content:center;align-items:center;min-height:200px;background:repeating-conic-gradient(#e7e7e4 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:12px;padding:8px}
+.qcstage canvas{display:block;max-width:100%}
+.qcread{font-size:15px;font-weight:700;margin:0 0 6px;color:var(--sub)}
+.qcread.ok{color:#1f8a4c}
+.qcread.no{color:#b42318}
+.ghost.mini{padding:3px 10px;font-size:13px}
+
+/* CSV 한글 깨짐 고치기(12/7) — .ck* */
+.ckfiles{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.ckfiles button{display:grid;gap:2px;width:100%;text-align:left;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.ckfiles li.on button{border-color:var(--ink);background:var(--bg2)}
+.ckfiles b{font-size:14.5px;word-break:break-all}
+.ckfiles span{font-size:13px;color:var(--sub)}
+.ckfiles em{font-style:normal;font-weight:700;color:var(--ink)}
+.ckprev{margin:6px 0}
+.cktable{border-collapse:collapse;font-size:13.5px;min-width:100%}
+.cktable th,.cktable td{border:1px solid var(--line);padding:6px 9px;text-align:left;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.cktable th{background:var(--bg2);font-weight:700}
