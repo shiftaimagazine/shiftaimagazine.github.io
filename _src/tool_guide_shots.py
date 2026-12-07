@@ -233,11 +233,115 @@ def g_pdf_sign(p):
     hl(p, '.psit.on'); yield cap(p, '#psPages', maxh=760)
     hl(p, '#psGo'); yield cap(p, T(3))
 
+# ---------- 12/7 새로 더한 사용법(새 도구 3개 + 사용법이 없던 도구 8개) ----------
+# AI 모델이 있어야 나오는 결과(배경 지우기·받아쓰기)는 검수용 #bot 갈고리로 견본 결과를 넣어 화면만 찍는다(견본 그림은 단색 바탕 그림, 받아쓰기는 예시 글).
+#  화질 올리기 결과처럼 그렇게 보여 줄 수 없는 단계는 None(사진 없음)을 낸다.
+def g_id_photo(p):
+    hl(p, '#zpDrop'); yield cap(p, T(0), maxh=620)
+    p.set_input_files('#zpFile', TH + 'guide/증명사진견본.jpg'); poll(p, '#zpStatus', '맞췄습니다')
+    hl(p, '#tpTool .zpseg'); yield cap(p, T(1))
+    p.evaluate('()=>document.querySelector("#zpWork").scrollIntoView()'); p.wait_for_timeout(300)
+    hl(p, '#zpStage', '#zpCheck'); yield cap(p, '#zpWork', maxh=900)
+    p.check('input[name=zpSize][value=half]'); p.wait_for_timeout(300); p.evaluate('()=>__zp.fakeMatte()'); p.check('input[name="zpBg"][value="#dfe9f3"]'); p.wait_for_timeout(300)
+    p.evaluate('()=>{document.getElementById("zpBgNote").textContent="배경을 바꿨습니다. 머리카락 가장자리가 어색하면 다른 배경 색을 골라 보세요."}')
+    p.add_style_tag(content='.zpside{display:none!important}'); p.wait_for_timeout(200)
+    hl(p, '#zpBgSec .seg'); yield cap(p, '#zpStage', '#zpBgSec', maxh=1100)
+    p.add_style_tag(content='.zpside{display:block!important}')
+    hl(p, '#zpSave', '#zpSheet'); yield cap(p, '#zpOut')
+
+def g_qr_code(p):
+    p.fill('#qcIn', 'https://shiftaimagazine.com/tools/'); p.wait_for_timeout(200)
+    hl(p, '#qcIn'); yield cap(p, T(0))
+    p.check('input[name=qcDot][value=round]'); p.fill('#qcFg', '#1f3a5f'); poll(p, '#qcRead', '읽힘')
+    hl(p, '#tpTool section.tstep:nth-of-type(2) .trow:nth-of-type(1)', '#tpTool section.tstep:nth-of-type(2) .trow:nth-of-type(2)'); yield cap(p, T(1), maxh=640)
+    hl(p, '#qcRead', '#qcPng'); yield cap(p, T(2), maxh=760)
+
+def g_csv_korean(p):
+    hl(p, '#ckSample'); yield cap(p, T(0))
+    p.click('#ckSample'); poll(p, '#ckStatus', '알아냈습니다')
+    hl(p, '#ckList', '.ckprev'); yield cap(p, '#ckWork', maxh=760)
+    hl(p, '#ckOut .seg', '#ckSave'); yield cap(p, '#ckOut', maxh=760)
+
+def g_pdf_compress(p):
+    hl(p, '#pcDrop'); yield cap(p, T(0))
+    p.set_input_files('#pcFile', TH + 'guide/지원서.pdf'); p.wait_for_timeout(1200)
+    hl(p, '#tpTool section.tstep:nth-of-type(2) .seg'); yield cap(p, T(1), maxh=760)
+    p.click('#pcGo'); poll(p, '#pcHint', '줄', 300); p.wait_for_timeout(800)
+    hl(p, '#pcList'); yield cap(p, '#pcList', maxh=520)
+
+def g_video_trim(p):
+    hl(p, '#vtDrop'); yield cap(p, T(0))
+    p.set_input_files('#vtFile', TH + 'guide/매장영상.mp4'); poll(p, '#vtInfo', 'fps', 60); p.wait_for_timeout(800)
+    p.fill('#vtStart', '0:02'); p.dispatch_event('#vtStart', 'change'); p.fill('#vtEnd', '0:08'); p.dispatch_event('#vtEnd', 'change'); p.wait_for_timeout(400)
+    hl(p, '#vtRange', '#vtSetA'); yield cap(p, T(1), maxh=640)
+    p.check('input[name=vtRes][value="720"]'); p.wait_for_timeout(300)
+    hl(p, '#tpTool section.tstep >> nth=2 >> .seg'); yield cap(p, T(2), maxh=700)
+    hl(p, '#vtGo'); yield cap(p, T(3), maxh=520)
+
+def g_table_ocr(p):
+    p.set_input_files('#toFile', TH + 'guide/표사진.jpg'); p.wait_for_timeout(800)
+    hl(p, '#toDrop'); yield cap(p, T(0), maxh=700)
+    hl(p, '#toGo'); yield cap(p, T(1))
+    p.click('#toGo'); p.wait_for_selector('#toTable td', timeout=300000); p.wait_for_timeout(800)
+    hl(p, '#toTable', '#toXlsx'); yield cap(p, T(2), maxh=900)
+
+def g_photo_mosaic(p):
+    hl(p, '#pmDrop'); yield cap(p, T(0))
+    p.set_input_files('#pmFile', TH + 'guide/모임사진.jpg'); p.wait_for_timeout(2500)
+    # 견본은 사람 그림이라 얼굴 검출기가 찾지 못한다 → 검출기가 그리는 것과 같은 모양의 칸을 두 얼굴 자리에 넣어 화면을 찍는다
+    p.evaluate("""()=>{ const q = __pm.photos()[0]; q.boxes = [{x:150,y:150,w:300,h:380,auto:"face"},{x:750,y:150,w:300,h:380,auto:"face"}]; q.state = "done";
+      document.querySelector('input[name=pmMode][value=pixel]').dispatchEvent(new Event('change', {bubbles:true})); }""")
+    p.wait_for_timeout(600)
+    hl(p, '#pmStage'); yield cap(p, T(1), maxh=900)
+    hl(p, '#pmSave'); yield cap(p, T(2))
+
+def g_bg_remove(p):
+    hl(p, '#bgDrop'); yield cap(p, T(0))
+    p.set_input_files('#bgFile', TH + 'guide/상품사진.jpg'); p.wait_for_timeout(1500)
+    p.evaluate('()=>__bg.fake(0)'); p.wait_for_timeout(400)
+    p.evaluate('()=>{const r=document.getElementById("bgSplit"); r.value=40; r.dispatchEvent(new Event("input"))}'); p.wait_for_timeout(300)
+    hl(p, '#bgStage', '#bgSplit'); yield cap(p, '#bgWork', maxh=900)
+    p.check('input[name=bgBg][value=white]'); p.evaluate('()=>{const r=document.getElementById("bgSplit"); r.value=0; r.dispatchEvent(new Event("input"))}'); p.wait_for_timeout(300)
+    hl(p, '#bgOut .seg', '#bgSave'); yield cap(p, '#bgOut')
+
+def g_upscale(p):
+    hl(p, '#upDrop'); yield cap(p, T(0))
+    p.set_input_files('#upFile', TH + 'guide/책상사진.jpg'); p.wait_for_timeout(1200)
+    hl(p, '#tpTool section.tstep >> nth=1 >> .seg', '#upGo'); yield cap(p, T(1), maxh=640)
+    # 키운 결과는 AI 모델이 있어야 나와서, 비교 막대 · 저장 단추 자리만 보이게 그냥 늘린 그림(__up.fake)으로 찍음
+    p.evaluate('()=>{const r=document.querySelector("input[name=upScale][value=\'2\']"); r.checked=true; r.dispatchEvent(new Event("change",{bubbles:true}))}'); p.wait_for_timeout(200)
+    p.evaluate('()=>__up.fake()'); p.wait_for_timeout(500)
+    p.evaluate('()=>{const r=document.getElementById("upSplit"); r.value=50; r.dispatchEvent(new Event("input"))}'); p.wait_for_timeout(300)
+    hl(p, '#upSplit', '#upSave'); yield cap(p, T(2), maxh=900)
+
+def _asr_cues(p, video):
+    cues = ([{"s":0.4,"e":3.1,"text":"오늘 들르신 분들 모두 반갑습니다."},{"s":3.3,"e":6.2,"text":"이번 주는 겨울 신메뉴를 먼저 소개할게요."},{"s":6.5,"e":9.8,"text":"매장에서 바로 맛보실 수 있습니다."}] if video else
+            [{"s":0.5,"e":6.0,"text":"이번 주 회의는 연말 행사 준비부터 보겠습니다."},{"s":6.4,"e":12.0,"text":"안내문은 금요일까지 마케팅팀이 초안을 올리기로 했습니다."},{"s":12.5,"e":18.8,"text":"예산은 다음 회의 전까지 재무팀과 한 번 더 맞춰 보겠습니다."}])
+    p.evaluate('c=>__as.setCues(c)', cues); p.wait_for_timeout(500)
+
+def g_audio_to_text(p):
+    hl(p, '#asDrop'); yield cap(p, T(0))
+    p.set_input_files('#asFile', TH + 'guide/회의녹음.m4a'); poll(p, '#asInfo', '회의녹음', 60); p.wait_for_timeout(500)
+    hl(p, '#tpTool section.tstep:nth-of-type(2) .seg', '#asGo'); yield cap(p, T(1), maxh=640)
+    _asr_cues(p, False); hl(p, '#asText', '#asPrompt'); yield cap(p, T(2), maxh=900)
+
+def g_video_subtitle(p):
+    hl(p, '#asDrop'); yield cap(p, T(0))
+    p.set_input_files('#asFile', TH + 'guide/매장영상.mp4'); poll(p, '#asInfo', '매장영상', 60); p.wait_for_timeout(800)
+    hl(p, '#tpTool section.tstep:nth-of-type(2) .seg', '#asGo'); yield cap(p, T(1), maxh=640)
+    _asr_cues(p, True); hl(p, '#asList', '#asBurn'); yield cap(p, T(2), maxh=1000)
+
 G = {'ai-format': g_ai_format, 'exif-remove': g_exif, 'image-resize': g_image, 'pdf-merge': g_pdf_merge, 'table-to-markdown': g_table,
      'prompt-diff': g_diff, 'ai-subscriptions': g_subs, 'ai-cost': g_ai_cost, 'pdf-to-text': g_pdf, 'free-alternatives': g_free,
      'char-count': g_char, 'heic-to-jpg': g_heic, 'ocr': g_ocr, 'ai-tell': g_ai_tell, 'prompt': g_prompt, 'redact': g_redact,
      'doc-to-text': g_doc, 'jpg-to-pdf': g_jpg, 'pdf-to-jpg': g_pj, 'table-to-chart': g_chart, 'prompt-box': g_box, 'prompt-check': g_check,
-     'doc-compare': g_doc_compare, 'excel-merge': g_excel_merge, 'pdf-sign': g_pdf_sign}
+     'doc-compare': g_doc_compare, 'excel-merge': g_excel_merge, 'pdf-sign': g_pdf_sign,
+     'id-photo': g_id_photo, 'qr-code': g_qr_code, 'csv-korean': g_csv_korean, 'pdf-compress': g_pdf_compress, 'video-trim': g_video_trim, 'table-ocr': g_table_ocr,
+     'photo-mosaic': g_photo_mosaic, 'bg-remove': g_bg_remove, 'upscale': g_upscale, 'audio-to-text': g_audio_to_text, 'video-subtitle': g_video_subtitle}
+# #bot 갈고리를 쓰는 도구(주소 끝 #bot 으로 열고 도구 탭을 띄움)
+BOT = {'id-photo', 'qr-code', 'csv-korean', 'photo-mosaic', 'bg-remove', 'audio-to-text', 'video-subtitle', 'upscale'}
+# 영상·녹음(H.264·AAC)을 푸는 도구는 구글 크롬으로 찍는다(Playwright 의 크로미움은 못 품)
+CHROME = {'video-trim', 'audio-to-text', 'video-subtitle'}
 
 if __name__ == '__main__':
     guides = {k: v for k, v in json.load(open(SRC + 'news/tool_guides.json')).items() if not k.startswith('_')}
@@ -245,19 +349,26 @@ if __name__ == '__main__':
     only = set(sys.argv[1:]); os.makedirs(OUTD, exist_ok=True)
     srv, base = serve(); bad = []
     with sync_playwright() as pw:
-        b = pw.chromium.launch()
+        b = pw.chromium.launch(); bc = None
         for tid, g in guides.items():
             if only and tid not in only: continue
-            ctx = b.new_context(viewport={'width': VW, 'height': 1000}, device_scale_factor=2, color_scheme='light', accept_downloads=False)
-            p = ctx.new_page(); p.goto(base + tools[tid]['href'] + '#use'); p.add_style_tag(content=CSS); p.wait_for_timeout(400)
+            if tid in CHROME and bc is None: bc = pw.chromium.launch(channel='chrome')
+            ctx = (bc if tid in CHROME else b).new_context(viewport={'width': VW, 'height': 1000}, device_scale_factor=2, color_scheme='light', accept_downloads=False)
+            p = ctx.new_page(); p.goto(base + tools[tid]['href'] + ('#bot' if tid in BOT else '#use')); p.add_style_tag(content=CSS); p.wait_for_timeout(400)
+            if tid in BOT: p.evaluate('()=>{document.documentElement.setAttribute("data-tpane","tool")}')
             n = 0
             try:
                 for im in G[tid](p):
-                    n += 1; im.save(OUTD + f'{tid}-{n}.webp', quality=82, method=6)
+                    n += 1
+                    if im is None:   # 사진 없이 글로만 안내하는 단계 — 예전 사진이 남지 않게 지운다
+                        if os.path.exists(OUTD + f'{tid}-{n}.webp'): os.remove(OUTD + f'{tid}-{n}.webp')
+                        continue
+                    im.save(OUTD + f'{tid}-{n}.webp', quality=82, method=6)
             except Exception as e: bad.append((tid, n + 1, str(e)[:200]))
             print(tid, f'{n}/{len(g["steps"])}장')
             if n != len(g['steps']): bad.append((tid, '단계 수와 사진 수가 다름', n, len(g['steps'])))
             ctx.close()
         b.close()
+        if bc: bc.close()
     srv.shutdown()
     if bad: print('문제:', *bad, sep='\n'); sys.exit(1)

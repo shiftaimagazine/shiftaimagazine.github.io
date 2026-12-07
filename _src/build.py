@@ -466,8 +466,20 @@ TOOLS = D.get('TOOLS', [])
 # 검색 노출(11/2): 도구마다 사람들이 실제로 검색하는 이름(이미지 텍스트 추출, 개인정보 마스킹, 프롬프트 생성기 …)을 제목·설명·다른 이름에 넣는다.
 #  자주 묻는 질문은 화면에 보이는 views/tool-<id>.html 의 <section class="tfaq"> 에서 읽어 FAQPage 로도 낸다(화면과 구조화 데이터가 늘 같게).
 _NPR = len(json.load(open(SRC + 'news/ai_prices.json'))['models']) if os.path.exists(SRC + 'news/ai_prices.json') else 0
-AI_JS = ('asr.js', 'bg-remove.js', 'upscale.js')
+AI_JS = ('asr.js', 'bg-remove.js', 'upscale.js', 'id-photo.js')
 TOOL_SEO = {
+    'id-photo': dict(js='id-photo.js', title='증명사진 만들기 무료 — 여권사진 규격 3.5×4.5·반명함 3×4 자르기, 413×531픽셀·인화용까지',
+                desc='휴대폰으로 찍은 사진을 여권·주민등록증·운전면허증용 3.5×4.5cm, 이력서용 반명함 3×4cm, 명함판 5×7cm에 맞춰 자릅니다. 정수리·턱 안내선으로 머리 길이(여권 3.2~3.6cm)를 맞추고 300dpi 사진 한 장(여권 413×531픽셀)과 10×15cm 인화용 한 장으로 저장합니다. 사진은 서버에 올리지 않습니다.',
+                alt=['증명사진 만들기', '여권사진 규격', '여권사진 만들기', '반명함 사진 크기', '증명사진 사이즈', '증명사진 배경 바꾸기', '증명사진 인화'],
+                feat=['여권·주민등록증·운전면허증 3.5×4.5cm', '반명함 3×4cm·명함판 5×7cm·직접 입력', '얼굴 찾아 정수리·턱 자동 맞춤', '머리 길이·여백·가운데 확인표', '끌어서 옮기기·크기·기울기 조절', '반명함·명함판은 흰색·하늘색·연회색 배경(AI)', '300dpi JPG(여권 413×531픽셀)', '10×15cm 인화용 한 장에 여러 장']),
+    'qr-code': dict(js='qr-code.js', title='QR 코드 만들기 무료 — 링크·와이파이·연락처 QR, 로고 넣기, 기간 제한 없음(PNG·SVG)',
+                desc='링크·글, 와이파이 접속 정보, 연락처(vCard)를 QR 코드로 만듭니다. 색·둥근 점·가운데 로고를 고르고, 만든 QR을 이 브라우저에서 다시 읽어 확인한 뒤 PNG·SVG로 저장합니다. 우리 서버를 거치지 않는 정적 QR이라 기간이 끝나 멈추지 않고, 가입도 없습니다.',
+                alt=['QR 코드 만들기', 'QR코드 생성기', '큐알코드 만들기', '와이파이 QR 코드', 'QR 코드 로고 넣기', '무료 QR 코드'],
+                feat=['링크·글 QR', '와이파이 접속 QR(WPA·WEP·비밀번호 없음)', '연락처 QR(vCard)', '네모·둥근 점, 색·투명 바탕', '가운데 로고 넣기(오류 복원 가장 높음)', '만든 QR 다시 읽어 확인', 'PNG(512~2048픽셀)·SVG 저장·그림 복사', '기간 제한 없는 정적 QR']),
+    'csv-korean': dict(js='csv-korean.js', title='CSV 한글 깨짐 해결 무료 — 엑셀에서 깨진 CSV를 UTF-8(BOM)·EUC-KR로 변환',
+                desc='엑셀로 열면 한글이 깨지는 CSV 파일의 글자 방식(UTF-8·EUC-KR·CP949·UTF-16)을 알아내 엑셀에서 바로 열리는 UTF-8(BOM) 파일로 다시 저장합니다. 은행·관공서 업로드용 EUC-KR(CP949)로도 바꾸고, 엑셀이 잘못 저장한 파일도 되살려 봅니다. 파일은 서버에 올리지 않습니다.',
+                alt=['CSV 한글 깨짐', '엑셀 CSV 한글 깨짐', 'CSV 인코딩 변환', 'UTF-8 EUC-KR 변환', 'CSV UTF-8 BOM', 'CP949 변환'],
+                feat=['글자 방식 자동 알아내기(UTF-8·BOM·EUC-KR·CP949·UTF-16)', '엑셀용 UTF-8(BOM)로 저장', 'EUC-KR(CP949)로 저장(바뀌지 않는 글자 수 알림)', '엑셀이 잘못 저장한 파일 되살리기', '앞 8줄 미리 보기', '구분 기호 쉼표·탭으로 바꾸기', '20개 한 번에·ZIP']),
     'video-subtitle': dict(js='asr.js', title='영상 자막 자동 생성 무료 — AI가 받아써서 SRT 자막·자막 입힌 MP4로(업로드 없이)',
                 desc='릴스·쇼츠·유튜브 영상의 말소리를 AI(Whisper)가 받아써서 시간이 맞는 자막을 만듭니다. 화면에서 고친 뒤 SRT 자막 파일로 받거나 자막을 입힌 MP4로 받습니다. 한국어·영어·일본어·중국어를 받아쓰고, 영상은 서버에 올리지 않습니다.',
                 alt=['영상 자막 자동 생성', '자동 자막', '자막 만들기', 'SRT 자막 만들기', '릴스 자막', '쇼츠 자막', '동영상 자막 입히기'],
@@ -672,12 +684,23 @@ def tool_tabs(v, t):
         else: fig = ''; print('사용법 사진 없음:', src)
         lis.append(f'<li><div class="tgtxt"><span class="tgn">STEP {i}</span><h3>{esc(st["h"])}</h3><p>{esc(st["d"])}</p></div>{fig}</li>')
     n = len(g['steps'])
+    # 12/7 사용법 강화: time(걸리는 시간)·need(준비물)·tips(막힐 때 [[상황, 해결]])·ai({h,d,prompt} 결과를 AI에 이어서 맡기는 프롬프트) — 모두 있으면만 보여 준다.
+    #  '이어서 쓰면 좋은 도구'는 tools.json rel 의 도구 주소에서 자동으로.
+    meta = ''.join(x for x in (f'<span><b>걸리는 시간</b>{esc(g["time"])}</span>' if g.get('time') else '', f'<span><b>준비물</b>{esc(g["need"])}</span>' if g.get('need') else ''))
+    tips = ('    <section class="tgtips"><h3>막힐 때는 이렇게</h3><dl>' + ''.join(f'<div><dt>{esc(q)}</dt><dd>{esc(a)}</dd></div>' for q, a in g['tips']) + '</dl></section>\n') if g.get('tips') else ''
+    ai = g.get('ai')
+    aib = (f'    <section class="tgai"><h3>{esc(ai["h"])}</h3><p>{esc(ai["d"])}</p><div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">{esc(ai["prompt"])}</div>'
+           f'<button class="copy dark" type="button" data-copy="{esc(ai["prompt"])}">복사하기</button></div></section>\n') if ai else ''
+    nx = [o for r in t.get('rel', []) for o in TOOLS if o['href'] == r]
+    nxb = ('    <nav class="tgnext" aria-label="이어서 쓰면 좋은 도구"><b>이어서 쓰면 좋은 도구</b>' + ''.join(f'<a href="{o["href"]}#guide">{esc(o["title"])}</a>' for o in nx) + '</nav>\n') if nx else ''
+    small = f'사진으로 {n}단계' + (f' · {esc(g["time"])}' if g.get('time') else '')
+    metab = ('<p class="tgmeta">' + meta + '</p>') if meta else ''
     tabs = ('  <div class="ttabs" role="tablist" aria-label="사용법과 도구">'
-            f'<button type="button" role="tab" id="ttGuide" data-tp="guide" aria-controls="tpGuide">사용법 <small>사진으로 {n}단계</small></button>'
+            f'<button type="button" role="tab" id="ttGuide" data-tp="guide" aria-controls="tpGuide">사용법 <small>{small}</small></button>'
             '<button type="button" role="tab" id="ttTool" data-tp="tool" aria-controls="tpTool">도구 쓰기</button></div>\n')
     guide = ('  <section class="tguide" id="tpGuide" role="tabpanel" aria-labelledby="ttGuide">\n'
-             f'    <div class="tgwhat"><p class="tglead">{esc(g["what"])}</p><b>이럴 때 씁니다</b><ul class="plain">{"".join(f"<li>{esc(x)}</li>" for x in g["when"])}</ul></div>\n'
-             f'    <ol class="tgsteps">{"".join(lis)}</ol>\n'
+             f'    <div class="tgwhat"><p class="tglead">{esc(g["what"])}</p>{metab}<b>이럴 때 씁니다</b><ul class="plain">{"".join(f"<li>{esc(x)}</li>" for x in g["when"])}</ul></div>\n'
+             f'    <ol class="tgsteps">{"".join(lis)}</ol>\n' + tips + aib + nxb +
              '    <div class="tgend"><button type="button" class="btn" data-tp="tool">도구 쓰러 가기 →</button><span>한 번 도구를 열면 다음부터 이 도구는 바로 도구 화면으로 열립니다. 사용법은 위 탭에서 언제든 다시 볼 수 있습니다.</span></div>\n'
              '  </section>\n')
     a = m.start() + 1
@@ -740,7 +763,7 @@ for t in TOOLS:
     # AI 도구(받아쓰기·배경 지우기·화질 올리기)는 /assets/ai-worker.js 안에서 모델을 돌린다. 워커 주소에도 판 번호를 붙이려고 data-worker 로 넘긴다.
     #  모델 파일(Hugging Face)·계산용 .wasm(jsDelivr)은 그 워커가 받는다. URL 로 만든 워커는 이 페이지의 <meta> CSP 를 물려받지 않으므로 페이지 CSP 는 그대로 둔다.
     if js: extra += f'<script defer src="/assets/{js}?v={WIDGET_VER.get(js, VER)}"' + (f' data-worker="/assets/ai-worker.js?v={WIDGET_VER.get("ai-worker.js", VER)}"' if js in AI_JS else '') + '></script>\n'
-    page(t['href'], 'tool-' + t['id'], f"{S['title']} · SHIFT AI", S['desc'], v, og, 'website', extra, secmeta=SECMETA_EVAL if t['id'] in ('heic-to-jpg', 'ocr', 'jpg-to-pdf', 'table-ocr', 'photo-mosaic', 'bg-remove', 'upscale') else None)
+    page(t['href'], 'tool-' + t['id'], f"{S['title']} · SHIFT AI", S['desc'], v, og, 'website', extra, secmeta=SECMETA_EVAL if t['id'] in ('heic-to-jpg', 'ocr', 'jpg-to-pdf', 'table-ocr', 'photo-mosaic', 'bg-remove', 'upscale', 'id-photo') else None)
 # AI 서비스 비교(/vs/, 11/2~): news/vs.json — 요금제 칼럼(10/29 각 사 공식 페이지 확인)에 실린 사실만 쓴다. 칼럼을 고칠 때 같이 고칠 것.
 VS = json.load(open(SRC + 'news/vs.json'))
 _VS, _vsc = VS['services'], next((c for c in C if c['id'] == 'c-ai-plans-compare'), None)

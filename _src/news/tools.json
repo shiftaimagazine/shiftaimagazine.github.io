@@ -1,5 +1,83 @@
 [
  {
+  "id": "id-photo",
+  "title": "증명사진·여권사진 규격 맞추기 (3.5×4.5 · 반명함)",
+  "desc": "휴대폰으로 찍은 사진을 여권·주민등록증용 3.5×4.5cm, 이력서용 반명함 3×4cm에 맞춰 자릅니다. 정수리·턱 안내선으로 머리 길이를 맞추고, 사진 한 장과 10×15cm 인화용 한 장으로 저장하며 사진은 서버에 올리지 않습니다.",
+  "href": "/tools/id-photo/",
+  "tag": "증명사진",
+  "cover": {
+   "t": "증명사진\n규격 맞추기",
+   "line": "여권 3.5×4.5 · 반명함 3×4\n안내선 맞춰 자르고 인화용까지"
+  },
+  "rel": [
+   "/tools/bg-remove/",
+   "/tools/exif-remove/",
+   "/tools/image-resize/"
+  ],
+  "thumb": "img/tools/id-photo.webp",
+  "date": "2026-12-07",
+  "mod": "2026-12-07",
+  "glyph": "3×4",
+  "where": "내 브라우저",
+  "kw": "증명사진 만들기, 여권사진 규격, 여권사진 만들기, 반명함 사진 크기, 증명사진 크기, 3.5x4.5, 413x531, 증명사진 배경 바꾸기, 증명사진 인화, 이력서 사진",
+  "cats": [
+   "사진·이미지",
+   "AI 활용"
+  ]
+ },
+ {
+  "id": "qr-code",
+  "title": "QR 코드 만들기 (링크·와이파이·연락처)",
+  "desc": "링크·글, 와이파이 접속 정보, 연락처를 QR 코드로 만듭니다. 색·모양·가운데 로고를 고르고, 만든 QR을 다시 읽어 확인한 뒤 PNG·SVG로 저장합니다. 기간 제한이 없고 가입도 없습니다.",
+  "href": "/tools/qr-code/",
+  "tag": "QR",
+  "cover": {
+   "t": "QR 코드\n만들기",
+   "line": "링크·와이파이·연락처를\n기간 제한 없는 QR로"
+  },
+  "rel": [
+   "/tools/image-resize/",
+   "/tools/jpg-to-pdf/",
+   "/tools/pdf-sign/"
+  ],
+  "thumb": "img/tools/qr-code.webp",
+  "date": "2026-12-07",
+  "mod": "2026-12-07",
+  "glyph": "▦",
+  "where": "내 브라우저",
+  "kw": "QR 코드 만들기, QR코드 생성, 큐알코드 만들기, 와이파이 QR, 무료 QR 코드, QR 코드 로고, 명함 QR, 연락처 QR",
+  "cats": [
+   "사진·이미지",
+   "파일 변환"
+  ]
+ },
+ {
+  "id": "csv-korean",
+  "title": "CSV 한글 깨짐 고치기 (엑셀·EUC-KR·UTF-8)",
+  "desc": "엑셀로 열면 한글이 깨지는 CSV의 글자 방식을 알아내 엑셀에서 바로 열리는 UTF-8(BOM) 파일로 다시 저장합니다. 은행·관공서 업로드용 EUC-KR(CP949)로도 바꾸고, 파일은 서버에 올리지 않습니다.",
+  "href": "/tools/csv-korean/",
+  "tag": "CSV",
+  "cover": {
+   "t": "CSV 한글\n깨짐 고치기",
+   "line": "엑셀에서 깨진 한글을\nUTF-8·EUC-KR로 바로잡기"
+  },
+  "rel": [
+   "/tools/excel-merge/",
+   "/tools/table-to-markdown/",
+   "/tools/redact/"
+  ],
+  "thumb": "img/tools/csv-korean.webp",
+  "date": "2026-12-07",
+  "mod": "2026-12-07",
+  "glyph": "CSV",
+  "where": "내 브라우저",
+  "kw": "CSV 한글 깨짐, 엑셀 한글 깨짐, CSV 인코딩 변환, UTF-8 EUC-KR 변환, CSV UTF-8 BOM, CP949 변환, 엑셀 CSV 깨짐 해결",
+  "cats": [
+   "파일 변환",
+   "PDF·문서"
+  ]
+ },
+ {
   "id": "video-subtitle",
   "title": "영상 자막 자동 만들기 (AI 받아쓰기 · SRT · 자막 입힌 MP4)",
   "desc": "릴스·쇼츠 영상의 말소리를 AI가 받아써서 시간이 맞는 자막을 만듭니다. 화면에서 고친 뒤 SRT 파일로 받거나 자막을 입힌 MP4로 받고, 영상은 서버에 올리지 않습니다.",
