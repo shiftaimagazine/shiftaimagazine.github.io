@@ -1,0 +1,78 @@
+SHIFT AI 주간 방문 통계  2026-11-30 ~ 2026-12-06 (한국 시간)  · 비교: 2026-11-23 ~ 2026-11-29
+
+== 페이지 조회수: 142 (지난주 183, -22%)
+== 전체 합계(/stats/total): 308 = 페이지 조회 142 + 이벤트 166  (위 페이지 조회수와 같아야 맞음)
+   날짜별: 11-30 45 · 12-01 40 · 12-02 44 · 12-03 69 · 12-04 46 · 12-05 29 · 12-06 31 · 12-07 4
+   [진단] /stats/hits?limit=100&daily=true&start=2026-11-29T15%3A00%3A00Z&end=2026-12-06T15%3A00%3A00Z → 404 b'{"error":"not found"}'
+   [진단] 대체 요청 ['end', 'limit', 'start'] 로 목록 90개 받음
+== 많이 본 페이지 상위 20 (조회수 · 지난주 대비)
+      22    -12%  /  SHIFT AI(시프트 AI) — 오늘의 AI 뉴스와 내 일에 쓰는 법, 무료 AI 도구
+      11     -8%  /tutorial/free-game-dev-assets  게임 만들 때 쓰는 무료 자료 459개, 상업용만 골라 쓰는 4단계 · SHIFT AI 튜
+      10   +900%  /tools/interpreter  실시간 번역 자막 무료 — 영어 회의·유튜브를 한국어 자막으로(크롬) · SHIFT AI
+       7    -12%  /tutorial/skills-researcher  연구자·대학원생이 깔아 두면 좋은 AI 스킬 7개, 문헌 조사·통계·논문 쓰기·동료 평가까
+       6    -33%  /tutorial/claude-animation-styles  클로드로 만드는 애니메이션 스타일 10가지, 프롬프트 모음 · SHIFT AI 튜토리얼
+       5      새로  /tutorial/mixamo-free-motion  게임 캐릭터 동작 2천 개, 무료로 받아 쓰는 법 (Adobe Mixamo 정리) · SH
+       5    -55%  /tools  무료 AI 도구 11가지 — 설치·가입 없이 브라우저에서 바로 · SHIFT AI
+       3      새로  /tutorial/final-exam-quiz  강의 PDF로 기말고사 예상 문제 뽑는 프롬프트 8개, 과목별로 · SHIFT AI 튜토리
+       3   +200%  /tutorial/sonniss-gdc-sfx  게임 효과음 200GB, 상업용으로 무료로 받는 법 (Sonniss GDC 묶음 연도별 정
+       3   +200%  /tutorial/gemini-tasks-free  제미나이 태스크, 한국에서 무료로 쓰는 5단계 (매일 아침 요약·가격 알림) · SHIFT
+       3    -70%  /dict/lean  린(Lean) 뜻 — 쉽게 풀이한 AI 용어 · SHIFT AI 사전
+       3    +50%  /404-tmp  페이지를 찾을 수 없습니다 · SHIFT AI
+       2      새로  /tools/ai-tell  AI 티 검사기 — 챗GPT가 쓴 티 나는 표현·문장 찾아 고치기(무료) · SHIFT A
+       2      새로  /tutorial/opencut-free-editor  캡컷 대신 쓰는 무료 오픈소스 편집기 OpenCut, 메뉴별 기능 정리 · SHIFT AI
+       2      새로  /tools/table-ocr  표 사진 엑셀 변환 무료 — 이미지·캡처 속 표를 칸 구조 그대로 엑셀로(한국어 OCR) 
+       2      새로  /dict/leaderboard  리더보드(Leaderboard) 뜻 — 쉽게 풀이한 AI 용어 · SHIFT AI 사전
+       2      새로  /tutorial/premortem  아이디어·계획을 AI에게 반대편에서 검증시키는 프롬프트 9개 · SHIFT AI 튜토리얼
+       2    -50%  /column/korean-ai-models  하이퍼클로바X·엑사원·카나나·솔라·A.X, 국산 AI 모델 한 번에 정리 · SHIFT A
+       2   +100%  /tutorial/skills-developer  개발자가 깔아 두면 좋은 AI 스킬 7개, 계획·테스트·디버깅·보안 점검까지 · SHIFT
+       2    -33%  /tutorial/skills-creator  유튜버·크리에이터가 깔아 두면 좋은 AI 스킬 7개, 내 말투 학습·훅·썸네일·영상 제작까
+== 종류별 조회수: 튜토리얼 58 · AI 사전 24 · 첫 화면 22 · 무료 도구 17 · 기타 9 · 뉴스·기사 4 · 칼럼 3 · 프롬프트 모음 2 · 데일리 1 · AI 길잡이 1 · 판정 1
+
+== 행동(이벤트) 이번 주 · 지난주
+-- 무료 도구 사용(페이지에서 처음 넣거나 누름): 6 (지난주 4)
+         2  /tools/ai-tell/
+         2  /tools/table-ocr/
+         1  /tools/ocr/
+         1  /tools/
+-- 무료 도구 실행 버튼: 5 (지난주 1)
+         5  /tools/interpreter/
+-- 무료 도구 결과 가져감(복사·저장): 3 (지난주 0)
+         2  /tools/table-ocr/
+         1  /tools/ocr/
+-- 프롬프트 복사: 2 (지난주 4)
+         1  /tutorial/premortem/
+         1  /tutorial/ai-tutor/
+-- 링크 복사: 0 (지난주 0)
+-- 무료 대체 프로그램 찾음: 0 (지난주 0)
+-- 대체 프로그램 못 찾음: 0 (지난주 0)
+-- 기사 끝 '함께 보면 좋은 콘텐츠' 클릭(간 곳): 0 (지난주 0)
+-- AI 사전 '바로 써 보기' 클릭(간 곳): 0 (지난주 0)
+-- 밖으로 나간 링크(사이트): 3 (지난주 6)
+         1  youtube.com
+         1  github.com
+         1  instagram.com
+-- 틀린 곳 알려 주기 누름: 0 (지난주 0)
+
+== 들어온 곳 상위 20 (조회수)
+     102  (직접 들어옴·알 수 없음)
+      96  Google
+      15  m.search.daum.net/search
+      15  shiftaimagazine.com
+      12  chatgpt.com
+       9  l.instagram.com
+       8  play.shiftaimagazine.com
+       5  www.bing.com
+       4  www.facebook.com
+       4  shiftaimagazine.com/tutorial/skills-researcher
+       3  m.search.naver.com
+       3  search.daum.net/search
+       3  www.youtube.com
+       3  chatgpt.com
+       3  litt.ly
+       3  shiftaimagazine.com/tutorial
+       3  shiftaimagazine.com/tools
+       3  shiftaimagazine.com/tools/interpreter
+       2  YouTube
+       2  www.perplexity.ai
+
+== 화면 크기: 휴대폰 27% · 컴퓨터 58% · 큰 모니터 15% · 알 수 없음 0%
