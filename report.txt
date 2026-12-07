@@ -1,0 +1,76 @@
+SHIFT AI 구글 검색 성과  2026-11-07 ~ 2026-12-04 (28일) · 비교: 2026-10-10 ~ 2026-11-06 · 속성 sc-domain:shiftaimagazine.com
+== 전체: 클릭 186 (전 28, +564%) · 노출 16,011 (전 813, +1869%) · 클릭률 1.2% · 평균 순위 15.5
+
+== 검색어 상위 30 (노출순: 노출 · 클릭 · 클릭률 · 평균 순위)
+     513 ·    1 ·  0.2% ·   9.6  스크립트 뜻
+     122 ·    2 ·  1.6% ·   8.8  크레딧
+      90 ·    2 ·  2.2% ·   4.7  리더보드 뜻
+      79 ·    1 ·  1.3% ·   9.5  제미나이 테스크
+      45 ·    0 ·  0.0% ·   9.5  algorithm
+      36 ·    0 ·  0.0% ·  23.4  cloud
+      27 ·    3 · 11.1% ·   8.8  린 언어
+      27 ·    1 ·  3.7% ·   4.2  held out
+      24 ·    0 ·  0.0% ·  12.2  alignment
+      23 ·    0 ·  0.0% ·  14.3  csv 뜻
+      20 ·    1 ·  5.0% ·   6.0  ai 매거진
+      18 ·    0 ·  0.0% ·   7.9  big tech
+      17 ·    1 ·  5.9% ·   6.1  붉은사막 시설등급
+      17 ·    0 ·  0.0% ·  15.2  2fa
+      16 ·    0 ·  0.0% ·  11.0  cpp 뜻
+      15 ·    0 ·  0.0% ·   9.8  ai-2
+      14 ·    0 ·  0.0% ·   6.5  alignment 뜻
+      14 ·    0 ·  0.0% ·   9.5  ctf 뜻
+      13 ·    1 ·  7.7% ·   6.4  아우터월드2 dlc
+      11 ·    0 ·  0.0% ·   9.6  app 뜻
+      11 ·    0 ·  0.0% ·  45.5  context window
+      11 ·    0 ·  0.0% ·  17.2  ctf
+      10 ·    1 · 10.0% ·  11.8  코히어
+      10 ·    0 ·  0.0% ·   7.9  clean air act
+       9 ·    0 ·  0.0% ·  83.8  api키
+       8 ·    0 ·  0.0% ·  30.2  ai 코파일럿
+       7 ·    0 ·  0.0% ·  87.7  api 키
+       7 ·    0 ·  0.0% ·   5.9  credit
+       6 ·    1 · 16.7% ·  25.0  inkling 2 mini
+       6 ·    0 ·  0.0% ·  69.2  apache 2.0
+
+== 기회 검색어 (노출 20회 이상, 순위 5~20위, 클릭률 3% 미만 → 제목·설명·내용을 보강하면 클릭이 늘 수 있는 것)
+     513 ·   9.6위  스크립트 뜻
+     122 ·   8.8위  크레딧
+      79 ·   9.5위  제미나이 테스크
+      45 ·   9.5위  algorithm
+      24 ·  12.2위  alignment
+      23 ·  14.3위  csv 뜻
+
+== 페이지 상위 30 (노출순: 노출 · 클릭 · 지난 28일 대비 노출)
+     239 ·    2 ·  +785%  /dict/leaderboard/
+     225 ·    4 · +1945%  /dict/lean/
+     186 ·    2 · +6100%  /dict/credit/
+     166 ·    5 ·     새로  https://play.shiftaimagazine.com/news/crimson-desert-patch-2-06/
+     147 ·   19 ·     새로  /tutorial/claude-animation-styles/
+     135 ·   16 ·  +221%  /
+     133 ·    2 ·     새로  https://play.shiftaimagazine.com/news/zzz-3-4-robin-free/
+     129 ·    6 ·     새로  /column/korean-ai-models/
+      87 ·    2 · +4250%  /column/claude-cowork-claude-code/
+      81 ·   13 · +8000%  /tutorial/skills-researcher/
+      76 ·    8 ·     새로  /tutorial/skills-developer/
+      59 ·    4 ·     새로  https://play.shiftaimagazine.com/deals/
+      51 ·    2 ·  +410%  /tutorial/resume-review/
+      48 ·    5 · +4700%  /tutorial/skills-creator/
+      46 ·    2 ·     새로  https://play.shiftaimagazine.com/news/outer-worlds-2-side-effects-guaranteed/
+      37 ·    4 ·     새로  /tutorial/skills-data/
+      36 ·    5 · +1700%  /tutorial/ai-tutor/
+      34 ·    3 · +3300%  /tutorial/skills-pm/
+      27 ·    2 ·   +17%  /about/
+      24 ·   11 ·     새로  https://play.shiftaimagazine.com/
+      24 ·    2 ·  +380%  /dict/ai-security-institute-aisi/
+      24 ·    2 ·     새로  /tools/image-resize/
+      19 ·    2 ·  +280%  /tutorial/crosscheck-prompts/
+      16 ·    2 ·     새로  https://play.shiftaimagazine.com/news/eminence-in-shadow-phantom-echoes-may-13/
+      16 ·    1 ·     새로  https://play.shiftaimagazine.com/events/
+      14 ·    2 ·  +600%  /tutorial/redact-before-upload/
+      13 ·    2 ·  +333%  /news/2026-10-29-meta-muse-singapore/
+      10 ·    2 ·     새로  /tutorial/skills-marketer/
+       7 ·    4 ·     새로  /tutorial/premortem/
+       3 ·    1 ·     새로  https://play.shiftaimagazine.com/arcade/subway/
+
+== 기기: desktop 클릭 135/노출 10,552 · mobile 클릭 48/노출 5,181 · tablet 클릭 3/노출 278
