@@ -160,6 +160,10 @@ drop.addEventListener("drop", e=>load(e.dataTransfer.files[0]));
 drop.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("upFile").click(); } });
 document.addEventListener("paste", e=>{ const f = [...(e.clipboardData?.items||[])].find(it=>it.kind==="file"); if(f){ e.preventDefault(); load(f.getAsFile()); } });
 window.addEventListener("resize", ()=>requestAnimationFrame(paint));
-if(location.hash.startsWith("#bot")) window.__up = {busy:()=>busy, out:()=>out && {w:out.w, h:out.h}, tiles, nw:()=>NW};
+if(location.hash.startsWith("#bot")) window.__up = {busy:()=>busy, out:()=>out && {w:out.w, h:out.h}, tiles, nw:()=>NW,
+  // 사용법 사진용: AI 모델 없이 그냥 늘린 결과로 비교 · 저장 화면만 띄움(실제 AI 결과 아님)
+  fake:()=>{ if(!src) return; const s = M[val("upScale")].s, OW = src.w*s, OH = src.h*s, c = document.createElement("canvas"); c.width = OW; c.height = OH;
+    const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(src.bmp, 0, 0, OW, OH); out = {c, w:OW, h:OH, s, alpha:false};
+    say(`${src.w}×${src.h} → ${OW}×${OH}(${s}배)로 키웠습니다. 왼쪽(원래 사진을 그냥 늘린 것)과 비교해 보세요.`, null); draw(); paint(); }};
 draw();
 })();

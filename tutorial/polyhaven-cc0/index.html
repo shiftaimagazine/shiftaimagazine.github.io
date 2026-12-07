@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>3D 배경·재질 무료 자료, 출처 표시도 필요 없는 Poly Haven에서 받는 5단계 (HDRI·텍스처) · SHIFT AI 튜토리얼</title>
+<meta name="description" content="Poly Haven(polyhaven.com)은 3D 작업에 쓰는 HDRI 배경, 텍스처, 3D 모델을 CC0로 나눠 주는 사이트입니다. 상업 작업에 써도 되고 출처를 적지 않아도 됩니다. 가입도 필요 없습니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/polyhaven-cc0/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3D 배경·재질 무료 자료, 출처 표시도 필요 없는 Poly Haven에서 받는 5단계 (HDRI·텍스처) · SHIFT AI 튜토리얼">
+<meta property="og:description" content="Poly Haven(polyhaven.com)은 3D 작업에 쓰는 HDRI 배경, 텍스처, 3D 모델을 CC0로 나눠 주는 사이트입니다. 상업 작업에 써도 되고 출처를 적지 않아도 됩니다. 가입도 필요 없습니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/polyhaven-cc0/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-polyhaven-cc0.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=c98161cb"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-12-07T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3D 배경·재질 무료 자료, 출처 표시도 필요 없는 Poly Haven에서 받는 5단계 (HDRI·텍스처)", "description": "Poly Haven(polyhaven.com)은 3D 작업에 쓰는 HDRI 배경, 텍스처, 3D 모델을 CC0로 나눠 주는 사이트입니다. 상업 작업에 써도 되고 출처를 적지 않아도 됩니다. 가입도 필요 없습니다.", "image": ["https://shiftaimagazine.com/og/t-polyhaven-cc0.jpg"], "datePublished": "2026-12-07T09:00:00+09:00", "dateModified": "2026-12-07T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/polyhaven-cc0/", "articleSection": "튜토리얼 · 영상·이미지", "keywords": "Claude", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://polyhaven.com/license", "https://polyhaven.com/hdris", "https://polyhaven.com/textures"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "3D 배경·재질 무료 자료, 출처 표시도 필요 없는 Poly Haven에서 받는 5단계 (HDRI·텍스처)", "item": "https://shiftaimagazine.com/tutorial/polyhaven-cc0/"}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=c98161cb">
+</head>
+<body data-route="t-polyhaven-cc0" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 3개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+      <a href="/weekly/" data-sub="weekly">주간 판정</a>
+      <a href="/verdict/" data-sub="verdict">판정 모아보기</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/about/#verdict-how" data-sub="about-verdict">판정 기준</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 영상⁠·이미지&nbsp;·&nbsp;입문</span>
+    <h1><span class="tphw"><span class="tph">3D 배경⁠⁠·재질 무료&nbsp;자료,</span> <span class="tph">출처 표시도 필요 없는 Poly Haven에서 받는 5단계 (HDRI⁠⁠·텍스처)</span></span></h1><p class="deck">Poly Haven(polyhaven.com)⁠은 3D 작업에 쓰는 HDRI 배경, 텍스처, 3D 모델을 CC0로 나눠 주는 사이트입니다. 상업 작업에 써도 되고 출처를 적지 않아도 됩니다. 가입도 필요 없습니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.12.07</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;6분</span><span class="dot"></span><span>STEP 5개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=Claude">Claude</a></div>
+    <figure class="lead-fig"><img src="img/ph/polyhaven.webp" alt="" fetchpriority="high"><figcaption>Poly Haven HDRI 'Kloofendal 43d Clear' 페이지&nbsp;· SHIFT 직접&nbsp;캡처</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>STEP 5개&nbsp;· 따라 하는 데&nbsp;15분</span></div>
+      <ol><li><a href="#s1"><span>STEP 1</span>라이선스부터 한&nbsp;번&nbsp;읽기</a></li><li><a href="#s2"><span>STEP 2</span>HDRI를 분류와 필터로&nbsp;고르기</a></li><li><a href="#s3"><span>STEP 3</span>해상도와 형식 골라&nbsp;받기</a></li><li><a href="#s4"><span>STEP 4</span>텍스처는 맵 묶음으로&nbsp;받기</a></li><li><a href="#s5"><span>STEP 5</span>자물쇠 붙은 자료 구별하기</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>polyhaven.com 에서 HDRIs⁠·Textures⁠·Models 중 하나를 고르고, 왼쪽 분류와 필터로 좁힙니다. 가입하지 않아도 받습니다.</li><li>자료 페이지 오른쪽 위에서 해상도⁠(1K~)⁠와 파일 형식을 고른 뒤 Download를 누릅니다.</li><li>모두 CC0라 상업 작업, 출처 생략, 재배포가 됩니다. 자물쇠가 붙은 'Vaulted Asset'은 아직 후원자 전용입니다.</li></ol><div class="ql"><a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven&nbsp;↗</a><a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven 라이선스&nbsp;↗</a></div></div>
+    <details class="master"><summary><b>통째로 맡기는 프롬프트</b><span>Claude에 붙여 넣으면 이 글의 단계를 대신 진행합니다</span></summary><div class="pr"><div class="pt">역할: 너는 3D 장면 조명을 잡아 주는 조수야.
+맥락: Poly Haven(polyhaven.com) HDRI 목록은 분류(Coast &amp; Water, Forest &amp; Woodland, Interiors, Studio 등)⁠와 필터(Time of Day, Weather, Lighting, Contrast, Season, Indoor/Outdoor)⁠로 거를 수 있어.
+입력: 내가 만드는 장면 — [예: 해 질 녘 바닷가에서 찍은 것 같은 운동화 광고 컷]
+작업: 이 장면에 맞는 HDRI를 찾도록 분류 1개와 필터 값 2~4개를 골라 줘. 검색창에 넣을 영어 단어도 3개 추천해 줘.
+제약: 분류⁠·필터 이름은 위에 적은 영어 이름 그대로 써.
+출력: 분류 / 필터 / 검색어 / 고른 이유 한 줄.
+검증: 받기 전에 자료 페이지에 자물쇠(Vaulted Asset) 표시가 있는지 확인하라고 마지막에&nbsp;적어&nbsp;줘.</div><button class="copy dark" data-copy="역할: 너는 3D 장면 조명을 잡아 주는 조수야.
+맥락: Poly Haven(polyhaven.com) HDRI 목록은 분류(Coast &amp; Water, Forest &amp; Woodland, Interiors, Studio 등)와 필터(Time of Day, Weather, Lighting, Contrast, Season, Indoor/Outdoor)로 거를 수 있어.
+입력: 내가 만드는 장면 — [예: 해 질 녘 바닷가에서 찍은 것 같은 운동화 광고 컷]
+작업: 이 장면에 맞는 HDRI를 찾도록 분류 1개와 필터 값 2~4개를 골라 줘. 검색창에 넣을 영어 단어도 3개 추천해 줘.
+제약: 분류·필터 이름은 위에 적은 영어 이름 그대로 써.
+출력: 분류 / 필터 / 검색어 / 고른 이유 한 줄.
+검증: 받기 전에 자료 페이지에 자물쇠(Vaulted Asset) 표시가 있는지 확인하라고 마지막에 적어 줘.">복사하기</button></div></details>
+    <div class="prep"><div><b>필요한 것</b>웹 브라우저&nbsp;· 블렌더 같은 3D 프로그램 또는 게임 엔진&nbsp;·&nbsp;(선택) AI&nbsp;채팅</div><div><b>걸리는 시간</b>15분</div><div><b>왜 필요한가요</b>3D 장면을 진짜처럼 보이게 하는 데는 빛을 담은 360도 사진⁠(HDRI)⁠과 바위⁠·나무⁠·벽돌 같은 재질 사진⁠(텍스처)⁠이 큰 몫을 합니다. 직접 찍으려면 장비와 시간이 많이 들고 무료 자료 사이트는 라이선스 조건이 제각각이라 확인하느라 시간이 갑니다. Poly Haven은 모든 자료가 CC0 하나라서 라이선스를 자료마다 따로 볼 필요가 없습니다.</div></div>
+    <div class="intro">이 글은 2026년 12월 7일에 직접 열어 본 polyhaven.com HDRI⁠·텍스처 목록과 자료 페이지, 공식 라이선스 페이지를 바탕으로 정리했습니다. 게임 무료 자료, Sonniss 효과음, Mixamo 동작에 이어지는 SHIFT 무료 자료 정리 편입니다.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h3><span class="sn">STEP 1</span>라이선스부터 한&nbsp;번&nbsp;읽기<small>2분</small></h3>
+        <p class="d">이 사이트의 장점은 라이선스가 하나뿐이라는 점입니다.</p>
+        <figure class="tfig"><img src="img/ph/polyhaven-4.webp" alt="Poly Haven 'Asset License' 페이지. 'You can use our assets for any purpose', 'You do not need to give credit', 'You can redistribute them' 세 줄에 빨간 상자" loading="lazy"><figcaption>polyhaven.com/license&nbsp;· CC0로 할 수 있는 일 세 가지 (2026-12-07&nbsp;확인)</figcaption></figure>
+        <div class="how">polyhaven.com/license 에는 사이트의 HDRI, 텍스처, 3D 모델이 모두 CC0이며 저작권이 사실상 없는 퍼블릭 도메인과 같다고 나옵니다. 상업 작업을 포함해 어떤 목적에도 쓸 수 있고 출처나 저작자 표시를 하지 않아도 되며(해 주면 고맙다고 적혀 있습니다) 내 작업에 넣어 나누거나 파는 상품 안에 넣어도&nbsp;됩니다.</div>
+        <p class="tp">같은 페이지의 이용 약관은 CC0&nbsp;자료 파일과 사이트 자체를 나눕니다. 로고, 자료 예시 렌더 이미지, 사이트 글은 보호 대상이라고 적혀 있으니, 받은 원본 파일이 아니라 사이트 화면의 예시 그림을 가져다 쓰지는&nbsp;마세요.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h3><span class="sn">STEP 2</span>HDRI를 분류와 필터로&nbsp;고르기<small>4분</small></h3>
+        <p class="d">장면의 시간대와 날씨부터 정하면 빨리 찾습니다.</p>
+        <figure class="tfig"><img src="img/ph/polyhaven-1.webp" alt="Poly Haven HDRIs 목록. 왼쪽 분류 목록(All HDRIs, Abandoned &amp; Ruins, Coast &amp; Water … Studio)에 빨간 상자, 오른쪽에 분류별 사진" loading="lazy"><figcaption>polyhaven.com HDRIs 목록&nbsp;· 왼쪽 분류와 필터 (2026-12-07&nbsp;확인)</figcaption></figure>
+        <div class="how">위쪽 Assets에서 HDRIs로 들어가면 왼쪽에 분류가 있습니다. 바닷가는 Coast &amp; Water, 숲은 Forest &amp; Woodland, 실내는 Interiors, 제품 사진 같은 조명은 Studio처럼 고릅니다. 그 아래 Filters에서 Time of Day(해 뜰 무렵부터 밤까지), Weather(맑음⁠·구름⁠·흐림 등), Lighting(자연광⁠·인공광⁠·섞임), Contrast, Season, 실내⁠·실외를 고르면 목록이 줄어듭니다.</div>
+        <p class="tp">목록 위 검색창에 beach, sunset 같은 영어 단어를 넣어도 됩니다. 어떤 필터를 골라야 할지 모르겠으면 위의 '통째로 맡기는 프롬프트'에 장면을 적어 AI에게 물어보세요.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h3><span class="sn">STEP 3</span>해상도와 형식 골라&nbsp;받기<small>3분</small></h3>
+        <p class="d">처음엔 큰 해상도보다 가벼운 파일로 시작합니다.</p>
+        <figure class="tfig"><img src="img/ph/polyhaven-2.webp" alt="Poly Haven HDRI 'Kloofendal 43d Clear' 페이지. 오른쪽 위 해상도 목록(1K·2K·4K·8K·16K·24K)과 'CC0 License' 표시에 빨간 상자" loading="lazy"><figcaption>polyhaven.com&nbsp;· Kloofendal 43d Clear 해상도 고르기 (2026-12-07&nbsp;확인)</figcaption></figure>
+        <div class="how">HDRI를 누르면 자료 페이지 오른쪽 위에 해상도 버튼, 형식 버튼, Download 버튼이 나란히 있습니다. 2026년 12월 7일에 본 Kloofendal 43d Clear는 해상도를 1K, 2K, 4K, 8K, 16K, 24K 중에서, 형식을 EXR과 HDR 중에서 고를 수 있었습니다. 4K EXR 하나가&nbsp;96.66MB로 표시돼서, 배경이 화면에 크게 보이지 않는 장면이라면 1K⁠·2K로 먼저 맞춰 보고 필요할 때 키우는 편이 낫습니다.</div>
+        <p class="tp">같은 줄 아래에 License 칸이 CC0로 표시됩니다. 받기 전에 여기서 한 번 더 확인할 수 있습니다.</p><p class="tp">블렌더라면 받은 파일을 World⁠(월드) 설정의 Environment Texture에 넣어 조명과 배경으로&nbsp;씁니다.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h3><span class="sn">STEP 4</span>텍스처는 맵 묶음으로&nbsp;받기<small>3분</small></h3>
+        <p class="d">재질 하나가 사진 여러 장으로 되어 있습니다.</p>
+        
+        <div class="how">Textures 목록도 왼쪽에 분류(벽돌, 콘크리트, 땅, 돌, 나무 등)⁠와 용도 필터(바닥, 벽, 지붕 등)⁠가 있습니다. 텍스처 페이지에서는 해상도와 함께 받는 방식을 고릅니다. 2026년 12월 7일에 본 Aerial Rocks 02는 블렌더 파일⁠(Blend), glTF, ZIP 세 가지였고 안에는 AO, Diffuse, Displacement, Normal, Rough 같은 맵이 따로 들어 있었습니다.</div>
+        <p class="tp">Diffuse는 색, Normal과 Displacement는 울퉁불퉁한 정도, Rough는 표면이 얼마나 반짝이는지를 담은 사진입니다.</p><p class="tp">노멀 맵은 Normal&nbsp;(GL)⁠과 Normal&nbsp;(DX) 두 가지가 있습니다. 쓰는 프로그램이 어느 방식을 쓰는지 확인하고 하나만 넣으세요.</p>
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h3><span class="sn">STEP 5</span>자물쇠 붙은 자료 구별하기<small>1분</small></h3>
+        <p class="d">모든 자료가 지금 당장 무료로 풀려 있지는 않습니다.</p>
+        <figure class="tfig"><img src="img/ph/polyhaven-3.webp" alt="Poly Haven HDRI 'Fransmanshoek Hill' 페이지. 오른쪽 위 'Vaulted Asset' 상자(Patreon 3달러 후원 안내, Access Now 버튼)에 빨간 상자" loading="lazy"><figcaption>polyhaven.com&nbsp;· Vaulted Asset 표시 (2026-12-07&nbsp;확인)</figcaption></figure>
+        <div class="how">일부 자료 페이지는 오른쪽 위가 Download 대신 'Vaulted Asset' 상자로 나옵니다. 2026년 12월 7일에 본 Fransmanshoek Hill에는 이 자료가 금고⁠(vault)⁠에 잠겨 있고, Patreon에서 3달러를 후원하면 다른 잠긴 자료 80개와 함께 받을 수 있으며, 후원자가 정해진 수만큼 더 모이면 모두에게 무료로 풀린다고 적혀 있었습니다. 지금 바로 무료로 받아야 한다면 이런 자료는 건너뛰면&nbsp;됩니다.</div>
+        
+        
+        
+        
+        
+        
+        
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>자료 수, 해상도, 파일 크기, 후원 금액은 2026년 12월 7일에 본 화면 기준입니다. 자료마다 고를 수 있는 해상도가 다릅니다.</li><li>CC0라도 자료 안에 상표나 사람 얼굴이 찍혀 있을 수 있습니다. 광고처럼 민감한 곳에 쓸 때는 화면에 무엇이 보이는지 직접 확인하세요.</li><li>공식 API(api.polyhaven.com)⁠는 별도 약관을 따르고, 사이트에서 허락 없이 자료를 긁어 가는 것은 이용 약관에서 막고 있습니다.</li></ul></div>
+    <div class="src"><b>공식 자료</b><a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven 라이선스⁠·이용 약관&nbsp;· https://polyhaven.com/license</a><a href="https://polyhaven.com/hdris" target="_blank" rel="noopener">Poly Haven HDRIs&nbsp;· https://polyhaven.com/hdris</a><a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven Textures&nbsp;· https://polyhaven.com/textures</a></div>
+    
+    
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/polyhaven-cc0/" data-copy="https://shiftaimagazine.com/tutorial/polyhaven-cc0/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%203D%20%EB%B0%B0%EA%B2%BD%C2%B7%EC%9E%AC%EC%A7%88%20%EB%AC%B4%EB%A3%8C%20%EC%9E%90%EB%A3%8C%2C%20%EC%B6%9C%EC%B2%98%20%ED%91%9C%EC%8B%9C%EB%8F%84%20%ED%95%84%EC%9A%94%20%EC%97%86%EB%8A%94%20Poly%20Haven%EC%97%90%EC%84%9C%20%EB%B0%9B%EB%8A%94%205%EB%8B%A8%EA%B3%84%20(HDRI%C2%B7%ED%85%8D%EC%8A%A4%EC%B2%98)&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Fpolyhaven-cc0%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/noonnu-free-fonts/"><img class="thumb" src="img/cover/t-noonnu-free-fonts.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">영상⁠·이미지&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">상업용 무료 한글&nbsp;폰트,</span> <span class="tph">눈누에서 용도별로 골라 받는 5단계 (라이선스 요약표&nbsp;읽는&nbsp;법)</span></span></h3><p>눈누(noonnu.cc)⁠는 상업적으로 쓸 수 있는 한글 폰트만 골라 모아 둔 사이트입니다. 다만 폰트마다 허용하는 용도가 달라서, 포장지⁠·로고⁠·앱 탑재처럼 쓰임새가 정해져 있으면 받기 전에 라이선스 요약표를 꼭 봐야&nbsp;합니다.</p><div class="meta"><span>2026.12.07</span><span class="dot"></span><span>STEP 5개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;6분</span></div></div></a></div></div>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 판정과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a><a href="/weekly/">주간 판정</a><a href="/verdict/">AI 판정</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=c98161cb" defer=""></script>
+<script src="/assets/app.js?v=c98161cb" defer=""></script>
+
+
+</body></html>
