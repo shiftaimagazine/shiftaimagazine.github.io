@@ -92,78 +92,121 @@ def build_mail(send, A, DY, T, TL, ok=lambda path: True):
     camp = f'weekly-{send.isoformat()}'
     link = lambda path: f'{SITE}{path}?utm_source=newsletter&utm_medium=email&utm_campaign={camp}'
     lab = week_label(mon)
-    lead = hot[0]
+    lead, others = hot[0], hot[1:]
     subject = P['subject'] or (f"[SHIFT AI] {lead['title']} 외 {len(hot) - 1}건" if len(hot) > 1 else f"[SHIFT AI] {lead['title']}")
     pre = ' · '.join([a['title'] for a in hot[1:3]] + ([f"무료 도구: {tools[0]['title']}"] if tools else []) + ([f"따라 하기: {tuts[0]['title']}"] if tuts else []))
     bits = [f'꼭 볼 소식 {len(hot)}개']
     if tools: bits.append(f'무료 도구 {len(tools)}개')
-    if tuts: bits.append(f'따라 해 볼 튜토리얼 {len(tuts)}개')
-    intro = f'{lab} 한 주 동안 AI 기사 {len(week)}개를 회사 발표·논문 같은 원문부터 읽고 썼습니다. 이번 주는 {", ".join(bits)}를 골랐습니다.'
+    if tuts: bits.append(f'튜토리얼 {len(tuts)}개')
+    intro = f'지난 한 주 AI 기사 {len(week)}개를 회사 발표·논문 같은 원문부터 읽고 썼습니다. 그중 {", ".join(bits)}를 추렸습니다.'
     og = f"og/a-{lead['id']}.jpg"
     lead_img = f'{SITE}/{og}' if os.path.exists(OUT + og) else ''
+    img = lead.get('image') or {}
+
+    INK, TXT, SUB, LINE, BG, WARM = '#16171a', '#33353a', '#74767c', '#ececea', '#f2f1ee', '#faf7f3'
+    row = lambda inner, pad='0 24px': f'<tr><td style="padding:{pad}">{inner}</td></tr>'
+
+    def btn(u, label, dark=True):
+        st = (f'background:{INK};color:#ffffff;border:1px solid {INK}' if dark else f'background:#ffffff;color:{INK};border:1px solid #d6d6d2')
+        return f'<a href="{esc(u)}" style="display:inline-block;{st};text-decoration:none;font-size:15px;font-weight:700;line-height:1;padding:14px 22px;border-radius:999px">{label}</a>'
+
+    def head(no, en, ko, small=''):
+        s = f'<div style="margin-top:6px;font-size:14px;line-height:1.6;color:{SUB}">{esc(small)}</div>' if small else ''
+        return row(f'''<div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:{RED}">{no} · {en}</div>
+<div style="margin-top:6px;font-size:22px;font-weight:800;line-height:1.4;color:{INK};letter-spacing:-.01em">{ko}</div>{s}''', '44px 24px 4px')
+
+    def try_box(a):
+        tr = a.get('try')
+        return (f'<div style="margin-top:14px;padding:14px 16px;background:{WARM};border-left:3px solid {RED};border-radius:0 10px 10px 0;'
+                f'font-size:15px;line-height:1.7;color:{TXT}"><b style="color:{RED}">해 볼 것&nbsp;</b>{esc(tr)}</div>') if tr else ''
+
+    def meta(a):
+        d = datetime.date.fromisoformat(a['date'])
+        return (f'<span style="display:inline-block;font-size:12px;font-weight:700;color:{RED};background:#f8ebe8;border-radius:999px;padding:4px 10px">{esc(a["cat"])}</span>'
+                f'<span style="font-size:13px;color:{SUB};padding-left:8px">{md(d)}</span>')
+
+    # 대표 기사: 사진 + 큰 제목
+    hero = ''
+    if lead_img:
+        hero += row(f'<a href="{esc(link("/news/" + lead["id"] + "/"))}"><img src="{lead_img}" width="536" alt="{esc(img.get("alt") or lead["title"])}" style="display:block;border:0;width:100%;max-width:536px;height:auto;border-radius:14px"></a>'
+                    + (f'<div style="margin-top:6px;font-size:12px;color:{SUB}">{esc(img.get("credit"))}</div>' if img.get('credit') else ''), '20px 24px 0')
+    hero += row(f'''<div style="margin-top:18px">{meta(lead)}</div>
+<a href="{esc(link("/news/" + lead["id"] + "/"))}" style="display:block;margin-top:12px;font-size:24px;font-weight:800;line-height:1.4;color:{INK};text-decoration:none;letter-spacing:-.01em">{esc(lead['title'])}</a>
+<div style="margin-top:12px;font-size:16px;line-height:1.8;color:{TXT}">{esc(lead['hook'])}</div>
+{try_box(lead)}
+<div style="margin-top:20px">{btn(link("/news/" + lead["id"] + "/"), "기사 읽기")}</div>''')
 
     def card(a, i):
-        u = link(f"/news/{a['id']}/"); d = datetime.date.fromisoformat(a['date'])
-        tr = a.get('try')
-        return f'''<tr><td style="padding:20px 28px 0">
-<div style="font-size:12.5px;font-weight:700;color:{RED}">{i:02d} · {esc(a['cat'])} <span style="font-weight:500;color:#8a8b90">· {md(d)}</span></div>
-<a href="{esc(u)}" style="display:block;margin-top:6px;font-size:17px;font-weight:700;line-height:1.45;color:#111214;text-decoration:none">{esc(a['title'])}</a>
-<div style="margin-top:6px;font-size:14.5px;line-height:1.75;color:#3f4046">{esc(a['hook'])}</div>
-{f'<div style="margin-top:8px;font-size:13.5px;line-height:1.65;color:#2b2c2f;background:#f6f6f4;border-radius:8px;padding:8px 12px"><b style="color:{RED}">해 볼 것</b> {esc(tr)}</div>' if tr else ''}
-<a href="{esc(u)}" style="display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:#111214">기사 읽기 →</a>
-</td></tr>'''
+        u = link(f"/news/{a['id']}/")
+        return row(f'''<div style="border-top:1px solid {LINE};padding-top:26px">
+<div><span style="font-size:22px;font-weight:800;line-height:1;color:{RED};font-family:Georgia,'Times New Roman',serif;padding-right:10px;vertical-align:middle">{i:02d}</span>{meta(a)}</div>
+<a href="{esc(u)}" style="display:block;margin-top:12px;font-size:19px;font-weight:800;line-height:1.45;color:{INK};text-decoration:none">{esc(a['title'])}</a>
+<div style="margin-top:8px;font-size:16px;line-height:1.8;color:{TXT}">{esc(a['hook'])}</div>
+{try_box(a)}
+<a href="{esc(u)}" style="display:inline-block;margin-top:14px;font-size:15px;font-weight:700;color:{RED};text-decoration:none">기사 읽기 →</a>
+</div>''', '26px 24px 0')
 
     def tool_card(t):
         u = link(t['href'])
-        where = f" · {esc(t['where'])}에서 바로" if t.get('where') else ''
-        return f'''<tr><td style="padding:14px 28px 0">
-<div style="border:1px solid #e6e6e8;border-radius:10px;padding:14px 16px">
-<div style="font-size:12px;font-weight:700;color:#8a8b90">무료{where}</div>
-<a href="{esc(u)}" style="display:block;margin-top:4px;font-size:16px;font-weight:700;line-height:1.45;color:#111214;text-decoration:none">{esc(t['title'])}</a>
-<div style="margin-top:4px;font-size:14px;line-height:1.7;color:#3f4046">{esc(first_sentence(t.get('desc')))}</div>
-<a href="{esc(u)}" style="display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:{RED}">바로 써 보기 →</a>
-</div></td></tr>'''
+        where = f"{esc(t['where'])}에서 바로 · " if t.get('where') else ''
+        return f'''<tr><td style="padding:0 0 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{WARM};border:1px solid {LINE};border-radius:14px"><tr>
+<td valign="top" style="padding:18px 20px 20px">
+<div style="font-size:12.5px;font-weight:700;color:{SUB}">{where}무료</div>
+<a href="{esc(u)}" style="display:block;margin-top:4px;font-size:17px;font-weight:800;line-height:1.45;color:{INK};text-decoration:none">{esc(t['title'])}</a>
+<div style="margin-top:6px;font-size:15px;line-height:1.75;color:{TXT}">{esc(first_sentence(t.get('desc')))}</div>
+<a href="{esc(u)}" style="display:inline-block;margin-top:10px;font-size:14.5px;font-weight:700;color:{RED};text-decoration:none">바로 써 보기 →</a>
+</td></tr></table></td></tr>'''
 
-    def tut_card(t):
+    def tut_card(t, i):
         u = link(f"/tutorial/{t['id'][2:]}/")
-        meta = ' · '.join(x for x in [t.get('cat'), t.get('time'), t.get('level')] if isinstance(x, str) and x)
-        return f'''<tr><td style="padding:14px 28px 0">
-{f'<div style="font-size:12px;font-weight:700;color:#8a8b90">{esc(meta)}</div>' if meta else ''}
-<a href="{esc(u)}" style="display:block;margin-top:4px;font-size:16px;font-weight:700;line-height:1.45;color:#111214;text-decoration:none">{esc(t['title'])}</a>
-<div style="margin-top:4px;font-size:14px;line-height:1.7;color:#3f4046">{esc(first_sentence(t.get('deck'), 140))}</div>
-<a href="{esc(u)}" style="display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:#111214">따라 하기 →</a>
-</td></tr>'''
+        chips = ''.join(f'<span style="display:inline-block;margin:0 6px 6px 0;font-size:12px;font-weight:700;color:{TXT};background:{BG};border-radius:999px;padding:4px 10px">{esc(x)}</span>'
+                        for x in [t.get('time') and f"{t['time']}", t.get('level'), t.get('cat')] if isinstance(x, str) and x)
+        return row(f'''<div style="{'' if i == 0 else f'border-top:1px solid {LINE};'}padding:{'8px' if i == 0 else '22px'} 0 0">
+<div>{chips}</div>
+<a href="{esc(u)}" style="display:block;margin-top:4px;font-size:18px;font-weight:800;line-height:1.45;color:{INK};text-decoration:none">{esc(t['title'])}</a>
+<div style="margin-top:8px;font-size:15.5px;line-height:1.8;color:{TXT}">{esc(first_sentence(t.get('deck'), 140))}</div>
+<a href="{esc(u)}" style="display:inline-block;margin-top:12px;font-size:15px;font-weight:700;color:{RED};text-decoration:none">따라 하기 →</a></div>''', '0 24px')
 
-    def sec(t, s=''):
-        small = f' <span style="font-weight:500;color:#8a8b90">· {s}</span>' if s else ''
-        return f'<tr><td style="padding:30px 28px 0"><div style="font-size:13px;font-weight:800;color:#111214;border-top:2px solid #111214;padding-top:10px">{t}{small}</div></td></tr>'
-    rest_html = ''.join(f'<li style="margin:0 0 6px"><a href="{esc(link("/news/" + a["id"] + "/"))}" style="color:#2b2c2f;text-decoration:none">{esc(a["title"])}</a></li>' for a in rest)
-    img = lead.get('image') or {}
-    tl_sub = '이번 주 새로 올라온 것' if P['tools_new'] else '설치 없이 브라우저에서 바로'
-    tu_sub = '이번 주 새로 올라온 것' if P['tuts_new'] else '10분 안팎으로 따라 하기'
-    body = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{esc(subject)}</title></head>
-<body style="margin:0;padding:0;background:#f4f4f5;{F};color:#111214">
+    rest_html = ''.join(f'''<tr><td style="padding:12px 0;border-top:1px solid {LINE}">
+<div style="font-size:12px;font-weight:700;color:{SUB}">{esc(a['cat'])}</div>
+<a href="{esc(link('/news/' + a['id'] + '/'))}" style="display:block;margin-top:3px;font-size:16px;font-weight:600;line-height:1.55;color:{INK};text-decoration:none">{esc(a['title'])}</a></td></tr>''' for a in rest)
+
+    toc = ''.join(f'<span style="display:inline-block;white-space:nowrap;margin:0 6px 6px 0;padding:6px 12px;background:#ffffff;border:1px solid {LINE};border-radius:999px;font-size:13px;font-weight:700;color:{TXT}">{x}</span>'
+                  for x in [f'뉴스 {len(hot)}', tools and f'무료 도구 {len(tools)}', tuts and f'튜토리얼 {len(tuts)}', rest and f'한 줄 소식 {len(rest)}'] if x)
+    tl_sub = '이번 주 새로 올라온 도구예요. 설치·가입 없이 브라우저에서 씁니다.' if P['tools_new'] else '설치 없이 브라우저에서 바로 쓰는 SHIFT AI 도구예요.'
+    tu_sub = '이번 주 새로 올라온 튜토리얼이에요.' if P['tuts_new'] else '그대로 따라 하면 되는 SHIFT AI 튜토리얼이에요.'
+    body = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>{esc(subject)}</title></head>
+<body style="margin:0;padding:0;background:{BG};{F};color:{INK};-webkit-text-size-adjust:100%;word-break:keep-all">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">{esc(pre)}{'&#847;&zwnj;&nbsp;' * 40}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5"><tr><td align="center" style="padding:24px 10px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden">
-<tr><td style="padding:24px 28px 0"><a href="{esc(link('/'))}"><img src="{SITE}/img/brand/logo-wide-mail.png" width="140" height="45" alt="SHIFT AI" style="display:block;border:0;width:140px;height:auto"></a></td></tr>
-<tr><td style="padding:18px 28px 0;font-size:13px;font-weight:700;color:#6f7076">주간 메일 · {lab}</td></tr>
-<tr><td style="padding:6px 28px 0;font-size:24px;font-weight:800;line-height:1.35;color:#111214">이번 주 AI, 이것만 보세요</td></tr>
-<tr><td style="padding:10px 28px 0;font-size:15px;line-height:1.75;color:#3f4046">{esc(intro)}</td></tr>
-{f'<tr><td style="padding:14px 28px 0"><div style="background:#f6f6f4;border-radius:10px;padding:14px 18px;font-size:14.5px;line-height:1.7;color:#2b2c2f"><b style="display:block;margin-bottom:4px;color:#111214">편집부 한마디</b>{esc(note)}</div></td></tr>' if note else ''}
-{sec('① 이번 주 꼭 볼 AI 뉴스')}
-{f'<tr><td style="padding:16px 28px 0"><a href="{esc(link("/news/" + lead["id"] + "/"))}"><img src="{lead_img}" width="544" alt="{esc(img.get("alt"))}" style="display:block;border:0;width:100%;max-width:544px;height:auto;border-radius:8px"></a>' + (f'<div style="margin-top:4px;font-size:11.5px;color:#8a8b90">{esc(img.get("credit"))}</div>' if img.get('credit') else '') + '</td></tr>' if lead_img else ''}
-{''.join(card(a, i + 1) for i, a in enumerate(hot))}
-{sec('② SHIFT AI 무료 도구', tl_sub) + ''.join(tool_card(t) for t in tools) if tools else ''}
-{sec('③ 따라 해 볼 튜토리얼', tu_sub) + ''.join(tut_card(t) for t in tuts) if tuts else ''}
-{sec('④ 한 줄로 보는 다른 소식') + f'<tr><td style="padding:12px 28px 0"><ul style="margin:0;padding-left:18px;font-size:14.5px;line-height:1.6">{rest_html}</ul></td></tr>' if rest else ''}
-<tr><td style="padding:26px 28px 26px"><a href="{esc(link('/news/'))}" style="display:inline-block;background:#111214;color:#ffffff;text-decoration:none;font-size:14.5px;font-weight:700;padding:12px 20px;border-radius:8px">AI 뉴스 전체 보기</a>
-<a href="{esc(link('/tools/'))}" style="display:inline-block;margin-left:6px;color:#111214;text-decoration:none;font-size:14.5px;font-weight:700;padding:12px 14px;border:1px solid #d8d8dc;border-radius:8px">무료 도구 전체</a></td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG}"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
+<tr><td style="padding:0 8px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td><a href="{esc(link('/'))}"><img src="{SITE}/img/brand/logo-wide-mail.png" width="120" height="39" alt="SHIFT AI" style="display:block;border:0;width:120px;height:auto"></a></td>
+<td align="right" style="font-size:12.5px;font-weight:700;color:{SUB}">주간 메일 · {lab}</td></tr></table></td></tr>
 </table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px"><tr><td style="padding:16px 18px 8px;font-size:12px;line-height:1.7;color:#8a8b90;text-align:center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden">
+<tr><td style="padding:34px 24px 0">
+<div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:{RED}">SHIFT AI WEEKLY</div>
+<div style="margin-top:10px;font-size:30px;font-weight:800;line-height:1.3;color:{INK};letter-spacing:-.02em">이번 주 AI,<br>이것만 보세요</div>
+<div style="margin-top:14px;font-size:16px;line-height:1.8;color:{TXT}">{esc(intro)}</div>
+<div style="margin-top:18px;padding:12px 12px 6px;background:{BG};border-radius:12px"><span style="display:inline-block;margin:0 8px 6px 4px;font-size:13px;font-weight:800;color:{INK}">이번 호</span>{toc}</div>
+</td></tr>
+{row(f'<div style="padding:16px 18px;background:{WARM};border-radius:12px;font-size:15.5px;line-height:1.75;color:{TXT}"><b style="display:block;margin-bottom:4px;color:{INK}">편집부 한마디</b>{esc(note)}</div>', '20px 24px 0') if note else ''}
+{head('01', 'NEWS', '이번 주 꼭 볼 AI 뉴스')}
+{hero}
+{''.join(card(a, i + 2) for i, a in enumerate(others))}
+{head('02', 'FREE TOOLS', 'SHIFT AI 무료 도구', tl_sub) + row(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{"".join(tool_card(t) for t in tools)}</table>', '16px 24px 0') if tools else ''}
+{head('03', 'TUTORIAL', '따라 해 볼 튜토리얼', tu_sub) + ''.join(tut_card(t, i) for i, t in enumerate(tuts)) if tuts else ''}
+{head('04', 'BRIEFING', '한 줄로 보는 다른 소식') + row(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px">{rest_html}</table>') if rest else ''}
+<tr><td style="padding:36px 24px 40px"><div style="border-top:2px solid {INK};padding-top:24px">
+<div style="font-size:15px;line-height:1.7;color:{TXT}">이번 주 기사와 도구는 사이트에서 모두 볼 수 있어요.</div>
+<div style="margin-top:14px">{btn(link('/news/'), 'AI 뉴스 전체 보기')}&nbsp; {btn(link('/tools/'), '무료 도구 전체', False)}</div></div></td></tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px"><tr><td style="padding:22px 20px 8px;font-size:12.5px;line-height:1.8;color:{SUB};text-align:center">
 SHIFT AI는 AI 소식을 회사 발표·논문 같은 원문부터 읽고 씁니다. 기사마다 끝에 원문 링크가 있습니다.<br>
-이 메일은 SHIFT AI 주간 메일을 구독하신 분께 매주 월요일 아침 보냅니다. 광고는 넣지 않습니다. 답장하면 편집부로 갑니다.<br>
-<a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#6f7076">구독 해지</a> · <a href="{SITE}/privacy/" style="color:#8a8b90">개인정보처리방침</a> · <a href="{SITE}/" style="color:#8a8b90">shiftaimagazine.com</a>
+매주 월요일 아침, 구독하신 분께 보냅니다. 광고는 넣지 않습니다. 답장하면 편집부로 갑니다.<br><br>
+<a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:{SUB}">구독 해지</a> &nbsp;·&nbsp; <a href="{SITE}/privacy/" style="color:{SUB}">개인정보처리방침</a> &nbsp;·&nbsp; <a href="{SITE}/" style="color:{SUB}">shiftaimagazine.com</a>
 </td></tr></table>
 </td></tr></table></body></html>'''
     text = '\n'.join([f'주간 메일 · {lab}', '이번 주 AI, 이것만 보세요', '', intro, ''] + ([f'편집부 한마디: {note}', ''] if note else [])
