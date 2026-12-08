@@ -113,7 +113,7 @@ async function build(){
     const f = ok[0], src = await load(f), n = src.getPageCount(); let groups;
     if(how()==="each") groups = Array.from({length:n},(_,i)=>[i+1,i+1]);
     else if(how()==="every"){ const k = Math.max(1, Math.floor(+$("pmEvery").value||1)); groups = []; for(let a=1;a<=n;a+=k) groups.push([a, Math.min(n,a+k-1)]); }
-    else { groups = ranges($("pmRanges").value, n); if(!groups || !groups.length) throw new Error("범위를 '1-3, 4-10' 처럼 적어 주세요."); }
+    else { groups = ranges($("pmRanges").value, n); if(!groups || !groups.length) throw new Error(`범위를 '1-3, 4-10'처럼 적어 주세요. 이 PDF는 ${n}쪽입니다.`); }
     if(groups.length>300) throw new Error("파일이 300개를 넘습니다. '몇 쪽씩'으로 묶어 주세요.");
     const w = String(n).length;
     for(let k=0;k<groups.length;k++){ const [a,b] = groups[k], d = await mk();
@@ -143,7 +143,7 @@ async function go(){
       const b = await z.generateAsync({type:"blob"}), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = ($("pmName").value.trim()||"나눈파일")+".zip"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
       $("pmHint").textContent = `${res.length}개 파일로 나눠 ZIP으로 내려받았습니다. 하나씩 받으려면 위 목록을 쓰세요.`; }
   }catch(e){ $("pmHint").textContent = e.message || "만들지 못했습니다."; }
-  finally{ busy = false; bar(null); draw(); }
+  finally{ const msg = $("pmHint").textContent; busy = false; bar(null); draw(); $("pmHint").textContent = msg; }   // draw()가 안내 칸을 비우므로 결과·오류 문구를 되살린다
 }
 
 // ---------- 이벤트 ----------
@@ -176,6 +176,7 @@ document.querySelectorAll('input[name=pmJob]').forEach(r=>r.addEventListener("ch
   sel.clear(); clearOut(); draw(); if(job()==="pick") thumbs(); }));
 document.querySelectorAll('input[name=pmHow],input[name=pmKeep]').forEach(r=>r.addEventListener("change", ()=>{ clearOut(); draw(); }));
 ["pmEvery","pmRanges","pmRot"].forEach(id=>$(id).addEventListener("input", clearOut));
+$("pmRanges").addEventListener("input", e=>{ const r = e.target, n = pickN(); r.classList.toggle("bad", !!r.value.trim() && !!n && !ranges(r.value, n)?.length); });
 $("pmName").addEventListener("input", ()=>{ $("pmName").dataset.touched = "1"; });
 $("pmGo").addEventListener("click", go);
 draw();
