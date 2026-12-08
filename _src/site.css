@@ -1534,8 +1534,11 @@ header .btn.pill:hover{filter:brightness(.97)}
 /* ---- 새 로고(11/6~): SHIFT AI MAGAZINE 글자 로고는 검정 한 색이라 밤 화면에서는 뒤집어 흰색으로 ---- */
 .logo img{height:40px;width:auto}
 footer .fbrand img{height:44px;width:auto}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo img,:root:not([data-theme="light"]) footer .fbrand img{filter:invert(1)}}
-:root[data-theme="dark"] .logo img,:root[data-theme="dark"] footer .fbrand img{filter:invert(1)}
+/* 12/8 로고: 화살표·AI = 빨강. 낮 = 검정 글자 + #A23B2C, 밤 = 흰 글자 + 밤 빨강 #D06A58 — 두 그림을 바꿔 보여 줌(뒤집기 필터를 쓰면 빨강이 청록이 됨) */
+.logo .lg-night{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo .lg-day{display:none}:root:not([data-theme="light"]) .logo .lg-night{display:block}}
+:root[data-theme="dark"] .logo .lg-day{display:none}
+:root[data-theme="dark"] .logo .lg-night{display:block}
 .h-logo{width:260px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.14))}
 .h-mlogo{border-radius:50%}
 @media (max-width:820px){.logo img{height:34px}}
@@ -1625,7 +1628,6 @@ html.motion-off .hticker .mtog .ic-play{display:block}
 :root[data-theme="dark"] .hc-b .k,:root[data-theme="dark"] .hk2{color:#E07A68}
 /* 바닥글: 낮·밤 모두 검정 바탕, 흐르는 SHIFT AI MAGAZINE + 입체 화살표 */
 footer{background:#111111!important;color:#BDBDBA;border-top:0}
-footer .fbrand img{filter:invert(1)!important}
 footer .fbrand p{color:#BDBDBA}
 footer .fbrand p span{display:block}
 footer .fgrp span{color:#8A8A87}
