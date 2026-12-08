@@ -71,10 +71,13 @@ def summary(lines):
 
 
 def test_send(M, to):
-    """시험 메일 한 통(구독자 명단에는 안 보냄). 구독 해지 자리는 구독 페이지 링크로 바꾼다(거래용 메일에는 해지 링크가 안 채워짐)."""
+    """시험 메일 한 통(구독자 명단에는 안 보냄).
+    구독 해지 링크({{{RESEND_UNSUBSCRIBE_URL}}})는 Resend 가 구독자에게 보내는 브로드캐스트에서만 받는 사람마다 채워 준다.
+    시험 메일은 한 사람에게 보내는 거래용 메일이라 이 자리가 안 채워져서, 구독 페이지로 바꾸고 '시험 메일에선 작동 안 함'을 붙인다(12/8 사용자 혼동)."""
     unsub = f'{SITE}/subscribe/'
+    html_t = M['html'].replace('{{{RESEND_UNSUBSCRIBE_URL}}}', unsub).replace('>구독 해지</a>', '>구독 해지(시험 메일에선 작동하지 않아요. 실제 메일에선 해지 페이지로 연결돼요)</a>', 1)
     r = api('POST', '/emails', {'from': os.environ.get('NEWSLETTER_FROM') or 'SHIFT AI <news@shiftaimagazine.com>', 'to': [to],
-                                'subject': '[시험] ' + M['subject'], 'html': M['html'].replace('{{{RESEND_UNSUBSCRIBE_URL}}}', unsub),
+                                'subject': '[시험] ' + M['subject'], 'html': html_t,
                                 'text': M['text'].replace('{{{RESEND_UNSUBSCRIBE_URL}}}', unsub)})
     print('시험 메일 보냄', r.get('id'))
     summary(['### 주간 메일 시험 발송: 보냄', '', f"- 제목: [시험] {M['subject']}", f"- 미리보기 문구: {M['pre']}"])
