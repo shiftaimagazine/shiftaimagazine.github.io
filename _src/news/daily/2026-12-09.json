@@ -1,0 +1,463 @@
+{
+ "articles": [
+  {
+   "id": "2026-12-09-interoperable-context",
+   "cat": "비즈니스·일자리",
+   "date": "2026-12-09",
+   "time": "06:43",
+   "title": "AI끼리 맥락 옮긴다, 4개사 서한",
+   "sub": "오픈AI·MS·엔비디아·노션이 서명 · 선호·문서·스킬 이동이 목표 · 시한은 미공개",
+   "hook": "오픈AI·노션·마이크로소프트·엔비디아가 12월 7일 '인터오퍼러블 컨텍스트' 공동 서한을 공개했습니다. 사용자의 선호와 문서, 지침, 스킬을 AI 도구 사이에서 옮겨 쓰게 하는 표준을 함께 만들겠다는 내용입니다.",
+   "try": "여러 AI 도구를 쓴다면 도구마다 따로 적어 둔 지침과 스킬이 몇 개인지 세어 보고 겹치는 내용이 있는지 확인해 보세요.",
+   "who": "여러 AI 도구에 지침과 문서를 따로 넣어 쓰는 직장인",
+   "facts": [
+    [
+     "발표 주체",
+     "오픈AI(OpenAI)·노션(Notion)·마이크로소프트(Microsoft)·엔비디아(NVIDIA)"
+    ],
+    [
+     "날짜",
+     "2026년 12월 7일(사이트 갱신일)"
+    ],
+    [
+     "무엇",
+     "AI 도구 사이에서 맥락을 옮기는 표준을 넓히고 함께 만들겠다는 공동 서한"
+    ],
+    [
+     "옮길 대상",
+     "지식 저장소, 재사용 플러그인·스킬·지침, 한 에이전트가 만든 결과물"
+    ],
+    [
+     "비공개 가능",
+     "대화 기록, 기억, 개인화, 모델·시스템 내부 정보"
+    ],
+    [
+     "원문",
+     "interoperable-context.org 서한"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "오픈AI(OpenAI), 노션(Notion), 마이크로소프트(Microsoft), 엔비디아(NVIDIA)가 12월 7일 '인터오퍼러블 컨텍스트(Interoperable Context)'라는 공동 서한을 공개했습니다. 사용자가 선호와 문서, 지침, 스킬 같은 맥락을 AI 에이전트와 도구 사이에서 옮겨 쓸 수 있도록 표준을 넓히고 함께 만들겠다는 약속입니다. 서한에는 시한도, 구체적인 제품 이름도 나오지 않습니다."
+    },
+    {
+     "ul": [
+      [
+       "네 회사가 서명",
+       "오픈AI, 노션, 마이크로소프트, 엔비디아가 협력 회사로 이름을 올렸습니다"
+      ],
+      [
+       "옮길 수 있는 것",
+       "공유 지식 저장소, 재사용 플러그인·스킬·지침, 한 에이전트가 만든 결과물"
+      ],
+      [
+       "남을 수 있는 것",
+       "대화 기록, 기억, 개인화, 모델 내부 정보는 비공개로 둘 수 있습니다"
+      ]
+     ]
+    },
+    {
+     "h": "도구를 바꿔도 들고 갈 수 있는 것"
+    },
+    {
+     "p": "서한이 내세운 목표는 사람들이 작업마다 가장 알맞은 AI 도구를 고르고 필요가 바뀌면 다른 도구로 옮겨 갈 수 있게 하는 것입니다. 서한은 이를 '상호 운용 가능한 맥락'이라고 부르며 고객이 고른 AI 도구들 사이에서 정보를 자유롭게 나눌 수 있게 한다고 설명합니다. 범위로 든 것은 공유 지식 저장소, 재사용할 수 있는 플러그인과 스킬과 지침, 그리고 한 에이전트가 만든 결과물을 다른 에이전트가 이어서 쓰는 일입니다."
+    },
+    {
+     "h": "표준이 있으면 쓰고 없으면 함께 만듭니다"
+    },
+    {
+     "p": "네 회사는 이미 있는 표준은 채택하고 확장하며 없는 표준은 함께 개발하겠다고 적었습니다. 서한 본문에 이름이 나온 기존 표준은 AGENTS.md 하나입니다. 이 표준은 코딩 에이전트에게 프로젝트 작업 방식을 알려 주는 안내 파일 형식입니다. 서한은 다른 업계 파트너도 새 표준 만들기에 참여해 달라고 초청했고 문의 창구로 working group 이메일 주소를 적었습니다."
+    },
+    {
+     "h": "서한이 옮기지 않아도 된다고 남겨 둔 범위"
+    },
+    {
+     "p": "대화 기록, 기억, 개인화, 모델이나 시스템의 내부 정보는 서한이 말한 이동 범위에서 비공개로 남을 수 있습니다. 그래서 문서와 스킬은 옮겨 가도 지금까지 쌓인 대화 기억은 도구마다 따로 남을 가능성이 있습니다. 서한에는 영어 외에 독일어, 프랑스어, 일본어 판이 있고 한국어 판은 없습니다. 언제부터 어떤 제품에서 되는지는 아직 알려지지 않았습니다."
+    }
+   ],
+   "ask": "쓰던 AI 도구를 바꿀 때 가장 아깝게 두고 가는 것은 무엇인가요?",
+   "sources": [
+    [
+     "인터오퍼러블 컨텍스트 공동 서한",
+     "https://interoperable-context.org/"
+    ]
+   ],
+   "terms": [
+    "오픈AI",
+    "노션",
+    "에이전트",
+    "스킬",
+    "오픈 표준",
+    "AGENTS.md",
+    "인터오퍼러블 컨텍스트"
+   ],
+   "image": {
+    "page": "https://interoperable-context.org/",
+    "og": "https://interoperable-context.org/opengraph-image.png",
+    "credit": "이미지: Interoperable Context",
+    "alt": "인터오퍼러블 컨텍스트 공동 서한 대표 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "서명 회사 네 곳",
+     "url": "https://interoperable-context.org/",
+     "quote": "(열람 요약) 협력 회사: OpenAI, Notion, Microsoft, NVIDIA"
+    },
+    {
+     "claim": "게시·갱신일 12월 7일",
+     "url": "https://interoperable-context.org/",
+     "quote": "(열람 요약) Last updated December 7, 2026"
+    },
+    {
+     "claim": "고객이 고른 도구 사이에서 정보 공유",
+     "url": "https://interoperable-context.org/",
+     "quote": "gives customers the freedom to share their information across the AI tools they choose."
+    },
+    {
+     "claim": "업계 파트너 초청",
+     "url": "https://interoperable-context.org/",
+     "quote": "We invite our partners across the industry to join us as we invest in the new standards required"
+    },
+    {
+     "claim": "기존 표준은 채택·확장, 없으면 함께 개발",
+     "url": "https://interoperable-context.org/",
+     "quote": "(열람 요약) Where standards exist, they will adopt and extend them. Where they don't, they will develop them together."
+    },
+    {
+     "claim": "범위: 지식 저장소·플러그인·스킬·지침·결과물",
+     "url": "https://interoperable-context.org/",
+     "quote": "(열람 요약) shared knowledge bases, reusable plugins/skills/instructions, and artifacts that one agent creates and another can use"
+    },
+    {
+     "claim": "대화 기록·기억·개인화·내부 정보는 비공개 가능",
+     "url": "https://interoperable-context.org/",
+     "quote": "(열람 요약) Conversation histories, memories, personalization, and internal model or system details may stay private."
+    },
+    {
+     "claim": "언어 판 영·독·프·일",
+     "url": "https://interoperable-context.org/",
+     "quote": "(열람 요약) Other languages: German (/de/letter), French (/fr/letter), Japanese (/ja/letter)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-meta-muse-eu",
+   "cat": "모델·제품",
+   "date": "2026-12-09",
+   "time": "06:42",
+   "title": "메타 뮤즈, 유럽연합에서 출시",
+   "sub": "개인 AI 에이전트 · 18세 이상 iOS·안드로이드·muse.ai · 메타 뉴스룸 12월 7일",
+   "hook": "메타(Meta)가 12월 7일 개인 AI 에이전트 뮤즈(Muse)를 유럽연합(EU)에서 출시했다고 밝혔습니다. 18세 이상이면 iOS, 안드로이드, muse.ai에서 쓸 수 있고 중요한 행동 전에는 사용자 승인을 묻습니다.",
+   "try": "지금 쓰는 AI 비서에 메일이나 캘린더를 연결했다면 설정에서 연결별 접근 범위와 승인 단계가 어떻게 되어 있는지 확인해 보세요.",
+   "who": "AI 비서에 메일·캘린더를 연결해 예약을 맡기려는 직장인",
+   "facts": [
+    [
+     "발표 주체",
+     "메타(Meta)"
+    ],
+    [
+     "날짜",
+     "2026년 12월 7일"
+    ],
+    [
+     "무엇",
+     "개인 AI 에이전트 뮤즈의 유럽연합 출시"
+    ],
+    [
+     "대상",
+     "EU의 18세 이상, iOS·안드로이드·muse.ai"
+    ],
+    [
+     "요금",
+     "대부분 무료, 더 쓰려면 선택 구독(가격 미공개)"
+    ],
+    [
+     "원문",
+     "메타 뉴스룸"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "메타(Meta)가 12월 7일 개인 AI 에이전트 뮤즈(Muse)를 유럽연합(EU)에서 출시했다고 뉴스룸에서 밝혔습니다. 뮤즈는 EU의 18세 이상이면 iOS, 안드로이드, muse.ai에서 쓸 수 있고 메타의 AI 안경에는 앞으로 몇 달 안에 들어옵니다. 한국 출시와 지원 언어는 글에 나오지 않습니다."
+    },
+    {
+     "ul": [
+      [
+       "메일·예약·양식·환불까지",
+       "이메일 보내기, 여행 예약, 양식 작성, 환불 챙기기가 예로 나옵니다"
+      ],
+      [
+       "중요한 행동 전에 승인",
+       "메일 발송이나 구매 같은 일은 사용자에게 먼저 묻습니다"
+      ],
+      [
+       "광고 시스템과 분리",
+       "대화와 가상 컴퓨터 데이터는 메타의 광고 시스템과 공유되지 않습니다"
+      ]
+     ]
+    },
+    {
+     "h": "메일 보내기에서 환불 챙기기까지"
+    },
+    {
+     "p": "뮤즈는 사용자의 목표를 향해 일을 이어서 하는 에이전트입니다. 이메일을 보내고 여행을 예약하고 양식을 채우고 환불을 챙기는 일이 소개된 작업입니다. 큰 목표에는 개인 계획을 세워 앱을 닫은 뒤에도 시간을 두고 진행하며 트래커나 가족 플래너, 집 수리 보드 같은 '스페이스'도 만듭니다. 중고차를 더 비싸게 팔기, 요금 줄이기, 운동 계획 고치기가 메타가 든 목표 예시이고 대화는 뮤즈 앱이나 왓츠앱에서 합니다."
+    },
+    {
+     "h": "연결 서비스마다 접근 수준을 정합니다"
+    },
+    {
+     "p": "인스타그램, 이메일, 캘린더 같은 연결 서비스(커넥터)는 사용자가 골라서 쓰고 서비스마다 접근 수준을 정할 수 있습니다. 설정에서 언제든 더하거나 뺄 수 있습니다. 뮤즈는 비밀번호와 카드 정보를 볼 수 없고 자신이 한 일을 모두 보여 주며 사용자는 무엇을 기억하고 잊을지도 요청할 수 있습니다. 출시 때부터 전 세계 공통 커넥터와 시장별 현지 파트너 커넥터가 들어가지만 파트너 이름은 글에 없습니다."
+    },
+    {
+     "h": "대화 데이터는 광고에 쓰이지 않습니다"
+    },
+    {
+     "p": "뮤즈마다 클라우드에 자기 가상 컴퓨터가 하나씩 생깁니다. 대화와 이 가상 컴퓨터의 데이터는 메타의 광고 시스템과 공유되지 않고, 이메일이나 인스타그램 DM 같은 비공개 메시지도 AI 모델 개발에 쓰이지 않습니다. 사용자의 상호작용을 메타의 AI 학습에 쓸지는 설정에서 고릅니다. 뮤즈는 메타 슈퍼인텔리전스 랩스(Meta Superintelligence Labs)의 첫 모델인 뮤즈 스파크(Muse Spark)로 움직입니다. 요금은 대부분의 용도에 무료이고 더 쓰고 싶을 때 고르는 구독제가 있으며 가격은 공개되지 않았습니다."
+    }
+   ],
+   "ask": "AI 비서가 내 메일과 결제를 대신 처리하기 전에 어떤 확인 단계가 있으면 안심이 될까요?",
+   "sources": [
+    [
+     "메타 뉴스룸 — Meet Muse: Your Personal AI Agent, Now in the EU",
+     "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+    ]
+   ],
+   "terms": [
+    "메타",
+    "뮤즈",
+    "에이전트",
+    "커넥터"
+   ],
+   "image": {
+    "page": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+    "og": "https://about.fb.com/wp-content/uploads/2026/12/Jolly-EU-2-1.png?w=1200",
+    "credit": "이미지: Meta",
+    "alt": "메타 뮤즈 유럽연합 출시 소개 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "EU 18세 이상, iOS·안드로이드·muse.ai",
+     "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+     "quote": "Muse is available to anyone aged 18 and over in the EU from today on iOS, Android and muse.ai."
+    },
+    {
+     "claim": "목표를 돕는 에이전트",
+     "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+     "quote": "helps carry out tasks and work towards your goals"
+    },
+    {
+     "claim": "첫 모델 뮤즈 스파크",
+     "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+     "quote": "the first model from Meta Superintelligence Labs"
+    },
+    {
+     "claim": "작업 예시",
+     "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+     "quote": "(열람 요약) Sends emails, books travel, fills out forms, and chases refunds."
+    },
+    {
+     "claim": "AI 안경은 앞으로 몇 달",
+     "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+     "quote": "(열람 요약) Coming to Meta's AI glasses in the months ahead."
+    },
+    {
+     "claim": "승인 요청, 비밀번호·카드 정보 못 봄",
+     "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+     "quote": "(열람 요약) Asks approval before important actions such as sending email or making a purchase; cannot see passwords or card details."
+    },
+    {
+     "claim": "광고 시스템과 데이터 비공유",
+     "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+     "quote": "(열람 요약) Conversations and virtual machine data are not shared with Meta's advertising systems."
+    },
+    {
+     "claim": "비공개 메시지는 AI 개발에 안 씀",
+     "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+     "quote": "(열람 요약) Private messages, such as emails and Instagram DMs, are not used to develop AI models."
+    },
+    {
+     "claim": "대부분 무료, 구독 선택",
+     "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+     "quote": "(열람 요약) Free for most needs, with optional subscription plans for more usage."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-cohere-transcribe-2",
+   "cat": "연구",
+   "date": "2026-12-09",
+   "time": "06:41",
+   "title": "코히어 트랜스크라이브 2, 한국어 포함",
+   "sub": "오픈 웨이트 음성 인식 · 20억·4억 5천만 파라미터 두 종 · 아파치 2.0 라이선스",
+   "hook": "코히어(Cohere)가 12월 7일 오픈 웨이트 음성 인식 모델 트랜스크라이브 2(Transcribe 2)와 작은 나노 버전을 공개했습니다. 한국어를 포함한 14개 언어를 지원하고 가중치는 아파치 2.0 라이선스로 허깅페이스에 올라와 있습니다.",
+   "try": "받아쓰기가 필요한 일이 있다면 허깅페이스의 체험 공간에서 한국어 음성으로 트랜스크라이브 2의 결과를 확인해 보세요.",
+   "who": "회의록·인터뷰 녹음을 받아쓰기로 정리하는 직장인",
+   "facts": [
+    [
+     "발표 주체",
+     "코히어(Cohere)"
+    ],
+    [
+     "날짜",
+     "2026년 12월 7일"
+    ],
+    [
+     "무엇",
+     "오픈 웨이트 음성 인식 모델 트랜스크라이브 2와 나노 버전"
+    ],
+    [
+     "크기",
+     "트랜스크라이브 2는 20억, 나노는 4억 5천만 파라미터"
+    ],
+    [
+     "지원 언어",
+     "한국어·일본어·영어 등 14개"
+    ],
+    [
+     "이용 조건",
+     "아파치 2.0 라이선스, 허깅페이스 가중치, 코히어 API"
+    ],
+    [
+     "원문",
+     "코히어 블로그"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "코히어(Cohere)가 12월 7일 오픈 웨이트 음성 인식 모델 트랜스크라이브 2(Transcribe 2)를 공개했습니다. 파라미터가 20억 개인 기본 모델과 4억 5천만 개인 나노 버전이 함께 나왔고 지원하는 14개 언어에 한국어가 들어 있습니다. 코히어는 이 모델이 오픈 가중치 음성 인식 모델 가운데 가장 정확하다고 주장합니다(자체 발표 기준)."
+    },
+    {
+     "ul": [
+      [
+       "두 가지 크기",
+       "트랜스크라이브 2는 20억, 나노는 4억 5천만 파라미터입니다"
+      ],
+      [
+       "한국어 포함 14개 언어",
+       "영어, 일본어, 중국어(북경어), 베트남어, 아랍어 등이 함께 들어 있습니다"
+      ],
+      [
+       "아파치 2.0 라이선스",
+       "가중치는 허깅페이스에, 호출용 API는 코히어에 있습니다"
+      ]
+     ]
+    },
+    {
+     "h": "받아쓰기 앱에 바로 들어가는 모델"
+    },
+    {
+     "p": "트랜스크라이브 2는 단어 단위 시간 표시와 언어 자동 감지를 지원하고 말한 그대로 적는 모드와 군더더기를 정리하는 모드를 고를 수 있습니다. 슈퍼위스퍼(Superwhisper), 핸디(Handy), 스포큰(Spokenly) 같은 받아쓰기 앱에서 이미 쓰이고 있다고 코히어는 적었습니다. 나노는 기기 안에서 돌리는 용도로 만든 작은 버전입니다."
+    },
+    {
+     "h": "정확도와 속도 수치"
+    },
+    {
+     "p": "영어 데이터셋 일곱 개의 평균 단어 오류율은 트랜스크라이브 2가 4.39%, 나노가 5.22%입니다. 이전 버전인 코히어 트랜스크라이브(03-2026)보다 1.87%포인트 낮아졌습니다(자체 발표 기준). 14개 언어를 합친 FLEURS 평가에서는 2.99%이고 언어별 수치는 한국어만 따로 적혀 있지 않습니다. 속도는 일괄 처리 때 실시간의 8,700배 넘게 나오고 나노는 2만 배를 넘습니다. 한 대의 H100에서 vLLM으로 돌리면 트랜스크라이브 2는 4,310배, 나노는 8,120배입니다."
+    },
+    {
+     "h": "써 보는 길은 세 가지입니다"
+    },
+    {
+     "p": "허깅페이스에서 가중치를 받아 직접 돌리거나 체험 공간에서 모델을 시험할 수 있습니다. 코히어 API는 모델 이름 cohere-transcribe-2.0과 cohere-transcribe-2.0-nano로 부르고 요청 횟수가 제한된 무료 체험 키가 제공됩니다. 전용 서버가 필요한 기업은 모델 볼트(Model Vault)를 쓸 수 있습니다. 상용 이용 가격은 글에 나오지 않습니다."
+    }
+   ],
+   "ask": "회의나 인터뷰를 녹음해 두고도 받아쓰기가 귀찮아 미뤄 본 적이 있나요?",
+   "sources": [
+    [
+     "코히어 블로그 — Introducing Transcribe 2",
+     "https://cohere.com/blog/transcribe-2"
+    ]
+   ],
+   "terms": [
+    "코히어",
+    "음성 인식",
+    "단어 오류율(WER)",
+    "파라미터",
+    "허깅페이스",
+    "오픈 웨이트",
+    "아파치 2.0 라이선스",
+    "온디바이스 AI"
+   ],
+   "image": {
+    "page": "https://cohere.com/blog/transcribe-2",
+    "og": null,
+    "credit": "이미지: Cohere",
+    "alt": "코히어 트랜스크라이브 2 블로그 글",
+    "mode": "screenshot"
+   },
+   "verify": [
+    {
+     "claim": "12월 7일 공개",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "(열람 요약) Introducing Transcribe 2 — Dec 07, 2026"
+    },
+    {
+     "claim": "파라미터 20억·4억 5천만",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "(열람 요약) Transcribe 2 has 2B parameters. Transcribe 2 Nano has 450M."
+    },
+    {
+     "claim": "한국어 포함 14개 언어",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "(열람 요약) 14 languages ... APAC: Mandarin Chinese, Japanese, Korean, Vietnamese"
+    },
+    {
+     "claim": "아파치 2.0 라이선스",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "(열람 요약) License: Apache 2.0."
+    },
+    {
+     "claim": "가장 정확한 오픈 웨이트 모델이라는 주장",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "the most accurate open-weight speech recognition model"
+    },
+    {
+     "claim": "영어 평균 WER 4.39%·5.22%, 1.87포인트 개선",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "(열람 요약) English, 7-dataset Open ASR average: Transcribe 2 at 4.39%, Nano at 5.22%. 1.87 points better than Cohere Transcribe (03-2026)."
+    },
+    {
+     "claim": "FLEURS 14개 언어 2.99%",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "(열람 요약) FLEURS, 14 languages: Transcribe 2 at 2.99%."
+    },
+    {
+     "claim": "속도 8,700배·2만 배",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "(열람 요약) Batch: Transcribe 2 exceeds 8,700x real time. Nano exceeds 20,000x."
+    },
+    {
+     "claim": "H100 vLLM 4,310배·8,120배",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "(열람 요약) vLLM serving on a single H100: Nano at 8,120x real time, Transcribe 2 at 4,310x."
+    },
+    {
+     "claim": "API 모델명·무료 체험 키·모델 볼트",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "(열람 요약) model IDs cohere-transcribe-2.0 and cohere-transcribe-2.0-nano. A free, rate-limited trial key. Model Vault for dedicated managed inference."
+    },
+    {
+     "claim": "받아쓰기 앱 사용",
+     "url": "https://cohere.com/blog/transcribe-2",
+     "quote": "(열람 요약) Used in dictation apps including Superwhisper, Handy, and Spokenly."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "topic": "타이달 AI 곡 2,900만 건 삭제(12/9 시행)",
+   "reason": "타이달 공식 글을 찾지 못함(플랫폼 책임자 X 글만 언론에 인용됨)"
+  },
+  {
+   "topic": "허깅페이스 하네스 어댑터",
+   "reason": "원문은 확인했으나 개발자용 내용이라 비개발 직장인 독자와 거리가 멉니다"
+  },
+  {
+   "topic": "엔비디아·MS·오픈AI 에이전트 연결 컨소시엄(블룸버그 보도)",
+   "reason": "공식 서한은 확인되어 인터오퍼러블 컨텍스트 기사로 반영"
+  }
+ ]
+}
