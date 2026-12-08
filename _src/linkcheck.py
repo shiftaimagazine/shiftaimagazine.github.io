@@ -32,6 +32,9 @@ def check(u):
     except requests.exceptions.Timeout: return u, 0, '시간 초과'
     except Exception as e: return u, 0, type(e).__name__
 with cf.ThreadPoolExecutor(16) as ex: res = list(ex.map(check, sorted(uses)))
+# .kr 국내 사이트(대한법률구조공단 등)는 해외에 있는 GitHub 점검 서버에서 주소를 못 찾는 일이 있어 '확인 필요'로 보낸다(12/8, 한국 브라우저로는 열림).
+KR = lambda u: re.match(r'^https?://[^/]+\.kr(?::\d+)?(?:/|$)', u) is not None
+res = [(u, c, '주소 없음(국내 사이트 — 해외 점검 서버에서만 안 열릴 수 있음)' if m == '주소 없음' and KR(u) else m) for u, c, m in res]
 broken = [(u, c, m) for u, c, m in res if c in (404, 410) or m == '주소 없음']
 unsure = [(u, c, m) for u, c, m in res if (u, c, m) not in broken and (c == 0 or c >= 400)]
 out = [f'링크 점검: 바깥 링크 {len(res)}개 · 끊김 {len(broken)} · 확인 필요 {len(unsure)}', '', '== 끊김 (고쳐야 함)']

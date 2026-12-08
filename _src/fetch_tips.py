@@ -45,7 +45,8 @@ def main():
     have = {t['id']: t for t in (json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else [])}
     try:
         posted = get('posted.json', local)
-        want = sorted({k[:10] for k, v in posted.items() if 'howto' in k and (v or {}).get('status') == 'ok' and (v or {}).get('link') and k not in have})
+        posted = {k: v for k, v in posted.items() if isinstance(v, dict)}  # '_tries_<id>': 숫자(다시 올리기 횟수) 같은 줄은 건너뜀(12/8, 11/26~ 오류 원인)
+        want = sorted({k[:10] for k, v in posted.items() if 'howto' in k and v.get('status') == 'ok' and v.get('link') and k not in have})
         added = 0
         for d in want:
             try: q = get(f'queue/{d}.json', local)
