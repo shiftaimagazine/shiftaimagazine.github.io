@@ -39,6 +39,8 @@ jobs:
           IN_DATE: ${{ github.event.inputs.date }}
           IN_NOW: ${{ github.event.inputs.now }}
           NL_TEST_TO: ${{ github.event.inputs.test_to }}
+          # 시험 발송은 아직 홈페이지에 안 올린 그림(머리 그림·로고)을 그 가지에서 읽는다
+          NL_ASSET_BASE: ${{ github.event.inputs.test_to != '' && format('https://raw.githubusercontent.com/{0}/{1}/', github.repository, github.ref_name) || '' }}
         run: |
           python3 -I _src/assemble.py >/dev/null
           args=""

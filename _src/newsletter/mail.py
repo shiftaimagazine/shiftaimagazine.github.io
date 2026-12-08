@@ -20,6 +20,7 @@ esc = lambda s: html.escape(str(s or ''), quote=True)
 md = lambda d: f'{d.month}월 {d.day}일'
 F = "font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"
 RED = '#A23B2C'
+ASSET = (os.environ.get('NL_ASSET_BASE') or SITE + '/').rstrip('/') + '/'  # 시험 발송 때 아직 안 올린 그림(머리 그림·로고)을 가지에서 읽게 함
 
 
 def week_label(mon):
@@ -146,12 +147,18 @@ def build_mail(send, A, DY, T, TL, ok=lambda path: True):
 <a href="{esc(u)}" style="display:inline-block;margin-top:14px;font-size:15px;font-weight:700;color:{RED};text-decoration:none">기사 읽기 →</a>
 </div>''', '26px 24px 0')
 
+    def cover(path, u, alt):
+        if not os.path.exists(OUT + path): return ''
+        return f'<a href="{esc(u)}"><img src="{SITE}/{path}" width="552" alt="{esc(alt)}" style="display:block;border:0;width:100%;max-width:552px;height:auto;border-radius:12px"></a>'
+
     def tool_card(t):
         u = link(t['href'])
+        img_t = cover(f"og/tool-{t['id']}.jpg", u, t['title'])
         where = f"{esc(t['where'])}에서 바로 · " if t.get('where') else ''
         return f'''<tr><td style="padding:0 0 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{WARM};border:1px solid {LINE};border-radius:14px"><tr>
-<td valign="top" style="padding:18px 20px 20px">
+<td valign="top" style="padding:{'12px 12px 0' if img_t else '0'}">{img_t}</td></tr><tr>
+<td valign="top" style="padding:16px 20px 20px">
 <div style="font-size:12.5px;font-weight:700;color:{SUB}">{where}무료</div>
 <a href="{esc(u)}" style="display:block;margin-top:4px;font-size:17px;font-weight:800;line-height:1.45;color:{INK};text-decoration:none">{esc(t['title'])}</a>
 <div style="margin-top:6px;font-size:15px;line-height:1.75;color:{TXT}">{esc(first_sentence(t.get('desc')))}</div>
@@ -160,10 +167,11 @@ def build_mail(send, A, DY, T, TL, ok=lambda path: True):
 
     def tut_card(t, i):
         u = link(f"/tutorial/{t['id'][2:]}/")
+        img_u = cover(f"og/{t['id']}.jpg", u, t['title'])
         chips = ''.join(f'<span style="display:inline-block;margin:0 6px 6px 0;font-size:12px;font-weight:700;color:{TXT};background:{BG};border-radius:999px;padding:4px 10px">{esc(x)}</span>'
                         for x in [t.get('time') and f"{t['time']}", t.get('level'), t.get('cat')] if isinstance(x, str) and x)
         return row(f'''<div style="{'' if i == 0 else f'border-top:1px solid {LINE};'}padding:{'8px' if i == 0 else '22px'} 0 0">
-<div>{chips}</div>
+{f'<div style="margin:6px 0 14px">{img_u}</div>' if img_u else ''}<div>{chips}</div>
 <a href="{esc(u)}" style="display:block;margin-top:4px;font-size:18px;font-weight:800;line-height:1.45;color:{INK};text-decoration:none">{esc(t['title'])}</a>
 <div style="margin-top:8px;font-size:15.5px;line-height:1.8;color:{TXT}">{esc(first_sentence(t.get('deck'), 140))}</div>
 <a href="{esc(u)}" style="display:inline-block;margin-top:12px;font-size:15px;font-weight:700;color:{RED};text-decoration:none">따라 하기 →</a></div>''', '0 24px')
@@ -182,15 +190,13 @@ def build_mail(send, A, DY, T, TL, ok=lambda path: True):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG}"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
 <tr><td style="padding:0 8px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td><a href="{esc(link('/'))}"><img src="{SITE}/img/brand/logo-wide-mail.png" width="120" height="39" alt="SHIFT AI" style="display:block;border:0;width:120px;height:auto"></a></td>
+<td><a href="{esc(link('/'))}"><img src="{ASSET}img/brand/logo-mail@2x.png" width="140" height="37" alt="SHIFT AI MAGAZINE" style="display:block;border:0;width:140px;height:37px"></a></td>
 <td align="right" style="font-size:12.5px;font-weight:700;color:{SUB}">주간 메일 · {lab}</td></tr></table></td></tr>
 </table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden">
-<tr><td style="padding:34px 24px 0">
-<div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:{RED}">SHIFT AI WEEKLY</div>
-<div style="margin-top:10px;font-size:30px;font-weight:800;line-height:1.3;color:{INK};letter-spacing:-.02em">이번 주 AI,<br>이것만 보세요</div>
-<div style="margin-top:14px;font-size:16px;line-height:1.8;color:{TXT}">{esc(intro)}</div>
-<div style="margin-top:18px;padding:12px 12px 6px;background:{BG};border-radius:12px"><span style="display:inline-block;margin:0 8px 6px 4px;font-size:13px;font-weight:800;color:{INK}">이번 호</span>{toc}</div>
+<tr><td style="padding:0;line-height:0;font-size:0"><a href="{esc(link('/news/'))}"><img src="{ASSET}img/newsletter/weekly-hero.gif" width="600" alt="SHIFT AI WEEKLY · 이번 주 AI, 이것만 보세요" style="display:block;border:0;width:100%;max-width:600px;height:auto;border-radius:20px 20px 0 0;background:#16171a"></a></td></tr>
+<tr><td style="padding:26px 24px 0">
+<div style="font-size:16px;line-height:1.8;color:{TXT}">{esc(intro)}</div>
 </td></tr>
 {row(f'<div style="padding:16px 18px;background:{WARM};border-radius:12px;font-size:15.5px;line-height:1.75;color:{TXT}"><b style="display:block;margin-bottom:4px;color:{INK}">편집부 한마디</b>{esc(note)}</div>', '20px 24px 0') if note else ''}
 {head('01', 'NEWS', '이번 주 꼭 볼 AI 뉴스')}
