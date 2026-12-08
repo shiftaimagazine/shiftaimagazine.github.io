@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<script src="/assets/theme.js?v=1fe9dcf2"></script>
+<script src="/assets/theme.js?v=c0f0f89f"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
 <meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=1fe9dcf2">
+<link rel="stylesheet" href="/assets/site.css?v=c0f0f89f">
 </head>
 <body data-route="a-2026-12-07-ai-counterexample-majda" id="top" class="has-sub" data-pre="1">
 <a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 3개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
@@ -113,7 +113,7 @@
     <figure class="lead-fig"><img src="img/ph/2026-12-07-ai-counterexample-majda.webp" alt="MajdaGradientBlowup 저장소 화면" fetchpriority="high"><figcaption>화면: github.com</figcaption></figure>
     <div class="box"><b>한눈에 보기</b><table class="facts"><tbody><tr><th>공개 주체</th><td>BermudaScope-AI 깃허브 저장소(MajdaGradientBlowup)</td></tr><tr><th>날짜</th><td>2026년 12월 초(README에 게시일&nbsp;없음)</td></tr><tr><th>무엇</th><td>기울기 추정에 대한 반례의 구성과&nbsp;증명</td></tr><tr><th>적용 범위</th><td>임의의 유계 C¹ 초기&nbsp;자료</td></tr><tr><th>검증</th><td>린&nbsp;4.32.0, 네 가지 해석 결과를 입력으로 받는&nbsp;조건부</td></tr><tr><th>원문</th><td>깃허브 README</td></tr></tbody></table></div>
     <div class="box keyp"><b> 세&nbsp;줄&nbsp;요약</b><ul><li><b>기울기 추정이 성립하지 않습니다.</b> README는 임의의 유계 C¹ 초기 자료에서 이 추정이 배제된다고 적었습니다</li><li><b>연구자가 문제를 정하고 AI가 구성했습니다.</b> 수학자들이 추정을 명세하고 피드백을 주었고 시스템이 반례 구성과 증명을 수행했다고&nbsp;합니다</li><li><b>린 검증은 조건부입니다.</b> 두 선언이 네 가지 해석 결과를 입력으로 받습니다</li></ul></div>
-    <div class="body"><p class="lead">수학자들이 AI 시스템 <span class="tm" tabindex="0" role="button" aria-expanded="false" data-t="베르무다스코프">베르무다스코프</span>(BermudaScope)⁠를 써서 약 20년 가까이 풀리지 않던 기울기 추정이 성립하지 않는다는 <span class="tm" tabindex="0" role="button" aria-expanded="false" data-t="반례">반례</span>를 만들었다는 저장소가 12월 초 깃허브에 공개됐습니다. 반례는 1차원 선형 축퇴 쌍곡형 보존법칙계에서 해가 정해진 범위 안에 머물러도 공간 기울기가 유한한 시간 안에 무한대로 커질 수 있다는 내용입니다.</p><div class="glance m-only"><div class="gt"><b>오늘 바로 해 보세요</b><span>저장소의 검증 안내 문서(VERIFICATION.md)⁠를 열어 린이 가정으로 받는 네 가지 해석 결과가 무엇인지 직접 확인해&nbsp;보세요.</span></div><ul><li><b>기울기 추정이 성립하지 않습니다.</b> README는 임의의 유계 C¹ 초기 자료에서 이 추정이 배제된다고 적었습니다</li><li><b>연구자가 문제를 정하고 AI가 구성했습니다.</b> 수학자들이 추정을 명세하고 피드백을 주었고 시스템이 반례 구성과 증명을 수행했다고&nbsp;합니다</li><li><b>린 검증은 조건부입니다.</b> 두 선언이 네 가지 해석 결과를 입력으로 받습니다</li></ul></div><h3>해가 갇혀 있어도 기울기는 커집니다</h3><p>저장소가 다루는 문제는 2009년 논문이 제기한 기울기 추정으로, Majda의 1984년 추측과 이어진 것입니다. README는 이 문제가 약 20년 가까이 풀리지 않았다고 설명합니다. 반례에서는 모든 특성 속도가 상수인 경우에도("Even when all characteristic speeds are constant") 해는 고정된 컴팩트 집합 안에 있는데 공간 기울기만 유한 시간에 무한대로 발산합니다.</p><h3>Majda의 원래 문제는 그대로 남습니다</h3><p>이 반례는 유계 C¹ 초기 자료를 대상으로 합니다. Majda 원문에서 쓰는 균일 국소 Sobolev 정칙성 가정과는 설정이 다르고 README도 Majda의 원래 Sobolev 형식의 문제는 해결되지 않은 채 남는다고 적었습니다. 제목에 나오는 20년 묵은 추정은 그래서 유계 C¹ 자료에 대한 기울기 추정까지입니다.</p><h3>린이 확인한 부분과 가정으로&nbsp;둔&nbsp;부분</h3><p>저장소에는 <span class="tm" tabindex="0" role="button" aria-expanded="false" data-t="린(Lean)">린⁠(Lean)</span> 4로 쓴 형식화가 들어 있고 전체 검증 묶음은 린&nbsp;4.32.0에서 통과했다고 적혀 있습니다. 다만 논문의 정리&nbsp;3.1(반례의 존재)⁠과 8절(이 자료에서 유계 상태 기울기 추정이 실패함)⁠에 해당하는 두 선언은 네 가지 해석 결과를 입력으로 받습니다. 이 네 결과 자체는 린에서 증명된 것이 아니라 가정으로 들어가며 그 목록은 검증 안내 문서에 있습니다.</p><h3>이 시스템에 대해 README가 말하는&nbsp;것</h3><p>README에는 사람 저자의 이름이 나오지 않고 수학자들이 베르무다스코프를 썼다는 설명만 있습니다. 시스템의 개발사나 기반 모델이 무엇인지도 README에는 적혀 있지 않습니다. 증명이 동료 심사를 거쳤는지는 확인되지 않았습니다.</p></div>
+    <div class="body"><p class="lead">수학자들이 AI 시스템 <span class="tm" tabindex="0" role="button" aria-expanded="false" data-t="베르무다스코프">베르무다스코프</span>(BermudaScope)⁠를 써서 약 20년 가까이 풀리지 않던 기울기 추정이 성립하지 않는다는 <span class="tm" tabindex="0" role="button" aria-expanded="false" data-t="반례">반례</span>를 만들었다는 저장소가 12월 초 깃허브에 공개됐습니다. 반례는 1차원 선형 축퇴 쌍곡형 보존법칙계에서 해가 정해진 범위 안에 머물러도 공간 기울기가 유한한 시간 안에 무한대로 커질 수 있다는 내용입니다.</p><div class="glance m-only"><div class="gt"><b>오늘 바로 해 보세요</b><span>저장소의 검증 안내 문서(VERIFICATION.md)⁠를 열어 린이 가정으로 받는 네 가지 해석 결과가 무엇인지 직접 확인해&nbsp;보세요.</span></div><ul><li><b>기울기 추정이 성립하지 않습니다.</b> README는 임의의 유계 C¹ 초기 자료에서 이 추정이 배제된다고 적었습니다</li><li><b>연구자가 문제를 정하고 AI가 구성했습니다.</b> 수학자들이 추정을 명세하고 피드백을 주었고 시스템이 반례 구성과 증명을 수행했다고&nbsp;합니다</li><li><b>린 검증은 조건부입니다.</b> 두 선언이 네 가지 해석 결과를 입력으로 받습니다</li></ul></div><h2>해가 갇혀 있어도 기울기는 커집니다</h2><p>저장소가 다루는 문제는 2009년 논문이 제기한 기울기 추정으로, Majda의 1984년 추측과 이어진 것입니다. README는 이 문제가 약 20년 가까이 풀리지 않았다고 설명합니다. 반례에서는 모든 특성 속도가 상수인 경우에도("Even when all characteristic speeds are constant") 해는 고정된 컴팩트 집합 안에 있는데 공간 기울기만 유한 시간에 무한대로 발산합니다.</p><h2>Majda의 원래 문제는 그대로 남습니다</h2><p>이 반례는 유계 C¹ 초기 자료를 대상으로 합니다. Majda 원문에서 쓰는 균일 국소 Sobolev 정칙성 가정과는 설정이 다르고 README도 Majda의 원래 Sobolev 형식의 문제는 해결되지 않은 채 남는다고 적었습니다. 제목에 나오는 20년 묵은 추정은 그래서 유계 C¹ 자료에 대한 기울기 추정까지입니다.</p><h2>린이 확인한 부분과 가정으로&nbsp;둔&nbsp;부분</h2><p>저장소에는 <span class="tm" tabindex="0" role="button" aria-expanded="false" data-t="린(Lean)">린⁠(Lean)</span> 4로 쓴 형식화가 들어 있고 전체 검증 묶음은 린&nbsp;4.32.0에서 통과했다고 적혀 있습니다. 다만 논문의 정리&nbsp;3.1(반례의 존재)⁠과 8절(이 자료에서 유계 상태 기울기 추정이 실패함)⁠에 해당하는 두 선언은 네 가지 해석 결과를 입력으로 받습니다. 이 네 결과 자체는 린에서 증명된 것이 아니라 가정으로 들어가며 그 목록은 검증 안내 문서에 있습니다.</p><h2>이 시스템에 대해 README가 말하는&nbsp;것</h2><p>README에는 사람 저자의 이름이 나오지 않고 수학자들이 베르무다스코프를 썼다는 설명만 있습니다. 시스템의 개발사나 기반 모델이 무엇인지도 README에는 적혀 있지 않습니다. 증명이 동료 심사를 거쳤는지는 확인되지 않았습니다.</p></div>
     <div class="ask"><small> 생각해&nbsp;볼&nbsp;질문</small>AI가 만든 증명에서 사람이 무엇을 다시 확인해야 한다고 생각하나요?</div>
     <nav class="nxbox" aria-label="같이 읽으면 좋은 글"><b>같이 읽으면&nbsp;좋은&nbsp;글</b><a href="/guide/verify-ai/" data-ev="next:/guide/verify-ai/"><span>길잡이</span>AI 답, 믿기 전에 확인하는&nbsp;법</a><a href="/tutorial/verify-numbers/" data-ev="next:/tutorial/verify-numbers/"><span>튜토리얼</span>AI가 말한 숫자⁠·날짜⁠·가격, 원문으로 확인하는 프롬프트&nbsp;9개</a><a href="/tools/prompt-check/" data-ev="next:/tools/prompt-check/"><span>무료 도구</span>프롬프트 점검기 (빠진 것⁠·흐린&nbsp;말&nbsp;찾기)</a></nav>
     <div class="src"><b>원문</b><a href="https://github.com/BermudaScope-AI/MajdaGradientBlowup" target="_blank" rel="noopener">BermudaScope-AI — MajdaGradientBlowup&nbsp;(GitHub)&nbsp;· https://github.com/BermudaScope-AI/MajdaGradientBlowup</a></div>
@@ -162,8 +162,8 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/data-lite.js?v=1fe9dcf2" defer=""></script>
-<script src="/assets/app.js?v=1fe9dcf2" defer=""></script>
+<script src="/assets/data-lite.js?v=c0f0f89f" defer=""></script>
+<script src="/assets/app.js?v=c0f0f89f" defer=""></script>
 
 
 </body></html>

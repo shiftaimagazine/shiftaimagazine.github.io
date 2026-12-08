@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-tpane="guide"><head>
+<html lang="ko" data-tpane="tool"><head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<script src="/assets/theme.js?v=1fe9dcf2"></script>
+<script src="/assets/theme.js?v=c0f0f89f"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
 <meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=1fe9dcf2">
+<link rel="stylesheet" href="/assets/site.css?v=c0f0f89f">
 </head>
 <body data-route="tool-csv-korean" id="top" class="has-sub" data-pre="1">
 <a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 3개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
@@ -111,10 +111,10 @@
   <p class="deck">엑셀로 열면 한글이 '?뺤궗'⁠·'ê°€' 같은 글자로 깨지는 CSV를 넣으면 어떤 글자 방식⁠(인코딩)⁠으로 저장됐는지 알아내고, 엑셀에서 바로 열리는 파일로 다시 저장합니다. 은행⁠·관공서 업로드용 EUC-KR⁠(CP949)⁠로도 바꿉니다. 파일은 서버에 올리지 않습니다.</p>
   <div class="tbadges"><span>무료</span><span>설치⁠·가입 없음</span><span>파일은 이 브라우저 안에서만 처리&nbsp;· 어디에도 올리지&nbsp;않음</span></div>
 
-  <div class="ttabs" role="tablist" aria-label="사용법과 도구"><button type="button" role="tab" id="ttGuide" data-tp="guide" aria-controls="tpGuide" aria-selected="true">사용법 <small>사진으로 3단계&nbsp;· 1분&nbsp;안팎</small></button><button type="button" role="tab" id="ttTool" data-tp="tool" aria-controls="tpTool" aria-selected="false">도구 쓰기</button></div>
+  <div class="ttabs" role="tablist" aria-label="사용법과 도구"><button type="button" role="tab" id="ttGuide" data-tp="guide" aria-controls="tpGuide" aria-selected="false">사용법 <small>사진으로 3단계&nbsp;· 1분&nbsp;안팎</small></button><button type="button" role="tab" id="ttTool" data-tp="tool" aria-controls="tpTool" aria-selected="true">도구 쓰기</button></div>
   <section class="tguide" id="tpGuide" role="tabpanel" aria-labelledby="ttGuide">
     <div class="tgwhat"><p class="tglead">엑셀에서 열면 한글이 깨지는 CSV 파일의 글자 방식⁠(인코딩)⁠을 알아내고, 엑셀에서 바로 열리는 파일이나 은행⁠·관공서가 받는 EUC-KR 파일로 다시 저장하는 도구입니다.</p><p class="tgmeta"><span><b>걸리는 시간</b>1분 안팎</span><span><b>준비물</b>한글이 깨지는 CSV 파일(처음 받은 원래 파일이면&nbsp;더&nbsp;좋음)</span></p><b>이럴 때&nbsp;씁니다</b><ul class="plain"><li>쇼핑몰⁠·광고 관리자에서 받은 CSV가 엑셀에서&nbsp;깨질&nbsp;때</li><li>맥⁠·구글 시트에서 회사 CSV의 한글이&nbsp;깨질&nbsp;때</li><li>은행 대량 이체⁠·관공서 시스템이 EUC-KR 파일만&nbsp;받을&nbsp;때</li></ul></div>
-    <ol class="tgsteps"><li><div class="tgtxt"><span class="tgn">STEP 1</span><h3>CSV 파일을 넣습니다</h3><p>점선 상자를 눌러 파일을 고르거나 끌어다 놓습니다. 한 번에 20개까지 됩니다. 시험해 보려면 '엑셀에서 한글이 깨지는 견본 넣어 보기'를 누르세요.</p></div><figure><img src="/img/tools/guide/csv-korean-1.webp" width="1100" height="403" alt="CSV 파일을 넣습니다: CSV 한글 깨짐 고치기 (엑셀·EUC-KR·UTF-8) 실제 화면" fetchpriority="high"></figure></li><li><div class="tgtxt"><span class="tgn">STEP 2</span><h3>알아낸 글자 방식과 미리 보기를&nbsp;봅니다</h3><p>파일마다 원래 방식(UTF-⁠8⁠·EUC-KR 등)⁠을 알려 주고, 앞 8줄을 그 방식으로 읽어 보여 줍니다. 미리 보기의 한글이 제대로 보이면 그대로 두고, 여전히 깨져 보이면 '읽는 방식 직접 고르기'에서 다른 방식을 골라&nbsp;보세요.</p></div><figure><img src="/img/tools/guide/csv-korean-2.webp" width="1100" height="893" loading="lazy" alt="알아낸 글자 방식과 미리 보기를 봅니다: CSV 한글 깨짐 고치기 (엑셀·EUC-KR·UTF-8) 실제 화면"></figure></li><li><div class="tgtxt"><span class="tgn">STEP 3</span><h3>저장할 방식을 고르고 저장합니다</h3><p>보통은 '엑셀용 UTF-⁠8'을 고르면 엑셀⁠·구글 시트⁠·맥 어디서나 한글이 보입니다. 'EUC-KR로 올리라'는 곳에는 'EUC-KR⁠(CP949)'을 고르세요. 여러 파일은 '모두 ZIP으로 저장'으로 한꺼번에 받습니다.</p></div><figure><img src="/img/tools/guide/csv-korean-3.webp" width="1100" height="814" loading="lazy" alt="저장할 방식을 고르고 저장합니다: CSV 한글 깨짐 고치기 (엑셀·EUC-KR·UTF-8) 실제 화면"></figure></li></ol>
+    <h2 class="sr">사용법 3단계</h2><ol class="tgsteps"><li><div class="tgtxt"><span class="tgn">STEP 1</span><h3>CSV 파일을 넣습니다</h3><p>점선 상자를 눌러 파일을 고르거나 끌어다 놓습니다. 한 번에 20개까지 됩니다. 시험해 보려면 '엑셀에서 한글이 깨지는 견본 넣어 보기'를 누르세요.</p></div><figure><img src="/img/tools/guide/csv-korean-1.webp" width="1100" height="403" alt="CSV 파일을 넣습니다: CSV 한글 깨짐 고치기 (엑셀·EUC-KR·UTF-8) 실제 화면" fetchpriority="high"></figure></li><li><div class="tgtxt"><span class="tgn">STEP 2</span><h3>알아낸 글자 방식과 미리 보기를&nbsp;봅니다</h3><p>파일마다 원래 방식(UTF-⁠8⁠·EUC-KR 등)⁠을 알려 주고, 앞 8줄을 그 방식으로 읽어 보여 줍니다. 미리 보기의 한글이 제대로 보이면 그대로 두고, 여전히 깨져 보이면 '읽는 방식 직접 고르기'에서 다른 방식을 골라&nbsp;보세요.</p></div><figure><img src="/img/tools/guide/csv-korean-2.webp" width="1100" height="893" loading="lazy" alt="알아낸 글자 방식과 미리 보기를 봅니다: CSV 한글 깨짐 고치기 (엑셀·EUC-KR·UTF-8) 실제 화면"></figure></li><li><div class="tgtxt"><span class="tgn">STEP 3</span><h3>저장할 방식을 고르고 저장합니다</h3><p>보통은 '엑셀용 UTF-⁠8'을 고르면 엑셀⁠·구글 시트⁠·맥 어디서나 한글이 보입니다. 'EUC-KR로 올리라'는 곳에는 'EUC-KR⁠(CP949)'을 고르세요. 여러 파일은 '모두 ZIP으로 저장'으로 한꺼번에 받습니다.</p></div><figure><img src="/img/tools/guide/csv-korean-3.webp" width="1100" height="814" loading="lazy" alt="저장할 방식을 고르고 저장합니다: CSV 한글 깨짐 고치기 (엑셀·EUC-KR·UTF-8) 실제 화면"></figure></li></ol>
     <section class="tgtips"><h3>막힐 때는&nbsp;이렇게</h3><dl><div><dt>'엑셀이 깨진 채 저장한 파일'이라고&nbsp;나와요</dt><dd>깨진 화면 그대로 엑셀에서 저장하면 글자가 '?'로 바뀌어 지워집니다. 이런 파일은 되살릴 수 없으니 처음 받은 원래 파일(다운로드한 그대로)⁠을 넣으세요.</dd></div><div><dt>0으로 시작하는 번호가 사라져요</dt><dd>글자 방식과는 다른 문제로, 엑셀이 숫자로 읽어 앞의 0을 떼는 것입니다. 엑셀의 '데이터 → 텍스트/CSV에서'로 열고 그 열 형식을 '텍스트'로 고르세요.</dd></div><div><dt>EUC-KR로 바꾸니 '?'가&nbsp;생겨요</dt><dd>이모지나 일부 옛 한글⁠·외국 문자는 EUC-KR⁠(CP949)⁠에 없어서 '?'로 바뀝니다. 저장 전에 바뀌는 글자 수를 알려 주니, 그 칸을 고친 뒤 저장하세요.</dd></div></dl></section>
     <section class="tgai"><h3>고친 CSV를 AI에게 이어서&nbsp;맡기기</h3><p>한글이 제대로 보이는 파일을 챗GPT⁠·클로드⁠·제미나이에 올린 뒤 이렇게 물으면 요약과 확인할 점을 받습니다. 고객 이름⁠·전화번호가 있으면 먼저 개인정보 자동 가리기를 거치세요.</p><div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">올린 CSV 파일을 표로 읽고 다음을 알려 줘.
 1. 열 이름과 각 열에 든 값의 종류(숫자⁠·날짜⁠·글자)
@@ -126,7 +126,7 @@
 3. 합계·평균 같은 기본 숫자 요약
 파일에 없는 내용은 짐작하지 말고 '파일에 없음'이라고 적어 줘.">복사하기</button></div></section>
     <nav class="tgnext" aria-label="이어서 쓰면 좋은 도구"><b>이어서 쓰면 좋은&nbsp;도구</b><a href="/tools/excel-merge/#guide">엑셀 합치기 (여러 파일⁠·시트를 한&nbsp;표로)</a><a href="/tools/table-to-markdown/#guide">엑셀⁠·CSV → 마크다운&nbsp;표&nbsp;변환</a><a href="/tools/redact/#guide">개인정보 자동&nbsp;가리기</a></nav>
-    <div class="tgend"><button type="button" class="btn" data-tp="tool">도구 쓰러&nbsp;가기&nbsp;→</button><span>한 번 도구를 열면 다음부터 이 도구는 바로 도구 화면으로 열립니다. 사용법은 위 탭에서 언제든 다시 볼 수 있습니다.</span></div>
+    <div class="tgend"><button type="button" class="btn" data-tp="tool">도구 쓰러&nbsp;가기&nbsp;→</button><span>도구 화면과 사용법은 위 탭으로 언제든 오갈 수 있습니다.</span></div>
   </section>
   <div class="tpane" id="tpTool" role="tabpanel" aria-labelledby="ttTool">
   <section class="tstep">
@@ -242,8 +242,8 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/data-lite.js?v=1fe9dcf2"></script>
-<script src="/assets/app.js?v=1fe9dcf2"></script>
+<script src="/assets/data-lite.js?v=c0f0f89f"></script>
+<script src="/assets/app.js?v=c0f0f89f"></script>
 
 
 </body></html>
