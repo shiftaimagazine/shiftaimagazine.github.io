@@ -4,7 +4,7 @@
   1. 보낼 날(돌아오는 월요일)과 그 앞 7일(지난주 월~일)을 정한다. 오늘이 일요일·월요일이 아니면 아무것도 안 한다.
   2. 그 주 기사가 min_articles 보다 적으면 건너뛴다.
   3. 핫 이슈를 고른다. 편집부가 _src/newsletter/weekly/<보낼 날>.json 을 써 두면 그대로 쓰고, 없으면 자동으로 고른다
-     (그날 데일리 이슈의 대표 기사 → '써볼 만해요' 판정 → 첫 화면 추천 순, 같으면 최신).
+     (그날 데일리 이슈의 대표 기사 → 첫 화면 추천 순, 같으면 최신). 판정은 11/29 사이트 전체에서 뺐다.
   4. Resend 에 같은 이름(weekly-YYYY-MM-DD)의 발송이 있으면 멈춘다(두 번 보내지 않음).
   5. 월요일 send_time(기본 07:00)에 보내도록 예약한다. 이미 지났으면 바로, 정오가 지났으면 보내지 않는다.
 
@@ -23,7 +23,6 @@ OUT = os.path.dirname(SRC.rstrip('/')) + '/'
 SITE = 'https://shiftaimagazine.com'
 KST = datetime.timezone(datetime.timedelta(hours=9))
 CFG = json.load(open(SRC + 'newsletter/config.json'))
-VD = {'try': ('써볼 만해요', '#1f7a4d', '#e6f4ec'), 'watch': ('지켜보세요', '#8a5a00', '#fbf1d9'), 'hype': ('과장이에요', '#b3261e', '#fbe7e5')}
 esc = lambda s: html.escape(str(s or ''), quote=True)
 md = lambda d: f'{d.month}월 {d.day}일'
 
@@ -52,14 +51,9 @@ def pick(send, A, DY, T):
         assert not miss, (ov_p, '그 주 기사가 아닌 id', miss)
         hot = [byid[i] for i in ov['picks']]
     else:
-        score = lambda a: (3 if a['id'] in leads else 0) + (2 if (a.get('verdict') or {}).get('v') == 'try' else 0) + (1 if a.get('featured') else 0)
+        score = lambda a: (3 if a['id'] in leads else 0) + (1 if a.get('featured') else 0)
         ranked = sorted(week, key=lambda a: (score(a), a['date'] + (a.get('time') or '')), reverse=True)
         hot = ranked[:int(CFG.get('hot', 5))]
-        # 바로 써 볼 수 있는 것('써볼 만해요')이 하나도 안 들어갔으면 마지막 자리를 그중 하나로 바꾼다
-        isTry = lambda a: (a.get('verdict') or {}).get('v') == 'try'
-        if hot and not any(map(isTry, hot)):
-            t = next((a for a in ranked if isTry(a)), None)
-            if t: hot[-1] = t
         hot.sort(key=lambda a: a['date'] + (a.get('time') or ''), reverse=True)
     rest = [a for a in week if a not in hot][:10]
     tuts = [t for t in T if inweek(t['date'])][:2]
@@ -72,25 +66,20 @@ def build_mail(send, A, DY, T):
     link = lambda path: f'{SITE}{path}?utm_source=newsletter&utm_medium=email&utm_campaign={camp}'
     lab = week_label(mon)
     subject = subj or f'[SHIFT AI] 이번 주 AI 핫 이슈 · {lab}'
-    cnt = {k: sum(1 for a in week if (a.get('verdict') or {}).get('v') == k) for k in VD}
-    vline = ' · '.join(f'{VD[k][0]} {n}' for k, n in cnt.items() if n)
-    intro = f'{lab} 한 주 동안 AI 기사 {len(week)}개를 원문부터 읽고 썼습니다. 그중 꼭 볼 {len(hot)}개를 골랐습니다.' + (f' 판정은 {vline}입니다.' if vline else '')
+    intro = f'{lab} 한 주 동안 AI 기사 {len(week)}개를 원문부터 읽고 썼습니다. 그중 꼭 볼 {len(hot)}개를 골랐습니다.'
     pre = ' · '.join(a['title'] for a in hot[:3])
-    week_url = link(f'/weekly/{mon.isoformat()}/') if os.path.exists(OUT + f'weekly/{mon.isoformat()}/index.html') or len(week) >= int(CFG.get('min_articles', 4)) else link('/news/')
+    week_url = link('/news/')  # 주간 판정 페이지(/weekly/)는 11/29 뺐다
     lead = hot[0]
     og = f"og/a-{lead['id']}.jpg"
     lead_img = f'{SITE}/{og}' if os.path.exists(OUT + og) else ''
     F = "font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"
 
     def card(a, i):
-        v = (a.get('verdict') or {}).get('v'); why = (a.get('verdict') or {}).get('why')
-        badge = f'<span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:{VD[v][1]};background:{VD[v][2]}">{VD[v][0]}</span>' if v in VD else ''
         u = link(f"/news/{a['id']}/"); d = datetime.date.fromisoformat(a['date'])
         return f'''<tr><td style="padding:20px 28px 0">
-<div style="font-size:12.5px;font-weight:700;color:#A23B2C">{i:02d} · {esc(a['cat'])} <span style="font-weight:500;color:#8a8b90">· {md(d)}</span>{badge}</div>
+<div style="font-size:12.5px;font-weight:700;color:#A23B2C">{i:02d} · {esc(a['cat'])} <span style="font-weight:500;color:#8a8b90">· {md(d)}</span></div>
 <a href="{esc(u)}" style="display:block;margin-top:6px;font-size:17px;font-weight:700;line-height:1.45;color:#111214;text-decoration:none">{esc(a['title'])}</a>
 <div style="margin-top:6px;font-size:14.5px;line-height:1.75;color:#3f4046">{esc(a['hook'])}</div>
-{f'<div style="margin-top:6px;font-size:13.5px;line-height:1.6;color:#6f7076">판정 이유: {esc(why)}</div>' if why else ''}
 <a href="{esc(u)}" style="display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:#111214">기사 읽기 →</a>
 </td></tr>'''
 
@@ -112,7 +101,7 @@ def build_mail(send, A, DY, T):
 {''.join(card(a, i + 1) for i, a in enumerate(hot))}
 {sec('한 줄로 보는 다른 소식') + f'<tr><td style="padding:12px 28px 0"><ul style="margin:0;padding-left:18px;font-size:14.5px;line-height:1.6">{rest_html}</ul></td></tr>' if rest else ''}
 {sec('이번 주 따라 해 볼 것') + f'<tr><td style="padding:12px 28px 0"><ul style="margin:0;padding-left:18px;font-size:14.5px;line-height:1.6">{tut_html}</ul></td></tr>' if tuts else ''}
-<tr><td style="padding:26px 28px 26px"><a href="{esc(week_url)}" style="display:inline-block;background:#111214;color:#ffffff;text-decoration:none;font-size:14.5px;font-weight:700;padding:12px 20px;border-radius:8px">이번 주 기사 {len(week)}개 판정별로 보기</a></td></tr>
+<tr><td style="padding:26px 28px 26px"><a href="{esc(week_url)}" style="display:inline-block;background:#111214;color:#ffffff;text-decoration:none;font-size:14.5px;font-weight:700;padding:12px 20px;border-radius:8px">AI 뉴스 전체 보기</a></td></tr>
 </table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px"><tr><td style="padding:16px 18px 8px;font-size:12px;line-height:1.7;color:#8a8b90;text-align:center">
 SHIFT AI는 AI 소식을 회사 발표·논문 같은 원문부터 읽고 씁니다. 기사마다 끝에 원문 링크가 있습니다.<br>
@@ -120,12 +109,11 @@ SHIFT AI는 AI 소식을 회사 발표·논문 같은 원문부터 읽고 씁니
 <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#6f7076">구독 해지</a> · <a href="{SITE}/privacy/" style="color:#8a8b90">개인정보처리방침</a> · <a href="{SITE}/" style="color:#8a8b90">shiftaimagazine.com</a>
 </td></tr></table>
 </td></tr></table></body></html>'''
-    vt = lambda a: f" · {VD[a['verdict']['v']][0]}" if (a.get('verdict') or {}).get('v') in VD else ''
     text = '\n'.join([f'주간 메일 · {lab}', '이번 주 AI 핫 이슈', '', intro, ''] + ([f'편집부 한마디: {note}', ''] if note else [])
-                     + sum(([f"{i + 1:02d} · {a['cat']}{vt(a)}", a['title'], a['hook'], link(f"/news/{a['id']}/"), ''] for i, a in enumerate(hot)), [])
+                     + sum(([f"{i + 1:02d} · {a['cat']}", a['title'], a['hook'], link(f"/news/{a['id']}/"), ''] for i, a in enumerate(hot)), [])
                      + (['한 줄로 보는 다른 소식'] + [f"- {a['title']} {link('/news/' + a['id'] + '/')}" for a in rest] + [''] if rest else [])
                      + (['이번 주 따라 해 볼 것'] + [f"- {t['title']} {link('/tutorial/' + t['id'][2:] + '/')}" for t in tuts] + [''] if tuts else [])
-                     + [f'이번 주 기사 판정별로 보기: {week_url}', '', '구독 해지: {{{RESEND_UNSUBSCRIBE_URL}}}', f'SHIFT AI · {SITE}/'])
+                     + [f'AI 뉴스 전체 보기: {week_url}', '', '구독 해지: {{{RESEND_UNSUBSCRIBE_URL}}}', f'SHIFT AI · {SITE}/'])
     return subject, body, text, week, hot
 
 

@@ -72,8 +72,7 @@ STATIC = {
     'search': view('search'),
     'tools': with_follow(fix_links(view('tools'))),
     'prompts': with_follow(fix_links(view('prompts'))),
-    'verdict': with_follow(fix_links(view('verdict'))),
-}
+}  # 판정 모아보기(/verdict/)는 11/29 뺐다 — 옛 주소는 아래 _goto 로 /news/ 에 넘긴다
 
 # ---- 공유 이미지(og) ----
 os.makedirs(OUT + 'og', exist_ok=True)
@@ -304,10 +303,9 @@ LISTS = {'news': ('AI 뉴스 — 오늘의 인공지능 소식', '오늘 나온 
          'dict': ('AI 사전 — AI 용어 뜻 쉽게 풀이', f'AI 용어 {len(TERMS)}개의 뜻을 쉬운 말로 풀었습니다. 에이전트·RAG·MCP·토큰 같은 AI 용어부터 API·GPU 같은 IT 용어, 클로드·챗GPT·제미나이 같은 제품 이름까지 관련 기사와 함께 봅니다.'),
          'tools': (f"무료 AI 도구 {len(D.get('TOOLS', []))}가지 — 설치·가입 없이 브라우저에서 바로", 'JPG PDF 변환, PDF JPG 변환, 한글 HWP·워드·PPT 텍스트 변환, 표로 차트 만들기, 프롬프트 저장·점검, AI 답변 서식 정리, 사진 위치정보 지우기, 이미지 압축·인스타 사이즈 자르기, PDF 합치기·나누기, 엑셀 마크다운 표 변환, 프롬프트 비교, 유료 프로그램 무료 대체 찾기, 글자 수·토큰 세기, HEIC JPG 변환, 이미지 텍스트 추출(OCR), AI 티 검사기, 프롬프트 생성기, 개인정보 마스킹, AI API 요금 계산기, 실시간 번역 자막을 설치·가입 없이 무료로 씁니다. 넣은 사진과 글은 내 브라우저 안에서만 처리합니다.'),
          'prompts': (f"복붙 프롬프트 모음 {_NPROMPT}개 — 챗GPT·클로드·제미나이에 바로 쓰는 업무 프롬프트", f"메일 답장, 회의록 정리, 긴 자료 요약, 이력서·자기소개서 검토, 엑셀 수식, 공부까지 바로 복사해 쓰는 프롬프트 {_NPROMPT}개를 주제별로 모았습니다. 챗GPT·클로드·제미나이에 그대로 붙여 넣으면 됩니다."),
-         'verdict': ('AI 판정 모아보기 — 써볼 만해요·지켜보세요·과장이에요', '원문을 읽고 기사마다 붙인 판정만 따로 봅니다. 지금 써 볼 만한 AI 도구, 조금 더 지켜볼 발표, 근거보다 부풀려진 발표를 골라 봅니다.'),
-         'about': ('소개', 'SHIFT AI MAGAZINE은 AI 소식을 원문부터 확인하고 써 볼 만한지 판정하는 AI 매거진입니다.'),
+         'about': ('소개', 'SHIFT AI MAGAZINE은 일하는 사람을 위한 AI 매거진입니다. 결과부터 보여 주는 튜토리얼, 설치 없이 쓰는 무료 도구, 원문으로 확인한 AI 소식을 씁니다.'),
          'privacy': ('개인정보처리방침', 'SHIFT AI 매거진 개인정보처리방침.')}
-LIST_NAME = {'prompts': '복붙 프롬프트 모음', 'verdict': 'AI 판정 모아보기', 'news': 'AI 뉴스', 'tutorial': '튜토리얼', 'daily': '데일리 이슈', 'dict': 'AI 사전', 'tools': '무료 도구', 'about': '소개', 'privacy': '개인정보처리방침'}
+LIST_NAME = {'prompts': '복붙 프롬프트 모음', 'news': 'AI 뉴스', 'tutorial': '튜토리얼', 'daily': '데일리 이슈', 'dict': 'AI 사전', 'tools': '무료 도구', 'about': '소개', 'privacy': '개인정보처리방침'}
 TERMSET = {'@type': 'DefinedTermSet', 'name': 'SHIFT AI AI 사전', 'url': SITE + '/dict/', 'inLanguage': 'ko'}
 for r, (t, ds) in LISTS.items():
     xs = [crumbs((LIST_NAME[r], f'/{r}/'))]
@@ -318,10 +316,6 @@ for r, (t, ds) in LISTS.items():
               [(f"{t['id'][2:]}-{i + 1}", it['h']) for t in T for i, it in enumerate(t['items']) if it.get('prompt')]
         xs.append({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': '복붙 프롬프트 모음', 'url': SITE + '/prompts/', 'inLanguage': 'ko', 'publisher': PUBLISHER,
                    'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(_pl), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'url': f"{SITE}/prompts/#{k}"} for i, (k, n) in enumerate(_pl)]}})
-    if r == 'verdict':
-        _vl = [a for a in sorted(A, key=lambda a: a['date'] + (a.get('time') or ''), reverse=True) if a.get('verdict')]
-        xs.append({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'AI 판정 모아보기', 'url': SITE + '/verdict/', 'inLanguage': 'ko', 'publisher': PUBLISHER,
-                   'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(_vl), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': a['title'], 'url': f"{SITE}/news/{a['id']}/"} for i, a in enumerate(_vl)]}})
     if r == 'tools': xs.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'SHIFT AI 무료 AI 도구',
                                 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + x['href'], 'name': x['title']} for i, x in enumerate(D.get('TOOLS', []))]})
     if r == 'about': xs.append({'@context': 'https://schema.org', '@type': 'AboutPage', 'name': 'SHIFT AI 소개', 'url': SITE + '/about/', 'about': {k: v for k, v in PUBLISHER.items()}})
@@ -343,10 +337,8 @@ def _mail_sample():
     else: return ''
     subject, body, text, week, hot = S.build_mail(send, A, DY, T)
     lab = S.week_label(mon); intro = text.split('\n')[3]
-    vd = {'try': ('써볼 만해요', 'vd-try'), 'watch': ('지켜보세요', 'vd-watch'), 'hype': ('과장이에요', 'vd-hype')}
     def li(i, x):
-        v = (x.get('verdict') or {}).get('v')
-        return (f'<li><span class="msk">{i:02d} · {esc(x["cat"])}' + (f'<i class="vd {vd[v][1]}">{vd[v][0]}</i>' if v in vd else '') + '</span>'
+        return (f'<li><span class="msk">{i:02d} · {esc(x["cat"])}</span>'
                 f'<a href="/news/{x["id"]}/">{esc(x["title"])}</a><p>{esc(x["hook"])}</p></li>')
     more = ' · '.join(([f"‘한 줄로 보는 다른 소식’ {len(rest)}개"] if rest else []) + ([f"‘이번 주 따라 해 볼 것’ {len(tuts)}개"] if tuts else []))
     box = (f'<section class="mailsample" id="sample" aria-label="주간 메일 견본">\n  <div class="sec"><h2>이런 메일이 갑니다</h2></div>\n'
@@ -369,7 +361,7 @@ if NL_LIVE:
     except Exception as e: print('알림: 메일 견본을 못 만듦 →', repr(e)[:200]); _smp = ''
     assert '<!--SAMPLE-->' in _sv; _sv = _sv.replace('<!--SAMPLE-->', _smp, 1)
     page('/subscribe/', 'subscribe', '주간 메일 구독 — 매주 월요일 이번 주 AI 핫 이슈 · SHIFT AI',
-         '한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 매주 월요일 아침 7시에 메일 한 통으로 보냅니다. 기사마다 판정과 원문 링크. 무료이고 언제든 해지할 수 있습니다.',
+         '한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 매주 월요일 아침 7시에 메일 한 통으로 보냅니다. 기사마다 요약과 원문 링크. 무료이고 언제든 해지할 수 있습니다.',
          _sv.replace('</div>\n</main>', FOLLOWBOX + '\n</div>\n</main>'), OG_SITE, 'website', LD(crumbs(('주간 메일 구독', '/subscribe/'))))
 else:
     os.makedirs(OUT + 'subscribe', exist_ok=True)
@@ -822,70 +814,21 @@ _vsi = (f'<main id="v-vsindex"><div class="ph"><span class="hk2">AI VS</span><h1
         f'{FOLLOWBOX}\n</main>')
 page('/vs/', 'vs', 'AI 서비스 비교 — 챗GPT vs 클로드·제미나이·그록 요금과 무료 범위 · SHIFT AI', '챗GPT·클로드·제미나이·그록을 둘씩 놓고 한 달 요금, 무료로 되는 기능, 돈을 내야 하는 순간, 잘 맞는 사람을 비교했습니다. 각 사 공식 요금 페이지 기준입니다.',
      _vsi, _vsog, 'website', LD(crumbs(('AI 서비스 비교', '/vs/')), {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'AI 서비스 비교', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f"{SITE}/vs/{q['id']}/", 'name': f"{_VS[q['a']]['name']} vs {_VS[q['b']]['name']}"} for i, q in enumerate(VS['pairs'])]}))
-# 주간 AI 판정(/weekly/, 11/3~): 월요일~일요일(한국 시간) 기사를 판정별로 묶는다. 지난 주는 기사 4개 이상인 주만, 이번 주는 1개부터 만든다.
+# 주간 AI 판정(/weekly/, 11/3~)·판정 모아보기(/verdict/, 11/2~)는 11/29 사용자 결정으로 뺐다("판정이라는 것 자체가 이상하다").
+#  예전 주소(검색·지난 주간 메일에 남은 링크)는 AI 뉴스(/news/)로 넘긴다. 사이트맵에는 넣지 않는다.
 _wk = lambda d: (datetime.date.fromisoformat(d) - datetime.timedelta(days=datetime.date.fromisoformat(d).weekday())).isoformat()
-_md = lambda d: f"{int(d[5:7])}월 {int(d[8:])}일"
-def _wrange(m):
-    e = (datetime.date.fromisoformat(m) + datetime.timedelta(days=6)).isoformat()
-    return f"{_md(m)}~{int(e[8:])}일" if m[5:7] == e[5:7] else f"{_md(m)}~{_md(e)}", e
-_today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
 _W = {}
 for a in A: _W.setdefault(_wk(a['date']), []).append(a)
-WEEKS = sorted((m for m, xs in _W.items() if len(xs) >= 4 or (m == _wk(_today) and xs)), reverse=True)
-_VDN = [('try', '써볼 만해요', 'vd-try', '지금 누구나 쓸 수 있고 원문에서 돈이나 시간을 아끼는 효과를 확인한 것'), ('watch', '지켜보세요', 'vd-watch', '발표만 됐거나 일부만 쓸 수 있는 것, 효과가 아직 분명하지 않은 것'),
-        ('hype', '과장이에요', 'vd-hype', '제목이나 회사 발표가 원문에 나온 근거보다 큰 것')]
-def _wpost(a):
-    v = a.get('verdict') or {}; tag = next((f'<span class="vd {c}">{n}</span>' for k, n, c, _ in _VDN if k == v.get('v')), '')
-    return (f'<a class="post vpost" href="/news/{a["id"]}/"><img class="thumb" src="{esc(img_of(a))}" alt="" loading="lazy">'
-            f'<div class="b"><span class="cat">{esc(a["cat"])}{tag}</span><h3>{esc(a["title"])}</h3><p class="vwhy">{esc(v.get("why") or a["hook"])}</p>'
-            f'<div class="meta"><span>{a["date"].replace("-", ".")}</span></div></div></a>')
-PIMG_W, WEEK_LAST = {}, {}
-# 호수·편집부의 한마디(11/7~): 오래된 주부터 No.01. 'N월 첫째 주'는 그 주 목요일이 든 달 기준. 한마디는 news/weekly_notes.json.
-_WNO = {m: i + 1 for i, m in enumerate(sorted(WEEKS))}
-_WNOTE = {k: v for k, v in json.load(open(SRC + 'news/weekly_notes.json')).items() if not k.startswith('_')}
-def _wnth(m):
-    th = datetime.date.fromisoformat(m) + datetime.timedelta(days=3)
-    return f"{th.month}월 {['첫째', '둘째', '셋째', '넷째', '다섯째'][(th.day - 1) // 7]} 주"
-_wno = lambda m: f"No.{_WNO[m]:02d}"
-def _wcount(xs): return {k: sum(1 for a in xs if (a.get('verdict') or {}).get('v') == k) for k, *_ in _VDN}
-for i, m in enumerate(WEEKS):
-    xs = sorted(_W[m], key=lambda a: a['date'] + (a.get('time') or ''), reverse=True)
-    rg, end = _wrange(m); now = m == _wk(_today); u = f'/weekly/{m}/'; n = _wcount(xs)
-    inw = lambda d: m <= d <= end
-    nt, nc, ntl, nd = [t for t in T if inw(t['date'])], [c for c in C if inw(c['date'])], [t for t in TOOLS if inw(t['date'])], sorted((d for d in DY if inw(d['date'])), key=lambda d: d['date'])
-    summ = ' · '.join(f'{nm} {n[k]}개' for k, nm, *_ in _VDN if n[k])
-    deck = (f"{'이번 주' if now else rg} AI 기사 {len(xs)}개를 원문과 함께 읽고 붙인 판정입니다." + (f' {summ}.' if summ else '') + (' 기사가 나오는 대로 이 페이지에 더해집니다.' if now else ''))
-    secs = ''
-    for k, nm, cls, how in _VDN:
-        g = [a for a in xs if (a.get('verdict') or {}).get('v') == k]
-        if g: secs += f'  <div class="sec"><h2><span class="vd {cls}">{nm}</span> {len(g)}개</h2><p class="wkhow">{how}</p></div>\n  <div class="list">{"".join(_wpost(a) for a in g)}</div>\n'
-    rest = [a for a in xs if not (a.get('verdict') or {}).get('v')]
-    if rest: secs += f'  <div class="sec"><h2>판정 없이 전한 소식 {len(rest)}개</h2><p class="wkhow">소송·판결·사건처럼 써 볼 대상이 없는 기사</p></div>\n  <ul class="plain wkrest">' + ''.join(f'<li><a href="/news/{a["id"]}/">{esc(a["title"])}</a></li>' for a in rest) + '</ul>\n'
-    more = ([f'<li>튜토리얼 · <a href="/tutorial/{t["id"][2:]}/">{esc(t["title"])}</a></li>' for t in nt] + [f'<li>칼럼 · <a href="/column/{c["id"][2:]}/">{esc(c["title"])}</a></li>' for c in nc]
-            + [f'<li>무료 도구 · <a href="{t["href"]}">{esc(t["title"])}</a></li>' for t in ntl] + [f'<li>데일리 · <a href="/daily/{d["date"]}/">{_md(d["date"])} AI 데일리 뉴스</a></li>' for d in nd])
-    if more: secs += f'  <div class="sec"><h2>이 주에 새로 나온 것</h2></div>\n  <ul class="plain wkrest">{"".join(more)}</ul>\n'
-    nav = ''.join(f'<a href="/weekly/{w}/"><b>{lab}</b><span>{_wrange(w)[0]}</span></a>' for w, lab in ((WEEKS[i + 1] if i + 1 < len(WEEKS) else None, '← 지난 주'), (WEEKS[i - 1] if i else None, '다음 주 →')) if w)
-    h1 = f"이번 주 AI 판정 <small>{rg}</small>" if now else f"{rg} AI 판정"
-    note = _WNOTE.get(m)
-    note = f'  <aside class="wknote" aria-label="편집부의 한마디"><span class="hk2">EDITOR\'S NOTE</span><p>{esc(note)}</p><b>SHIFT 편집부</b></aside>\n' if note else ''
-    main = (f'<main id="v-weekly"><article class="article narrow weekly">\n  <a class="back" href="/weekly/">← 주간 AI 판정</a>\n'
-            f'  <span class="cat wkno"><b>{_wno(m)}</b> · {_wnth(m)}</span>\n  <h1>{h1}</h1>\n  <p class="deck">{esc(deck)}</p>\n{note}{secs}'
-            f'  <div class="box"><b>판정은 이렇게 붙입니다</b><p>AI 에디터가 회사 발표·논문 같은 원문을 읽고 정해진 기준에 따라 판정과 한 줄 이유를 붙이고, 사람 에디터가 기준을 정하고 틀린 판정을 고칩니다. '
-            f'모든 기사 끝에 원문 링크가 있습니다. <a href="/verdict/">판정 전체 모아보기</a> · <a href="/about/">SHIFT가 일하는 방식</a></p></div>\n'
-            + (f'  <nav class="trel wknav" aria-label="다른 주"><div class="trel-tools">{nav}</div></nav>\n' if nav else '') + f'{FOLLOWBOX}\n</article></main>')
-    title = f"{'이번 주 ' if now else ''}AI 판정 {_wno(m)} · {rg}" + (f" — {summ}" if summ else '') + ' · SHIFT AI'
-    top = next((a for k, *_ in _VDN for a in xs if (a.get('verdict') or {}).get('v') == k), xs[0])
-    og = f"og/a-{top['id']}.jpg" if os.path.exists(OUT + f"og/a-{top['id']}.jpg") else OG_SITE
-    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f"주간 AI 판정 {_wno(m)} {m[:4]}년 {rg}", 'description': deck, 'url': SITE + u, 'inLanguage': 'ko', 'publisher': PUBLISHER,
-          'datePublished': kst(m), 'dateModified': kst(max(a['date'] for a in xs)),
-          'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(xs), 'itemListElement': [{'@type': 'ListItem', 'position': j + 1, 'name': a['title'], 'url': f"{SITE}/news/{a['id']}/"} for j, a in enumerate(xs)]}}
-    page(u, 'weekly-' + m, title, deck, main, og, 'website', LD(ld, crumbs(('주간 AI 판정', '/weekly/'), (rg, u))))
-    PIMG_W[u] = img_of(top); WEEK_LAST[u] = max(a['date'] for a in xs)
-_wi = ''.join(f'<a href="/weekly/{m}/"><b><i class="wkn">{_wno(m)}</i> {"이번 주 · " if m == _wk(_today) else ""}{_wnth(m)} <small>{_wrange(m)[0]}</small></b><span>기사 {len(_W[m])}개 · ' + ' · '.join(f'{nm} {c}' for (k, nm, *_), c in zip(_VDN, _wcount(_W[m]).values()) if c) + '</span></a>' for m in WEEKS)
-page('/weekly/', 'weekly', '주간 AI 판정 — 이번 주 써볼 만한 AI, 지켜볼 AI, 과장된 AI · SHIFT AI', '한 주 동안 나온 AI 소식을 원문부터 읽고 써볼 만해요·지켜보세요·과장이에요로 판정해 주마다 묶었습니다. 판정마다 한 줄 이유와 원문 링크가 있습니다.',
-     f'<main id="v-weeklyindex"><div class="ph"><span class="hk2">WEEKLY VERDICT</span><h1>주간 AI 판정</h1><p><span class="nw">한 주의 AI 소식을 판정별로 묶어</span> <span class="nw">매주 한 호씩 냅니다.</span> <span class="nw">바쁘다면 이번 호의</span> <span class="nw">\'써볼 만해요\'만 보셔도 됩니다.</span></p></div>\n'
-     f'  <div class="trel-tools vsidx">{_wi}</div>\n{FOLLOWBOX}\n</main>', OG_SITE, 'website',
-     LD(crumbs(('주간 AI 판정', '/weekly/')), {'@context': 'https://schema.org', '@type': 'ItemList', 'name': '주간 AI 판정', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f"{SITE}/weekly/{m}/", 'name': f"AI 판정 {_wrange(m)[0]}"} for i, m in enumerate(WEEKS)]}))
+def _goto(old, new):
+    os.makedirs(OUT + old.strip('/'), exist_ok=True)
+    open(OUT + old.strip('/') + '/index.html', 'w').write(f'''<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>AI 뉴스 · SHIFT AI</title>
+<link rel="canonical" href="{SITE}{new}"><meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url={new}"><script>location.replace("{new}")</script></head>
+<body><a href="{new}">AI 뉴스로 이동</a></body></html>
+''')
+for _old in ['/verdict/', '/weekly/'] + [f'/weekly/{m}/' for m in sorted(_W)]:
+    _goto(_old, '/news/')
 # 길잡이(/guide/, 11/3~): news/guides.json. 이미 확인한 튜토리얼·무료 도구·프롬프트를 일 단위로 묶고, 관련 기사는 기사 끝 '함께 보면 좋은 콘텐츠'이 이 길잡이를 고른 기사로 채운다.
 GD = json.load(open(SRC + 'news/guides.json'))
 GUIDES = [g for g in GD['guides'] if g.get('page')]
@@ -910,7 +853,7 @@ for g in GUIDES:
             + (f'  <div class="sec"><h2>무료 도구</h2></div>\n  <div class="trel-tools">{"".join(_card(t["href"], t["title"], t["desc"]) for t in tools)}</div>\n' if tools else '')
             + f'  <div class="sec"><h2>자세히 따라 하기</h2></div>\n  <div class="trel-tools">{"".join(_card("/tutorial/" + t["id"][2:] + "/", t["title"], t["deck"]) for t in tuts)}</div>\n'
             + (f'  <div class="box"><b>먼저 알아 둘 것</b><ul class="plain">{"".join(f"<li>{esc(w)}</li>" for w in warns)}</ul></div>\n' if warns else '')
-            + (f'  <div class="sec"><h2>관련 기사와 판정</h2></div>\n  <ul class="plain wkrest">' + ''.join(f'<li><a href="/news/{a["id"]}/">{esc(a["title"])}</a>{(" · " + {"try": "써볼 만해요", "watch": "지켜보세요", "hype": "과장이에요"}[a["verdict"]["v"]]) if a.get("verdict") else ""}</li>' for a in rel) + '</ul>\n' if rel else '')
+            + (f'  <div class="sec"><h2>관련 기사</h2></div>\n  <ul class="plain wkrest">' + ''.join(f'<li><a href="/news/{a["id"]}/">{esc(a["title"])}</a></li>' for a in rel) + '</ul>\n' if rel else '')
             + (_faq(faq) if faq else '')
             + f'  <nav class="trel" aria-label="다른 길잡이"><h2>다른 일 찾기</h2><div class="trel-tools">{"".join(_card("/guide/" + x["id"] + "/", x["h1"], x["card"]) for x in GUIDES if x is not g)}</div></nav>\n'
             + f'{FOLLOWBOX}\n</article></main>')
@@ -1017,13 +960,11 @@ for t in TOOLS: last[t['href']] = t.get('mod') or t['date']
 for _p in ['/vs/'] + [f"/vs/{q['id']}/" for q in VS['pairs']]: last[_p] = '2026-11-02'
 if TOOLS: last['/tools/'] = max(t.get('mod') or t['date'] for t in TOOLS)
 if _cvtools: last['/tools/convert/'] = max(t.get('mod') or t['date'] for t in _cvtools)
-for _p, _d in WEEK_LAST.items(): last[_p] = _d
 for _p, _d in GUIDE_LAST.items(): last[_p] = _d
 if GUIDE_LAST: last['/guide/'] = max(GUIDE_LAST.values())
 if TIPS: last['/tips/'] = max(t['date'] for t in TIPS)
 if DIFFS: last['/dict/diff/'] = max(d['date'] for d in DIFFS)
 for d in DIFFS: last[f"/dict/diff/{d['id']}/"] = d['date']
-if WEEK_LAST: last['/weekly/'] = max(WEEK_LAST.values())
 for _p, _u in UPD.items(): last[_p] = max([last.get(_p, '')] + [x[0] for x in _u])
 # 대표 이미지(구글 이미지 검색): 기사·튜토리얼·칼럼·데일리·무료 도구. 사이트 로고는 넣지 않는다.
 PIMG = {}
@@ -1032,7 +973,6 @@ for t in T: PIMG[f"/tutorial/{t['id'][2:]}/"] = t['thumb']
 for c in C: PIMG[f"/column/{c['id'][2:]}/"] = col_img(c)
 for d in DY: PIMG[f"/daily/{d['date']}/"] = day_img(d)
 for t in TOOLS: PIMG[t['href']] = t['thumb']
-PIMG.update(PIMG_W)
 for g in GUIDES:
     if g.get('tuts') and g['tuts'][0] in _TB: PIMG[f"/guide/{g['id']}/"] = _TB[g['tuts'][0]]['thumb']
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
@@ -1062,8 +1002,8 @@ open(OUT + INDEXNOW_KEY + '.txt', 'w').write(INDEXNOW_KEY)
 # llms.txt: AI 검색(챗GPT·퍼플렉시티 등)이 사이트를 읽기 쉽게 정리한 안내
 _ll = [f'# SHIFT AI (시프트 AI)', '', f'> {LISTS["about"][1]} 모든 기사는 회사 발표·논문·공식 문서 같은 원문을 출처로 씁니다. 한국어 사이트입니다.', '',
        '## 섹션', f'- [AI 뉴스]({SITE}/news/): 오늘의 인공지능 소식', f'- [데일리 이슈]({SITE}/daily/): 날마다 정리하는 AI 뉴스', f'- [튜토리얼]({SITE}/tutorial/): 단계별 AI 실전 가이드',
-       f'- [AI 사전]({SITE}/dict/): AI 용어 {len(TERMS)}개 뜻', f'- [무료 도구]({SITE}/tools/): 설치 없이 쓰는 AI 도구', f'- [복붙 프롬프트 모음]({SITE}/prompts/): 튜토리얼 프롬프트를 주제별로', f'- [AI 판정 모아보기]({SITE}/verdict/): 써볼 만해요·지켜보세요·과장이에요', f'- [AI 서비스 비교]({SITE}/vs/): 챗GPT·클로드·제미나이·그록 요금과 무료 범위', f'- [소개]({SITE}/about/): 편집 원칙과 출처 규칙', f'- [RSS]({SITE}/feed.xml)', '',
-       f'- [주간 AI 판정]({SITE}/weekly/): 한 주 기사를 판정별로 묶음', f'- [AI 길잡이]({SITE}/guide/): 회의록·PDF·메일·엑셀 등 일 단위 AI 활용법', '',
+       f'- [AI 사전]({SITE}/dict/): AI 용어 {len(TERMS)}개 뜻', f'- [무료 도구]({SITE}/tools/): 설치 없이 쓰는 AI 도구', f'- [복붙 프롬프트 모음]({SITE}/prompts/): 튜토리얼 프롬프트를 주제별로', f'- [AI 서비스 비교]({SITE}/vs/): 챗GPT·클로드·제미나이·그록 요금과 무료 범위', f'- [소개]({SITE}/about/): 편집 원칙과 출처 규칙', f'- [RSS]({SITE}/feed.xml)', '',
+       f'- [AI 길잡이]({SITE}/guide/): 회의록·PDF·메일·엑셀 등 일 단위 AI 활용법', '',
        '## AI 길잡이'] + [f"- [{g['h1']}]({SITE}/guide/{g['id']}/): {g['deck']}" for g in GUIDES] + ['',
        '## 최신 기사'] + [f"- [{a['title']}]({SITE}/news/{a['id']}/): {a['hook']}" for a in sorted(A, key=_pub, reverse=True)[:30]] + ['', '## 튜토리얼'] + \
       [f"- [{t['title']}]({SITE}/tutorial/{t['id'][2:]}/): {t['deck']}" for t in T] + ['', '## 무료 도구'] + [f"- [{t['title']}]({SITE}{t['href']}): {t['desc']}" for t in TOOLS] + \
@@ -1075,7 +1015,6 @@ def rfc822(date, time):
 feed = ([(a['date'], a.get('time') or '09:00', a['title'], f"/news/{a['id']}/", a['cat'], a['hook']) for a in A]
         + [(t['date'], '09:00', t['title'], f"/tutorial/{t['id'][2:]}/", '튜토리얼', t['deck']) for t in T]
         + [(c['date'], '09:00', c['title'], f"/column/{c['id'][2:]}/", '칼럼', c['deck']) for c in C]
-        + [(WEEK_LAST[f'/weekly/{m}/'], '21:00', f"주간 AI 판정 {_wrange(m)[0]}", f'/weekly/{m}/', '주간 AI 판정', f"이 주에 나온 AI 기사 {len(_W[m])}개를 써볼 만해요·지켜보세요·과장이에요로 묶었습니다.") for m in WEEKS if m != _wk(_today)]
         + [(d['date'], '07:00', f"{int(d['date'][5:7])}월 {int(d['date'][8:])}일 AI 데일리 뉴스 — {d['title']}", f"/daily/{d['date']}/", '데일리 이슈', d.get('summary') or ' / '.join(d['three'])) for d in DY])
 items = []
 for dt, tm, ti, u, cat, ds in sorted(feed, key=lambda x: x[0] + x[1], reverse=True)[:60]:
