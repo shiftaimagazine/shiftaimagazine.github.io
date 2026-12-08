@@ -720,5 +720,23 @@
   "credit": "화면: github.com",
   "alt": "MajdaGradientBlowup 저장소 화면",
   "auto": true
+ },
+ "2026-12-09-interoperable-context": {
+  "src": "img/ph/2026-12-09-interoperable-context.webp",
+  "credit": "이미지: Interoperable Context",
+  "alt": "인터오퍼러블 컨텍스트 공동 서한 대표 이미지",
+  "auto": true
+ },
+ "2026-12-09-meta-muse-eu": {
+  "src": "img/ph/2026-12-09-meta-muse-eu.webp",
+  "credit": "이미지: Meta",
+  "alt": "메타 뮤즈 유럽연합 출시 소개 이미지",
+  "auto": true
+ },
+ "2026-12-09-cohere-transcribe-2": {
+  "src": "img/ph/2026-12-09-cohere-transcribe-2.webp",
+  "credit": "화면: cohere.com",
+  "alt": "코히어 트랜스크라이브 2 블로그 글",
+  "auto": true
  }
 }
