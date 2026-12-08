@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<script src="/assets/theme.js?v=1fe9dcf2"></script>
+<script src="/assets/theme.js?v=c0f0f89f"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
 <meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=1fe9dcf2">
+<link rel="stylesheet" href="/assets/site.css?v=c0f0f89f">
 </head>
 <body data-route="t-spreadsheet-formulas" id="top" class="has-sub" data-pre="1">
 <a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 3개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
@@ -117,7 +117,7 @@
     <div class="prep"><div><b>필요한 것</b>엑셀 또는 구글 시트 + ChatGPT⁠·클로드⁠·제미나이 아무&nbsp;AI</div><div><b>걸리는 시간</b>10분</div><div><b>왜 필요한가요</b>AI가 수식 질문에서 가장 많이 틀리는 까닭은 내 표가 어떻게 생겼는지 모르기 때문입니다. 열 위치와 예시 데이터를 함께 주면 고치지 않고 바로 쓸 수 있는 수식이 나옵니다.</div></div>
     <div class="intro">'매출 합계 수식 알려줘'라고만 물으면 A1:A10&nbsp;같은 예시 수식이 나오고 내 표에 맞게 고치다가 다시 막히기 쉽습니다. AI에게는 ①&nbsp;어떤 프로그램인지(엑셀 버전, 구글 시트), ②&nbsp;어느 열에 무엇이 있는지, ③&nbsp;첫 몇 줄의 예시 데이터, ④&nbsp;원하는 결과를 함께 알려 줘야 합니다. 예시 데이터는 실제 값 대신 비슷한 가짜 값으로 바꿔 넣어도 충분합니다. 받은 수식은 손으로 계산할 수 있는 몇 줄에서 먼저 맞는지 확인한 뒤 전체에 적용합니다.</div>
     <div class="items"><section class="ti" id="s1"><div class="tb">
-        <h3><span class="sn">프롬프트 1</span>내 표를 설명하는&nbsp;기본&nbsp;틀</h3>
+        <h2><span class="sn">프롬프트 1</span>내 표를 설명하는&nbsp;기본&nbsp;틀</h2>
         <p class="d">'내 표 설명'은 모든 수식 질문 앞에 붙입니다. 이것만 잘 써도 수식이 한 번에 맞습니다.</p>
         
         <div class="how"><b>이렇게 쓰세요</b>머리글 줄과 예시 3줄을 복사해 넣고 데이터가 몇 행까지인지, 빈칸이 있는지도 함께 적습니다. 프로그램과 버전을 적어 두면 내 환경에서 안 되는 함수를 피할 수 있습니다.</div>
@@ -129,7 +129,7 @@
         <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">[엑셀 365 / 엑셀 2019 / 구글 시트]⁠를 쓰고 있어. 시트 이름은 [시트 이름]⁠이고 1행은 머리글, 데이터는 2행부터 [500]⁠행까지야. 열 구성: A열 [&nbsp;], B열 [&nbsp;], C열 [&nbsp;], D열 [&nbsp;]. 예시 3줄: [예시 데이터]. 빈칸이 [있음⁠/⁠없음]. 원하는 결과: [결과]. 1)&nbsp;바로 붙여 넣을 수식, 2)&nbsp;수식을 넣을 셀, 3)&nbsp;수식의 각 부분이 하는 일을 한 줄씩 설명해 줘. 내 버전에서 안 되는 함수는&nbsp;쓰지&nbsp;마.</div><button class="copy dark" data-copy="[엑셀 365 / 엑셀 2019 / 구글 시트]를 쓰고 있어. 시트 이름은 [시트 이름]이고 1행은 머리글, 데이터는 2행부터 [500]행까지야. 열 구성: A열 [ ], B열 [ ], C열 [ ], D열 [ ]. 예시 3줄: [예시 데이터]. 빈칸이 [있음/없음]. 원하는 결과: [결과]. 1) 바로 붙여 넣을 수식, 2) 수식을 넣을 셀, 3) 수식의 각 부분이 하는 일을 한 줄씩 설명해 줘. 내 버전에서 안 되는 함수는 쓰지 마.">복사하기</button></div>
         
       </div></section><section class="ti" id="s2"><div class="tb">
-        <h3><span class="sn">프롬프트 2</span>조건 맞는 것만 합계⁠⁠·개수</h3>
+        <h2><span class="sn">프롬프트 2</span>조건 맞는 것만 합계⁠⁠·개수</h2>
         <p class="d">'서울 지역 10월 매출 합계'처럼 조건이 여러 개인 합계와 개수를 구합니다.</p>
         
         <div class="how"><b>이렇게 쓰세요</b>조건을 문장으로 하나씩 나열합니다. 날짜 조건은 '&gt;='&amp;DATE(2026,10,1)⁠처럼 DATE 함수로 넣으면 엑셀과 구글 시트 모두에서 안정적으로 동작하고 날짜에 시간이 섞여 있을 수 있으면 끝 조건은 '다음 달 1일 미만'으로 잡습니다.</div>
@@ -143,7 +143,7 @@
 개수: =COUNTIFS(B2:B500,"서울",C2:C500,"&gt;="&amp;DATE(2026,10,1),C2:C500,"&lt;"&amp;DATE(2026,11,1))
 G1 셀로 바꾸려면 "서울" 자리에 G1</pre></div></div>
       </div></section><section class="ti" id="s3"><div class="tb">
-        <h3><span class="sn">프롬프트 3</span>중복 찾기</h3>
+        <h2><span class="sn">프롬프트 3</span>중복 찾기</h2>
         <p class="d">같은 이메일⁠·주문번호가 두 번 이상 들어간 행을 표시하거나&nbsp;셉니다.</p>
         
         <div class="how"><b>이렇게 쓰세요</b>처음 나온 것은 두고 두 번째부터 표시할지, 중복된 모든 행을 표시할지 먼저 정합니다. 같은 조건을 조건부 서식에 넣으면 색으로 바로 보입니다. 같은 값이 앞뒤 공백 때문에 다르게 인식되는 경우도 많으니 함께 묻습니다.</div>
@@ -158,7 +158,7 @@ G1 셀로 바꾸려면 "서울" 자리에 G1</pre></div></div>
 중복된 모든 행 표시:
 =IF(COUNTIF($A$2:$A$1000,A2)&gt;1,"중복","")</pre></div></div>
       </div></section><section class="ti" id="s4"><div class="tb">
-        <h3><span class="sn">프롬프트 4</span>날짜 계산</h3>
+        <h2><span class="sn">프롬프트 4</span>날짜 계산</h2>
         <p class="d">근속 기간, 마감까지 남은 영업일, 3개월 뒤 날짜처럼 자주 쓰는 날짜를 계산합니다.</p>
         
         <div class="how"><b>이렇게 쓰세요</b>주말 말고 공휴일까지 빼려면 공휴일 날짜 목록을 별도 범위에 적어 두고 그 범위를 알려줍니다. 마이크로소프트 도움말에 따르면 DATEDIF는 시작일이 종료일보다 늦으면 #NUM! 오류를 내고 'MD' 단위는 부정확한 결과를 낼 수 있어 권장하지 않습니다.</div>
@@ -172,7 +172,7 @@ G1 셀로 바꾸려면 "서울" 자리에 G1</pre></div></div>
 영업일: =NETWORKDAYS(TODAY(),C2,$H$2:$H$20)
 3개월 뒤: =EDATE(B2,3) (결과 셀 서식을 날짜로)</pre></div></div>
       </div></section><section class="ti" id="s5"><div class="tb">
-        <h3><span class="sn">프롬프트 5</span>다른 표에서 값 찾아오기</h3>
+        <h2><span class="sn">프롬프트 5</span>다른 표에서 값 찾아오기</h2>
         <p class="d">사번으로 이름을, 상품코드로 가격을 다른 시트에서 불러옵니다.</p>
         
         <div class="how"><b>이렇게 쓰세요</b>XLOOKUP은 엑셀 365⁠·2021&nbsp;이후 버전과 구글 시트에서 쓸 수 있습니다. 버전을 모르면 VLOOKUP 버전도 함께 달라고 합니다. 찾는 값이 없을 때 보여 줄 문구도 정해 두면 빈칸과 오류가 쉽게 구분됩니다.</div>
@@ -184,7 +184,7 @@ G1 셀로 바꾸려면 "서울" 자리에 G1</pre></div></div>
         <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">[주문] 시트의 A열에 상품코드가 있고, [상품] 시트의 A열에 상품코드, C열에 가격이 있어. 주문 시트 B열에 가격을 불러오는 수식을 1)&nbsp;XLOOKUP 버전, 2)&nbsp;VLOOKUP 버전으로 줘. 상품코드가 없으면 '코드 확인'이라고 표시하게 해 줘. 상품코드가 숫자와 텍스트로 섞여 있어서 못 찾는 경우를 확인하는 방법도&nbsp;알려줘.</div><button class="copy dark" data-copy="[주문] 시트의 A열에 상품코드가 있고, [상품] 시트의 A열에 상품코드, C열에 가격이 있어. 주문 시트 B열에 가격을 불러오는 수식을 1) XLOOKUP 버전, 2) VLOOKUP 버전으로 줘. 상품코드가 없으면 '코드 확인'이라고 표시하게 해 줘. 상품코드가 숫자와 텍스트로 섞여 있어서 못 찾는 경우를 확인하는 방법도 알려줘.">복사하기</button></div>
         
       </div></section><section class="ti" id="s6"><div class="tb">
-        <h3><span class="sn">프롬프트 6</span>오류 메시지&nbsp;해석</h3>
+        <h2><span class="sn">프롬프트 6</span>오류 메시지&nbsp;해석</h2>
         <p class="d">#N⁠/⁠A, #VALUE!, #REF!, #DIV/0!, #NAME? 같은 오류가 왜 났는지, 어떻게 고치는지 묻습니다.</p>
         
         <div class="how"><b>이렇게 쓰세요</b>수식만 보내면 AI는 원인을 추측만 합니다. 오류가 난 수식을 그대로 복사하고 참조하는 셀에 실제로 무엇이 들어 있는지 함께 적습니다.</div>
@@ -196,7 +196,7 @@ G1 셀로 바꾸려면 "서울" 자리에 G1</pre></div></div>
         <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">[셀 주소]⁠에 아래 수식을 넣었더니 [오류 표시, 예: #N⁠/⁠A]⁠가 나와. 수식: [수식 붙여 넣기]. 참조하는 셀 값: [예: A2='P-⁠001', 상품!A:A에는 'P-⁠001 '처럼 끝에 공백이 있음]. 1)&nbsp;이 오류가 뜻하는 것, 2)&nbsp;내 경우 가능성 높은 원인을 순서대로, 3)&nbsp;원인을 하나씩 확인하는 방법, 4)&nbsp;고친 수식을 알려줘. 오류를 IFERROR로 가리기만 하는 방법은 마지막에 따로, 언제 써도 되는지와 함께&nbsp;알려줘.</div><button class="copy dark" data-copy="[셀 주소]에 아래 수식을 넣었더니 [오류 표시, 예: #N/A]가 나와. 수식: [수식 붙여 넣기]. 참조하는 셀 값: [예: A2='P-001', 상품!A:A에는 'P-001 '처럼 끝에 공백이 있음]. 1) 이 오류가 뜻하는 것, 2) 내 경우 가능성 높은 원인을 순서대로, 3) 원인을 하나씩 확인하는 방법, 4) 고친 수식을 알려줘. 오류를 IFERROR로 가리기만 하는 방법은 마지막에 따로, 언제 써도 되는지와 함께 알려줘.">복사하기</button></div>
         
       </div></section><section class="ti" id="s7"><div class="tb">
-        <h3><span class="sn">프롬프트 7</span>남이 만든 긴 수식 풀어&nbsp;읽기</h3>
+        <h2><span class="sn">프롬프트 7</span>남이 만든 긴 수식 풀어&nbsp;읽기</h2>
         <p class="d">전임자가 남긴 길고 복잡한 수식이 무엇을 계산하는지 한 단계씩 풀어&nbsp;봅니다.</p>
         
         <div class="how"><b>이렇게 쓰세요</b>고치기 전에 먼저 이해하는 용도라서 수식과 함께 그 수식이 있는 표의 열 구성을 알려줍니다.</div>
@@ -208,7 +208,7 @@ G1 셀로 바꾸려면 "서울" 자리에 G1</pre></div></div>
         <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">아래는 전임자가 만든 수식이야. 표의 열 구성은 [열 구성]⁠이야. 1)&nbsp;이 수식이 결국 무엇을 계산하는지 한 문장으로, 2)&nbsp;안쪽 함수부터 바깥쪽으로 단계별로 풀어서, 3)&nbsp;이 수식이 틀린 결과를 낼 수 있는 경우(빈칸, 범위 밖 데이터 등), 4)&nbsp;같은 결과를 더 짧고 읽기 쉽게 쓰는 방법을 알려줘. 수식: [수식 붙여&nbsp;넣기]</div><button class="copy dark" data-copy="아래는 전임자가 만든 수식이야. 표의 열 구성은 [열 구성]이야. 1) 이 수식이 결국 무엇을 계산하는지 한 문장으로, 2) 안쪽 함수부터 바깥쪽으로 단계별로 풀어서, 3) 이 수식이 틀린 결과를 낼 수 있는 경우(빈칸, 범위 밖 데이터 등), 4) 같은 결과를 더 짧고 읽기 쉽게 쓰는 방법을 알려줘. 수식: [수식 붙여 넣기]">복사하기</button></div>
         
       </div></section><section class="ti" id="s8"><div class="tb">
-        <h3><span class="sn">프롬프트 8</span>피벗 테이블&nbsp;설계</h3>
+        <h2><span class="sn">프롬프트 8</span>피벗 테이블&nbsp;설계</h2>
         <p class="d">보고 싶은 표를 말하면 AI가 피벗 테이블의 행⁠·열⁠·값⁠·필터 배치를 설계해&nbsp;줍니다.</p>
         
         <div class="how"><b>이렇게 쓰세요</b>피벗을 만들기 전에 원본 데이터가 '한 행에 한 건' 형태인지부터 보고 병합된 셀이나 중간 합계 행이 있으면 먼저 정리합니다.</div>
@@ -220,7 +220,7 @@ G1 셀로 바꾸려면 "서울" 자리에 G1</pre></div></div>
         <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">원본 데이터 열은 [날짜, 지역, 담당자, 상품, 수량, 매출]⁠이고 한 행이 주문 한 건이야. 내가 보고 싶은 표는 '[예: 지역별⁠·월별 매출 합계와 전월 대비 증감]'이야. 1)&nbsp;피벗 테이블의 행, 열, 값, 필터에 각각 어떤 필드를 넣을지, 2)&nbsp;날짜를 월 단위로 묶는 방법, 3)&nbsp;값 표시 형식(합계⁠/⁠개수/비율) 설정, 4)&nbsp;[엑셀 / 구글 시트]⁠에서 메뉴를 찾아가는 순서를 알려줘. 원본 데이터에서 피벗 전에 정리해야 할 문제도&nbsp;짚어&nbsp;줘.</div><button class="copy dark" data-copy="원본 데이터 열은 [날짜, 지역, 담당자, 상품, 수량, 매출]이고 한 행이 주문 한 건이야. 내가 보고 싶은 표는 '[예: 지역별·월별 매출 합계와 전월 대비 증감]'이야. 1) 피벗 테이블의 행, 열, 값, 필터에 각각 어떤 필드를 넣을지, 2) 날짜를 월 단위로 묶는 방법, 3) 값 표시 형식(합계/개수/비율) 설정, 4) [엑셀 / 구글 시트]에서 메뉴를 찾아가는 순서를 알려줘. 원본 데이터에서 피벗 전에 정리해야 할 문제도 짚어 줘.">복사하기</button></div>
         
       </div></section><section class="ti" id="s9"><div class="tb">
-        <h3><span class="sn">프롬프트 9</span>엑셀 ↔ 구글 시트로 옮길 때 깨지는&nbsp;수식</h3>
+        <h2><span class="sn">프롬프트 9</span>엑셀 ↔ 구글 시트로 옮길 때 깨지는&nbsp;수식</h2>
         <p class="d">엑셀 파일을 구글 시트로, 또는 반대로 옮겼을 때 동작하지 않는 함수를 찾아 바꿉니다.</p>
         
         <div class="how"><b>이렇게 쓰세요</b>두 프로그램은 대부분의 함수가 같지만 일부 함수와 여러 칸에 결과를 펼치는 수식은 동작이 다를 수도 있습니다. 깨진 수식은 모아서 한 번에 넣습니다.</div>
@@ -278,8 +278,8 @@ G1 셀로 바꾸려면 "서울" 자리에 G1</pre></div></div>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/data-lite.js?v=1fe9dcf2" defer=""></script>
-<script src="/assets/app.js?v=1fe9dcf2" defer=""></script>
+<script src="/assets/data-lite.js?v=c0f0f89f" defer=""></script>
+<script src="/assets/app.js?v=c0f0f89f" defer=""></script>
 
 
 </body></html>
