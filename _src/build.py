@@ -398,6 +398,25 @@ for a in A:
              f'<meta property="article:section" content="{esc(a["cat"])}">\n'
              + LD(ld, crumbs(('AI 뉴스', '/news/'), (a['title'], f"/news/{a['id']}/"))))
     page(f"/news/{a['id']}/", 'a-' + a['id'], f"{a['title']} · SHIFT AI", a['hook'], ART, og, 'article', extra)
+# 12/8 AI 검색(구글 AI 개요 등): 튜토리얼 화면에 이미 보이는 '필요한 것 · 걸리는 시간 · 왜 필요한가요 · 빠르게 하는 법 · 할 수 없는 것'을
+#  질문-답(FAQPage)으로도 낸다. 새 글은 쓰지 않는다(화면과 구조화 데이터가 늘 같게).
+def tut_faq(t):
+    def _c(x):
+        return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', str(x or ''))).strip()
+    nm = _c(t['title'])
+    qa = []
+    need = []
+    if t.get('tools'): need.append(f"필요한 것: {_c(t['tools'])}.")
+    if t.get('time'): need.append(f"걸리는 시간: {_c(t['time'])}.")
+    if need: qa.append((f"{nm}: 무엇이 필요하고 얼마나 걸리나요?", ' '.join(need)))
+    if t.get('why'): qa.append((f"{nm}: 왜 필요한가요?", _c(t['why'])))
+    ql = (t.get('quick') or {}).get('lines') or []
+    if ql: qa.append((f"{nm}: 가장 빨리 하는 방법은?", ' '.join(_c(x) for x in ql)))
+    if t.get('limits'): qa.append((f"{nm}: AI로 할 수 없는 것은?", ' '.join(_c(x) for x in t['limits'])))
+    qa = [(q, a) for q, a in qa if a]
+    if not qa: return []
+    return [{'@context': 'https://schema.org', '@type': 'FAQPage',
+             'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}]
 for t in T:
     og = og_from(t['thumb'], t['id']); u = f"/tutorial/{t['id'][2:]}/"
     ld = {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': t['title'], 'description': t['deck'], 'image': [f'{SITE}/{og}'],
@@ -406,7 +425,7 @@ for t in T:
           'proficiencyLevel': t.get('level') or '입문'}
     if t.get('sources'): ld['citation'] = [x for _, x in t['sources']][:8]
     page(u, t['id'], f"{t['title']} · SHIFT AI 튜토리얼", t['deck'], ART, og, 'article',
-         f'<meta property="article:published_time" content="{kst(t["date"])}">\n' + LD(ld, crumbs(('튜토리얼', '/tutorial/'), (t['title'], u))))
+         f'<meta property="article:published_time" content="{kst(t["date"])}">\n' + LD(ld, crumbs(('튜토리얼', '/tutorial/'), (t['title'], u)), *tut_faq(t)))
 for c in C:
     og = og_from(col_img(c), c['id']); u = f"/column/{c['id'][2:]}/"
     ld = {'@context': 'https://schema.org', '@type': 'OpinionNewsArticle', 'headline': c['title'], 'description': c['deck'], 'image': [f'{SITE}/{og}'],
