@@ -33,10 +33,9 @@ const updMeta = x=>x.upd&&x.upd.length ? `<span class="dot"></span><span>${fmtDa
 const fixLink = (title, path)=>`<a href="mailto:shiftai.magazine@gmail.com?subject=${encodeURIComponent("[정정 요청] "+title)}&body=${encodeURIComponent("페이지: https://shiftaimagazine.com"+path+"\n틀린 곳:\n바른 내용과 근거(원문 링크):\n")}">틀린 곳 알려 주기</a>`;
 // 함께 보면 좋은 콘텐츠(11/3~, 이름 11/5~): 빌드할 때(assemble.py) 기사·칼럼마다 고른 길잡이·튜토리얼·무료 도구·AI 사전
 const nxHTML = x=>x.nx&&x.nx.length ? `<nav class="nxbox" aria-label="같이 읽으면 좋은 글"><b>같이 읽으면 좋은 글</b>${x.nx.map(([k,h,t])=>`<a href="${esc(h)}" data-ev="next:${esc(h)}"><span>${esc(k)}</span>${esc(t)}</a>`).join("")}</nav>` : "";
-const VD = {try:["써볼 만해요","vd-try"], watch:["지켜보세요","vd-watch"], hype:["과장이에요","vd-hype"]};  // 기사 판정(11/2~)
-const vdTag = a=>a.verdict&&VD[a.verdict.v] ? `<span class="vd ${VD[a.verdict.v][1]}">${VD[a.verdict.v][0]}</span>` : "";
+// 기사 판정(써볼 만해요·지켜보세요·과장이에요, 11/2~)은 11/29 사용자 결정으로 사이트 전체에서 뺐다.
 const postHTML = a=>`<a class="post" href="${P("a-"+a.id)}">${thumb(imgOf(a))}
-  <div class="b"><span class="cat">${esc(a.cat)}${vdTag(a)}</span><h3>${tp(a.title)}</h3><p>${esc(a.hook)}</p><div class="meta"><span>${fmtDate(a.date)}</span><span class="dot"></span><span>${a.rm||readMin(a.body)}분 읽기</span></div></div></a>`;
+  <div class="b"><span class="cat">${esc(a.cat)}</span><h3>${tp(a.title)}</h3><p>${esc(a.hook)}</p><div class="meta"><span>${fmtDate(a.date)}</span><span class="dot"></span><span>${a.rm||readMin(a.body)}분 읽기</span></div></div></a>`;
 // 튜토리얼: 읽는 시간(글자 수 기준)과 단위(STEP / 프롬프트)
 const tutText = t=>[t.deck,t.why,t.intro,...(t.quick?t.quick.lines:[]),...t.items.flatMap(x=>[x.h,x.d,x.how,...(x.more||[]),x.prompt,...(x.term||[]).flat(),...(x.code||[]).map(c=>c.cmd+" "+(c.ok||"")),x.bad,x.good]),...(t.bonus?t.bonus.items:[]),...(t.limits||[])].filter(Boolean).join(" ");
 const tutRead = t=>t.rd||Math.max(1,Math.round(tutText(t).replace(/\s/g,"").length/350));
@@ -62,15 +61,13 @@ const tUnit = t=>{ const n=t.n??(t.items||[]).length; return t.kind==="steps" ? 
 const pillsHTML = (xs,on)=>xs.map(([k,v,n])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${v===on}">${esc(k)} <span>${n}</span></button>`).join("");
 const toolName = t=>t.title.replace(/\s*\(.*?\)\s*$/,"");
 const firstSent = s=>{ const m=String(s||"").match(/^.*?다\.(?=\s|$)/); return m?m[0]:s; };
-const VC = {try:"v-try", watch:"v-watch", hype:"v-hype"};
-const vchip = a=>a.verdict&&VD[a.verdict.v] ? `<span class="vchip ${VC[a.verdict.v]}">${VD[a.verdict.v][0]}</span>` : "";
 const mdShort = d=>{ const [y,m,dd]=d.split("-").map(Number); return `${m}월 ${dd}일`; };
 const chipA = (href,label,on,ev)=>`<a href="${href}"${on?' aria-current="true"':""}${ev?` data-ev="${esc(ev)}"`:""}>${esc(label)}</a>`;
 const ROLES = [["마케터","marketer"],["디자이너","designer"],["기획자·PM","pm"],["영업","sales"],["데이터 분석","data"],["개발자","developer"],["연구자","researcher"],["크리에이터","creator"]];
 // 제목 줄바꿈(11/6~, .tph — .tp 는 튜토리얼 본문 문단이 이미 씀): 쉼표 뒤·줄바꿈 기호(\n) 자리에서 먼저 끊고, 덩어리 안에서는 낱말 단위로만 끊는다
 const tp = x=>{ x=String(x??""); const ps = x.includes("\n") ? x.split(/\n/) : (()=>{ const i=x.indexOf(", "); return i>3&&i<x.length-4 ? [x.slice(0,i+1), x.slice(i+2)] : [x]; })();
   return ps.length>1 ? `<span class="tphw">${ps.map(y=>`<span class="tph">${esc(y)}</span>`).join(" ")}</span>` : esc(x); };
-const ncardHTML = a=>`<a class="ncard" href="${P("a-"+a.id)}">${thumb(imgOf(a))}<span class="nc-b"><span class="nc-m"><span class="nc-cat">${esc(a.cat)}</span>${vchip(a)}</span><b>${tp(a.title)}</b><span class="nc-d">${mdShort(a.date)}</span></span></a>`;
+const ncardHTML = a=>`<a class="ncard" href="${P("a-"+a.id)}">${thumb(imgOf(a))}<span class="nc-b"><span class="nc-m"><span class="nc-cat">${esc(a.cat)}</span></span><b>${tp(a.title)}</b><span class="nc-d">${mdShort(a.date)}</span></span></a>`;
 const tc2HTML = t=>`<a class="tc2" href="${P(t.id)}">${thumb({src:t.thumb})}<span class="tc2-b"><span class="tc2-t"><span class="lvc">${esc(t.level)}</span>${(t.tool||[]).length?`<span class="tlc">${esc(t.tool.slice(0,2).join(" · "))}</span>`:""}</span><b>${tp(t.title)}</b><span class="tc2-m">${tUnit(t)} · ${esc(t.cat||"튜토리얼")}</span></span></a>`;
 const xcardHTML = t=>`<a class="xcard" href="${t.href}"><span class="tglyph" aria-hidden="true">${esc(t.glyph||t.tag.slice(0,2))}</span><span class="xc-t"><b>${esc(toolName(t))}</b><span>${esc((t.cover&&t.cover.line||t.tag).replace(/\n/g," "))}</span></span></a>`;
 // 홈 튜토리얼 카드: 최신순으로 고르되 한 분류에서 2편까지만(같은 묶음이 화면을 다 차지하지 않게), 모자라면 나머지 최신순
@@ -82,13 +79,13 @@ const hcardHTML = t=>`<a class="hcard" href="${t.href}" data-ev="home-tool:${esc
 // 썸네일 띠: 같은 줄을 두 번 이어 붙여 끊김 없이 흐르게(두 번째 줄은 화면 읽기·탭 이동에서 뺌)
 const wallRow = (xs,lead)=>{ const one=(x,h,k)=>`<a href="${x.href}"${h?' tabindex="-1" aria-hidden="true"':` data-ev="home-wall:${esc(x.id)}"`}><img src="${x.src}" alt="${h?"":esc(x.alt)}"${lead&&!h&&k===0?' fetchpriority="high"':(!h&&k<5?' fetchpriority="low"':' loading="lazy"')} decoding="async"></a>`;
   return xs.map((x,k)=>one(x,false,k)).join("") + xs.map((x,k)=>one(x,true,k)).join(""); };  // 첫 화면에 보이는 앞쪽 5장은 바로 불러 빈 칸이 안 보이게
-// 흐르는 띠 속도 맞추기(11/6~ 사용자 요청): 도구·튜토리얼·판정 띠 모두 같은 속도(초당 23px, 처음 도구 띠의 절반)로 흐른다.
+// 흐르는 띠 속도 맞추기(11/6~ 사용자 요청): 도구·튜토리얼·뉴스 띠 모두 같은 속도(초당 23px, 처음 도구 띠의 절반)로 흐른다.
 // 줄마다 길이가 달라도 같은 빠르기가 되도록 길이(복제 포함의 절반) ÷ 속도로 시간을 정한다.
 const MARQ_PX = 23;
 const syncMarq = ()=>document.querySelectorAll(".hwall .wl-t, .hticker .tk-t").forEach(el=>{ const half=el.scrollWidth/2; if(half>0) el.style.animationDuration=(half/MARQ_PX).toFixed(1)+"s"; });
 let marqT=0; addEventListener("resize",()=>{ clearTimeout(marqT); marqT=setTimeout(syncMarq,200); });
 addEventListener("load",syncMarq); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(syncMarq);  // 미리 그린 페이지도 열 때마다 화면 폭에 맞춰 다시 잰다
-// 흐르는 띠 멈춤(11/26~, 접근성 WCAG 2.2.2): 판정 띠 오른쪽 버튼(views/home.html #motionTog) 하나로 썸네일 띠·판정 띠·검색칸 예시를 함께 멈추고 다시 움직인다.
+// 흐르는 띠 멈춤(11/26~, 접근성 WCAG 2.2.2): 뉴스 띠 오른쪽 버튼(views/home.html #motionTog) 하나로 썸네일 띠·뉴스 띠·검색칸 예시를 함께 멈추고 다시 움직인다.
 // 고른 값은 이 브라우저에 기억(shift-motion), 다음에 열 때는 theme.js 가 그리기 전에 html.motion-off 를 붙인다. 모양은 site.css 「흐르는 띠 멈춤」
 document.addEventListener("click",e=>{ const b=e.target.closest("#motionTog"); if(!b) return;
   const off=!document.documentElement.classList.contains("motion-off"); document.documentElement.classList.toggle("motion-off",off);
@@ -97,7 +94,7 @@ function syncMotionTog(){ const b=document.getElementById("motionTog"); if(!b) r
   const t=off?"흐르는 띠 다시 움직이기":"흐르는 띠 멈추기"; b.setAttribute("aria-pressed",off?"true":"false"); b.setAttribute("aria-label",t); b.title=t; }
 syncMotionTog();
 function renderHome2(d){
-  // 11/25~ 첫 화면 알약은 소식 대신 따라 하기로('AI 실전 매거진' 자리). 소식은 아래 '이번 주 판정' 한 줄 목록으로 줄임
+  // 11/25~ 첫 화면 알약은 소식 대신 따라 하기로('AI 실전 매거진' 자리). 소식은 아래 '이번 주 AI 뉴스' 한 줄 목록으로 줄임(11/29 판정 뺌)
   if($("#hPillT")) $("#hPillT").textContent = `튜토리얼 ${TUTORIALS.length}편 · 결과부터 보고 따라 하기`;
   if($("#hAll")) $("#hAll").textContent = `AI 뉴스·칼럼 ${ARTICLES.length+COLUMNS.length}개 전체 보기`;  // 11/26: 숫자가 기사+칼럼 합이라 이름도 같이
   const tw = TOOLS.filter(t=>t.thumb).slice(0,10).map(t=>({href:t.href,src:t.thumb,alt:toolName(t),id:t.id}));
@@ -106,8 +103,8 @@ function renderHome2(d){
   const keepWall = PRE && $("#hWall1") && $("#hWall1").children.length && $("#hWall2") && $("#hWall2").children.length;
   if($("#hWall1") && !keepWall) $("#hWall1").innerHTML = wallRow(tw,true);   // 첫 줄 첫 카드만 먼저 받음(첫 화면에서 가장 큰 그림) — 여러 장을 먼저 받으면 CSS 와 경쟁해 첫 그리기가 늦어짐
   if($("#hWall2") && !keepWall) $("#hWall2").innerHTML = wallRow(uw);
-  if($("#hTicker")){ const xs = sorted.slice(0,6), one = (a,h)=>`<a href="${P("a-"+a.id)}"${h?' tabindex="-1" aria-hidden="true"':` data-ev="home-ticker:${esc(a.id)}"`}>${vchip(a)}<span>${tp(a.title)}</span></a>`;
-    const row = h=>`<div class="tk-g"><b class="tk-k">SHIFT 판정</b>${xs.map(a=>one(a,h)).join("")}</div>`; $("#hTicker").innerHTML = row(false)+row(true); }
+  if($("#hTicker")){ const xs = sorted.slice(0,6), one = (a,h)=>`<a href="${P("a-"+a.id)}"${h?' tabindex="-1" aria-hidden="true"':` data-ev="home-ticker:${esc(a.id)}"`}><span>${tp(a.title)}</span></a>`;
+    const row = h=>`<div class="tk-g"><b class="tk-k">AI 뉴스</b>${xs.map(a=>one(a,h)).join("")}</div>`; $("#hTicker").innerHTML = row(false)+row(true); }
   requestAnimationFrame(syncMarq); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(syncMarq);
   $("#tutMore").innerHTML = `튜토리얼 ${TUTORIALS.length}편 전체 보기 <span class="ne" aria-hidden="true">↗</span>`;
   $("#hRoles").insertAdjacentHTML("beforeend", ROLES.filter(([,s])=>tutById["t-skills-"+s]).map(([k,s])=>chipA(P("t-skills-"+s),k,false,"home-role:"+s)).join("") + chipA("/tutorial/","전체 튜토리얼 →",false,"home-role:all"));
@@ -158,11 +155,8 @@ function motion(){
 function renderHome(){
   if($("#hRoles") && $("#hRoles").children.length>1) return;  // 미리 그려 둔 페이지는 이미 채워져 있다
   const d = dailySorted[0];
-  // 이번 주 판정(11/25~): 지난 7일 기사 중 판정이 붙은 것 6개까지. 적으면 최근 판정으로 채움
-  const lastD = sorted.length ? sorted[0].date : "", wk = lastD ? new Date(Date.parse(lastD+"T00:00:00Z")-6*864e5).toISOString().slice(0,10) : "";
-  const hasV = a=>a.verdict&&VD[a.verdict.v]; let vs = sorted.filter(a=>hasV(a)&&a.date>=wk).slice(0,6);
-  if(vs.length<4) vs = sorted.filter(hasV).slice(0,6);
-  $("#homeVerd").innerHTML = vs.map(a=>`<li><a href="${P("a-"+a.id)}" data-ev="home-verd:${esc(a.id)}">${vchip(a)}<b>${tp(a.title)}</b><span class="hv-d">${mdShort(a.date)}</span></a></li>`).join("");
+  // 이번 주 AI 뉴스(11/29~, 그전엔 '이번 주 판정'): 최근 기사 6개 한 줄 목록
+  $("#homeVerd").innerHTML = sorted.slice(0,6).map(a=>`<li><a href="${P("a-"+a.id)}" data-ev="home-news:${esc(a.id)}"><span class="hv-c">${esc(a.cat)}</span><b>${tp(a.title)}</b><span class="hv-d">${mdShort(a.date)}</span></a></li>`).join("");
   renderHome2(d);
   const rl = [...homeTutPick(2).map(t=>({href:P(t.id),t:t.title})), ...TOOLS.slice(0,1).map(t=>({href:t.href,t:toolName(t)}))];
   $("#reelwelcome").innerHTML = `<b>릴스 보고 오셨군요. 반갑습니다, SHIFT 편집부입니다.</b><p>영상에 나온 도구와 따라 하는 방법은 아래에서 바로 볼 수 있습니다.</p><div class="acts">${rl.map(x=>`<a href="${x.href}">${tp(x.t)}</a>`).join("")}<a href="/tools/">무료 도구 전체</a></div>`;
@@ -302,18 +296,6 @@ function prURL(){ const q=new URLSearchParams(); if(prCat!=="all") q.set("cat",p
 $("#prCats") && $("#prCats").addEventListener("click",e=>{const b=e.target.closest("button[data-pc]"); if(!b) return; prCat=b.dataset.pc; renderPrompts(); prURL(); });
 $("#prQ") && $("#prQ").addEventListener("input",e=>{ prQ=e.target.value.trim(); renderPrompts(); prURL(); });
 $("#prList") && $("#prList").addEventListener("click",e=>{const b=e.target.closest(".prmore"); if(!b) return; const box=b.closest(".pr"); box.classList.toggle("open"); b.textContent=box.classList.contains("open")?"접기":"전체 보기"; });
-// AI 판정 모아보기(/verdict/, 11/2~). 주소 ?v=try|watch|hype
-let vFilter = new URLSearchParams(ROUTE==="verdict" ? location.search : "").get("v") || "all";
-function renderVerdict(){
-  if(!$("#vList")) return;
-  const vs = sorted.filter(a=>a.verdict&&VD[a.verdict.v]);
-  $("#vFilters").innerHTML = `<button aria-pressed="${vFilter==="all"}" data-vf="all">전체 ${vs.length}</button>` + Object.entries(VD).map(([k,[name]])=>`<button aria-pressed="${vFilter===k}" data-vf="${k}">${name} ${vs.filter(a=>a.verdict.v===k).length}</button>`).join("");
-  const list = vs.filter(a=>vFilter==="all"||a.verdict.v===vFilter);
-  $("#vList").innerHTML = list.map(a=>`<a class="post vpost" href="${P("a-"+a.id)}">${thumb(imgOf(a))}
-    <div class="b"><span class="cat">${esc(a.cat)}${vdTag(a)}</span><h3>${tp(a.title)}</h3><p class="vwhy">${esc(a.verdict.why)}</p><div class="meta"><span>${fmtDate(a.date)}</span></div></div></a>`).join("") || `<div class="empty">아직 이 판정을 받은 기사가 없습니다.</div>`;
-}
-$("#vFilters") && $("#vFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-vf]"); if(!b) return; vFilter=b.dataset.vf; renderVerdict(); try{ history.replaceState(null,"","/verdict/"+(vFilter!=="all"?"?v="+vFilter:"")); }catch(_){} });
-
 function renderAbout(){
   if(!$("#stats")) return;
   const n=[["기사",ARTICLES.length,"/news/"],["튜토리얼",TUTORIALS.length,"/tutorial/"],["칼럼",COLUMNS.length,"/news/?cat=칼럼"],["데일리 이슈",DAILY.length,"/daily/"],["AI 사전",TERMS.length,"/dict/"]];
@@ -473,17 +455,16 @@ function renderArticle(a){
   const tl = (a.terms||[]).map(t=>termByName[t]).filter(Boolean);
   const ul = a.body.find(x=>x.ul); const rest = a.body.filter(x=>!x.ul);
   const day = DAILY.find(d=>d.items.includes(a.id));
-  // 휴대폰(11/4~): 첫 문단 바로 뒤 '한눈에'(판정+오늘 바로 해 보세요+세 줄 요약, 11/5~ 한 상자), 핵심 정보·원문은 접기
+  // 휴대폰(11/4~): 첫 문단 바로 뒤 '한눈에'(오늘 바로 해 보세요+세 줄 요약, 11/5~ 한 상자 · 11/29 판정 뺌), 핵심 정보·원문은 접기
   const lp = rest[0]&&rest[0].lead ? 1 : 0;
-  const vd = a.verdict&&VD[a.verdict.v];
-  const glance = (vd||ul||a.try) ? `<div class="glance m-only">${vd?`<a class="gv" href="/verdict/"><i class="${VD[a.verdict.v][1]}">SHIFT 판정 · ${VD[a.verdict.v][0]}</i><span>${esc(a.verdict.why)}</span></a>`:""}${a.try?`<div class="gt"><b>오늘 바로 해 보세요</b><span>${esc(a.try)}</span></div>`:""}${ul?`<ul>${ul.ul.map(([h,d])=>`<li><b>${esc(h)}.</b> ${esc(d)}</li>`).join("")}</ul>`:""}</div>` : "";
+  const glance = (ul||a.try) ? `<div class="glance m-only">${a.try?`<div class="gt"><b>오늘 바로 해 보세요</b><span>${esc(a.try)}</span></div>`:""}${ul?`<ul>${ul.ul.map(([h,d])=>`<li><b>${esc(h)}.</b> ${esc(d)}</li>`).join("")}</ul>`:""}</div>` : "";
   const mfold = (a.facts&&a.facts.length)||(a.sources&&a.sources.length) ? `<div class="mfold m-only">${a.facts&&a.facts.length?`<details><summary>핵심 정보 ${a.facts.length}개</summary><table class="facts"><tbody>${a.facts.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></details>`:""}${a.sources&&a.sources.length?`<details><summary>원문 ${a.sources.length}곳</summary><div class="srcl">${a.sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div></details>`:""}</div>` : "";
   $("#v-article").innerHTML = `<article class="article narrow art-news">
     <a class="back" href="/news/">← AI 뉴스</a>
     <span class="cat">${esc(a.cat)}</span>
     <h1>${tp(a.title)}</h1><p class="deck">${esc(a.sub)}</p>
     ${a.who?`<p class="who"><b>이런 분께 추천합니다</b><span>${esc(a.who)}</span></p>`:""}
-    ${vd||a.try?`<div class="vcard">${vd?`<a class="vdbox ${vd[1]}" href="/verdict/"><b>SHIFT 판정 · ${vd[0]}</b><span>${esc(a.verdict.why)}</span></a>`:""}${a.try?`<div class="trynow"><b>오늘 바로 해 보세요</b><span>${esc(a.try)}</span></div>`:""}</div>`:""}
+    ${a.try?`<div class="vcard">${a.try?`<div class="trynow"><b>오늘 바로 해 보세요</b><span>${esc(a.try)}</span></div>`:""}</div>`:""}
     <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>${fmtDate(a.date)} ${a.time}</span>${updMeta(a)}<span class="dot"></span><span>${readMin(a.body)}분 읽기</span></div>
     ${fig(imgOf(a),"lead-fig")}
     ${factsHTML(a.facts)}
@@ -765,7 +746,7 @@ function init(){
   const r = ROUTE;
   if(!PRE){
     if($("#homeVerd")) renderHome();
-    renderNews(); renderDict(); renderLists(); renderAbout(); renderPrompts(); renderVerdict();
+    renderNews(); renderDict(); renderLists(); renderAbout(); renderPrompts();
     if(r.startsWith("a-") && byId[r.slice(2)]) renderArticle(byId[r.slice(2)]);
     else if(r.startsWith("t-") && tutById[r]) renderTutorial(tutById[r]);
     else if(r.startsWith("c-") && colById[r]) renderColumn(colById[r]);
@@ -774,7 +755,7 @@ function init(){
     // 화면 맨 위 그림은 바로 받는다(가장 큰 그림이 늦게 뜨지 않게): 첫 그림의 지연 로딩을 끔
     const lcp = document.querySelector("main img[loading=lazy]"); if(lcp){ lcp.removeAttribute("loading"); lcp.setAttribute("fetchpriority","high"); }
   } else if(q0 || dq0 || catFilter!=="all"){ renderNews(); renderDict(); renderTutList(); }
-  if(PRE && (ROUTE==="prompts"||ROUTE==="verdict"||ROUTE==="tools") && location.search){ renderPrompts(); renderVerdict(); renderTools(); }
+  if(PRE && (ROUTE==="prompts"||ROUTE==="tools") && location.search){ renderPrompts(); renderTools(); }
   if($("#sResults")) renderSearch();
   const from = new URLSearchParams(location.search).get("from");
   if($("#reelwelcome")) $("#reelwelcome").hidden = !["reels","reel","ig","instagram"].includes(from||"");
@@ -796,15 +777,14 @@ init();
 (function(){
   const nav=document.querySelector("nav.main"), box=$("#subnav"); if(!nav||!box) return;
   const r=ROUTE, cat=new URLSearchParams(location.search).get("cat")||"";
-  const grp = /^(daily|news|verdict)$|^(a|c|d)-|^weekly/.test(r) ? "news"
+  const grp = /^(daily|news)$|^(a|c|d)-/.test(r) ? "news"
     : /^(tutorial|prompts|guide|vs|tips|dict|diff)$|^t-|^guide-|^vs-|^w-|^diff-/.test(r) ? "learn"
     : r==="tools"||r.startsWith("tool-") ? "tools"
     : /^(about|privacy|subscribe)$/.test(r) ? "about" : "";
   const sub = r==="daily"||r.startsWith("d-") ? "daily"
     : r.startsWith("c-")||(r==="news"&&cat==="칼럼") ? "column"
     : r==="news"||r.startsWith("a-") ? "news"
-    : r.startsWith("weekly") ? "weekly" : r==="verdict" ? "verdict"
-    : r==="tutorial"||r.startsWith("t-") ? "tutorial" : r==="guide-start" ? "guide-start" : r.startsWith("guide") ? "guide"
+       : r==="tutorial"||r.startsWith("t-") ? "tutorial" : r==="guide-start" ? "guide-start" : r.startsWith("guide") ? "guide"
     : r==="prompts" ? "prompts" : r==="tips" ? "tips" : r==="dict"||r.startsWith("w-")||r.startsWith("diff") ? "dict" : r.startsWith("vs") ? "vs"
     : r==="tools" ? (cat?"tc:"+cat:"tools") : r.startsWith("tool-") ? "tools"
     : r==="about" ? "about" : r==="privacy" ? "privacy" : "";
