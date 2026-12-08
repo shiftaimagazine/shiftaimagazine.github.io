@@ -240,7 +240,7 @@ function outType(p){ const t = $("pmFmt").value; if(t!=="same") return t; return
 async function blobOf(p){ const c = render(p, 1), t = outType(p); return new Promise(ok=>c.toBlob(ok, t, 0.92)); }
 const nameOf = (p, t)=>p.name.replace(/\.[^.]+$/,"") + "-가림." + (/png/.test(t) ? "png" : /webp/.test(t) ? "webp" : "jpg");
 const save = (b, n)=>{ const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000); };
-$("pmSave").addEventListener("click", async ()=>{ const p = photos[cur]; if(!p) return; if(!p.boxes.length && !confirmNo()) return; save(await blobOf(p), nameOf(p, outType(p))); });
+$("pmSave").addEventListener("click", async ()=>{ const p = photos[cur]; if(!p) return; if(!p.boxes.length && !confirm("가린 곳이 없습니다. 그대로 저장할까요?")) return; save(await blobOf(p), nameOf(p, outType(p))); });
 $("pmZip").addEventListener("click", async ()=>{ await script(ZIP, ()=>!!window.JSZip); const z = new JSZip(), used = new Set();
   for(const p of photos){ const t = outType(p); let n = nameOf(p, t), k = 2; while(used.has(n)) n = n.replace(/(\.\w+)$/, `-${k++}$1`); used.add(n); z.file(n, await blobOf(p)); }
   save(await z.generateAsync({type:"blob"}), "모자이크-사진.zip"); });
