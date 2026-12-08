@@ -9,7 +9,7 @@
 손으로(아무것도 안 보냄, 먼저 python3 _src/assemble.py):
   python3 _src/newsletter/mail.py --preview out.html [--date 2026-12-14]   # --date 는 보낼 날(월요일)
 """
-import argparse, datetime, html, json, os
+import argparse, datetime, html, json, os, re
 
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OUT = os.path.dirname(SRC.rstrip('/')) + '/'
@@ -20,6 +20,7 @@ esc = lambda s: html.escape(str(s or ''), quote=True)
 md = lambda d: f'{d.month}월 {d.day}일'
 F = "font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"
 RED = '#A23B2C'
+KA = 'word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;'  # 한글을 단어 중간에서 끊지 않음(12/8 사용자)
 ASSET = (os.environ.get('NL_ASSET_BASE') or SITE + '/').rstrip('/') + '/'  # 시험 발송 때 아직 안 올린 그림(머리 그림·로고)을 가지에서 읽게 함
 
 
@@ -107,13 +108,14 @@ def build_mail(send, A, DY, T, TL, ok=lambda path: True):
     INK, TXT, SUB, LINE, BG, WARM = '#16171a', '#33353a', '#74767c', '#ececea', '#f2f1ee', '#faf7f3'
     row = lambda inner, pad='0 24px': f'<tr><td style="padding:{pad}">{inner}</td></tr>'
 
-    def btn(u, label, dark=True):
-        st = (f'background:{INK};color:#ffffff;border:1px solid {INK}' if dark else f'background:#ffffff;color:{INK};border:1px solid #d6d6d2')
-        return f'<a href="{esc(u)}" style="display:inline-block;{st};text-decoration:none;font-size:15px;font-weight:700;line-height:1;padding:14px 22px;border-radius:999px">{label}</a>'
+    def btn(u, label, dark=True):  # 12/8 사용자: 알약 버튼 대신 '기사 읽기 →' 글자 링크로 통일
+        return f'<a href="{esc(u)}" style="display:inline-block;font-size:15px;font-weight:700;color:{RED};text-decoration:none">{label} →</a>'
+
+    NUM = f"font-size:22px;font-weight:800;line-height:1;color:{RED};font-family:Georgia,'Times New Roman',serif;padding-right:10px;vertical-align:middle"
 
     def head(no, en, ko, small=''):
         s = f'<div style="margin-top:6px;font-size:14px;line-height:1.6;color:{SUB}">{esc(small)}</div>' if small else ''
-        return row(f'''<div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:{RED}">{no} · {en}</div>
+        return row(f'''<div style="font-size:12px;font-weight:800;letter-spacing:.14em;color:{RED}">{en}</div>
 <div style="margin-top:6px;font-size:22px;font-weight:800;line-height:1.4;color:{INK};letter-spacing:-.01em">{ko}</div>{s}''', '44px 24px 4px')
 
     def try_box(a):
@@ -131,16 +133,16 @@ def build_mail(send, A, DY, T, TL, ok=lambda path: True):
     if lead_img:
         hero += row(f'<a href="{esc(link("/news/" + lead["id"] + "/"))}"><img src="{lead_img}" width="536" alt="{esc(img.get("alt") or lead["title"])}" style="display:block;border:0;width:100%;max-width:536px;height:auto;border-radius:14px"></a>'
                     + (f'<div style="margin-top:6px;font-size:12px;color:{SUB}">{esc(img.get("credit"))}</div>' if img.get('credit') else ''), '20px 24px 0')
-    hero += row(f'''<div style="margin-top:18px">{meta(lead)}</div>
+    hero += row(f'''<div style="margin-top:18px"><span style="{NUM}">01</span>{meta(lead)}</div>
 <a href="{esc(link("/news/" + lead["id"] + "/"))}" style="display:block;margin-top:12px;font-size:24px;font-weight:800;line-height:1.4;color:{INK};text-decoration:none;letter-spacing:-.01em">{esc(lead['title'])}</a>
 <div style="margin-top:12px;font-size:16px;line-height:1.8;color:{TXT}">{esc(lead['hook'])}</div>
 {try_box(lead)}
-<div style="margin-top:20px">{btn(link("/news/" + lead["id"] + "/"), "기사 읽기")}</div>''')
+<div style="margin-top:14px">{btn(link("/news/" + lead["id"] + "/"), "기사 읽기")}</div>''')
 
     def card(a, i):
         u = link(f"/news/{a['id']}/")
         return row(f'''<div style="border-top:1px solid {LINE};padding-top:26px">
-<div><span style="font-size:22px;font-weight:800;line-height:1;color:{RED};font-family:Georgia,'Times New Roman',serif;padding-right:10px;vertical-align:middle">{i:02d}</span>{meta(a)}</div>
+<div><span style="{NUM}">{i:02d}</span>{meta(a)}</div>
 <a href="{esc(u)}" style="display:block;margin-top:12px;font-size:19px;font-weight:800;line-height:1.45;color:{INK};text-decoration:none">{esc(a['title'])}</a>
 <div style="margin-top:8px;font-size:16px;line-height:1.8;color:{TXT}">{esc(a['hook'])}</div>
 {try_box(a)}
@@ -203,7 +205,7 @@ def build_mail(send, A, DY, T, TL, ok=lambda path: True):
 {head('04', 'BRIEFING', '한 줄로 보는 다른 소식') + row(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px">{rest_html}</table>') if rest else ''}
 <tr><td style="padding:36px 24px 40px"><div style="border-top:2px solid {INK};padding-top:24px">
 <div style="font-size:15px;line-height:1.7;color:{TXT}">이번 주 기사와 도구는 사이트에서 모두 볼 수 있어요.</div>
-<div style="margin-top:14px">{btn(link('/news/'), 'AI 뉴스 전체 보기')}&nbsp; {btn(link('/tools/'), '무료 도구 전체', False)}</div></div></td></tr>
+<div style="margin-top:12px">{btn(link('/news/'), 'AI 뉴스 전체 보기')}<span style="color:{SUB}">&nbsp;&nbsp;·&nbsp;&nbsp;</span>{btn(link('/tools/'), '무료 도구 전체')}</div></div></td></tr>
 </table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px"><tr><td style="padding:22px 20px 8px;font-size:12.5px;line-height:1.8;color:{SUB};text-align:center">
 SHIFT AI는 AI 소식을 회사 발표·논문 같은 원문부터 읽고 씁니다. 기사마다 끝에 원문 링크가 있습니다.<br>
@@ -220,6 +222,7 @@ SHIFT AI는 AI 소식을 회사 발표·논문 같은 원문부터 읽고 씁니
                      + [f"AI 뉴스 전체 보기: {link('/news/')}", '', '구독 해지: {{{RESEND_UNSUBSCRIBE_URL}}}', f'SHIFT AI · {SITE}/'])
     links = [f"/news/{a['id']}/" for a in hot + rest] + [t['href'] for t in tools] + [f"/tutorial/{t['id'][2:]}/" for t in tuts]
     body = dark_classes(body)
+    body = re.sub(r'<(td|div|a)((?:\s+(?!style=)[\w-]+="[^"]*")*)\s+style="', lambda m: f'<{m.group(1)}{m.group(2)} style="{KA}', body)
     return dict(subject=subject, pre=pre, html=body, text=text, week=week, hot=hot, rest=rest, tools=tools, tuts=tuts, links=links)
 
 
