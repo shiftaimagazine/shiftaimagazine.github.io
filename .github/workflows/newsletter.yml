@@ -1,16 +1,23 @@
-# 주간 메일 '이번 주 AI 핫 이슈' 발송: 일요일 23:17(한국 시간)에 지난주(월~일) 기사로 메일을 만들어 월요일 07:00 으로 예약한다.
-# 놓친 경우를 위해 월요일 06:41(한국 시간)에도 한 번 확인한다. 같은 주 메일은 한 번만 간다(Resend 발송 이름 weekly-YYYY-MM-DD 로 확인).
-# 편집부가 기사를 고르려면 일요일 밤 전까지 _src/newsletter/weekly/<월요일 날짜>.json 을 올린다(형식은 send.py 맨 위).
-# 저장소 비밀값: RESEND_API_KEY (없으면 경고만 남기고 끝냄). 세그먼트는 이름 '주간 메일'로 찾는다. 안내서: _src/newsletter/SETUP.md
+# 주간 메일 발송(12/8 강화: 뉴스 4 · 무료 도구 2 · 튜토리얼 2 · 한 줄 소식 5, 짜임은 _src/newsletter/mail.py):
+# 일요일 20:47 · 23:17, 월요일 02:07 · 06:41(한국 시간)에 지난주(월~일) 것으로 메일을 만들어 월요일 07:00 으로 예약한다.
+# GitHub 예약 실행은 가끔 건너뛰어서 여러 번 돈다. 같은 주 메일은 한 번만 간다(Resend 발송 이름 weekly-YYYY-MM-DD 로 확인).
+# 월요일 10:13 실행은 마지막 확인: 그때까지 메일이 없으면 정오 전이면 바로 보내고, 못 보내면 실패로 끝나 GitHub 알림이 간다.
+# 시험: Run workflow 에서 test_to 에 주소 한 개를 넣으면 그 주소에만 '[시험]' 메일이 간다(구독자에게는 안 감).
+# 편집부가 기사를 고르려면 일요일 저녁 전까지 _src/newsletter/weekly/<월요일 날짜>.json 을 올린다(weekly/README.md).
+# 저장소 비밀값: RESEND_API_KEY. 세그먼트는 이름 '주간 메일'로 찾는다. 안내서: _src/newsletter/SETUP.md
 name: newsletter
 on:
   schedule:
+    - cron: '47 11 * * 0'
     - cron: '17 14 * * 0'
+    - cron: '7 17 * * 0'
     - cron: '41 21 * * 0'
+    - cron: '13 1 * * 1'
   workflow_dispatch:
     inputs:
       date: {description: '보낼 날(월요일, YYYY-MM-DD). 비우면 돌아오는 월요일', required: false, default: ''}
       now: {description: '예약하지 않고 바로 보내기', type: boolean, default: false}
+      test_to: {description: '시험 메일 받을 주소 한 개(넣으면 구독자에게는 안 보내고 이 주소에만)', required: false, default: ''}
 permissions:
   contents: read
 concurrency:
@@ -22,7 +29,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main}
+        with: {ref: "${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}"}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: 메일 만들고 예약
@@ -31,6 +38,9 @@ jobs:
           RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}
           IN_DATE: ${{ github.event.inputs.date }}
           IN_NOW: ${{ github.event.inputs.now }}
+          NL_TEST_TO: ${{ github.event.inputs.test_to }}
+          # 시험 발송은 아직 홈페이지에 안 올린 그림(머리 그림·로고)을 그 가지에서 읽는다
+          NL_ASSET_BASE: ${{ github.event.inputs.test_to != '' && format('https://raw.githubusercontent.com/{0}/{1}/', github.repository, github.ref_name) || '' }}
         run: |
           python3 -I _src/assemble.py >/dev/null
           args=""

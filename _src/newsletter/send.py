@@ -1,120 +1,24 @@
-"""주간 메일 '이번 주 AI 핫 이슈' 보내기: 지난주(월~일, 한국 시간) 기사로 메일을 만들어 Resend 브로드캐스트로 월요일 아침에 예약 발송한다.
+"""주간 메일 보내기: 지난주(월~일, 한국 시간) 기사·무료 도구·튜토리얼로 메일을 만들어(mail.py) Resend 브로드캐스트로 월요일 아침에 예약 발송한다.
 
-순서(GitHub Actions newsletter.yml 이 일요일 밤·월요일 새벽에 돌림, 먼저 python3 _src/assemble.py 로 _src/build/data.json 을 만들어 둔다):
+순서(GitHub Actions newsletter.yml 이 일요일 저녁부터 월요일 오전까지 여러 번 돌림, 먼저 python3 _src/assemble.py 로 _src/build/data.json 을 만들어 둔다):
   1. 보낼 날(돌아오는 월요일)과 그 앞 7일(지난주 월~일)을 정한다. 오늘이 일요일·월요일이 아니면 아무것도 안 한다.
   2. 그 주 기사가 min_articles 보다 적으면 건너뛴다.
-  3. 핫 이슈를 고른다. 편집부가 _src/newsletter/weekly/<보낼 날>.json 을 써 두면 그대로 쓰고, 없으면 자동으로 고른다
-     (그날 데일리 이슈의 대표 기사 → 첫 화면 추천 순, 같으면 최신). 판정은 11/29 사이트 전체에서 뺐다.
-  4. Resend 에 같은 이름(weekly-YYYY-MM-DD)의 발송이 있으면 멈춘다(두 번 보내지 않음).
+  3. Resend 에 같은 이름(weekly-YYYY-MM-DD)의 발송이 있으면 멈춘다(두 번 보내지 않음).
+  4. 대표 기사 페이지가 사이트에 올라올 때까지 기다린 뒤, 메일에 넣을 모든 링크가 열리는지 확인하고 안 열리는 것은 빼고 다시 만든다.
   5. 월요일 send_time(기본 07:00)에 보내도록 예약한다. 이미 지났으면 바로, 정오가 지났으면 보내지 않는다.
+  6. 월요일 10시 이후 실행에서 그 주 메일이 아직 없으면(건너뜀 모두) 실패로 끝내 GitHub 알림이 가게 한다.
 
-편집부가 고를 때(선택): _src/newsletter/weekly/2026-11-16.json
-  {"picks": ["기사 id", ...], "note": "편집부 한마디(선택)", "subject": "메일 제목(선택)"}
+메일 짜임·편집부 선택(_src/newsletter/weekly/<보낼 날>.json)은 mail.py 와 weekly/README.md.
 
 손으로:
-  python3 _src/newsletter/send.py --preview out.html [--date 2026-11-09]   # 메일 모양만(아무것도 안 보냄). --date 는 보낼 날(월요일)
+  python3 _src/newsletter/mail.py --preview out.html [--date 2026-12-14]   # 메일 모양만(아무것도 안 보냄). --date 는 보낼 날(월요일)
   python3 _src/newsletter/send.py [--date …] [--now]                      # 실제 예약/발송(비밀값 필요)
 환경 변수: RESEND_API_KEY · RESEND_SEGMENT_ID(선택, 없으면 '주간 메일' 세그먼트를 찾음) · NEWSLETTER_FROM(선택) · NEWSLETTER_REPLY_TO(선택)
 """
-import argparse, datetime, html, json, os, sys, time, urllib.error, urllib.request
+import argparse, datetime, json, os, sys, time, urllib.error, urllib.request
 
-SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
-OUT = os.path.dirname(SRC.rstrip('/')) + '/'
-SITE = 'https://shiftaimagazine.com'
-KST = datetime.timezone(datetime.timedelta(hours=9))
-CFG = json.load(open(SRC + 'newsletter/config.json'))
-esc = lambda s: html.escape(str(s or ''), quote=True)
-md = lambda d: f'{d.month}월 {d.day}일'
-
-
-def week_label(mon):
-    sun = mon + datetime.timedelta(days=6)
-    return f'{md(mon)}~{sun.day}일' if mon.month == sun.month else f'{md(mon)}~{md(sun)}'
-
-
-def load():
-    D = json.load(open(SRC + 'build/data.json'))
-    return D['ARTICLES'], D['DAILY'], D['TUTORIALS']
-
-
-def pick(send, A, DY, T):
-    """보낼 날(월요일) → (지난주 월요일, 그 주 기사, 핫 이슈, 다른 소식, 튜토리얼, 편집부 메모, 제목)"""
-    mon = send - datetime.timedelta(days=7); end = send - datetime.timedelta(days=1)
-    inweek = lambda d: mon.isoformat() <= d <= end.isoformat()
-    week = sorted((a for a in A if inweek(a['date'])), key=lambda a: a['date'] + (a.get('time') or ''), reverse=True)
-    byid = {a['id']: a for a in week}
-    leads = {d.get('lead') for d in DY if inweek(d['date'])}
-    ov_p = SRC + f'newsletter/weekly/{send.isoformat()}.json'
-    ov = json.load(open(ov_p)) if os.path.exists(ov_p) else {}
-    if ov.get('picks'):
-        miss = [i for i in ov['picks'] if i not in byid]
-        assert not miss, (ov_p, '그 주 기사가 아닌 id', miss)
-        hot = [byid[i] for i in ov['picks']]
-    else:
-        score = lambda a: (3 if a['id'] in leads else 0) + (1 if a.get('featured') else 0)
-        ranked = sorted(week, key=lambda a: (score(a), a['date'] + (a.get('time') or '')), reverse=True)
-        hot = ranked[:int(CFG.get('hot', 5))]
-        hot.sort(key=lambda a: a['date'] + (a.get('time') or ''), reverse=True)
-    rest = [a for a in week if a not in hot][:10]
-    tuts = [t for t in T if inweek(t['date'])][:2]
-    return mon, week, hot, rest, tuts, ov.get('note'), ov.get('subject')
-
-
-def build_mail(send, A, DY, T):
-    mon, week, hot, rest, tuts, note, subj = pick(send, A, DY, T)
-    camp = f'weekly-{send.isoformat()}'
-    link = lambda path: f'{SITE}{path}?utm_source=newsletter&utm_medium=email&utm_campaign={camp}'
-    lab = week_label(mon)
-    subject = subj or f'[SHIFT AI] 이번 주 AI 핫 이슈 · {lab}'
-    intro = f'{lab} 한 주 동안 AI 기사 {len(week)}개를 원문부터 읽고 썼습니다. 그중 꼭 볼 {len(hot)}개를 골랐습니다.'
-    pre = ' · '.join(a['title'] for a in hot[:3])
-    week_url = link('/news/')  # 주간 판정 페이지(/weekly/)는 11/29 뺐다
-    lead = hot[0]
-    og = f"og/a-{lead['id']}.jpg"
-    lead_img = f'{SITE}/{og}' if os.path.exists(OUT + og) else ''
-    F = "font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"
-
-    def card(a, i):
-        u = link(f"/news/{a['id']}/"); d = datetime.date.fromisoformat(a['date'])
-        return f'''<tr><td style="padding:20px 28px 0">
-<div style="font-size:12.5px;font-weight:700;color:#A23B2C">{i:02d} · {esc(a['cat'])} <span style="font-weight:500;color:#8a8b90">· {md(d)}</span></div>
-<a href="{esc(u)}" style="display:block;margin-top:6px;font-size:17px;font-weight:700;line-height:1.45;color:#111214;text-decoration:none">{esc(a['title'])}</a>
-<div style="margin-top:6px;font-size:14.5px;line-height:1.75;color:#3f4046">{esc(a['hook'])}</div>
-<a href="{esc(u)}" style="display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:#111214">기사 읽기 →</a>
-</td></tr>'''
-
-    sec = lambda t: f'<tr><td style="padding:28px 28px 0"><div style="font-size:13px;font-weight:800;color:#111214;border-top:2px solid #111214;padding-top:10px">{t}</div></td></tr>'
-    rest_html = ''.join(f'<li style="margin:0 0 6px"><a href="{esc(link("/news/" + a["id"] + "/"))}" style="color:#2b2c2f;text-decoration:none">{esc(a["title"])}</a></li>' for a in rest)
-    tut_html = ''.join(f'<li style="margin:0 0 8px"><a href="{esc(link("/tutorial/" + t["id"][2:] + "/"))}" style="color:#111214;font-weight:700;text-decoration:none">{esc(t["title"])}</a><div style="font-size:13.5px;color:#6f7076;line-height:1.6">{esc(t.get("deck"))}</div></li>' for t in tuts)
-    img = lead.get('image') or {}
-    body = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{esc(subject)}</title></head>
-<body style="margin:0;padding:0;background:#f4f4f5;{F};color:#111214">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">{esc(pre)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5"><tr><td align="center" style="padding:24px 10px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden">
-<tr><td style="padding:24px 28px 0"><a href="{esc(link('/'))}"><img src="{SITE}/img/brand/logo-wide-mail.png" width="140" height="45" alt="SHIFT AI" style="display:block;border:0;width:140px;height:auto"></a></td></tr>
-<tr><td style="padding:18px 28px 0;font-size:13px;font-weight:700;color:#6f7076">주간 메일 · {lab}</td></tr>
-<tr><td style="padding:6px 28px 0;font-size:24px;font-weight:800;line-height:1.35;color:#111214">이번 주 AI 핫 이슈</td></tr>
-<tr><td style="padding:10px 28px 0;font-size:15px;line-height:1.75;color:#3f4046">{esc(intro)}</td></tr>
-{f'<tr><td style="padding:14px 28px 0"><div style="background:#f6f6f4;border-radius:10px;padding:14px 18px;font-size:14.5px;line-height:1.7;color:#2b2c2f"><b style="display:block;margin-bottom:4px;color:#111214">편집부 한마디</b>{esc(note)}</div></td></tr>' if note else ''}
-{f'<tr><td style="padding:18px 28px 0"><a href="{esc(link("/news/" + lead["id"] + "/"))}"><img src="{lead_img}" width="544" alt="{esc(img.get("alt"))}" style="display:block;border:0;width:100%;max-width:544px;height:auto;border-radius:8px"></a>' + (f'<div style="margin-top:4px;font-size:11.5px;color:#8a8b90">{esc(img.get("credit"))}</div>' if img.get('credit') else '') + '</td></tr>' if lead_img else ''}
-{''.join(card(a, i + 1) for i, a in enumerate(hot))}
-{sec('한 줄로 보는 다른 소식') + f'<tr><td style="padding:12px 28px 0"><ul style="margin:0;padding-left:18px;font-size:14.5px;line-height:1.6">{rest_html}</ul></td></tr>' if rest else ''}
-{sec('이번 주 따라 해 볼 것') + f'<tr><td style="padding:12px 28px 0"><ul style="margin:0;padding-left:18px;font-size:14.5px;line-height:1.6">{tut_html}</ul></td></tr>' if tuts else ''}
-<tr><td style="padding:26px 28px 26px"><a href="{esc(week_url)}" style="display:inline-block;background:#111214;color:#ffffff;text-decoration:none;font-size:14.5px;font-weight:700;padding:12px 20px;border-radius:8px">AI 뉴스 전체 보기</a></td></tr>
-</table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px"><tr><td style="padding:16px 18px 8px;font-size:12px;line-height:1.7;color:#8a8b90;text-align:center">
-SHIFT AI는 AI 소식을 회사 발표·논문 같은 원문부터 읽고 씁니다. 기사마다 끝에 원문 링크가 있습니다.<br>
-이 메일은 SHIFT AI 주간 메일을 구독하신 분께 매주 월요일 보냅니다. 답장하면 편집부로 갑니다.<br>
-<a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#6f7076">구독 해지</a> · <a href="{SITE}/privacy/" style="color:#8a8b90">개인정보처리방침</a> · <a href="{SITE}/" style="color:#8a8b90">shiftaimagazine.com</a>
-</td></tr></table>
-</td></tr></table></body></html>'''
-    text = '\n'.join([f'주간 메일 · {lab}', '이번 주 AI 핫 이슈', '', intro, ''] + ([f'편집부 한마디: {note}', ''] if note else [])
-                     + sum(([f"{i + 1:02d} · {a['cat']}", a['title'], a['hook'], link(f"/news/{a['id']}/"), ''] for i, a in enumerate(hot)), [])
-                     + (['한 줄로 보는 다른 소식'] + [f"- {a['title']} {link('/news/' + a['id'] + '/')}" for a in rest] + [''] if rest else [])
-                     + (['이번 주 따라 해 볼 것'] + [f"- {t['title']} {link('/tutorial/' + t['id'][2:] + '/')}" for t in tuts] + [''] if tuts else [])
-                     + [f'AI 뉴스 전체 보기: {week_url}', '', '구독 해지: {{{RESEND_UNSUBSCRIBE_URL}}}', f'SHIFT AI · {SITE}/'])
-    return subject, body, text, week, hot
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mail import CFG, KST, SITE, build_mail, load, next_monday  # noqa: E402  메일 내용은 mail.py 가 만든다
 
 
 def api(method, path, body=None):
@@ -128,6 +32,9 @@ def api(method, path, body=None):
             msg = e.read().decode(errors='replace')
             if e.code == 429 and attempt < 2: time.sleep(2 + attempt * 3); continue
             raise SystemExit(f'Resend {method} {path} → {e.code} {msg[:400]}')
+        except urllib.error.URLError as e:
+            if attempt < 2: time.sleep(5 + attempt * 10); continue
+            raise SystemExit(f'Resend {method} {path} 연결 실패: {e}')
 
 
 def already_sent(name):
@@ -151,45 +58,91 @@ def site_has(path, wait_s):
         time.sleep(15)
 
 
+_alive = {}
+def alive(path):
+    if path not in _alive: _alive[path] = site_has(path, 0)
+    return _alive[path]
+
+
+def summary(lines):
+    p = os.environ.get('GITHUB_STEP_SUMMARY')
+    if p:
+        with open(p, 'a') as f: f.write('\n'.join(lines) + '\n')
+
+
+def test_send(M, to):
+    """시험 메일 한 통(구독자 명단에는 안 보냄).
+    구독 해지 링크({{{RESEND_UNSUBSCRIBE_URL}}})는 Resend 가 구독자에게 보내는 브로드캐스트에서만 받는 사람마다 채워 준다.
+    시험 메일은 한 사람에게 보내는 거래용 메일이라 이 자리가 안 채워져서, 구독 페이지로 바꾸고 '시험 메일에선 작동 안 함'을 붙인다(12/8 사용자 혼동)."""
+    unsub = f'{SITE}/subscribe/'
+    html_t = M['html'].replace('{{{RESEND_UNSUBSCRIBE_URL}}}', unsub).replace('>구독 해지</a>', '>구독 해지(시험 메일에선 작동하지 않아요. 실제 메일에선 해지 페이지로 연결돼요)</a>', 1)
+    r = api('POST', '/emails', {'from': os.environ.get('NEWSLETTER_FROM') or 'SHIFT AI <news@shiftaimagazine.com>', 'to': [to],
+                                'subject': '[시험] ' + M['subject'], 'html': html_t,
+                                'text': M['text'].replace('{{{RESEND_UNSUBSCRIBE_URL}}}', unsub)})
+    print('시험 메일 보냄', r.get('id'))
+    summary(['### 주간 메일 시험 발송: 보냄', '', f"- 제목: [시험] {M['subject']}", f"- 미리보기 문구: {M['pre']}"])
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--preview'); ap.add_argument('--date', help='보낼 날(월요일, YYYY-MM-DD)'); ap.add_argument('--now', action='store_true', help='예약하지 않고 바로 보냄')
+    ap.add_argument('--preview', help='(옛 방식) mail.py --preview 와 같음'); ap.add_argument('--date', help='보낼 날(월요일, YYYY-MM-DD)')
+    ap.add_argument('--now', action='store_true', help='예약하지 않고 바로 보냄')
     ap.add_argument('--wait', type=int, default=420, help='사이트에 기사 페이지가 올라오길 기다리는 초')
     o = ap.parse_args()
-    A, DY, T = load()
+    test_to = (os.environ.get('NL_TEST_TO') or '').strip()  # 있으면 그 주소 한 곳에만 시험 메일(구독자에게는 안 감)
+    A, DY, T, TL = load()
     now = datetime.datetime.now(KST); today = now.date()
     if o.date:
         send = datetime.date.fromisoformat(o.date)
         if send.weekday() != 0: raise SystemExit(f'--date 는 월요일이어야 합니다: {o.date}')
     else:
-        send = today + datetime.timedelta(days=(7 - today.weekday()) % 7)  # 오늘이 월요일이면 오늘, 아니면 돌아오는 월요일
-        if (send - today).days > 1: print('일요일·월요일이 아니라서 할 일 없음. 다음 발송:', send); return
-    subject, body, text, week, hot = build_mail(send, A, DY, T) if [a for a in A if (send - datetime.timedelta(days=7)).isoformat() <= a['date'] < send.isoformat()] else (None,) * 5
-    if not subject: print('그 주 기사가 없음:', send); return
+        send = next_monday(today)  # 오늘이 월요일이면 오늘, 아니면 돌아오는 월요일
+        if (send - today).days > 1 and not test_to: print('일요일·월요일이 아니라서 할 일 없음. 다음 발송:', send); return
+    name = f'weekly-{send.isoformat()}'
+    late = not o.date and not test_to and today == send and now.hour >= 10  # 그 주 마지막 실행: 메일이 없으면 실패로 알림
+
+    def skip(msg):
+        print(msg); summary([f'### 주간 메일 {name}: 보내지 않음', '', msg])
+        if late: raise SystemExit(f'::error::이번 주 메일이 나가지 않았습니다. {msg}')
+
+    if not [a for a in A if (send - datetime.timedelta(days=7)).isoformat() <= a['date'] < send.isoformat()]: return skip(f'그 주 기사가 없음: {send}')
+    M = build_mail(send, A, DY, T, TL)
     if o.preview:
-        open(o.preview, 'w').write(body); open(os.path.splitext(o.preview)[0] + '.txt', 'w').write(text)
-        print('미리 보기:', o.preview, '| 제목:', subject, '| 기사', len(week), '핫', len(hot)); return
+        open(o.preview, 'w').write(M['html']); open(os.path.splitext(o.preview)[0] + '.txt', 'w').write(M['text'])
+        print('미리 보기:', o.preview, '| 제목:', M['subject']); return
+    if not os.environ.get('RESEND_API_KEY'):
+        return skip('::warning::RESEND_API_KEY 비밀값이 없어 보내지 않음(_src/newsletter/SETUP.md)')
+    if test_to:
+        if '@' not in test_to or ',' in test_to: raise SystemExit('시험 주소는 한 개만 넣습니다')
+        return test_send(build_mail(send, A, DY, T, TL, ok=alive), test_to)
 
     if send.isoformat() < CFG['start']: print(f'구독 시작일({CFG["start"]}) 전이라 보내지 않음:', send); return
-    if len(week) < int(CFG.get('min_articles', 4)): print(f'그 주 기사가 {len(week)}개뿐이라 건너뜀:', send); return
-    if not os.environ.get('RESEND_API_KEY'):
-        print('::warning::RESEND_API_KEY 비밀값이 없어 보내지 않음(_src/newsletter/SETUP.md)'); return
+    if len(M['week']) < int(CFG.get('min_articles', 4)): return skip(f"그 주 기사가 {len(M['week'])}개뿐이라 건너뜀: {send}")
     seg = os.environ.get('RESEND_SEGMENT_ID') or next((x['id'] for x in (api('GET', '/segments').get('data') or []) if x.get('name') == '주간 메일'), None)
-    if not seg: print("::warning::Resend 에 '주간 메일' 세그먼트가 없음(newsletter-worker 워크플로를 먼저 돌리세요)"); return
+    if not seg: return skip("::warning::Resend 에 '주간 메일' 세그먼트가 없음(newsletter-worker 워크플로를 먼저 돌리세요)")
     hh, mm = map(int, CFG.get('send_time', '07:00').split(':'))
     at = datetime.datetime.combine(send, datetime.time(hh, mm), KST)
-    if not o.now and now > datetime.datetime.combine(send, datetime.time(12, 0), KST):
-        print('발송 시각이 한참 지나 보내지 않음:', send); return
-    name = f'weekly-{send.isoformat()}'
     if already_sent(name): print('이미 만든 발송 있음:', name); return
-    if not site_has(f"/news/{hot[0]['id']}/", o.wait):
-        raise SystemExit(f"사이트에 /news/{hot[0]['id']}/ 가 없음(배포 대기 시간 초과). 다음 실행에서 다시 시도합니다.")
+    if not o.now and now > datetime.datetime.combine(send, datetime.time(12, 0), KST):
+        return skip(f'발송 시각이 한참 지나 보내지 않음: {send}')
+    lead = M['hot'][0]['id']
+    if not site_has(f'/news/{lead}/', o.wait):
+        raise SystemExit(f'사이트에 /news/{lead}/ 가 없음(배포 대기 시간 초과). 다음 실행에서 다시 시도합니다.')
+    # 메일 속 링크를 모두 열어 보고, 안 열리는 기사·도구·튜토리얼은 빼고 다시 만든다.
+    M = build_mail(send, A, DY, T, TL, ok=alive)
+    dead = sorted(p for p, v in _alive.items() if not v)
+    if dead: print('::warning::안 열려서 뺀 링크:', ', '.join(dead))
     if already_sent(name): print('이미 만든 발송 있음:', name); return  # 기다리는 동안 다른 실행이 만들었을 수 있음
+    subject, body, text = M['subject'], M['html'], M['text']
     req = {'segment_id': seg, 'from': os.environ.get('NEWSLETTER_FROM') or 'SHIFT AI <news@shiftaimagazine.com>',
            'reply_to': os.environ.get('NEWSLETTER_REPLY_TO') or 'shiftai.magazine@gmail.com', 'subject': subject, 'html': body, 'text': text, 'name': name, 'send': True}
     if not o.now and at > now + datetime.timedelta(minutes=2): req['scheduled_at'] = at.isoformat()
     r = api('POST', '/broadcasts', req)
     print('발송 예약됨' if 'scheduled_at' in req else '바로 보냄', name, req.get('scheduled_at', ''), r.get('id'))
+    summary([f"### 주간 메일 {name}: {'예약됨 ' + req['scheduled_at'] if 'scheduled_at' in req else '바로 보냄'}", '',
+             f"- 제목: {subject}", f"- 미리보기 문구: {M['pre']}",
+             f"- 뉴스 {len(M['hot'])} · 도구 {len(M['tools'])} · 튜토리얼 {len(M['tuts'])} · 한 줄 {len(M['rest'])}"]
+            + ([f"- 안 열려서 뺀 링크: {', '.join(dead)}"] if dead else []))
 
 
 if __name__ == '__main__':
