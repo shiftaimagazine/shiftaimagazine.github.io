@@ -184,19 +184,15 @@ def build_mail(send, A, DY, T, TL, ok=lambda path: True):
                   for x in [f'뉴스 {len(hot)}', tools and f'무료 도구 {len(tools)}', tuts and f'튜토리얼 {len(tuts)}', rest and f'한 줄 소식 {len(rest)}'] if x)
     tl_sub = '이번 주 새로 올라온 도구예요. 설치·가입 없이 브라우저에서 씁니다.' if P['tools_new'] else '설치 없이 브라우저에서 바로 쓰는 SHIFT AI 도구예요.'
     tu_sub = '이번 주 새로 올라온 튜토리얼이에요.' if P['tuts_new'] else '그대로 따라 하면 되는 SHIFT AI 튜토리얼이에요.'
-    body = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>{esc(subject)}</title></head>
+    body = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>{esc(subject)}</title>{DARK_CSS}</head>
 <body style="margin:0;padding:0;background:{BG};{F};color:{INK};-webkit-text-size-adjust:100%;word-break:keep-all">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">{esc(pre)}{'&#847;&zwnj;&nbsp;' * 40}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG}"><tr><td align="center" style="padding:28px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-<tr><td style="padding:0 8px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td><a href="{esc(link('/'))}"><img src="{ASSET}img/brand/logo-mail@2x.png" width="140" height="37" alt="SHIFT AI MAGAZINE" style="display:block;border:0;width:140px;height:37px"></a></td>
-<td align="right" style="font-size:12.5px;font-weight:700;color:{SUB}">주간 메일 · {lab}</td></tr></table></td></tr>
-</table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden">
-<tr><td style="padding:0;line-height:0;font-size:0"><a href="{esc(link('/news/'))}"><img src="{ASSET}img/newsletter/weekly-hero.gif" width="600" alt="SHIFT AI WEEKLY · 이번 주 AI, 이것만 보세요" style="display:block;border:0;width:100%;max-width:600px;height:auto;border-radius:20px 20px 0 0;background:#16171a"></a></td></tr>
+<tr><td style="padding:0;line-height:0;font-size:0"><a href="{esc(link('/news/'))}"><img src="{ASSET}img/newsletter/weekly-hero.gif" width="600" alt="SHIFT AI MAGAZINE WEEKLY · 이번 주 AI, 이것만 보세요" style="display:block;border:0;width:100%;max-width:600px;height:auto;border-radius:20px 20px 0 0;background:#16171a"></a></td></tr>
 <tr><td style="padding:26px 24px 0">
-<div style="font-size:16px;line-height:1.8;color:{TXT}">{esc(intro)}</div>
+<div style="font-size:13px;font-weight:800;letter-spacing:.02em;color:{RED}">주간 메일 · {lab}</div>
+<div style="margin-top:8px;font-size:16px;line-height:1.8;color:{TXT}">{esc(intro)}</div>
 </td></tr>
 {row(f'<div style="padding:16px 18px;background:{WARM};border-radius:12px;font-size:15.5px;line-height:1.75;color:{TXT}"><b style="display:block;margin-bottom:4px;color:{INK}">편집부 한마디</b>{esc(note)}</div>', '20px 24px 0') if note else ''}
 {head('01', 'NEWS', '이번 주 꼭 볼 AI 뉴스')}
@@ -223,7 +219,41 @@ SHIFT AI는 AI 소식을 회사 발표·논문 같은 원문부터 읽고 씁니
                      + (['④ 한 줄로 보는 다른 소식'] + [f"- {a['title']} {link('/news/' + a['id'] + '/')}" for a in rest] + [''] if rest else [])
                      + [f"AI 뉴스 전체 보기: {link('/news/')}", '', '구독 해지: {{{RESEND_UNSUBSCRIBE_URL}}}', f'SHIFT AI · {SITE}/'])
     links = [f"/news/{a['id']}/" for a in hot + rest] + [t['href'] for t in tools] + [f"/tutorial/{t['id'][2:]}/" for t in tuts]
+    body = dark_classes(body)
     return dict(subject=subject, pre=pre, html=body, text=text, week=week, hot=hot, rest=rest, tools=tools, tuts=tuts, links=links)
+
+
+# 다크모드(12/8 사용자): 보낼 때 받는 사람 화면이 다크모드인지 알 수 없어서, 메일 하나에 두 가지 색을 넣는다.
+# prefers-color-scheme 를 읽는 앱(애플 메일·iOS 메일 등)은 아래 색으로 바뀌고, 이걸 안 읽는 지메일·네이버 앱은 스스로 색을 뒤집는다.
+# 로고는 어두운 머리 그림(GIF) 안에 넣어서 어느 쪽에서도 보인다. 색 값은 사이트 site.css 다크모드 변수와 같다.
+DARK = [  # (인라인 style 안 표시, class 이름, 다크모드 규칙)
+    ('background:{BG}', 'nl-bg', 'background:#121315!important'),
+    ('background:#ffffff', 'nl-card', 'background:#1b1c1f!important'),
+    ('background:{WARM}', 'nl-warm', 'background:#24211f!important'),
+    ('background:#f8ebe8', 'nl-chip', 'background:#3a2622!important'),
+    ('background:{INK}', 'nl-btn', 'background:#f1f1ee!important;color:#121315!important;border-color:#f1f1ee!important'),
+    ('color:{INK}', 'nl-ink', 'color:#f1f1ee!important'),
+    ('color:{TXT}', 'nl-txt', 'color:#d8d8d3!important'),
+    ('color:{SUB}', 'nl-sub', 'color:#9a9b98!important'),
+    ('color:{RED}', 'nl-red', 'color:#E07A68!important'),
+    ('{LINE}', 'nl-line', 'border-color:#2c2d30!important'),
+]
+_V = dict(BG='#f2f1ee', WARM='#faf7f3', INK='#16171a', TXT='#33353a', SUB='#74767c', RED=RED, LINE='#ececea')
+DARK = [(k.format(**_V), c, r) for k, c, r in DARK]
+DARK_CSS = ('<style>:root{color-scheme:light dark;supported-color-schemes:light dark}@media (prefers-color-scheme:dark){'
+            + ''.join(f'.{c}{{{r}}}' for _, c, r in DARK) + '}'
+            + ''.join(f'[data-ogsc] .{c}{{{r}}}' for _, c, r in DARK if 'color:' in r and 'background' not in r) + '</style>')
+
+
+def dark_classes(html_s):
+    """인라인 style 에 쓴 밝은 색을 보고 다크모드 class 를 붙인다(btn 은 글자색이 흰색이라 nl-ink 를 안 붙임)."""
+    import re as _re
+    def add(m):
+        tag, attrs, st = m.group(1), m.group(2), m.group(3)
+        cls = [c for k, c, _ in DARK if k in st]
+        if 'nl-btn' in cls: cls = [c for c in cls if c not in ('nl-ink', 'nl-txt')]
+        return f'<{tag}{attrs} class="{" ".join(cls)}" style="{st}"' if cls else m.group(0)
+    return _re.sub(r'<(\w+)((?:\s+(?!style=|class=)[\w-]+="[^"]*")*)\s+style="([^"]*)"', add, html_s)
 
 
 def next_monday(today):
