@@ -231,10 +231,10 @@
    ],
    "image": {
     "page": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
-    "og": "https://about.fb.com/wp-content/uploads/2026/12/Jolly-EU-2-1.png?w=1200",
+    "og": null,
     "credit": "이미지: Meta",
     "alt": "메타 뮤즈 유럽연합 출시 소개 이미지",
-    "mode": null
+    "mode": "screenshot"
    },
    "verify": [
     {
@@ -381,9 +381,9 @@
     "온디바이스 AI"
    ],
    "image": {
-    "page": "https://cohere.com/blog/transcribe-2",
+    "page": "https://docs.cohere.com/docs/transcribe",
     "og": null,
-    "credit": "이미지: Cohere",
+    "credit": "화면: Cohere 문서",
     "alt": "코히어 트랜스크라이브 2 블로그 글",
     "mode": "screenshot"
    },
