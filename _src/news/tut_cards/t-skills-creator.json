@@ -1,0 +1,77 @@
+{
+ "ans": "Claude Sonnet 5.5",
+ "app": "클로드 코드 · claude.ai",
+ "cards": {
+  "1": {
+   "t": "table",
+   "do": "내가 쓰는 곳부터 고르기",
+   "title": "어디서 쓸지 한눈에 고르기",
+   "note": "믿을 수 있는 곳의 스킬만 설치하세요."
+  },
+  "2": {
+   "t": "term",
+   "do": "스킬 설치 명령 붙여 넣기",
+   "title": "클로드 코드",
+   "cmds": [
+    "/plugin marketplace add charlie947/social-media-skills",
+    "/plugin install social-media-skills@social-media-skills"
+   ],
+   "ok": "문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다"
+  },
+  "3": {
+   "t": "chat",
+   "do": "흰 칸만 바꿔서 보내면 끝",
+   "fill": [
+    "직장인 엑셀 단축키 5개"
+   ],
+   "ai": "**첫 문장 6개**\n1) 엑셀 단축키 5개면 퇴근이 빨라져요.\n2) 마우스 쓰는 시간, 이게 제일 아까워요.\n3) 이 단축키 하나로 표가 정리돼요.\n(숫자는 입력한 5개만 썼고, 과장 표현은 뺐어요)"
+  },
+  "4": {
+   "t": "chat",
+   "do": "흰 칸만 바꿔서 보내면 끝",
+   "fill": [
+    "1초 질문 → 3단계 팁 → 마지막 반전",
+    "회의록 자동 정리"
+   ],
+   "ai": "**0~1초** 회의 끝나고 또 정리하세요?\n**~15초** 팁 3단계 (화면 글자: 1·2·3)\n**~25초** 반전: 이미 AI가 끝냈어요.\n**장면별 화면 글자**를 함께 적었어요. 말투는 voice.md를 따라요."
+  },
+  "5": {
+   "t": "chat",
+   "do": "흰 칸만 바꿔서 보내면 끝",
+   "fill": [
+    "클로드 코드로 엑셀 100개 합치기",
+    "노랑·검정"
+   ],
+   "ai": "**썸네일 3안**\n**1안** 노랑 배경, 놀란 얼굴 · 큰 글자 \"100개 한 번에\"\n**2안** 검정 배경, 엑셀 화면 · \"합치기 끝\"\n**3안** 반반 분할, 전/후 비교 · \"1분 컷\"\n안마다 이미지 생성 프롬프트와 8자 이내 문구를 적었어요.",
+   "chip": "첨부: 내 얼굴 사진 1장"
+  },
+  "6": {
+   "t": "term",
+   "do": "스킬 설치 명령 붙여 넣기",
+   "title": "터미널",
+   "cmds": [
+    "npx skills add remotion-dev/skills -a claude-code"
+   ],
+   "ok": "문서 기준: 리모션 스킬이 클로드 코드용 폴더에 설치됩니다"
+  },
+  "7": {
+   "t": "term",
+   "do": "스킬 설치 명령 붙여 넣기",
+   "title": "터미널",
+   "cmds": [
+    "npx skills add elevenlabs/skills -a claude-code"
+   ],
+   "ok": "문서 기준: 일레븐랩스 스킬이 설치되고, 처음 쓸 때 API 키 설정을 안내합니다"
+  },
+  "8": {
+   "t": "term",
+   "do": "스킬 설치 명령 붙여 넣기",
+   "title": "클로드 코드",
+   "cmds": [
+    "/plugin marketplace add coreyhaines31/marketingskills",
+    "/plugin install marketing-skills@marketingskills"
+   ],
+   "ok": "문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다"
+  }
+ }
+}
