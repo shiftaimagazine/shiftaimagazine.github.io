@@ -256,6 +256,10 @@
   "t-youtube-audio-library": [
    "img/ph/ytaudio.webp",
    "YouTube 스튜디오 오디오 보관함 화면 · SHIFT 직접 캡처"
+  ],
+  "t-meeting-notes-gemini": [
+   "img/ph/t-meeting-notes-gemini.webp",
+   "회의 녹음 → 회의록 표 예시 · SHIFT 가 만든 그림(실제 앱 화면 아님)"
   ]
  }
 }
