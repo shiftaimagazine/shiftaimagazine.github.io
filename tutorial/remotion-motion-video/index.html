@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<script src="/assets/theme.js?v=4f067e54"></script>
+<script src="/assets/theme.js?v=9f4903f6"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
 <meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=4f067e54">
+<link rel="stylesheet" href="/assets/site.css?v=9f4903f6">
 </head>
 <body data-route="t-remotion-motion-video" id="top" class="has-sub" data-pre="1">
 <a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 3개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
@@ -157,8 +157,8 @@ claude plugin install remotion@remotion</pre><p class="ok"><b>확인</b>공식 �
       </div></section><section class="ti" id="s3"><div class="tb">
         <h2><span class="sn">STEP 3</span>세로 화면 규격&nbsp;정하기<small>3분</small></h2>
         <p class="d">릴스⁠·쇼츠에 맞는 세로 화면 크기와 영상 길이를 컴포지션에 적습니다.</p>
-        <figure class="tfig"><img src="img/ph/t-remotion-motion-video-1.webp" alt="리모션 스튜디오에서 세로 컴포지션 미리 보기와 크기·프레임 속도·길이 정보가 보이는 화면" loading="lazy"><figcaption>1080×1920&nbsp;세로 컴포지션의 2초 지점과 오른쪽 Metadata 패널&nbsp;· SHIFT 직접 캡처(2026-10-27)</figcaption></figure>
-        <div class="how">리모션에서 영상의 크기와 길이는 &lt;Composition&gt;의 width, height, fps, durationInFrames 값으로 정합니다. Claude Code에게 맡길 때도 이 네 값은 숫자로 정확히 알려 주는 편이 좋습니다. 세로 9:16 화면은 width 1080, height 1920이며 15초를 30fps로 만들려면 durationInFrames는 15×30인 450입니다. id는 렌더링할 때 부르는 이름이라 영문, 숫자, 하이픈⁠(-)⁠만 쓸 수 있습니다.</div>
+        <figure class="tfig"><a href="img/ph/t-remotion-motion-video-1.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-remotion-motion-video-1.webp" alt="리모션 스튜디오에서 세로 컴포지션 미리 보기와 크기·프레임 속도·길이 정보가 보이는 화면" loading="lazy"></a><figcaption>1080×1920&nbsp;세로 컴포지션의 2초 지점과 오른쪽 Metadata 패널&nbsp;· SHIFT 직접 캡처(2026-10-27)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">리모션에서 영상의 크기와 길이는 &lt;Composition&gt;의 width, height, fps, durationInFrames 값으로 정합니다. Claude Code에게 맡길 때도 이 네 값은 숫자로 정확히 알려 주는 편이 좋습니다. 세로 9:16 화면은 width 1080, height 1920이며 15초를 30fps로 만들려면 durationInFrames는 15×30인 450입니다. id는 렌더링할 때 부르는 이름이라 영문, 숫자, 하이픈⁠(-)⁠만 쓸 수 있습니다.</div></details>
         
         <div class="term2"><b>용어&nbsp;· 프레임⁠(frame)</b>영상을 이루는 그림 한 장입니다. 30fps는 1초에 30장을 보여 준다는 뜻입니다.</div><div class="term2"><b>용어&nbsp;· 컴포지션(Composition)</b>렌더링할 수 있는 영상 하나를 등록하는 리모션 컴포넌트입니다. 스튜디오 왼쪽 목록에 id 이름으로 나옵니다.</div>
         <div class="code"><div class="cl"><span>src/Composition.tsx (등록&nbsp;부분)</span><button class="copy" data-copy="&lt;Composition
@@ -213,8 +213,8 @@ claude plugin install remotion@remotion</pre><p class="ok"><b>확인</b>공식 �
       </div></section><section class="ti" id="s5"><div class="tb">
         <h2><span class="sn">STEP 5</span>스튜디오에서 미리 보고&nbsp;고치기<small>5분</small></h2>
         <p class="d">장면과 타이밍은 리모션 스튜디오를 열어 브라우저에서 확인합니다.</p>
-        <figure class="tfig"><img src="img/ph/t-remotion-motion-video-2.webp" alt="리모션 스튜디오에서 장면 2의 카드 세 장과 아래쪽 타임라인이 보이는 화면" loading="lazy"><figcaption>리모션 스튜디오에서 6초 지점(장면 2)⁠을 연 화면, 아래 타임라인에 장면 세 개가 막대로 보입니다&nbsp;· SHIFT 직접 캡처(2026-10-27)</figcaption></figure>
-        <div class="how">프로젝트 폴더에서 npm run dev를 실행하면 리모션 스튜디오가 켜지고 브라우저가 열립니다. 왼쪽에는 컴포지션 목록, 가운데에는 미리 보기, 아래에는 &lt;Sequence&gt;마다 막대가 그려진 타임라인이 있어 장면이 몇 초에 바뀌는지 바로 보입니다. 타임라인을 눌러 원하는 시점으로 옮겨 가며 확인하다가 고칠 곳이 보이면 Claude Code에게 '장면 2에서 카드가 들어오는 간격을&nbsp;0.2초로 줄여 줘'처럼 시점을 짚어 말합니다.</div>
+        <figure class="tfig"><a href="img/ph/t-remotion-motion-video-2.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-remotion-motion-video-2.webp" alt="리모션 스튜디오에서 장면 2의 카드 세 장과 아래쪽 타임라인이 보이는 화면" loading="lazy"></a><figcaption>리모션 스튜디오에서 6초 지점(장면 2)⁠을 연 화면, 아래 타임라인에 장면 세 개가 막대로 보입니다&nbsp;· SHIFT 직접 캡처(2026-10-27)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">프로젝트 폴더에서 npm run dev를 실행하면 리모션 스튜디오가 켜지고 브라우저가 열립니다. 왼쪽에는 컴포지션 목록, 가운데에는 미리 보기, 아래에는 &lt;Sequence&gt;마다 막대가 그려진 타임라인이 있어 장면이 몇 초에 바뀌는지 바로 보입니다. 타임라인을 눌러 원하는 시점으로 옮겨 가며 확인하다가 고칠 곳이 보이면 Claude Code에게 '장면 2에서 카드가 들어오는 간격을&nbsp;0.2초로 줄여 줘'처럼 시점을 짚어 말합니다.</div></details>
         <p class="tp">스튜디오 창을 닫아 버렸어도 npm run dev가 켜져 있는 터미널에서 s 키를 누르면 다시 열립니다(공식 문서 기준). 스튜디오는 확인이 끝난 뒤 그 터미널에서 Ctrl+C를 눌러&nbsp;끕니다.</p>
         
         <div class="code"><div class="cl"><span>터미널 (my-video 폴더에서)</span><button class="copy" data-copy="npm run dev">복사</button></div><pre>npm run dev</pre><p class="ok"><b>확인</b>'Server ready - Local: http://localhost:3000'처럼 접속 주소가 나오고, 'Built in ...ms'가 뜬 뒤 스튜디오를 쓸 수 있습니다</p></div>
@@ -225,8 +225,8 @@ claude plugin install remotion@remotion</pre><p class="ok"><b>확인</b>공식 �
       </div></section><section class="ti" id="s6"><div class="tb">
         <h2><span class="sn">STEP 6</span>MP4로 렌더링하기<small>5분</small></h2>
         <p class="d">완성한 컴포지션은 H.264 코덱의 MP4 파일로 내보냅니다.</p>
-        <figure class="tfig"><img src="img/ph/t-remotion-motion-video-3.webp" alt="리모션 스튜디오의 렌더 설정 창, 코덱 H.264와 저장 이름 out/Shorts.mp4가 보임" loading="lazy"><figcaption>스튜디오의 Render 버튼을 눌러 연 렌더 설정 창, 코덱 H.264와 프레임 범위 0~449, 저장 이름 out/Shorts.mp4가 보입니다&nbsp;· SHIFT 직접 캡처(2026-10-27)</figcaption></figure>
-        <div class="how">터미널에서 npx remotion render 뒤에 컴포지션 id와 저장할 경로를 적습니다. 경로를 빼면 out 폴더에 저장되고 id까지 빼면 어떤 컴포지션을 렌더링할지 고르는 목록이 나옵니다. 스튜디오에서는 미리 보기 아래 도구 줄 오른쪽의 Render 버튼을 누르고 설정을 확인한 뒤 Render video를 누르면 됩니다. 진행 상황은 오른쪽 Jobs 탭에 나옵니다. 기본 코덱은 H.264이며 공식 문서에 따르면 대부분의 경우 H.264가 잘 맞습니다.</div>
+        <figure class="tfig"><a href="img/ph/t-remotion-motion-video-3.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-remotion-motion-video-3.webp" alt="리모션 스튜디오의 렌더 설정 창, 코덱 H.264와 저장 이름 out/Shorts.mp4가 보임" loading="lazy"></a><figcaption>스튜디오의 Render 버튼을 눌러 연 렌더 설정 창, 코덱 H.264와 프레임 범위 0~449, 저장 이름 out/Shorts.mp4가 보입니다&nbsp;· SHIFT 직접 캡처(2026-10-27)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">터미널에서 npx remotion render 뒤에 컴포지션 id와 저장할 경로를 적습니다. 경로를 빼면 out 폴더에 저장되고 id까지 빼면 어떤 컴포지션을 렌더링할지 고르는 목록이 나옵니다. 스튜디오에서는 미리 보기 아래 도구 줄 오른쪽의 Render 버튼을 누르고 설정을 확인한 뒤 Render video를 누르면 됩니다. 진행 상황은 오른쪽 Jobs 탭에 나옵니다. 기본 코덱은 H.264이며 공식 문서에 따르면 대부분의 경우 H.264가 잘 맞습니다.</div></details>
         <p class="tp">리모션은 렌더링에 쓸 크롬 헤드리스 셸(Chrome Headless Shell)⁠을 프로젝트의 node_modules 안에 자동으로 내려받습니다. 리눅스라면 공식 문서의 리눅스 의존성 목록에 있는 라이브러리도 설치해야 합니다. 회사망처럼 다운로드가 막힌 곳에서는 여기서 멈출 수 있는데 이미 설치된 크롬이나 크로미움 경로를 -⁠-⁠browser-executable 옵션으로 알려 주면 그 브라우저로 렌더링합니다. 이 글의 작업 환경도 다운로드가 막혀 있어서 미리 설치된 크로미움 헤드리스 셸 경로를 지정해 렌더링했습니다.</p>
         
         <div class="code"><div class="cl"><span>터미널 (my-video 폴더에서)</span><button class="copy" data-copy="npx remotion render Shorts out/shorts.mp4">복사</button></div><pre>npx remotion render Shorts out/shorts.mp4</pre><p class="ok"><b>확인</b>'Rendered 450/450'과 'Encoded 450/450'이 지나간 뒤 out/shorts.mp4 경로와 파일 크기가 나옵니다. 처음 렌더링할 때는 크롬 헤드리스 셸을 먼저 내려받습니다(편집부 데모는 아래 -⁠-⁠browser-executable 명령으로 렌더링했고, 620.2 kB, 작업 환경에서 약 1분이었습니다)</p></div><div class="code"><div class="cl"><span>브라우저 다운로드가 막혔을&nbsp;때</span><button class="copy" data-copy="npx remotion render Shorts out/shorts.mp4 --browser-executable=[크롬 실행 파일 경로]">복사</button></div><pre>npx remotion render Shorts out/shorts.mp4 --browser-executable=[크롬 실행 파일 경로]</pre><p class="ok"><b>확인</b>새로 내려받지 않고 지정한 크롬으로 렌더링합니다</p></div>
@@ -237,8 +237,8 @@ claude plugin install remotion@remotion</pre><p class="ok"><b>확인</b>공식 �
       </div></section><section class="ti" id="s7"><div class="tb">
         <h2><span class="sn">STEP 7</span>결과 확인하고 썸네일&nbsp;뽑기<small>5분</small></h2>
         <p class="d">렌더링한 MP4는 처음부터 끝까지 재생해 보고 표지로 쓸 장면을 이미지 한 장으로 저장합니다.</p>
-        <figure class="tfig"><img src="img/ph/t-remotion-motion-video-4.webp" alt="렌더링한 15초 MP4에서 뽑은 네 장면, 원과 제목, 카드 세 장, 15초 숫자와 SHIFT 끝 카드" loading="lazy"><figcaption>렌더링한 MP4에서 2초, 6초, 11.5초, 14.5초 지점 프레임을 뽑아 나란히 붙인 것&nbsp;· SHIFT 직접 캡처(2026-10-27)</figcaption></figure>
-        <div class="how">MP4를 열어 글자가 화면 밖으로 잘리지 않는지, 장면이 바뀌는 순간 빈 화면이 끼지 않는지 확인합니다. 특정 장면을 PNG로 저장하려면 npx remotion still에 -⁠-⁠frame 옵션으로 프레임 번호를 넣습니다. 프레임 번호는 0부터 시작하고 옵션을 빼면 0번 프레임, -1을 넣으면 마지막 프레임이 저장됩니다. 30fps 영상에서 2초 지점은 60번 프레임입니다.</div>
+        <figure class="tfig"><a href="img/ph/t-remotion-motion-video-4.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-remotion-motion-video-4.webp" alt="렌더링한 15초 MP4에서 뽑은 네 장면, 원과 제목, 카드 세 장, 15초 숫자와 SHIFT 끝 카드" loading="lazy"></a><figcaption>렌더링한 MP4에서 2초, 6초, 11.5초, 14.5초 지점 프레임을 뽑아 나란히 붙인 것&nbsp;· SHIFT 직접 캡처(2026-10-27)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">MP4를 열어 글자가 화면 밖으로 잘리지 않는지, 장면이 바뀌는 순간 빈 화면이 끼지 않는지 확인합니다. 특정 장면을 PNG로 저장하려면 npx remotion still에 -⁠-⁠frame 옵션으로 프레임 번호를 넣습니다. 프레임 번호는 0부터 시작하고 옵션을 빼면 0번 프레임, -1을 넣으면 마지막 프레임이 저장됩니다. 30fps 영상에서 2초 지점은 60번 프레임입니다.</div></details>
         <p class="tp">같은 틀에 문구만 바꿔 여러 편을 만들 계획이라면 문구를 컴포지션의 defaultProps로 빼 달라고 Claude Code에게 말해 둡니다. 공식 문서에 따르면 스튜디오가 defaultProps 값을 보고 입력 칸을 만들어 주므로 코드를 열지 않고 문구를 바꿔 볼 수 있습니다.</p>
         
         <div class="code"><div class="cl"><span>터미널 (my-video 폴더에서)</span><button class="copy" data-copy="npx remotion still Shorts out/thumb.png --frame=60">복사</button></div><pre>npx remotion still Shorts out/thumb.png --frame=60</pre><p class="ok"><b>확인</b>'Rendered 1/1'이 나오고 1080×1920 크기의 out/thumb.png가 저장됩니다</p></div>
@@ -293,8 +293,8 @@ claude plugin install remotion@remotion</pre><p class="ok"><b>확인</b>공식 �
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/data-lite.js?v=4f067e54" defer=""></script>
-<script src="/assets/app.js?v=4f067e54" defer=""></script>
+<script src="/assets/data-lite.js?v=9f4903f6" defer=""></script>
+<script src="/assets/app.js?v=9f4903f6" defer=""></script>
 
 
 </body></html>
