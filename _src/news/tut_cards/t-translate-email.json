@@ -1,0 +1,107 @@
+{
+ "ans": "Claude Sonnet 5.5",
+ "app": "클로드 · 챗GPT · 제미나이 아무 AI",
+ "cards": {
+  "1": {
+   "t": "chat",
+   "do": "영어 메일 붙여 읽기 요청",
+   "fill": [
+    "영어",
+    "메일 내용"
+   ],
+   "note": "정중한 영어 메일일수록 요청이 돌려 말한 문장 속에 숨어 있어요.",
+   "ai": "**1) 직역** 견적서를 확인했습니다. 가능하다면 금요일 전에...\n**2) 실제 요청** 금요일 전까지 수정 견적을 보내 달라는 것\n**3) 답할 질문** 납기를 앞당길 수 있나요?\n**4) 기한·숫자** 금요일, 500개\n**5) 감정** 보통(조금 급함)"
+  },
+  "2": {
+   "t": "chat",
+   "do": "한국어 답장을 영어로",
+   "fill": [
+    "해외 거래처 구매 담당자",
+    "두 번째 연락, 아직 서먹함",
+    "납기 지연을 알리고 새 날짜 제안",
+    "답장 초안"
+   ],
+   "note": "같은 말도 처음 연락하는 곳과 오래 일한 파트너에게는 달리 써요.",
+   "ai": "**Subject:** Update on delivery date\nDear Mr. Smith,\nI am writing to let you know that your order will be delayed by one week. I apologize for the inconvenience. The new delivery date would be November 20. Please let me know if this works for you.\nBest regards,\n김민지"
+  },
+  "3": {
+   "t": "chat",
+   "do": "일본어 메일 경어 맞추기",
+   "fill": [
+    "일본 협력사 과장",
+    "1년째 거래 중",
+    "한국어 내용"
+   ],
+   "note": "관계를 적어 주면 경어가 과하지 않게 맞춰져요.",
+   "ai": "件名: 納品日程のご連絡\n田中課長\nいつも大変お世話になっております。(늘 신세 지고 있습니다.)\n納品日を11月20日に変更させていただきたく存じます。(납품일을 11월 20일로 바꾸고자 합니다.)\n何卒よろしくお願い申し上げます。(잘 부탁드립니다.)"
+  },
+  "4": {
+   "t": "chat",
+   "do": "대만용 번체 중국어로",
+   "fill": [
+    "대만",
+    "번체",
+    "한국어 내용"
+   ],
+   "note": "지역을 밝히지 않으면 간체로 나오는 경우가 많아요.",
+   "ai": "主旨:交貨日期變更通知\n王經理 您好:\n感謝您一直以來的支持。我們想將交貨日期調整為11月20日,敬請見諒。\n敬祝 商祺\n**한국어 번역:** 납기를 11월 20일로 조정하고자 하니 양해 부탁드립니다."
+  },
+  "5": {
+   "t": "chat",
+   "do": "이유 한 줄, 대안 하나로 거절",
+   "fill": [
+    "가격 인하",
+    "영어",
+    "원자재 가격 상승",
+    "대량 주문 시 배송비 부담"
+   ],
+   "note": "이유를 길게 늘어놓으면 오히려 협상 여지로 읽혀요.",
+   "ai": "**Subject:** Re: Price reduction request\nThank you for your request. Due to rising raw material costs, we are unable to lower our price. Instead, we would be glad to cover the shipping cost for large orders. We truly value our relationship and hope to work together again."
+  },
+  "6": {
+   "t": "chat",
+   "do": "단계에 맞춰 독촉하기",
+   "fill": [
+    "두 번째",
+    "영어",
+    "10월 20일",
+    "견적서 회신",
+    "11월 5일"
+   ],
+   "note": "몇 번째 독촉인지에 따라 단계가 달라요. 질문은 하나로 줄여요.",
+   "ai": "**Subject:** Following up: quotation reply\nHi Anna,\nI am following up on my email of October 20. Could you send us the quotation by November 5? That would let us keep our schedule.\nThank you,\n김민지"
+  },
+  "7": {
+   "t": "chat",
+   "do": "받는 사람 눈으로 점검",
+   "fill": [
+    "영어",
+    "미국인 거래처",
+    "붙여 넣기"
+   ],
+   "note": "번역한 메일은 다른 대화창에 넣어 점검하면 새로운 눈으로 봐요.",
+   "ai": "**1) 명령조:** \"You must reply today.\" → \"Could you reply by today?\"\n**2) 직역투:** \"Please understand.\" → \"Thank you for your understanding.\"\n**3) 두 가지 뜻:** \"next Friday\" → \"Friday, November 13\"\n숫자와 날짜는 그대로 뒀어요."
+  },
+  "8": {
+   "t": "chat",
+   "do": "시차 있는 회의 시간 제안",
+   "fill": [
+    "독일",
+    "영어",
+    "11월 12일, 13일 오후 4~6시"
+   ],
+   "note": "시간은 양쪽 시간대를 함께 적어야 헷갈리지 않아요.",
+   "ai": "**Subject:** Video call proposal\nCould we meet on one of these times?\n- Nov 12, 4:00 PM KST (8:00 AM Berlin)\n- Nov 13, 5:00 PM KST (9:00 AM Berlin)\n**확인:** 11월은 독일이 서머타임이 아니라 반영했어요."
+  },
+  "9": {
+   "t": "chat",
+   "do": "영어 메일을 한국어로 되옮기기",
+   "fill": [
+    "영어",
+    "붙여 넣기"
+   ],
+   "note": "외국어를 잘 못 읽는다면 이 단계가 가장 확실한 안전장치예요.",
+   "ai": "**되옮긴 한국어**\n납기가 1주일 늦어져 죄송합니다. 새 날짜는 11월 20일입니다.\n**뜻이 달라진 곳**\n1곳: 초안은 '죄송합니다'를 한 번만 썼는데 영어에는 두 번 들어갔어요."
+  }
+ }
+}

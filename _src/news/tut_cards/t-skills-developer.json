@@ -1,0 +1,76 @@
+{
+ "ans": "Claude Sonnet 5.5",
+ "app": "클로드 코드 · 코딩 에이전트",
+ "cards": {
+  "1": {
+   "t": "table",
+   "do": "내가 쓰는 곳부터 고르기",
+   "title": "어디서 쓸지 한눈에 고르기",
+   "note": "믿을 수 있는 곳의 스킬만 설치하세요."
+  },
+  "2": {
+   "t": "term",
+   "do": "스킬 설치 명령 붙여 넣기",
+   "title": "클로드 코드",
+   "cmds": [
+    "/plugin install superpowers@claude-plugins-official"
+   ],
+   "ok": "문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다"
+  },
+  "3": {
+   "t": "chat",
+   "do": "문제 적고 재현부터 시키기",
+   "fill": [
+    "로그인 후 가끔 빈 화면이 뜨는"
+   ],
+   "ai": "**1. 재현**: 로그인 직후 새로고침을 반복하면 빈 화면이 떠요.\n**2. 원인 후보 좁히기**: 데이터가 오기 전에 화면을 그리는 경우\n**3. 수정**: 로딩 상태를 먼저 보여 주도록 바꿨어요.\n**4. 확인**: 같은 방법으로 20번 돌려 빈 화면이 없었어요."
+  },
+  "4": {
+   "t": "term",
+   "do": "스킬 설치 명령 붙여 넣기",
+   "title": "클로드 코드",
+   "cmds": [
+    "/plugin marketplace add anthropics/skills",
+    "/plugin install example-skills@anthropic-agent-skills"
+   ],
+   "ok": "문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다"
+  },
+  "5": {
+   "t": "chat",
+   "do": "흰 칸만 바꿔서 보내면 끝",
+   "fill": [
+    "재고 조회 API"
+   ],
+   "ai": "**제안하는 도구 목록**\n1) `get_stock` · 입력: 상품 코드 · 출력: 현재 수량\n2) `list_low_stock` · 입력: 기준 수량 · 출력: 부족 상품 목록\n확인해 주시면 타입스크립트로 만들게요."
+  },
+  "6": {
+   "t": "term",
+   "do": "스킬 설치 명령 붙여 넣기",
+   "title": "클로드 코드 (터미널)",
+   "cmds": [
+    "npx skills add vercel-labs/agent-skills --skill react-best-practices -a claude-code"
+   ],
+   "ok": "문서 기준: 고른 스킬이 클로드 코드용 폴더에 설치됩니다(Node.js 22.20 이상)"
+  },
+  "7": {
+   "t": "term",
+   "do": "스킬 설치 명령 붙여 넣기",
+   "title": "클로드 코드",
+   "cmds": [
+    "/plugin marketplace add trailofbits/skills",
+    "/plugin install differential-review@trailofbits"
+   ],
+   "ok": "문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다"
+  },
+  "8": {
+   "t": "term",
+   "do": "스킬 설치 명령 붙여 넣기",
+   "title": "클로드 코드",
+   "cmds": [
+    "/plugin marketplace add anthropics/knowledge-work-plugins",
+    "/plugin install engineering@knowledge-work-plugins"
+   ],
+   "ok": "문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다"
+  }
+ }
+}
