@@ -1,5 +1,39 @@
 [
  {
+  "id": "2026-12-10-1136-howto",
+  "date": "2026-12-10",
+  "tag": "Copy Prompt",
+  "title": "영어 메일 번역투 없이",
+  "sub": "상대·관계·목적만 붙이면 끝",
+  "parts": [
+   "해외 거래처 영어 메일, 번역기 돌렸더니 어색하셨나요?\n\n한국어로 쓴 답장에\n상대·관계·목적만 붙여 영어로 옮기게 하면\n제목까지 비즈니스 말투로 나와요.\n\n금액과 날짜는 원문과 직접 확인하세요.",
+   "자세한 순서: https://shiftaimagazine.com/tutorial/translate-email/?utm_source=threads"
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DgwG5BsjJtn",
+  "sources": [
+   "https://shiftaimagazine.com/tutorial/translate-email/"
+  ]
+ },
+ {
+  "id": "2026-12-10-0735-howto",
+  "date": "2026-12-10",
+  "tag": "Copy Prompt",
+  "title": "공문 한 장을 할 일 표로",
+  "sub": "요청 사항·기한·붙임 정리",
+  "parts": [
+   "내려온 공문 한 장, 내 할 일이 뭔지 한참 읽으셨나요?\n\n한글 파일을 PDF로 저장해 올리고\n아래 프롬프트를 붙이면\n요청 사항·기한·붙임이 한 장으로 나와요.\n\n날짜와 숫자는 원문과 꼭 맞춰 보세요.\n이름·연락처는 가리고 올리세요.",
+   "자세한 순서: https://shiftaimagazine.com/tutorial/hwp-documents/?utm_source=threads"
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DgvraOzlIbd",
+  "sources": [
+   "https://shiftaimagazine.com/tutorial/hwp-documents/"
+  ]
+ },
+ {
   "id": "2026-12-09-1137-howto",
   "date": "2026-12-09",
   "tag": "Copy Prompt",

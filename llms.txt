@@ -103,7 +103,7 @@
 - [영어·일본어·중국어 메일, 번역투 없이 보내는 프롬프트 9개](https://shiftaimagazine.com/tutorial/translate-email/): 받은 외국어 메일을 정확히 읽습니다. 한국어로 쓴 답장은 상대 문화에 맞는 말투로 옮긴 뒤 오해 날 표현까지 거릅니다.
 - [딥리서치로 시장·경쟁사 조사 보고서 만들기, 질문 짜기부터 출처 확인까지 7단계](https://shiftaimagazine.com/tutorial/deep-research/): 질문을 보고서 목차처럼 짜서 맡기고 AI가 세운 조사 계획을 고칩니다. 나온 보고서는 출처를 확인해 한 장짜리 사내 요약으로 바꿉니다.
 - [엑셀 파일 올려서 요약·차트·이상한 숫자 찾기, AI 데이터 분석 프롬프트 8개](https://shiftaimagazine.com/tutorial/excel-data-analysis/): 수식을 몰라도 파일을 올리고 질문하면 AI가 표를 읽고 계산해 차트까지 그려 줍니다. 올리기 전 정리, 그룹별 요약, 추세, 이상치, 계산 검증 순서로 다룹니다.
-- [매번 설명하지 않게: 챗GPT 맞춤 지침·프로젝트, 클로드 지침·프로젝트, 제미나이 젬 설정 7단계](https://shiftaimagazine.com/tutorial/custom-instructions/): '나는 마케터고 존댓말로, 표는 3열 이내로' 같은 설명을 한 번만 적어 두고 모든 대화나 특정 업무 방에만 적용합니다. 세 서비스의 메뉴 위치와 무료 한도를 공식 도움말 기준으로 정리했습니다.
+- [매번 설명하지 않게: 챗GPT 맞춤 지침·프로젝트, 클로드 지침·프로젝트, 제미나이 스킬 설정 7단계](https://shiftaimagazine.com/tutorial/custom-instructions/): '나는 마케터고 존댓말로, 표는 3열 이내로' 같은 설명을 한 번만 적어 두고 모든 대화나 특정 업무 방에만 적용합니다. 세 서비스의 메뉴 위치와 무료 한도를 공식 도움말 기준으로 정리했습니다.
 - [챗GPT·클로드·제미나이, 무료로 어디까지 되고 언제 유료로 바꿀까: 6단계로 고르기](https://shiftaimagazine.com/tutorial/free-vs-paid/): 무료로 한 주 써 보면서 막힌 순간을 적고 그 기능을 여는 가장 싼 요금제 하나만 고릅니다. 이미 여러 개를 구독 중이라면 겹치는 것을 정리하는 단계까지 다룹니다.
 - [한글(HWP) 공문·보고서, AI로 요약하고 회신 초안 잡는 프롬프트 8개](https://shiftaimagazine.com/tutorial/hwp-documents/): 내려온 공문을 한 장으로 요약하고 내 할 일과 기한을 뽑습니다. 회신 공문과 개조식 보고서 초안도 잡습니다. 한글 파일을 AI에 안전하게 넘기는 준비부터 시작합니다.
 - [매일 아침 AI 소식 요약이 메일로 오게: n8n 첫 자동화 7단계](https://shiftaimagazine.com/tutorial/n8n-first-automation/): RSS 피드의 최신 글을 AI가 한국어로 요약해 매일 아침 8시 내 메일로 보내는 n8n 워크플로를 만듭니다. 편집부가 n8n 2.45.4를 직접 설치해 찍은 화면으로 따라갑니다.
