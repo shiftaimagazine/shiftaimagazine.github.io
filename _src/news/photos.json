@@ -738,5 +738,17 @@
   "credit": "화면: docs.cohere.com",
   "alt": "코히어 트랜스크라이브 2 블로그 글",
   "auto": true
+ },
+ "2026-12-11-gemini-agent-minis": {
+  "src": "img/ph/2026-12-11-gemini-agent-minis.webp",
+  "credit": "이미지: Google",
+  "alt": "구글 워크스페이스 제미나이 에이전트와 미니 소개 이미지",
+  "auto": true
+ },
+ "2026-12-11-anthropic-pretraining-misalignment": {
+  "src": "img/ph/2026-12-11-anthropic-pretraining-misalignment.webp",
+  "credit": "이미지: Anthropic",
+  "alt": "앤트로픽 사전 학습 데이터와 정렬 연구 글 이미지",
+  "auto": true
  }
 }
