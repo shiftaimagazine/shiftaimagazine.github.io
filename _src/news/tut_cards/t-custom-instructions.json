@@ -4,59 +4,8 @@
  "cards": {
   "1": {
    "t": "table",
-   "title": "전체 지침 vs 프로젝트·젬",
+   "title": "전체 지침 vs 프로젝트·스킬",
    "do": "반복한 말을 둘로 나누기"
-  },
-  "2": {
-   "t": "menu",
-   "title": "ChatGPT · 설정",
-   "path": [
-    "설정",
-    "개인 맞춤 설정(Personalization)"
-   ],
-   "rows": [
-    {
-     "label": "맞춤 설정 사용",
-     "state": "on",
-     "hint": "켜고 아래 맞춤 지침 칸에 써요"
-    },
-    {
-     "label": "맞춤 지침",
-     "state": "none",
-     "hint": "무료·고 요금제 1,500자 / 플러스 이상 5,000자까지 저장돼요"
-    }
-   ],
-   "do": "맞춤 설정 켜고 지침 쓰기",
-   "note": "모바일은 설정 > 챗GPT 맞춤 설정에 있어요."
-  },
-  "3": {
-   "t": "menu",
-   "title": "ChatGPT · 프로젝트",
-   "path": [
-    "사이드바",
-    "새 프로젝트",
-    "점 세 개 메뉴",
-    "프로젝트 설정"
-   ],
-   "rows": [
-    {
-     "label": "지침",
-     "state": "none",
-     "hint": "프로젝트 설정에서 써요"
-    },
-    {
-     "label": "파일",
-     "state": "none",
-     "hint": "무료 5개 · 고·플러스 25개 · 프로 이상 40개, 한 번에 10개씩"
-    },
-    {
-     "label": "메모리",
-     "state": "none",
-     "hint": "'프로젝트 전용'을 고르면 다른 대화의 기억을 안 끌어와요"
-    }
-   ],
-   "do": "업무 하나를 프로젝트로 묶기",
-   "note": "'프로젝트 전용' 메모리는 새로 만드는 프로젝트에서만 고를 수 있어요."
   },
   "4": {
    "t": "menu",
@@ -80,35 +29,6 @@
    ],
    "do": "계정 전체 지침 쓰기",
    "note": "프로젝트 자료 파일은 한 개에 30MB까지예요."
-  },
-  "5": {
-   "t": "menu",
-   "title": "제미나이 · gemini.google.com",
-   "path": [
-    "사이드바",
-    "Gems",
-    "New Gem"
-   ],
-   "rows": [
-    {
-     "label": "이름 · 지침",
-     "state": "none",
-     "hint": "몇 단어만 쓰고 'Use Gemini to rewrite instructions'를 누르면 자세하게 다시 써 줘요"
-    },
-    {
-     "label": "Knowledge",
-     "state": "btn",
-     "btn": "Add files",
-     "hint": "드라이브 문서는 Add from Drive"
-    },
-    {
-     "label": "미리보기에서 시험한 뒤",
-     "state": "btn",
-     "btn": "Save"
-    }
-   ],
-   "do": "나만의 젬 만들기",
-   "note": "젬은 아직 제미나이 라이브(음성 대화)에서는 쓸 수 없어요."
   },
   "6": {
    "t": "chat",
