@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>자소서 면접 꼬리질문, AI에게 미리 받아 답까지 준비하는 프롬프트 8개 · SHIFT AI 튜토리얼</title>
+<meta name="description" content="면접에서 진짜 막히는 건 흔한 예상 질문보다 내 자소서를 파고드는 꼬리질문입니다. 자소서를 붙여 넣고 한 줄만 쓰면, 숫자는 어떻게 확인했는지, 내 방식이 틀렸다면 어떻게 했을지처럼 면접관이 물어볼 질문 10개가 나옵니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/interview-followup/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="자소서 면접 꼬리질문, AI에게 미리 받아 답까지 준비하는 프롬프트 8개 · SHIFT AI 튜토리얼">
+<meta property="og:description" content="면접에서 진짜 막히는 건 흔한 예상 질문보다 내 자소서를 파고드는 꼬리질문입니다. 자소서를 붙여 넣고 한 줄만 쓰면, 숫자는 어떻게 확인했는지, 내 방식이 틀렸다면 어떻게 했을지처럼 면접관이 물어볼 질문 10개가 나옵니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/interview-followup/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-interview-followup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="자소서 면접 꼬리질문, AI에게 미리 받아 답까지 준비하는 프롬프트 8개 · SHIFT AI 튜토리얼">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=b47cb525"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-12-12T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "자소서 면접 꼬리질문, AI에게 미리 받아 답까지 준비하는 프롬프트 8개", "description": "면접에서 진짜 막히는 건 흔한 예상 질문보다 내 자소서를 파고드는 꼬리질문입니다. 자소서를 붙여 넣고 한 줄만 쓰면, 숫자는 어떻게 확인했는지, 내 방식이 틀렸다면 어떻게 했을지처럼 면접관이 물어볼 질문 10개가 나옵니다.", "image": ["https://shiftaimagazine.com/og/t-interview-followup.jpg"], "datePublished": "2026-12-12T09:00:00+09:00", "dateModified": "2026-12-12T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "@id": "https://shiftaimagazine.com/#org", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/interview-followup/", "articleSection": "튜토리얼 · 콘텐츠·커리어", "keywords": "Claude, ChatGPT, 제미나이", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "자소서 면접 꼬리질문, AI에게 미리 받아 답까지 준비하는 프롬프트 8개", "item": "https://shiftaimagazine.com/tutorial/interview-followup/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "자소서 면접 꼬리질문, AI에게 미리 받아 답까지 준비하는 프롬프트 8개: 무엇이 필요하고 얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "필요한 것: 내 자소서(이름·학교·연락처 뺀 판), Claude 앱이나 웹(무료 플랜도 됨) 또는 다른 AI 채팅, 지원 직무 채용 공고. 걸리는 시간: 30분."}}, {"@type": "Question", "name": "자소서 면접 꼬리질문, AI에게 미리 받아 답까지 준비하는 프롬프트 8개: 왜 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "예상 질문 목록을 외우거나 자소서를 혼자 다시 읽으면 내가 쓴 문장의 빈 곳은 잘 안 보입니다. 면접관은 자소서에 적힌 숫자와 결정을 하나씩 파고드니, 그 질문을 미리 받아 두면 답할 근거가 있는 문장과 없는 문장을 면접 전에 가를 수 있습니다."}}, {"@type": "Question", "name": "자소서 면접 꼬리질문, AI에게 미리 받아 답까지 준비하는 프롬프트 8개: 가장 빨리 하는 방법은?", "acceptedAnswer": {"@type": "Answer", "text": "자소서에서 이름·학교·연락처를 지웁니다. Claude에 아래 1번 한 줄을 쓰고 자소서를 붙여 넣습니다. 나온 10개 중 맨 위 3개부터 소리 내어 답해 봅니다."}}, {"@type": "Question", "name": "자소서 면접 꼬리질문, AI에게 미리 받아 답까지 준비하는 프롬프트 8개: AI로 할 수 없는 것은?", "acceptedAnswer": {"@type": "Answer", "text": "AI가 뽑은 질문은 연습용입니다. 실제 면접 질문과 다를 수 있습니다. AI가 없는 경험이나 숫자를 만들어 줘도 쓰지 않습니다. 면접에서 그 숫자를 물으면 답할 수 없습니다. 이름·학교·연락처·주소는 지우고 붙여 넣으세요. Claude는 설정 → 개인정보에서 대화를 모델 개선에 쓸지 끄고 켤 수 있다고 Anthropic 개인정보 센터에 안내돼 있습니다(2026년 12월 확인). SHIFT가 가상 자소서로 한 번 돌린 결과입니다. 같은 프롬프트를 넣어도 AI가 내는 질문은 매번 조금씩 다릅니다."}}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=b47cb525">
+</head>
+<body data-route="t-interview-followup" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 3개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img class="lg-day" src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"><img class="lg-night" src="img/logo-wide-dark.webp" alt="" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 콘텐츠⁠·커리어&nbsp;· 입문</span>
+    <h1><span class="tphw"><span class="tph">자소서 면접 꼬리질문,</span> <span class="tph">AI에게 미리 받아 답까지 준비하는 프롬프트&nbsp;8개</span></span></h1><p class="deck">면접에서 진짜 막히는 건 흔한 예상 질문보다 내 자소서를 파고드는 꼬리질문입니다. 자소서를 붙여 넣고 한 줄만 쓰면, 숫자는 어떻게 확인했는지, 내 방식이 틀렸다면 어떻게 했을지처럼 면접관이 물어볼 질문 10개가 나옵니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.12.12</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;5분</span><span class="dot"></span><span>프롬프트 8개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=Claude">Claude</a><a href="/tutorial/?tool=ChatGPT">ChatGPT</a><a href="/tutorial/?tool=%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4">제미나이</a></div>
+    <figure class="lead-fig"><img src="img/ph/t-interview-followup.webp" alt="" fetchpriority="high"><figcaption>자소서 → 면접관 꼬리질문 예시&nbsp;· SHIFT 가 만든 그림(실제 앱 화면&nbsp;아님)</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>프롬프트 8개&nbsp;· 따라 하는 데&nbsp;30분</span></div>
+      <ol><li><a href="#s1"><span>프롬프트 1</span>꼬리질문 10개를 받습니다</a></li><li><a href="#s2"><span>프롬프트 2</span>먼저 나올 질문 3개를 고르게&nbsp;합니다</a></li><li><a href="#s3"><span>프롬프트 3</span>질문마다 답의 근거를 짝짓습니다</a></li><li><a href="#s4"><span>프롬프트 4</span>내 답을 점검받습니다</a></li><li><a href="#s5"><span>프롬프트 5</span>한 번 더 파고드는 질문을 받습니다</a></li><li><a href="#s6"><span>프롬프트 6</span>약점을 찌르는 질문에 대비합니다</a></li><li><a href="#s7"><span>프롬프트 7</span>지원 직무와 이어지는 질문을 받습니다</a></li><li><a href="#s8"><span>프롬프트 8</span>모의면접으로 연습합니다</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>자소서에서 이름⁠·학교⁠·연락처를 지웁니다.</li><li>Claude에 아래 1번 한 줄을 쓰고 자소서를 붙여 넣습니다.</li><li>나온 10개 중 맨 위 3개부터 소리 내어 답해&nbsp;봅니다.</li></ol><div class="ql"><a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings" target="_blank" rel="noopener">Claude 모델 개선 설정 안내(Anthropic) ↗</a></div></div>
+    
+    <div class="prep"><div><b>필요한 것</b>내 자소서(이름⁠·학교⁠·연락처 뺀 판), Claude 앱이나 웹(무료 플랜도 됨) 또는 다른 AI 채팅, 지원 직무 채용&nbsp;공고</div><div><b>걸리는 시간</b>30분</div><div><b>왜 필요한가요</b>예상 질문 목록을 외우거나 자소서를 혼자 다시 읽으면 내가 쓴 문장의 빈 곳은 잘 안 보입니다. 면접관은 자소서에 적힌 숫자와 결정을 하나씩 파고드니, 그 질문을 미리 받아 두면 답할 근거가 있는 문장과 없는 문장을 면접 전에 가를 수 있습니다.</div></div>
+    <div class="intro">SHIFT가 지어 만든 가상 자소서(카페 아르바이트를 하며 가게 인스타그램을 6개월 만에 팔로워 300명에서 1,200명으로 키운 이야기)⁠를 Claude Sonnet&nbsp;5.5(무료 플랜에서도 쓰는 모델)⁠에 2026년 12월 12일에 한 번 넣었습니다. 실제 사람의 자소서가 아니며 골라낸 답이 아니라 한 번 돌린 결과입니다. 2~8번 그림 속 대답은 같은 가상 자소서로 SHIFT가 만든 예시입니다.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h2><span class="sn">프롬프트 1</span>꼬리질문 10개를 받습니다<small>2분</small></h2>
+        <p class="d">릴스에서 쓴 한 줄이며 이 줄 뒤에 자소서를 붙여 넣으면 끝입니다.</p>
+        <figure class="tfig"><a href="img/ph/t-interview-followup-s1.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-interview-followup-s1.webp" alt="꼬리질문 10개를 받습니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">붙여 넣기 전에 이름⁠·학교⁠·연락처⁠·주소는 지우세요. SHIFT 시험에서는 약 20초 만에 질문 10개가 성과⁠·숫자 검증, 실행⁠·운영 과정, 협업⁠·의사결정, 직무 연결⁠·확장의 네 묶음으로 나왔고 맨 끝에 '1~3번은 가장 먼저 나올 가능성이 높습니다'라는 준비 팁도 붙었습니다.</div></details>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">내 자소서야. 면접관이 이걸 보고 물어볼 꼬리 질문 10개&nbsp;뽑아&nbsp;줘.</div><button class="copy dark" data-copy="내 자소서야. 면접관이 이걸 보고 물어볼 꼬리 질문 10개 뽑아 줘.">복사하기</button></div>
+        <details class="howd"><summary>예시를 글로&nbsp;보기</summary><div class="ex"><div><b>넣는 것&nbsp;(예시)</b><pre>위 한 줄 + SHIFT 가상 자소서(카페 아르바이트 2년, 가게 인스타그램 팔로워 6개월 만에 300명 → 1,200명, 사장님과 2주 동안 두 방식을 번갈아 올려 비교)</pre></div><div><b>나오는 것&nbsp;(예시)</b><pre>성과·숫자 검증 — 1. 6개월 만에 300명에서 1,200명이 됐다고 하셨는데, 팔로워 증가에 가장 크게 기여한 요인은 무엇이었나요? … 3. 게시물을 보고 주말에 찾아오는 손님이 늘었다는 건 어떻게 확인하셨나요? / 협업·의사결정 — 7. … 본인 방식이 틀렸다고 나왔다면 어떻게 하셨을까요? 8. … 2주면 표본이 충분했다고 보시나요? / 준비 팁 — 1~3번은 가장 먼저 나올 가능성이 높습니다. (SHIFT 가상 자소서 · Claude Sonnet 5.5 · 2026-12-12, 줄임)</pre></div></div></details>
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h2><span class="sn">프롬프트 2</span>먼저 나올 질문 3개를 고르게&nbsp;합니다<small>1분</small></h2>
+        <p class="d">시간이 없을 때는 여기부터 준비합니다.</p>
+        <figure class="tfig"><a href="img/ph/t-interview-followup-s2.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-interview-followup-s2.webp" alt="먼저 나올 질문 3개를 고르게 합니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>SHIFT 시험에서는 Claude가 따로 묻지 않아도 숫자를 확인하는 1~3번이 먼저 나올 거라고 짚었습니다. 자소서가 다르면 고르는 질문도 달라지니 이유를 함께 받아&nbsp;두세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">이 10개 중에서 면접에서 가장 먼저 나올 것 같은 질문 3개를 골라 줘. 왜 그렇게 봤는지 한 줄씩&nbsp;적어&nbsp;줘.</div><button class="copy dark" data-copy="이 10개 중에서 면접에서 가장 먼저 나올 것 같은 질문 3개를 골라 줘. 왜 그렇게 봤는지 한 줄씩 적어 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h2><span class="sn">프롬프트 3</span>질문마다 답의 근거를 짝짓습니다<small>3분</small></h2>
+        <p class="d">자소서에 근거가 없는 질문이 면접에서 가장 위험합니다.</p>
+        <figure class="tfig"><a href="img/ph/t-interview-followup-s3.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-interview-followup-s3.webp" alt="질문마다 답의 근거를 짝짓습니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>근거 문장이 없는 질문은 답할 거리를 새로 마련하거나, 자소서에서 그 문장을 빼는 편이 낫습니다. 인사이트 화면 캡처나 메모처럼 숫자를 보여 줄 자료가 있는지도 같이 확인하세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">질문마다 내 자소서에서 답의 근거가 되는 문장을 짝지어 줘. 자소서에 근거가 없는 질문은 따로 모아서 표시해&nbsp;줘.</div><button class="copy dark" data-copy="질문마다 내 자소서에서 답의 근거가 되는 문장을 짝지어 줘. 자소서에 근거가 없는 질문은 따로 모아서 표시해 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h2><span class="sn">프롬프트 4</span>내 답을 점검받습니다<small>5분</small></h2>
+        <p class="d">내 답은 내가 쓰고 AI에게는 빈 곳만 짚게&nbsp;합니다.</p>
+        <figure class="tfig"><a href="img/ph/t-interview-followup-s4.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-interview-followup-s4.webp" alt="내 답을 점검받습니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>AI가 대신 써 준 문장은 면접장에서 내 말처럼 나오지 않습니다. 내 답을 먼저 쓰고 빈 곳만 받아 고치면 외운 티가 덜&nbsp;납니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">[질문]⁠에 대한 내 답이야: [내 답]. 면접관이 듣기에 빈 곳 두 가지만 짚어 줘. 답을 대신 써 주지는&nbsp;마.</div><button class="copy dark" data-copy="[질문]에 대한 내 답이야: [내 답]. 면접관이 듣기에 빈 곳 두 가지만 짚어 줘. 답을 대신 써 주지는 마.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h2><span class="sn">프롬프트 5</span>한 번 더 파고드는 질문을 받습니다<small>3분</small></h2>
+        <p class="d">실제 면접관은 내 답을 듣고 한 번 더 묻습니다.</p>
+        <figure class="tfig"><a href="img/ph/t-interview-followup-s5.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-interview-followup-s5.webp" alt="한 번 더 파고드는 질문을 받습니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>4번에서 고친 답을 넣고 이어지는 질문을 받아 보세요. 두 번째 질문까지 막히지 않으면 그 주제는 준비가 된 것입니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">내 답을 들은 면접관이 바로 이어서 물어볼 질문 2개를 줘. 앞 질문보다 더 구체적으로.</div><button class="copy dark" data-copy="내 답을 들은 면접관이 바로 이어서 물어볼 질문 2개를 줘. 앞 질문보다 더 구체적으로.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s6"><div class="tb">
+        <h2><span class="sn">프롬프트 6</span>약점을 찌르는 질문에 대비합니다<small>3분</small></h2>
+        <p class="d">면접관이 약점으로 볼 부분을 먼저 알아 두면 당황하지 않습니다.</p>
+        <figure class="tfig"><a href="img/ph/t-interview-followup-s6.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-interview-followup-s6.webp" alt="약점을 찌르는 질문에 대비합니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>약점 질문은 피할수록 답이 길어집니다. 인정할 부분은 짧게 인정하고 그때 배운 것이나 지금이라면 다르게 할 일로 넘어가는 답을 준비하세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">이 자소서에서 면접관이 약점으로 볼 만한 부분 3개를 찾고, 그 부분을 찌르는 질문을 하나씩&nbsp;줘.</div><button class="copy dark" data-copy="이 자소서에서 면접관이 약점으로 볼 만한 부분 3개를 찾고, 그 부분을 찌르는 질문을 하나씩 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s7"><div class="tb">
+        <h2><span class="sn">프롬프트 7</span>지원 직무와 이어지는 질문을 받습니다<small>5분</small></h2>
+        <p class="d">채용 공고 문장과 내 경험이 어떻게 이어지는지 묻는 질문에 대비합니다.</p>
+        <figure class="tfig"><a href="img/ph/t-interview-followup-s7.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-interview-followup-s7.webp" alt="지원 직무와 이어지는 질문을 받습니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>회사나 직무에 대한 내용은 AI가 지어낼 수 있으니 채용 공고에서 직접 문장을 골라 붙이세요. 자격 요건이나 우대 사항 문장이 좋습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">지원 직무는 [직무]⁠야. 아래는 채용 공고에서 가져온 문장이야: [공고 문장]. 내 자소서와 비교해서, 면접관이 '이 경험이 우리 일과 무슨 상관이냐'고 물을 만한 질문 3개를&nbsp;줘.</div><button class="copy dark" data-copy="지원 직무는 [직무]야. 아래는 채용 공고에서 가져온 문장이야: [공고 문장]. 내 자소서와 비교해서, 면접관이 '이 경험이 우리 일과 무슨 상관이냐'고 물을 만한 질문 3개를 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s8"><div class="tb">
+        <h2><span class="sn">프롬프트 8</span>모의면접으로 연습합니다<small>10분</small></h2>
+        <p class="d">질문을 읽기만 할 때보다 주고받으며 답할 때 막히는 곳이 보입니다.</p>
+        <figure class="tfig"><a href="img/ph/t-interview-followup-s8.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-interview-followup-s8.webp" alt="모의면접으로 연습합니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>소리 내어 먼저 말한 뒤 입력하면 실제 면접에 가깝습니다. 다섯 번 주고받고 나서 받은 잘한 점과 고칠 점은 다음 연습에&nbsp;쓰세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">지금부터 네가 면접관이야. 위 질문 중 하나씩 물어보고, 내가 답하면 그 답에 이어지는 꼬리 질문을 해 줘. 다섯 번 주고받은 뒤에 잘한 점 하나와 고칠 점 하나를&nbsp;말해&nbsp;줘.</div><button class="copy dark" data-copy="지금부터 네가 면접관이야. 위 질문 중 하나씩 물어보고, 내가 답하면 그 답에 이어지는 꼬리 질문을 해 줘. 다섯 번 주고받은 뒤에 잘한 점 하나와 고칠 점 하나를 말해 줘.">복사하기</button></div>
+        
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>AI가 뽑은 질문은 연습용입니다. 실제 면접 질문과 다를 수 있습니다.</li><li>AI가 없는 경험이나 숫자를 만들어 줘도 쓰지 않습니다. 면접에서 그 숫자를 물으면 답할 수 없습니다.</li><li>이름⁠·학교⁠·연락처⁠·주소는 지우고 붙여 넣으세요. Claude는 설정 → 개인정보에서 대화를 모델 개선에 쓸지 끄고 켤 수 있다고 Anthropic 개인정보 센터에 안내돼 있습니다(2026년 12월&nbsp;확인).</li><li>SHIFT가 가상 자소서로 한 번 돌린 결과입니다. 같은 프롬프트를 넣어도 AI가 내는 질문은 매번 조금씩 다릅니다.</li></ul></div>
+    <div class="src"><b>공식 자료</b><a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings" target="_blank" rel="noopener">How do I change my model improvement privacy settings? (Anthropic 개인정보 센터)&nbsp;· https://privacy.claude.com⁠/⁠en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings</a></div>
+    
+    
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/interview-followup/" data-copy="https://shiftaimagazine.com/tutorial/interview-followup/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%20%EC%9E%90%EC%86%8C%EC%84%9C%20%EB%A9%B4%EC%A0%91%20%EA%BC%AC%EB%A6%AC%EC%A7%88%EB%AC%B8%2C%20AI%EC%97%90%EA%B2%8C%20%EB%AF%B8%EB%A6%AC%20%EB%B0%9B%EC%95%84%20%EB%8B%B5%EA%B9%8C%EC%A7%80%20%EC%A4%80%EB%B9%84%ED%95%98%EB%8A%94%20%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8%208%EA%B0%9C&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Finterview-followup%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/insta-week-plan/"><img class="thumb" src="img/cover/t-insta-week-plan.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">콘텐츠⁠·커리어&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">인스타 일주일치&nbsp;콘텐츠,</span> <span class="tph">내 계정 한 줄로 AI에게 표로 받는 프롬프트&nbsp;8개</span></span></h3><p>매일 '오늘 뭐 올리지' 고민하고 있나요? 내 계정 분야와 팔로워를 한 줄로 쓰고 요청 한 줄만 붙이면, 월요일부터 일요일까지 주제⁠·형식⁠·첫 문장⁠·해시태그가 표로 나옵니다.</p><div class="meta"><span>2026.12.12</span><span class="dot"></span><span>프롬프트 8개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;5분</span></div></div></a></div></div>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 두세 줄 요약과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide-dark.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=b47cb525" defer=""></script>
+<script src="/assets/app.js?v=b47cb525" defer=""></script>
+
+
+</body></html>

@@ -65,6 +65,8 @@
 - [구글 Genie 4, 울트라 구독자에 공개](https://shiftaimagazine.com/news/2026-11-21-genie-4-project-genie/): 구글 딥마인드(Google DeepMind)의 월드 모델 Genie 4가 프로젝트 지니(Project Genie)에서 Google AI Ultra 구독자에게 열렸습니다. 이동하는 중에 프롬프트를 입력해 세계를 바꾸고 장면에 맞는 소리도 실시간으로 만듭니다.
 
 ## 튜토리얼
+- [자소서 면접 꼬리질문, AI에게 미리 받아 답까지 준비하는 프롬프트 8개](https://shiftaimagazine.com/tutorial/interview-followup/): 면접에서 진짜 막히는 건 흔한 예상 질문보다 내 자소서를 파고드는 꼬리질문입니다. 자소서를 붙여 넣고 한 줄만 쓰면, 숫자는 어떻게 확인했는지, 내 방식이 틀렸다면 어떻게 했을지처럼 면접관이 물어볼 질문 10개가 나옵니다.
+- [인스타 일주일치 콘텐츠, 내 계정 한 줄로 AI에게 표로 받는 프롬프트 8개](https://shiftaimagazine.com/tutorial/insta-week-plan/): 매일 '오늘 뭐 올리지' 고민하고 있나요? 내 계정 분야와 팔로워를 한 줄로 쓰고 요청 한 줄만 붙이면, 월요일부터 일요일까지 주제·형식·첫 문장·해시태그가 표로 나옵니다.
 - [조별과제 회의록, 녹음 파일 하나로 Gemini에게 맡기는 4단계](https://shiftaimagazine.com/tutorial/meeting-notes-gemini/): 조별과제 회의가 끝날 때마다 누가 뭘 언제까지 하기로 했는지 헷갈리나요? 회의 녹음 파일을 Gemini 앱에 올리고 한 줄만 쓰면, 누가·뭘·언제까지 표와 아직 아무도 안 맡은 일까지 정리해 줍니다.
 - [느려진 윈도우 노트북, 화면 캡처 한 장으로 AI에게 물어보는 4단계](https://shiftaimagazine.com/tutorial/slow-pc-ai-check/): 노트북이 느려졌나요? 작업 관리자 화면을 캡처해서 AI에게 올리고 한 줄만 쓰면, 왜 느린지와 무엇부터 눌러 볼지를 쉬운 말로 알려 줍니다. 숫자를 옮겨 적지 않아도 되고, 따라 하는 데 10분이면 충분합니다.
 - [면접 1분 자기소개, AI 프롬프트 레벨 1·2·3과 꼬리 질문 대비 8개](https://shiftaimagazine.com/tutorial/interview-intro-levels/): 같은 부탁도 넣는 정보와 조건에 따라 결과가 크게 달라집니다. 한 줄만 쓴 레벨 1, 이력서를 붙인 레벨 2, 조건 네 개를 더한 레벨 3을 나란히 보고 첫 문장부터 숫자가 들리는 1분 자기소개를 만드는 순서를 정리했습니다.
