@@ -233,7 +233,9 @@ def crumbs(*items):  # (이름, 경로) … → BreadcrumbList (첫 화면이 �
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
             'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(its)]}
 BRAND_ALT = ['SHIFT AI', 'SHIFT AI 매거진', '시프트 AI 매거진', '시프트 AI', 'SHIFT AI Magazine']
-PUBLISHER = {'@type': 'NewsMediaOrganization', 'name': 'SHIFT AI MAGAZINE', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/img/brand/logo-800.png'}}
+# 12/11 같은 매체 한 이름: 모든 쪽의 발행처가 첫 화면 NewsMediaOrganization 과 같은 @id 를 가리킨다(구글이 한 매체로 묶게).
+ORG_ID = SITE + '/#org'
+PUBLISHER = {'@type': 'NewsMediaOrganization', '@id': ORG_ID, 'name': 'SHIFT AI MAGAZINE', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/img/brand/logo-800.png'}}
 AUTHOR = {'@type': 'Organization', 'name': 'SHIFT AI 편집부', 'url': SITE + '/about/'}
 
 def page(path, route, title, desc, main, og, typ='website', extra='', robots='index,follow,max-image-preview:large', secmeta=None):
@@ -290,9 +292,10 @@ def page(path, route, title, desc, main, og, typ='website', extra='', robots='in
 
 PAGES = []
 TAG = '검색 말고 SHIFT — AI 소식은 짧게, 쓰는 법은 끝까지'
-HOME_LD = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'SHIFT AI MAGAZINE', 'alternateName': BRAND_ALT, 'url': SITE + '/', 'inLanguage': 'ko',
+HOME_LD = [{'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', 'name': 'SHIFT AI MAGAZINE', 'alternateName': BRAND_ALT, 'url': SITE + '/', 'inLanguage': 'ko',
+            'publisher': {'@id': ORG_ID},
             'potentialAction': {'@type': 'SearchAction', 'target': SITE + '/search/?q={search_term_string}', 'query-input': 'required name=search_term_string'}},
-           {'@context': 'https://schema.org', '@type': 'NewsMediaOrganization', 'name': 'SHIFT AI MAGAZINE', 'alternateName': BRAND_ALT, 'url': SITE + '/', 'logo': SITE + '/img/brand/logo-800.png', 'email': 'shiftai.magazine@gmail.com',
+           {'@context': 'https://schema.org', '@type': 'NewsMediaOrganization', '@id': ORG_ID, 'name': 'SHIFT AI MAGAZINE', 'alternateName': BRAND_ALT, 'url': SITE + '/', 'logo': SITE + '/img/brand/logo-800.png', 'email': 'shiftai.magazine@gmail.com',
             'description': '일하는 사람을 위한 한국어 AI 매거진. 결과부터 보여 주는 튜토리얼과 가입 없이 쓰는 무료 도구를 만들고, 주 3회 AI 소식을 원문부터 확인해 전합니다.', 'inLanguage': 'ko', 'foundingDate': '2026-10',
             # 12/11 신뢰 정보: 소개 페이지의 각 절(#principles · #sources · #corrections · #funding · #contact · #team)을 가리킨다. 절 id 를 바꾸면 여기도.
             'publishingPrinciples': SITE + '/about/#principles', 'verificationFactCheckingPolicy': SITE + '/about/#sources', 'correctionsPolicy': SITE + '/about/#corrections',
@@ -308,7 +311,7 @@ LISTS = {'news': ('AI 뉴스 — 오늘의 인공지능 소식', '오늘 나온 
          'tools': (f"무료 AI 도구 {len(D.get('TOOLS', []))}가지 — 설치·가입 없이 브라우저에서 바로", 'JPG PDF 변환, PDF JPG 변환, 한글 HWP·워드·PPT 텍스트 변환, 표로 차트 만들기, 프롬프트 저장·점검, AI 답변 서식 정리, 사진 위치정보 지우기, 이미지 압축·인스타 사이즈 자르기, PDF 합치기·나누기, 엑셀 마크다운 표 변환, 프롬프트 비교, 유료 프로그램 무료 대체 찾기, 글자 수·토큰 세기, HEIC JPG 변환, 이미지 텍스트 추출(OCR), AI 티 검사기, 프롬프트 생성기, 개인정보 마스킹, AI API 요금 계산기, 실시간 번역 자막을 설치·가입 없이 무료로 씁니다. 넣은 사진과 글은 내 브라우저 안에서만 처리합니다.'),
          'prompts': (f"복붙 프롬프트 모음 {_NPROMPT}개 — 챗GPT·클로드·제미나이에 바로 쓰는 업무 프롬프트", f"메일 답장, 회의록 정리, 긴 자료 요약, 이력서·자기소개서 검토, 엑셀 수식, 공부까지 바로 복사해 쓰는 프롬프트 {_NPROMPT}개를 주제별로 모았습니다. 챗GPT·클로드·제미나이에 그대로 붙여 넣으면 됩니다."),
          'about': ('소개', 'SHIFT AI MAGAZINE은 일하는 사람을 위한 AI 매거진입니다. 결과부터 보여 주는 튜토리얼, 설치 없이 쓰는 무료 도구, 원문으로 확인한 AI 소식을 씁니다.'),
-         'privacy': ('개인정보처리방침', 'SHIFT AI 매거진 개인정보처리방침.')}
+         'privacy': ('개인정보처리방침', 'SHIFT AI 매거진 개인정보처리방침. 회원가입이 없고, 무료 도구에 넣은 파일과 글은 내 브라우저 안에서만 처리합니다. 방문 통계와 주간 메일 구독에 쓰는 정보, 보관 기간, 연락처를 적었습니다.')}
 LIST_NAME = {'prompts': '복붙 프롬프트 모음', 'news': 'AI 뉴스', 'tutorial': '튜토리얼', 'daily': '데일리 이슈', 'dict': 'AI 사전', 'tools': '무료 도구', 'about': '소개', 'privacy': '개인정보처리방침'}
 TERMSET = {'@type': 'DefinedTermSet', 'name': 'SHIFT AI AI 사전', 'url': SITE + '/dict/', 'inLanguage': 'ko'}
 for r, (t, ds) in LISTS.items():
@@ -756,7 +759,7 @@ for t in TOOLS:
           'image': f'{SITE}/{og}', 'screenshot': f"{SITE}/{t['thumb']}", 'applicationCategory': 'UtilitiesApplication', 'operatingSystem': S.get('os', '웹 브라우저'),
           'browserRequirements': S.get('os', 'JavaScript를 켠 최신 브라우저'), 'featureList': S['feat'], 'inLanguage': 'ko', 'isAccessibleForFree': True,
           'datePublished': t['date'], 'dateModified': max([t.get('mod') or t['date']] + [x[0] for x in UPD.get(t['href'], [])]),
-          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'KRW'}, 'publisher': {'@type': 'Organization', 'name': 'SHIFT AI', 'url': SITE + '/'}}
+          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'KRW'}, 'publisher': PUBLISHER}
     v = cv_fill(fix_links(view('tool-' + t['id'])), t)
     if t['id'] == 'free-alternatives': v = fa_render(v)
     if t['id'] == 'ai-subscriptions':  # 요금은 news/vs.json plans(10/29 공식 페이지), 환율은 ai_prices.json 과 같은 값
