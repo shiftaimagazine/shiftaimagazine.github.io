@@ -259,6 +259,7 @@ def page(path, route, title, desc, main, og, typ='website', extra='', robots='in
 <meta property="og:image" content="{SITE}/{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <script src="/assets/theme.js?v={VER}"></script>
@@ -292,10 +293,13 @@ TAG = '검색 말고 SHIFT — AI 소식은 짧게, 쓰는 법은 끝까지'
 HOME_LD = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'SHIFT AI MAGAZINE', 'alternateName': BRAND_ALT, 'url': SITE + '/', 'inLanguage': 'ko',
             'potentialAction': {'@type': 'SearchAction', 'target': SITE + '/search/?q={search_term_string}', 'query-input': 'required name=search_term_string'}},
            {'@context': 'https://schema.org', '@type': 'NewsMediaOrganization', 'name': 'SHIFT AI MAGAZINE', 'alternateName': BRAND_ALT, 'url': SITE + '/', 'logo': SITE + '/img/brand/logo-800.png', 'email': 'shiftai.magazine@gmail.com',
-            'description': '일하는 사람을 위한 한국어 AI 매거진. 매일 AI 소식을 원문부터 확인해 전하고, 실무에 쓰는 튜토리얼과 가입 없이 쓰는 무료 도구를 만듭니다.', 'inLanguage': 'ko', 'publishingPrinciples': SITE + '/about/',
+            'description': '일하는 사람을 위한 한국어 AI 매거진. 결과부터 보여 주는 튜토리얼과 가입 없이 쓰는 무료 도구를 만들고, 주 3회 AI 소식을 원문부터 확인해 전합니다.', 'inLanguage': 'ko', 'foundingDate': '2026-10',
+            # 12/11 신뢰 정보: 소개 페이지의 각 절(#principles · #sources · #corrections · #funding · #contact · #team)을 가리킨다. 절 id 를 바꾸면 여기도.
+            'publishingPrinciples': SITE + '/about/#principles', 'verificationFactCheckingPolicy': SITE + '/about/#sources', 'correctionsPolicy': SITE + '/about/#corrections',
+            'ownershipFundingInfo': SITE + '/about/#funding', 'actionableFeedbackPolicy': SITE + '/about/#contact', 'masthead': SITE + '/about/#team',
             'sameAs': [IG, 'https://www.threads.com/@shift_ai_magazine', 'https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw']}]
 HOME_EXTRA = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in HOME_LD)
-page('/', 'home', 'SHIFT AI MAGAZINE(시프트 AI 매거진) — 일하는 사람을 위한 AI 매거진', 'AI 소식은 짧게, 쓰는 법은 끝까지. 매일 아침 AI 뉴스와 데일리 이슈, 회의록·메일·엑셀에 바로 쓰는 튜토리얼과 프롬프트, 설치 없이 쓰는 무료 AI 도구를 싣습니다. 챗GPT·클로드·제미나이 소식은 원문부터 확인합니다.', STATIC['home'], OG_SITE, 'website', HOME_EXTRA)
+page('/', 'home', 'SHIFT AI MAGAZINE(시프트 AI 매거진) — 일하는 사람을 위한 AI 매거진', 'AI 소식은 짧게, 쓰는 법은 끝까지. 회의록·메일·엑셀에 바로 쓰는 튜토리얼과 프롬프트, 설치 없이 쓰는 무료 AI 도구, 주 3회 AI 뉴스를 싣습니다. 챗GPT·클로드·제미나이 소식은 원문부터 확인합니다.', STATIC['home'], OG_SITE, 'website', HOME_EXTRA)
 _NPROMPT = sum(1 for t in T for it in t['items'] if it.get('prompt')) + sum(1 for t in T if (t.get('master') or {}).get('prompt'))
 LISTS = {'news': ('AI 뉴스 — 오늘의 인공지능 소식', '오늘 나온 AI 뉴스와 인공지능 기사. 회사 발표·논문·공식 게시물 같은 원문을 읽고 쓰며, 모든 기사 끝에 원문 링크가 있습니다.'),
          'tutorial': ('튜토리얼 — 따라만 하면 되는 AI 활용법', '따라만 하면 되는 순서에 복사해서 쓰는 프롬프트를 붙였습니다. 메일·회의록·엑셀부터 클로드 코드·n8n 설정까지, 공식 문서로 확인한 것만 씁니다.'),
