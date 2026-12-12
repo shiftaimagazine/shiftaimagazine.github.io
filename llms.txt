@@ -65,6 +65,7 @@
 - [구글 Genie 4, 울트라 구독자에 공개](https://shiftaimagazine.com/news/2026-11-21-genie-4-project-genie/): 구글 딥마인드(Google DeepMind)의 월드 모델 Genie 4가 프로젝트 지니(Project Genie)에서 Google AI Ultra 구독자에게 열렸습니다. 이동하는 중에 프롬프트를 입력해 세계를 바꾸고 장면에 맞는 소리도 실시간으로 만듭니다.
 
 ## 튜토리얼
+- [엑셀 표 정리, AI에 파일 올리고 한 줄로 날짜 서식·중복 정리하는 프롬프트 8개](https://shiftaimagazine.com/tutorial/excel-cleanup/): 날짜가 2026.12.1, 12/2, 12월 4일처럼 제각각이고 같은 사람이 두 번 들어간 명단도, Claude에 파일을 올리고 한 줄만 쓰면 날짜를 한 형식으로 맞추고 중복을 지운 엑셀 파일로 돌려받습니다.
 - [자소서 면접 예상 질문, AI에게 꼬리질문까지 받아 답 준비하는 프롬프트 8개](https://shiftaimagazine.com/tutorial/interview-followup/): 면접에서 진짜 막히는 건 흔한 예상 질문보다 내 자소서를 파고드는 꼬리질문입니다. 자소서를 붙여 넣고 한 줄만 쓰면, 숫자는 어떻게 확인했는지, 내 방식이 틀렸다면 어떻게 했을지처럼 면접관이 물어볼 질문 10개가 나옵니다.
 - [인스타 콘텐츠 기획, 일주일치를 AI에게 표로 받는 프롬프트 8개](https://shiftaimagazine.com/tutorial/insta-week-plan/): 매일 '오늘 뭐 올리지' 고민하고 있나요? 내 계정 분야와 팔로워를 한 줄로 쓰고 요청 한 줄만 붙이면, 월요일부터 일요일까지 인스타 콘텐츠 주제·형식·첫 문장·해시태그가 표로 나옵니다.
 - [조별과제 회의록 AI 정리, 녹음 파일 하나로 Gemini에게 맡기는 4단계](https://shiftaimagazine.com/tutorial/meeting-notes-gemini/): 조별과제 회의가 끝날 때마다 누가 뭘 언제까지 하기로 했는지 헷갈리나요? 회의 녹음 파일을 Gemini 앱에 올리고 한 줄만 쓰면, 누가·뭘·언제까지 표와 아직 아무도 안 맡은 일까지 정리해 줍니다.
