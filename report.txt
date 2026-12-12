@@ -1,0 +1,74 @@
+링크 점검: 바깥 링크 481개 · 끊김 0 · 확인 필요 34
+
+== 끊김 (고쳐야 함)
+없음
+
+== 확인 필요 (봇을 막는 사이트일 수 있음 — 브라우저로 열어 확인)
+403  https://doi.org/10.1111/j.1467-9280.2006.01693.x
+    쓰는 곳: /tutorial/final-exam-quiz/
+429  https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/000-philosophy.md
+    쓰는 곳: /news/2026-11-02-deepseek-dsh-superagent/
+400  https://help.instagram.com/761121959519495
+    쓰는 곳: /tutorial/image-mockups/
+403  https://helpx.adobe.com/kr/creative-cloud/faq/mixamo-faq.html
+    쓰는 곳: /tutorial/mixamo-free-motion/
+401  https://mcp.hubspot.com/anthropic
+    쓰는 곳: /tutorial/claude-code-skills-mcp/
+403  https://ppc.land/whatsapp-help-pages-hid-102-ai-orders-one-barring-regulator-referrals/
+    쓰는 곳: /tutorial/crosscheck-prompts/
+403  https://www.adobe.com/express/pricing
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.adobe.com/kr/acrobat/acrobat-pro.html
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.adobe.com/kr/express/pricing
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.adobe.com/kr/products/aftereffects.html
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.adobe.com/kr/products/audition.html
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.adobe.com/kr/products/illustrator.html
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.adobe.com/kr/products/photoshop-lightroom.html
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.adobe.com/kr/products/photoshop.html
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.adobe.com/kr/products/premiere.html
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.adobe.com/products/firefly/plans.html
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.blender.org/
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.blender.org/about/
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.blender.org/about/license/
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.blender.org/download/
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.blender.org/features/
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.canva.com/ko_kr/
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.canva.com/ko_kr/download/
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.canva.com/ko_kr/draw/
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.canva.com/ko_kr/pro/
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.canva.com/newsroom/news/canva-craft/
+    쓰는 곳: /news/2026-10-22-canva-craft/
+403  https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-74-seconds/541582/
+    쓰는 곳: /tutorial/resume-reject-panel/
+시간 초과  https://www.industry.gov.au/publications/san-francisco-declaration-secure-foundations-enduring-prosperity-signed-countries-attending-pax-silica-summit-15-november-2026
+    쓰는 곳: /news/2026-11-17-san-francisco-declaration/
+403  https://www.midjourney.com/
+    쓰는 곳: /tools/free-alternatives/
+403  https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
+    쓰는 곳: /news/2026-12-04-pqc-joint-statement/
+503  https://www.palegis.us/legislation/bills/2025/sb806
+    쓰는 곳: /news/2026-10-22-pennsylvania-ai-ad-disclosure/
+503  https://www.palegis.us/legislation/bills/text/HTM/2025/0/SB0806/PN1808
+    쓰는 곳: /news/2026-10-22-pennsylvania-ai-ad-disclosure/
+502  https://www.samsungsvc.co.kr/solution/1847983
+    쓰는 곳: /tutorial/recording-to-minutes/
+403  https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm
+    쓰는 곳: /news/2026-10-27-anthropic-s1-ipo/
