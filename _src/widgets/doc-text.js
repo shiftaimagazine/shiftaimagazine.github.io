@@ -245,6 +245,12 @@ const cellText = (blocks, opt)=>plain(blocks, opt).trim().replace(/\n{2,}/g,"\n"
 // =====================================================================
 // HWPX — OWPML(XML) 읽기
 // =====================================================================
+// 그림 바이트 붙이기(opt.imgData, 워드·한글 → PDF 도구에서만): {t:"img", ref, w, h(pt)} → data(Uint8Array)·ext
+async function imgData(blocks, z, path){
+  for(const b of blocks){ if(b.t!=="img" || !b.ref) continue;
+    const p = path(b.ref), f = p && (z.file(p) || z.file(decodeURIComponent(p))); if(!f) continue;
+    try{ b.data = await f.async("uint8array"); b.ext = (p.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase() || ""; }catch(_){} }
+}
 async function parseHwpx(buf, opt){
   const JSZip = await zipLib(); let z;
   try{ z = await JSZip.loadAsync(buf); }catch(_){ throw new DocErr("HWPX 파일을 열지 못했습니다. 손상되었거나 HWPX가 아닌 파일입니다."); }
@@ -262,6 +268,8 @@ async function parseHwpx(buf, opt){
   for(const sp of secs){ const D = xml(await z.file(sp).async("string")); const root = D.documentElement;
     ctx.outline = attr(desc(root, "secPr")[0], "outlineShapeIDRef") || ctx.outline || "1";
     hxList(kids(root, "p"), blocks, ctx); }
+  if(opt.imgData){ const M = {}, hpf = z.file("Contents/content.hpf"); if(hpf) desc(xml(await hpf.async("string")), "item").forEach(i=>M[attr(i,"id")] = attr(i,"href"));
+    await imgData(blocks, z, ref=>M[ref] || null); }
   return {blocks, notes, warn:[], meta:{sections: secs.length}};
 }
 function hxList(ps, out, ctx){ for(const p of ps) hxPara(p, out, ctx); }
@@ -300,7 +308,7 @@ function hxPara(p, out, ctx){
       else if(n==="textart"){ const ta = (attr(el,"text")||"").replace(/\u240d?\u240a|\u240d/g, "\n"); if(ta.trim()){ flush(); out.push({t:"p", s:clean(ta).trim()}); } }   // 글맵시
       else if(["rect","ellipse","polygon","curve","arc","container","textart","line","connectLine"].includes(n)){
         const sub = []; hxSub(el, sub, ctx); if(sub.length){ flush(); out.push(...sub); } }
-      else if(n==="pic" || n==="ole"){ if(ctx.opt.img){ flush(); out.push({t:"img"}); } }
+      else if(n==="pic" || n==="ole"){ if(ctx.opt.img){ flush(); const im = n==="pic" ? desc(el,"img")[0] : null, sz = kid(el,"curSz") || kid(el,"sz"); out.push({t:"img", ref: im ? attr(im,"binaryItemIDRef") : null, w: sz ? +attr(sz,"width")/100 : 0, h: sz ? +attr(sz,"height")/100 : 0}); } }
     }
   }
   flush();
@@ -374,7 +382,7 @@ async function parseDocx(buf, opt){
       else if(ln==="sym"){ const ch = attr(n,"char"); if(ch && /^[0-9A-F]{4}$/i.test(ch) && parseInt(ch,16) < 0xF000) s += String.fromCharCode(parseInt(ch,16)); }
       else if((ln==="footnoteReference" || ln==="endnoteReference") && c && c.opt.notes){ const t = c.FN[(ln==="footnoteReference"?"footnote:":"endnote:")+attr(n,"id")]; if(t){ const k = c.notes.push(t); s += `[각주${k}]`; } }
       else if(ln==="AlternateContent"){ const ch = kid(n,"Choice") || kid(n,"Fallback"); if(ch) walk(ch); }
-      else if(ln==="drawing" || ln==="pict" || ln==="object"){ const tx = desc(n,"txbxContent"); if(tx.length){ tx.forEach(b=>kids(b,"p").forEach(q=>dxPara(q, extra, c))); } else if(c && c.opt.img) extra.push({t:"img"}); }
+      else if(ln==="drawing" || ln==="pict" || ln==="object"){ const tx = desc(n,"txbxContent"); if(tx.length){ tx.forEach(b=>kids(b,"p").forEach(q=>dxPara(q, extra, c))); } else if(c && c.opt.img){ const bl = desc(n,"blip")[0], ex = desc(n,"extent")[0]; extra.push({t:"img", ref: bl ? attr(bl,"embed") : null, w: ex ? +attr(ex,"cx")/12700 : 0, h: ex ? +attr(ex,"cy")/12700 : 0}); } }
       else if(ln==="txbxContent"){ kids(n,"p").forEach(q=>dxPara(q, extra, c)); }
     } };
     walk(p);
@@ -413,6 +421,8 @@ async function parseDocx(buf, opt){
   if(opt.hf){ const hf = Object.keys(z.files).filter(n=>/^word\/(header|footer)\d*\.xml$/.test(n)).sort(), seen = new Set();
     for(const h of hf){ const sub = []; const D = await get(h); dxBody(D.documentElement, sub, ctx); const t = plain(sub, opt).trim(); if(t && !seen.has(t)){ seen.add(t); blocks.push({t:"p", s:(/header/.test(h)?"[머리말] ":"[꼬리말] ")+t}); } } }
   dxBody(kid(doc.documentElement, "body"), blocks, ctx);
+  if(opt.imgData){ const R = {}; desc(await get("word/_rels/document.xml.rels"), "Relationship").forEach(r=>{ if(attr(r,"TargetMode")!=="External") R[attr(r,"Id")] = attr(r,"Target"); });
+    await imgData(blocks, z, ref=>{ const t = R[ref]; return t ? (t.startsWith("/") ? t.slice(1) : "word/" + t.replace(/^\.\//,"")) : null; }); }
   return {blocks, notes, warn:[], meta:{}};
 }
 

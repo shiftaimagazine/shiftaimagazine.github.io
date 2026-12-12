@@ -1,0 +1,57 @@
+<main id="v-tool-mp4-to-mp3">
+<article class="article tool">
+  <a class="back" href="/tools/">← 무료 도구</a>
+  <span class="cat">무료 도구 · 소리 변환</span>
+  <h1>MP3 변환 — 동영상·녹음 파일에서 소리만 MP3로</h1>
+  <p class="deck">MP4·MOV 영상에서 소리만 뽑아 MP3로 저장하고, 아이폰 녹음(M4A)·WAV 파일도 MP3로 바꿉니다. 파일을 넣으면 바로 바뀌고, 한 시간짜리 강의 녹음도 됩니다. 파일은 서버에 올리지 않습니다.</p>
+  <div class="tbadges"><span>무료</span><span>설치·가입 없음</span><span>파일은 브라우저 안에서만 바꿈 · 어디에도 올리지 않음</span></div>
+
+  <section class="tstep">
+    <h2><i>1</i>음질 고르기 <small>그대로 두면 128kbps</small></h2>
+    <div class="trow">
+      <div class="seg mini" role="radiogroup" aria-label="음질">
+        <label><input type="radio" name="m3Rate" value="128" checked><span><b>128kbps</b> 보통</span></label>
+        <label><input type="radio" name="m3Rate" value="192"><span><b>192kbps</b> 좋음</span></label>
+        <label><input type="radio" name="m3Rate" value="320"><span><b>320kbps</b> 가장 좋음</span></label>
+      </div>
+      <label class="inl"><input type="checkbox" id="m3Mono"> 모노로(녹음·강의용)</label>
+    </div>
+    <p class="hint" id="m3Est"></p>
+  </section>
+
+  <section class="tstep">
+    <h2><i>2</i>영상·녹음 파일 넣기</h2>
+    <label class="odrop" id="m3Drop" tabindex="0">
+      <input type="file" id="m3File" accept="video/*,audio/*,.mp4,.m4v,.mov,.m4a,.aac,.wav,.ogg,.opus,.webm,.3gp,.flac" multiple>
+      <b>여기를 눌러 파일을 고르거나 끌어다 놓으세요</b>
+      <span>MP4·MOV·M4A·WAV·AAC·OGG·WebM·FLAC, 한 번에 20개까지</span>
+    </label>
+  </section>
+
+  <section class="tstep">
+    <h2><i>3</i>MP3 내려받기 <small id="m3Status">파일을 넣으면 바로 MP3로 바꿉니다.</small></h2>
+    <div class="hlist m3list" id="m3List"></div>
+    <div class="trow"><button class="btn" type="button" id="m3Zip" data-ev="tool-done:/tools/mp4-to-mp3/" hidden disabled>모두 ZIP으로 내려받기</button><button class="ghost" type="button" id="m3Clear" hidden>모두 지우기</button></div>
+  </section>
+
+  <div class="box">
+    <b>먼저 알아 둘 것</b>
+    <ul class="plain">
+      <li>MP4·MOV·M4A는 크롬·엣지에서 가장 빠르고, 몇 시간짜리 파일도 조금씩 읽어 바꿉니다. 다른 형식은 파일을 통째로 읽어서 아주 긴 파일은 느릴 수 있습니다.</li>
+      <li>음질을 바꾸려면 고른 다음 파일을 넣으세요. 이미 바뀐 파일은 그대로 둡니다.</li>
+      <li>MP3 압축 프로그램(lamejs, LGPL-3.0)만 처음 한 번 SHIFT 서버에서 받아 오고, 파일은 이 브라우저 밖으로 나가지 않습니다.</li>
+      <li>저작권이 있는 음악·영상은 개인적으로 듣는 데만 쓰세요. 다시 올리거나 나누면 저작권 침해가 될 수 있습니다.</li>
+    </ul>
+    <p>함께 쓰면 좋은 도구: <a href="/tools/audio-to-text/">회의 녹음 → 글자</a> (녹음을 받아써서 회의록으로) · <a href="/tools/video-trim/">영상 자르기·용량 줄이기</a></p>
+  </div>
+  <section class="tfaq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>MP4 동영상에서 소리만 뽑을 수 있나요?</summary><p>네. 영상을 넣으면 그림은 빼고 소리만 MP3로 저장합니다. 휴대폰으로 찍은 영상, 강의 영상, 화면 녹화(MP4·MOV·WebM) 모두 됩니다.</p></details>
+    <details><summary>아이폰 음성 메모(M4A)를 MP3로 바꾸려면요?</summary><p>음성 메모 앱에서 공유 → '파일에 저장'으로 M4A 파일을 꺼낸 뒤 여기에 넣으면 됩니다. 말소리만 있는 녹음은 '모노로'를 켜면 같은 음질에서 파일이 더 작습니다.</p></details>
+    <details><summary>음질은 무엇을 골라야 하나요?</summary><p>대부분은 128kbps로 충분합니다. 음악을 좋은 이어폰으로 들을 때는 192~320kbps를 고르세요. 원본보다 높은 음질을 골라도 원본보다 좋아지지는 않고 파일만 커집니다.</p></details>
+    <details><summary>파일이 서버로 올라가나요?</summary><p>올라가지 않습니다. 소리를 풀고 MP3로 압축하는 일을 모두 이 브라우저 안에서 합니다. 회의 녹음처럼 남에게 보이면 안 되는 파일도 밖으로 나가지 않습니다.</p></details>
+    <details><summary>얼마나 걸리나요?</summary><p>PC 크롬에서 1시간짜리 녹음이 보통 몇 분 걸립니다. 휴대폰은 더 오래 걸릴 수 있으니 바뀌는 동안 화면을 끄지 마세요.</p></details>
+    <details><summary>유튜브 영상 주소를 넣어도 되나요?</summary><p>안 됩니다. 이 도구는 내 기기에 있는 파일만 바꿉니다. 유튜브 영상을 내려받아 소리를 뽑는 일은 유튜브 이용 약관에 어긋납니다.</p></details>
+  </section>
+</article>
+</main>

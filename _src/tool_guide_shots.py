@@ -331,17 +331,87 @@ def g_video_subtitle(p):
     hl(p, '#tpTool section.tstep:nth-of-type(2) .seg', '#asGo'); yield cap(p, T(1), maxh=640)
     _asr_cues(p, True); hl(p, '#asList', '#asBurn'); yield cap(p, T(2), maxh=1000)
 
+# ---------- 12/12 파일 변환기(11개) ----------
+GD = '/tmp/shift-guide/'   # 찍을 때 쓰는 견본 파일(그 자리에서 만든다)
+def _files():
+    os.makedirs(GD, exist_ok=True)
+    if not os.path.exists(GD + 'done'):
+        from PIL import Image as I
+        im = I.new('RGBA', (360, 200), (0, 0, 0, 0)); ImageDraw.Draw(im).rounded_rectangle([20, 20, 340, 180], 30, fill=(229, 50, 45, 255)); im.save(GD + '로고-투명.png')
+        I.open(TH + 'guide/상품사진.jpg').convert('RGB').save(GD + '상품사진.webp', quality=80)
+        open(GD + 'done', 'w').write('1')
+    return GD
+def _wait(p, expr, t=240):
+    end = time.time() + t
+    while time.time() < end:
+        if p.evaluate(expr): return
+        time.sleep(0.4)
+    raise TimeoutError(expr)
+S2 = '#tpTool section.tstep >> nth=1'
+def g_word_pdf(p):
+    hl(p, '#dpDrop'); yield cap(p, T(0))
+    p.click('#dpSample'); poll(p, '#dpStatus', '바꿨습니다', 120)
+    hl(p, S2 + ' >> .seg >> nth=0', S2 + ' >> .seg >> nth=1'); yield cap(p, T(1), maxh=640)
+    hl(p, '#dpList'); yield cap(p, T(2), maxh=520)
+def g_hwp_pdf(p):
+    hl(p, '#dpDrop'); yield cap(p, T(0))
+    p.set_input_files('#dpFile', TH + 'guide/주간업무보고.hwpx'); poll(p, '#dpStatus', '바꿨습니다', 120)
+    hl(p, S2 + ' >> .seg >> nth=0', S2 + ' >> .seg >> nth=1'); yield cap(p, T(1), maxh=640)
+    hl(p, '#dpList'); yield cap(p, T(2), maxh=520)
+def g_excel_pdf(p):
+    hl(p, '#dpSample'); yield cap(p, T(0))
+    p.click('#dpSample'); poll(p, '#dpStatus', '바꿨습니다', 120)
+    hl(p, S2 + ' >> .seg >> nth=0', S2 + ' >> .ochecks'); yield cap(p, T(1), maxh=640)
+    hl(p, '#dpList'); yield cap(p, T(2), maxh=520)
+def _po(p, sel2):
+    hl(p, '#poDrop'); yield cap(p, T(0))
+    p.click('#poSample'); poll(p, '#poStatus', '바꿨습니다', 180)
+    hl(p, *sel2); yield cap(p, T(1), maxh=700)
+    hl(p, '#poList'); yield cap(p, T(2), maxh=620)
+def g_pdf_word(p): yield from _po(p, ['#poDocOpt .seg'])
+def g_pdf_excel(p): yield from _po(p, ['#poXlsOpt .seg'])
+def g_pdf_ppt(p): yield from _po(p, [S2 + ' >> .seg >> nth=0'])
+def g_image_convert(p):
+    d = _files(); hl(p, '#icDrop'); yield cap(p, T(0))
+    p.set_input_files('#icFile', [d + '로고-투명.png', d + '상품사진.webp']); p.check('input[name=icType][value=jpg]', force=True)
+    _wait(p, '()=>!window.__ic.busy() && window.__ic.items().every(x=>x.size||x.err)'); p.wait_for_timeout(400)
+    hl(p, S2 + ' >> .seg'); yield cap(p, T(1), maxh=640)
+    hl(p, '#icList', '#icZip'); yield cap(p, T(2), maxh=700)
+def g_mp3(p):
+    hl(p, T(0) + ' >> .seg'); yield cap(p, T(0))
+    p.set_input_files('#m3File', TH + 'guide/회의녹음.m4a'); _wait(p, '()=>!window.__m3.running() && window.__m3.items().every(x=>x.size||x.msg)', 180); p.wait_for_timeout(500)
+    hl(p, '#m3Drop'); yield cap(p, T(1), maxh=520)
+    hl(p, '#m3List'); yield cap(p, T(2), maxh=520)
+def g_gif(p):
+    hl(p, '#vgDrop'); yield cap(p, T(0))
+    p.set_input_files('#vgFile', TH + 'guide/매장영상.mp4'); _wait(p, '()=>window.__vg.dur()>0', 60); p.wait_for_timeout(1200)
+    hl(p, '#vgStart', '#vgLen'); yield cap(p, T(1), maxh=900)
+    p.click('#vgMake'); _wait(p, '()=>!!window.__vg.out()', 240); p.wait_for_timeout(600)
+    hl(p, T(2) + ' >> .seg >> nth=0', '#vgMake'); yield cap(p, T(2), maxh=1100)
+def g_excel_csv(p):
+    hl(p, '#ecDrop'); yield cap(p, T(0))
+    p.click('#ecSample'); poll(p, '#ecStatus', '바꿨습니다', 60)
+    hl(p, S2 + ' >> .seg >> nth=0'); yield cap(p, T(1), maxh=640)
+    hl(p, '#ecList'); yield cap(p, T(2), maxh=560)
+def g_md_word(p):
+    p.click('#mwSample'); p.wait_for_timeout(1500)
+    hl(p, '#mwIn'); yield cap(p, T(0), maxh=520)
+    hl(p, S2 + ' >> .trow', S2 + ' >> .ochecks'); yield cap(p, T(1))
+    hl(p, '#mwSave', '#mwPdf'); yield cap(p, T(2))
+
 G = {'ai-format': g_ai_format, 'exif-remove': g_exif, 'image-resize': g_image, 'pdf-merge': g_pdf_merge, 'table-to-markdown': g_table,
      'prompt-diff': g_diff, 'ai-subscriptions': g_subs, 'ai-cost': g_ai_cost, 'pdf-to-text': g_pdf, 'free-alternatives': g_free,
      'char-count': g_char, 'heic-to-jpg': g_heic, 'ocr': g_ocr, 'ai-tell': g_ai_tell, 'prompt': g_prompt, 'redact': g_redact,
      'doc-to-text': g_doc, 'jpg-to-pdf': g_jpg, 'pdf-to-jpg': g_pj, 'table-to-chart': g_chart, 'prompt-box': g_box, 'prompt-check': g_check,
      'doc-compare': g_doc_compare, 'excel-merge': g_excel_merge, 'pdf-sign': g_pdf_sign,
      'id-photo': g_id_photo, 'qr-code': g_qr_code, 'csv-korean': g_csv_korean, 'pdf-compress': g_pdf_compress, 'video-trim': g_video_trim, 'table-ocr': g_table_ocr,
-     'photo-mosaic': g_photo_mosaic, 'bg-remove': g_bg_remove, 'upscale': g_upscale, 'audio-to-text': g_audio_to_text, 'video-subtitle': g_video_subtitle}
+     'photo-mosaic': g_photo_mosaic, 'bg-remove': g_bg_remove, 'upscale': g_upscale, 'audio-to-text': g_audio_to_text, 'video-subtitle': g_video_subtitle,
+     'word-to-pdf': g_word_pdf, 'hwp-to-pdf': g_hwp_pdf, 'excel-to-pdf': g_excel_pdf, 'pdf-to-word': g_pdf_word, 'pdf-to-excel': g_pdf_excel, 'pdf-to-ppt': g_pdf_ppt,
+     'image-convert': g_image_convert, 'mp4-to-mp3': g_mp3, 'video-to-gif': g_gif, 'excel-to-csv': g_excel_csv, 'markdown-to-word': g_md_word}
 # #bot 갈고리를 쓰는 도구(주소 끝 #bot 으로 열고 도구 탭을 띄움)
-BOT = {'id-photo', 'qr-code', 'csv-korean', 'photo-mosaic', 'bg-remove', 'audio-to-text', 'video-subtitle', 'upscale'}
+BOT = {'id-photo', 'qr-code', 'csv-korean', 'photo-mosaic', 'bg-remove', 'audio-to-text', 'video-subtitle', 'upscale', 'image-convert', 'mp4-to-mp3', 'video-to-gif'}
 # 영상·녹음(H.264·AAC)을 푸는 도구는 구글 크롬으로 찍는다(Playwright 의 크로미움은 못 품)
-CHROME = {'video-trim', 'audio-to-text', 'video-subtitle'}
+CHROME = {'video-trim', 'audio-to-text', 'video-subtitle', 'mp4-to-mp3', 'video-to-gif'}
 
 if __name__ == '__main__':
     guides = {k: v for k, v in json.load(open(SRC + 'news/tool_guides.json')).items() if not k.startswith('_')}
