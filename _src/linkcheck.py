@@ -13,9 +13,21 @@ def walk(x, where):
         for v in x: walk(v, where)
     elif isinstance(x, str) and re.match(r'^https?://', x) and 'shiftaimagazine.com' not in x:
         uses.setdefault(x.strip(), set()).add(where)
+# 튜토리얼은 글 전체(단계 설명·더 보기·코드 칸 속 주소까지)를 본다(12/13 전체 점검 때 넓힘). 문장 속 주소는 끝 문장부호를 떼고, 내 컴퓨터 주소·주소 앞부분만 적은 것은 뺀다.
+URL_IN = re.compile(r'https?://[^\s"\'<>()\[\]，、]+')
+SKIP = re.compile(r'^https?://(localhost|127\.0\.0\.1)|^https://doi\.org/?$')
+def walk_text(x, where):
+    if isinstance(x, dict):
+        for v in x.values(): walk_text(v, where)
+    elif isinstance(x, list):
+        for v in x: walk_text(v, where)
+    elif isinstance(x, str):
+        for u in URL_IN.findall(x):
+            u = u.rstrip('.,;:!?\'"’”')
+            if 'shiftaimagazine.com' not in u and not SKIP.search(u): uses.setdefault(u, set()).add(where)
 D = json.load(open(SRC + 'build/data.json'))
 for a in D['ARTICLES']: walk(a.get('sources'), f"/news/{a['id']}/")
-for t in D['TUTORIALS']: walk([t.get('sources'), (t.get('quick') or {}).get('links'), t.get('app'), t.get('pdf')], f"/tutorial/{t['id'][2:]}/")
+for t in D['TUTORIALS']: walk_text(t, f"/tutorial/{t['id'][2:]}/")
 for c in D['COLUMNS']: walk([c.get('sources'), c.get('body')], f"/column/{c['id'][2:]}/")
 for d in D['DAILY']: walk(d.get('sources'), f"/daily/{d['date']}/")
 for f, w in [('news/alternatives.json', '/tools/free-alternatives/'), ('news/ai_prices.json', '/tools/ai-cost/'), ('news/vs.json', '/vs/')]:
