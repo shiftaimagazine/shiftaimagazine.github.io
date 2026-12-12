@@ -1,5 +1,33 @@
 [
  {
+  "id": "2026-12-12-1137-howto",
+  "date": "2026-12-12",
+  "tag": "Copy Prompt",
+  "title": "설문 주관식 유형별로 묶기",
+  "sub": "건수와 대표 의견까지 한 표로",
+  "parts": [
+   "설문 주관식 답변 100개, 하나씩 읽고 분류하고 계신가요?\n\n엑셀에서 답변 열만 복사해 붙이고\n아래 프롬프트를 쓰면\n유형별 건수와 대표 의견이 표로 나와요.\n\n건수는 몇 개만 직접 세어 맞춰 보세요.\n응답자 이름은 지우고 붙이세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/Dg1QehBmjjP",
+  "sources": []
+ },
+ {
+  "id": "2026-12-12-0736-howto",
+  "date": "2026-12-12",
+  "tag": "Copy Prompt",
+  "title": "견적서 두 개 한 표로 비교",
+  "sub": "항목·금액·조건 차이만 뽑기",
+  "parts": [
+   "견적서 두 개, 눈으로 항목 대조하고 계신가요?\n\n두 파일을 같이 올리고\n아래 프롬프트를 붙이면\n항목별 금액·조건 차이가 한 표로 나와요.\n\n빠진 항목과 합계는 원본과 꼭 맞춰 보세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/Dg01CNGD_y-",
+  "sources": []
+ },
+ {
   "id": "2026-12-11-1138-howto",
   "date": "2026-12-11",
   "tag": "Copy Prompt",
