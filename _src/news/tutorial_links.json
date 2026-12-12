@@ -272,6 +272,10 @@
   "t-excel-cleanup": [
    "img/ph/t-excel-cleanup.webp",
    "엉망인 가상 명단 → Claude 가 돌려준 정리본 · SHIFT 가 실제로 한 번 돌린 결과를 옮긴 그림(실제 앱 화면 아님)"
+  ],
+  "t-report-references": [
+   "img/ph/t-report-references.webp",
+   "링크만 붙인 참고문헌 → Claude 가 돌려준 APA 7판 목록 · SHIFT 가 실제로 한 번 돌린 결과를 옮긴 그림(실제 앱 화면 아님)"
   ]
  }
 }
