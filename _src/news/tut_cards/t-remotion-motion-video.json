@@ -1,0 +1,6 @@
+{"ans": "Claude Opus 5.5", "app": "Claude Code", "cards": {
+"1": {"t": "term", "title": "터미널", "do": "명령 한 줄로 프로젝트 만들기", "cmds": ["npx create-video@latest --yes --blank my-video", "cd my-video"], "ok": "'Copied to my-video.'와 함께 다음 명령(cd my-video, npm run dev)이 안내됩니다"},
+"2": {"t": "term", "title": "터미널 (my-video 폴더에서)", "do": "리모션 스킬 넣어 두기", "cmds": ["npx remotion skills add"], "ok": "스킬마다 'symlinked: Claude Code'가 표시되고 'Done!'으로 끝납니다"},
+"4": {"t": "chat", "fill": ["영상도 코드로 만듭니다", "기획", "제작", "렌더", "15", "끝", "Noto Sans KR"], "label": "Claude Code 대화 (예시 그림 · 실제 화면과 모양은 다릅니다)", "do": "장면·문구·규칙 한 번에 적기",
+ "ai": "리모션 스킬을 읽고 src/Composition.tsx 를 만들었어요.\n**장면 시작 프레임**: 장면 1 = 0 · 장면 2 = 120 · 장면 3 = 270\n움직임은 useCurrentFrame()·interpolate()·spring()만 썼어요.\n**npx tsc --noEmit**: 타입 오류 없음"}
+}}
