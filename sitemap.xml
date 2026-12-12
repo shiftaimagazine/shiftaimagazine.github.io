@@ -5,7 +5,7 @@
 <url><loc>https://shiftaimagazine.com/tutorial/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://shiftaimagazine.com/daily/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://shiftaimagazine.com/dict/</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://shiftaimagazine.com/tools/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://shiftaimagazine.com/tools/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://shiftaimagazine.com/prompts/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://shiftaimagazine.com/about/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://shiftaimagazine.com/subscribe/</loc><lastmod>2026-12-11</lastmod></url>
@@ -651,6 +651,17 @@
 <url><loc>https://shiftaimagazine.com/dict/data-loss-prevention/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://shiftaimagazine.com/dict/goal-guarding/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://shiftaimagazine.com/dict/pretraining-data-filtering/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://shiftaimagazine.com/tools/word-to-pdf/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/word-to-pdf.webp</image:loc></image:image></url>
+<url><loc>https://shiftaimagazine.com/tools/hwp-to-pdf/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/hwp-to-pdf.webp</image:loc></image:image></url>
+<url><loc>https://shiftaimagazine.com/tools/excel-to-pdf/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/excel-to-pdf.webp</image:loc></image:image></url>
+<url><loc>https://shiftaimagazine.com/tools/pdf-to-word/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/pdf-to-word.webp</image:loc></image:image></url>
+<url><loc>https://shiftaimagazine.com/tools/pdf-to-excel/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/pdf-to-excel.webp</image:loc></image:image></url>
+<url><loc>https://shiftaimagazine.com/tools/pdf-to-ppt/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/pdf-to-ppt.webp</image:loc></image:image></url>
+<url><loc>https://shiftaimagazine.com/tools/image-convert/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/image-convert.webp</image:loc></image:image></url>
+<url><loc>https://shiftaimagazine.com/tools/mp4-to-mp3/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/mp4-to-mp3.webp</image:loc></image:image></url>
+<url><loc>https://shiftaimagazine.com/tools/video-to-gif/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/video-to-gif.webp</image:loc></image:image></url>
+<url><loc>https://shiftaimagazine.com/tools/excel-to-csv/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/excel-to-csv.webp</image:loc></image:image></url>
+<url><loc>https://shiftaimagazine.com/tools/markdown-to-word/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/markdown-to-word.webp</image:loc></image:image></url>
 <url><loc>https://shiftaimagazine.com/tools/id-photo/</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/id-photo.webp</image:loc></image:image></url>
 <url><loc>https://shiftaimagazine.com/tools/qr-code/</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/qr-code.webp</image:loc></image:image></url>
 <url><loc>https://shiftaimagazine.com/tools/csv-korean/</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://shiftaimagazine.com/img/tools/csv-korean.webp</image:loc></image:image></url>
@@ -716,5 +727,5 @@
 <url><loc>https://shiftaimagazine.com/dict/diff/machine-learning-vs-deep-learning/</loc><lastmod>2026-11-11</lastmod></url>
 <url><loc>https://shiftaimagazine.com/dict/diff/</loc><lastmod>2026-11-11</lastmod></url>
 <url><loc>https://shiftaimagazine.com/tips/</loc><lastmod>2026-12-12</lastmod></url>
-<url><loc>https://shiftaimagazine.com/tools/convert/</loc><lastmod>2026-11-05</lastmod></url>
+<url><loc>https://shiftaimagazine.com/tools/convert/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
