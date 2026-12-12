@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>기말 레포트 참고문헌, AI에 링크만 붙이고 한 줄로 APA 7판 정리하는 프롬프트 8개 · SHIFT AI 튜토리얼</title>
+<meta name="description" content="레포트에 쓴 자료 링크를 붙여 넣고 한 줄만 쓰면, Claude가 링크를 직접 열어 확인하고 국문·영문을 나눈 APA 7판 참고문헌 목록으로 정리해 줍니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/report-references/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="기말 레포트 참고문헌, AI에 링크만 붙이고 한 줄로 APA 7판 정리하는 프롬프트 8개 · SHIFT AI 튜토리얼">
+<meta property="og:description" content="레포트에 쓴 자료 링크를 붙여 넣고 한 줄만 쓰면, Claude가 링크를 직접 열어 확인하고 국문·영문을 나눈 APA 7판 참고문헌 목록으로 정리해 줍니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/report-references/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-report-references.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="기말 레포트 참고문헌, AI에 링크만 붙이고 한 줄로 APA 7판 정리하는 프롬프트 8개 · SHIFT AI 튜토리얼">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=318dfae9"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-12-14T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "기말 레포트 참고문헌, AI에 링크만 붙이고 한 줄로 APA 7판 정리하는 프롬프트 8개", "description": "레포트에 쓴 자료 링크를 붙여 넣고 한 줄만 쓰면, Claude가 링크를 직접 열어 확인하고 국문·영문을 나눈 APA 7판 참고문헌 목록으로 정리해 줍니다.", "image": ["https://shiftaimagazine.com/og/t-report-references.jpg"], "datePublished": "2026-12-14T09:00:00+09:00", "dateModified": "2026-12-14T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "@id": "https://shiftaimagazine.com/#org", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/report-references/", "articleSection": "튜토리얼 · 공부·리서치", "keywords": "Claude", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://support.claude.com/en/articles/10684626-enable-and-use-web-search"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "기말 레포트 참고문헌, AI에 링크만 붙이고 한 줄로 APA 7판 정리하는 프롬프트 8개", "item": "https://shiftaimagazine.com/tutorial/report-references/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "기말 레포트 참고문헌, AI에 링크만 붙이고 한 줄로 APA 7판 정리하는 프롬프트 8개: 무엇이 필요하고 얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "필요한 것: 자료 링크, Claude 앱이나 웹(무료 플랜도 됨, 웹 검색이 켜져 있어야 링크를 엶). 걸리는 시간: 10분."}}, {"@type": "Question", "name": "기말 레포트 참고문헌, AI에 링크만 붙이고 한 줄로 APA 7판 정리하는 프롬프트 8개: 왜 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "APA 형식을 보면서 한 줄씩 쓰면 저자·연도·제목·학술지 권호를 자료마다 찾아야 해서 오래 걸립니다. 인용 사이트는 자료를 하나씩 넣어야 하고, 국문 기사는 정보가 비어 나올 때가 많습니다. 링크를 한꺼번에 맡기고, 사람은 결과를 원문과 한 번 대조하는 편이 빠릅니다."}}, {"@type": "Question", "name": "기말 레포트 참고문헌, AI에 링크만 붙이고 한 줄로 APA 7판 정리하는 프롬프트 8개: 가장 빨리 하는 방법은?", "acceptedAnswer": {"@type": "Answer", "text": "자료 링크를 한 줄에 하나씩 붙여 넣습니다. 아래 1번 한 줄을 씁니다. 받은 목록을 원문 링크와 한 번 대조합니다."}}, {"@type": "Question", "name": "기말 레포트 참고문헌, AI에 링크만 붙이고 한 줄로 APA 7판 정리하는 프롬프트 8개: AI로 할 수 없는 것은?", "acceptedAnswer": {"@type": "Answer", "text": "받은 목록은 제출 전에 링크와 한 번씩 대조하세요. AI가 저자·연도를 잘못 읽을 수 있습니다. 사이트가 봇을 막으면 Claude도 열지 못합니다(SHIFT 시험에서 8개 중 1개). 그때는 직접 열어 저자·연도·제목을 알려 주세요. 링크를 열려면 웹 검색이 켜져 있어야 합니다. 무료 플랜도 되지만 사용량 한도가 있다고 Claude 도움말 센터에 안내돼 있습니다(2026년 12월 확인). 국문 자료의 날짜 쓰는 법, 기사 바이라인('AI 리포터' 같은) 처리는 학과·교수님 규정이 따로 있으면 그 규정을 따르세요. SHIFT가 한 번 돌린 결과입니다. 같은 프롬프트를 넣어도 AI 답은 매번 조금씩 다릅니다."}}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=318dfae9">
+</head>
+<body data-route="t-report-references" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 11개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img class="lg-day" src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"><img class="lg-night" src="img/logo-wide-dark.webp" alt="" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 공부⁠·리서치&nbsp;·&nbsp;입문</span>
+    <h1><span class="tphw"><span class="tph">기말 레포트 참고문헌,</span> <span class="tph">AI에 링크만 붙이고 한 줄로 APA 7판 정리하는 프롬프트&nbsp;8개</span></span></h1><p class="deck">레포트에 쓴 자료 링크를 붙여 넣고 한 줄만 쓰면, Claude가 링크를 직접 열어 확인하고 국문⁠·영문을 나눈 APA 7판 참고문헌 목록으로 정리해&nbsp;줍니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.12.14</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;5분</span><span class="dot"></span><span>프롬프트 8개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=Claude">Claude</a></div>
+    <figure class="lead-fig"><img src="img/ph/t-report-references.webp" alt="" fetchpriority="high"><figcaption>링크만 붙인 참고문헌 → Claude 가 돌려준 APA 7판 목록&nbsp;· SHIFT 가 실제로 한 번 돌린 결과를 옮긴 그림(실제 앱 화면&nbsp;아님)</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>프롬프트 8개&nbsp;· 따라 하는 데&nbsp;10분</span></div>
+      <ol><li><a href="#s1"><span>프롬프트 1</span>링크만 붙이고 APA 7판으로 정리합니다</a></li><li><a href="#s2"><span>프롬프트 2</span>본문 괄호 인용도 같이 받습니다</a></li><li><a href="#s3"><span>프롬프트 3</span>못 연 링크는 지어내지 않게&nbsp;합니다</a></li><li><a href="#s4"><span>프롬프트 4</span>링크 없는 책⁠·PDF도 같이 넣습니다</a></li><li><a href="#s5"><span>프롬프트 5</span>학과 형식으로 바꿉니다</a></li><li><a href="#s6"><span>프롬프트 6</span>내가 쓴 목록을 점검합니다</a></li><li><a href="#s7"><span>프롬프트 7</span>DOI를 붙입니다</a></li><li><a href="#s8"><span>프롬프트 8</span>본문 인용과 목록을 대조합니다</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>자료 링크를 한 줄에 하나씩 붙여 넣습니다.</li><li>아래 1번 한 줄을&nbsp;씁니다.</li><li>받은 목록을 원문 링크와 한 번 대조합니다.</li></ol><div class="ql"><a href="https://support.claude.com/en/articles/10684626-enable-and-use-web-search" target="_blank" rel="noopener">Claude 웹 검색 켜고 쓰기 안내(Claude 도움말&nbsp;센터)&nbsp;↗</a></div></div>
+    
+    <div class="prep"><div><b>필요한 것</b>자료 링크, Claude 앱이나 웹(무료 플랜도 됨, 웹 검색이 켜져 있어야 링크를&nbsp;엶)</div><div><b>걸리는 시간</b>10분</div><div><b>왜 필요한가요</b>APA 형식을 보면서 한 줄씩 쓰면 저자⁠·연도⁠·제목⁠·학술지 권호를 자료마다 찾아야 해서 오래 걸립니다. 인용 사이트는 자료를 하나씩 넣어야 하고, 국문 기사는 정보가 비어 나올 때가 많습니다. 링크를 한꺼번에 맡기고, 사람은 결과를 원문과 한 번 대조하는 편이 빠릅니다.</div></div>
+    <div class="intro">'대학생의 생성형 AI 활용'을 예시 주제로, SHIFT가 고른 실제 공개 자료 링크 8개(국문 기사 4&nbsp;· 국문 논문 1&nbsp;· 영문 보고서 2&nbsp;· 영문 대학 저장소 1)⁠를 Claude Sonnet&nbsp;5.5(무료 플랜에서도 쓰는 모델)⁠에 2026년 12월 12일 밤 한 번 넣었습니다. 골라낸 답이 아니라 한 번 돌린 결과입니다. 2~8번 그림 속 답은 SHIFT가 만든 예시입니다.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h2><span class="sn">프롬프트 1</span>링크만 붙이고 APA 7판으로 정리합니다<small>1분</small></h2>
+        <p class="d">릴스에서 쓴 한 줄이며 링크 아래에 그대로 쓰면&nbsp;됩니다.</p>
+        <figure class="tfig"><a href="img/ph/t-report-references-s1.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-report-references-s1.webp" alt="링크만 붙이고 APA 7판으로 정리합니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">SHIFT 시험에서는 약 45초 만에 답이 왔습니다. 링크 8개 중 7개를 열어 국문 5개는 가나다순, 영문 2개는 ABC순으로 APA 7판 목록을 만들었습니다. 논문은 학술지 이름⁠·권⁠(호)⁠·쪽⁠·DOI까지 넣었고, UNESCO PDF 직링크는 더 오래가는 DOI 주소로 바꿨습니다. 사이트가 막혀 못 연 1개는 지어내지 않고 '확인 필요'로 따로 알려 줬습니다. SHIFT가 논문과 신문 기사 2개를 원문과 대조해 보니 저자⁠·날짜⁠·제목이 모두 맞았습니다.</div></details>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">링크 열어서 확인하고, APA 7판 참고문헌으로 정리해 줘. 국문 먼저 가나다순, 영문은 ABC순으로.</div><button class="copy dark" data-copy="링크 열어서 확인하고, APA 7판 참고문헌으로 정리해 줘. 국문 먼저 가나다순, 영문은 ABC순으로.">복사하기</button></div>
+        <details class="howd"><summary>예시를 글로&nbsp;보기</summary><div class="ex"><div><b>넣는 것&nbsp;(예시)</b><pre>위 한 줄 + 공개 자료 링크 8개(한국교육신문 · 전자신문 · 지디넷코리아 · 파이낸셜뉴스 기사, 교육연구 논문, OECD · UNESCO 보고서, 대학 저장소 1개)</pre></div><div><b>나오는 것&nbsp;(예시)</b><pre>국문 5개(가나다순) · 영문 2개(ABC순) APA 7판 목록 · 예: 강수민. (2025). … 교육연구, 47(2), 103–124. https://doi.org/10.35510/JER.2025.47.2.103 · UNESCO 는 PDF 링크 대신 DOI · 못 연 1개(대학 저장소, 봇 차단)는 목록에 안 넣고 '확인 필요'로 따로 알림 (Claude Sonnet 5.5 · 2026-12-12, 줄임)</pre></div></div></details>
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h2><span class="sn">프롬프트 2</span>본문 괄호 인용도 같이 받습니다<small>1분</small></h2>
+        <p class="d">목록과 본문 표기를 한 번에 맞춥니다.</p>
+        <figure class="tfig"><a href="img/ph/t-report-references-s2.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-report-references-s2.webp" alt="본문 괄호 인용도 같이 받습니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>본문에 넣을 때는 받은 표기를 그대로 붙이고, 같은 저자⁠·같은 해가 둘이면 2025a⁠·2025b처럼 나눠 달라고 덧붙이세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">이 참고문헌으로 본문에 넣을 괄호 인용 표기도 같이 만들어 줘. 예: (강수민, 2025)</div><button class="copy dark" data-copy="이 참고문헌으로 본문에 넣을 괄호 인용 표기도 같이 만들어 줘. 예: (강수민, 2025)">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h2><span class="sn">프롬프트 3</span>못 연 링크는 지어내지 않게&nbsp;합니다<small>1분</small></h2>
+        <p class="d">모르는 정보를 AI가 짐작해서 채우지 않게&nbsp;합니다.</p>
+        <figure class="tfig"><a href="img/ph/t-report-references-s3.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-report-references-s3.webp" alt="못 연 링크는 지어내지 않게 합니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>사이트가 봇을 막으면 Claude도 열지 못합니다. 그 링크는 직접 열어 저자⁠·연도⁠·제목을 알려 주면 목록에 넣어&nbsp;줍니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">열리지 않는 링크는 지어내지 말고 '확인 필요'로 따로 모아 줘. 내가 저자⁠·연도⁠·제목을 알려 주면 그때&nbsp;넣어&nbsp;줘.</div><button class="copy dark" data-copy="열리지 않는 링크는 지어내지 말고 '확인 필요'로 따로 모아 줘. 내가 저자·연도·제목을 알려 주면 그때 넣어 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h2><span class="sn">프롬프트 4</span>링크 없는 책⁠⁠·PDF도 같이 넣습니다<small>2분</small></h2>
+        <p class="d">아는 정보만 적어도&nbsp;됩니다.</p>
+        <figure class="tfig"><a href="img/ph/t-report-references-s4.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-report-references-s4.webp" alt="링크 없는 책·PDF도 같이 넣습니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>출판사나 쪽수를 모르면 빈칸으로 두고, Claude가 빠진 정보를 표시하게&nbsp;하세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">링크 없는 자료는 아래처럼 적을게. 책: 저자, 연도, 제목, 출판사. 이것도 APA 7판으로 바꿔서 위 목록에 순서대로&nbsp;넣어&nbsp;줘.</div><button class="copy dark" data-copy="링크 없는 자료는 아래처럼 적을게. 책: 저자, 연도, 제목, 출판사. 이것도 APA 7판으로 바꿔서 위 목록에 순서대로 넣어 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h2><span class="sn">프롬프트 5</span>학과 형식으로 바꿉니다<small>1분</small></h2>
+        <p class="d">학과⁠·교수님이 정한 형식이 따로 있을 때&nbsp;씁니다.</p>
+        <figure class="tfig"><a href="img/ph/t-report-references-s5.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-report-references-s5.webp" alt="학과 형식으로 바꿉니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>대괄호 안을 내 학과 형식으로 바꾸세요. 형식마다 필요한 정보가 달라 빠진 칸이 생길 수 있습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">우리 학과는 [MLA 9판] 형식을 써. 이 목록을 그 형식으로 바꿔 줘. 바꾸면서 빠진 정보가 있으면 따로&nbsp;알려&nbsp;줘.</div><button class="copy dark" data-copy="우리 학과는 [MLA 9판] 형식을 써. 이 목록을 그 형식으로 바꿔 줘. 바꾸면서 빠진 정보가 있으면 따로 알려 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s6"><div class="tb">
+        <h2><span class="sn">프롬프트 6</span>내가 쓴 목록을 점검합니다<small>2분</small></h2>
+        <p class="d">이미 쓴 목록에서 틀린 곳만 골라냅니다.</p>
+        <figure class="tfig"><a href="img/ph/t-report-references-s6.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-report-references-s6.webp" alt="내가 쓴 목록을 점검합니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>표로 받으면 고칠 곳만 빠르게 볼 수 있습니다. 고친 모양은 원문과 한 번 더 대조하세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">내가 쓴 참고문헌 목록을 APA 7판 규칙으로 점검해 줘. 틀린 곳만 표로 정리해 줘. 줄 번호, 틀린 점, 고친 모양&nbsp;순서로.</div><button class="copy dark" data-copy="내가 쓴 참고문헌 목록을 APA 7판 규칙으로 점검해 줘. 틀린 곳만 표로 정리해 줘. 줄 번호, 틀린 점, 고친 모양 순서로.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s7"><div class="tb">
+        <h2><span class="sn">프롬프트 7</span>DOI를 붙입니다<small>1분</small></h2>
+        <p class="d">논문⁠·보고서는 DOI 주소가 더 오래갑니다.</p>
+        <figure class="tfig"><a href="img/ph/t-report-references-s7.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-report-references-s7.webp" alt="DOI를 붙입니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>찾지 못한 자료는 비워 두게 해야 엉뚱한 DOI가 붙지 않습니다. 받은 DOI 주소는 한 번 눌러 열리는지 확인하세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">각 자료에 DOI가 있으면 찾아서 https://doi.org/ 주소로 붙여 줘. 못 찾으면 비워 두고 표시해&nbsp;줘.</div><button class="copy dark" data-copy="각 자료에 DOI가 있으면 찾아서 https://doi.org/ 주소로 붙여 줘. 못 찾으면 비워 두고 표시해 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s8"><div class="tb">
+        <h2><span class="sn">프롬프트 8</span>본문 인용과 목록을 대조합니다<small>2분</small></h2>
+        <p class="d">제출 전에 빠진 인용을 찾습니다.</p>
+        <figure class="tfig"><a href="img/ph/t-report-references-s8.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-report-references-s8.webp" alt="본문 인용과 목록을 대조합니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how"><b>이렇게 쓰세요</b>본문이 길면 장마다 나눠 붙여 넣으세요.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">본문을 붙여 넣을게. 본문에 인용했는데 참고문헌에 없는 것, 참고문헌에 있는데 본문에 안 쓴 것을&nbsp;찾아&nbsp;줘.</div><button class="copy dark" data-copy="본문을 붙여 넣을게. 본문에 인용했는데 참고문헌에 없는 것, 참고문헌에 있는데 본문에 안 쓴 것을 찾아 줘.">복사하기</button></div>
+        
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>받은 목록은 제출 전에 링크와 한 번씩 대조하세요. AI가 저자⁠·연도를 잘못 읽을 수 있습니다.</li><li>사이트가 봇을 막으면 Claude도 열지 못합니다(SHIFT 시험에서 8개 중 1개). 그때는 직접 열어 저자⁠·연도⁠·제목을 알려&nbsp;주세요.</li><li>링크를 열려면 웹 검색이 켜져 있어야 합니다. 무료 플랜도 되지만 사용량 한도가 있다고 Claude 도움말 센터에 안내돼 있습니다(2026년 12월&nbsp;확인).</li><li>국문 자료의 날짜 쓰는 법, 기사 바이라인('AI 리포터' 같은) 처리는 학과⁠·교수님 규정이 따로 있으면 그 규정을 따르세요.</li><li>SHIFT가 한 번 돌린 결과입니다. 같은 프롬프트를 넣어도 AI 답은 매번 조금씩 다릅니다.</li></ul></div>
+    <div class="src"><b>공식 자료</b><a href="https://support.claude.com/en/articles/10684626-enable-and-use-web-search" target="_blank" rel="noopener">Enable and use web search (Claude 도움말 센터)&nbsp;· https://support.claude.com⁠/⁠en/articles/10684626-enable-and-use-web-search</a></div>
+    
+    
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/report-references/" data-copy="https://shiftaimagazine.com/tutorial/report-references/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%20%EA%B8%B0%EB%A7%90%20%EB%A0%88%ED%8F%AC%ED%8A%B8%20%EC%B0%B8%EA%B3%A0%EB%AC%B8%ED%97%8C%2C%20AI%EC%97%90%20%EB%A7%81%ED%81%AC%EB%A7%8C%20%EB%B6%99%EC%9D%B4%EA%B3%A0%20%ED%95%9C%20%EC%A4%84%EB%A1%9C%20APA%207%ED%8C%90%20%EC%A0%95%EB%A6%AC%ED%95%98%EB%8A%94%20%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8%208%EA%B0%9C&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Freport-references%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/excel-cleanup/"><img class="thumb" src="img/cover/t-excel-cleanup.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">업무&nbsp;· 입문</span><h3><span class="tphw"><span class="tph"> 엑셀&nbsp;표&nbsp;정리,</span> <span class="tph">AI에 파일 올리고 한 줄로 날짜 서식⁠⁠·중복 정리하는 프롬프트&nbsp;8개</span></span></h3><p>날짜가&nbsp;2026.12.1, 12/2, 12월 4일처럼 제각각이고 같은 사람이 두 번 들어간 명단도, Claude에 파일을 올리고 한 줄만 쓰면 날짜를 한 형식으로 맞추고 중복을 지운 엑셀 파일로 돌려받습니다.</p><div class="meta"><span>2026.12.13</span><span class="dot"></span><span>프롬프트 8개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;5분</span></div></div></a></div></div>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 두세 줄 요약과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide-dark.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=318dfae9" defer=""></script>
+<script src="/assets/app.js?v=318dfae9" defer=""></script>
+
+
+</body></html>
