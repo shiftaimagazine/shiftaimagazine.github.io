@@ -486,7 +486,54 @@ TOOLS = D.get('TOOLS', [])
 _NPR = len(json.load(open(SRC + 'news/ai_prices.json'))['models']) if os.path.exists(SRC + 'news/ai_prices.json') else 0
 AI_JS = ('asr.js', 'bg-remove.js', 'upscale.js', 'id-photo.js')
 TOOL_SEO = {
-    'id-photo': dict(js='id-photo.js', title='증명사진 만들기 무료 — 여권사진 규격 3.5×4.5·반명함 3×4 자르기, 413×531픽셀·인화용까지',
+    # 12/12 파일 변환기 5개: 검색어마다 한 쪽(PNG JPG 변환 · MP4 MP3 변환 · 동영상 GIF · 엑셀 CSV 변환 · 챗GPT 워드 변환)
+    'image-convert': dict(js='image-convert.js', title='PNG JPG 변환 무료 — WebP JPG 변환·SVG PNG 변환, 이미지 확장자 여러 장 한 번에(업로드 없이)',
+                desc='PNG를 JPG로, JPG를 PNG로, WebP를 JPG·PNG로, SVG를 PNG로 바꾸는 무료 이미지 확장자 변환입니다. 50장까지 넣으면 바로 바뀌고 ZIP으로 한 번에 받으며, 파비콘(ICO)도 만듭니다. 그림은 서버에 올리지 않고 브라우저 안에서만 바꿉니다.',
+                alt=['PNG JPG 변환', 'JPG PNG 변환', 'WebP JPG 변환', 'WebP PNG 변환', '이미지 확장자 변환', 'SVG PNG 변환', 'PNG ICO 변환'],
+                feat=['PNG·JPG·WebP·GIF·BMP·AVIF·SVG·ICO 열기', 'JPG·PNG·WebP·ICO로 저장', '50장 한 번에·ZIP', 'JPG·WebP 화질 조절', 'JPG로 바꿀 때 투명한 곳 바탕색 고르기', 'SVG를 2배·4배로 선명하게', '파비콘 16·32·48·256픽셀 한 파일', '캡처 붙여 넣기(Ctrl+V)', '사진 정보(EXIF·위치) 빼고 저장']),
+    'mp4-to-mp3': dict(js='mp3.js', title='MP4 MP3 변환 무료 — 동영상에서 소리만 추출, M4A·WAV MP3 변환(업로드 없이)',
+                desc='MP4·MOV 동영상에서 소리만 뽑아 MP3로 저장하고, 아이폰 음성 메모(M4A)·WAV·AAC·OGG도 MP3로 바꿉니다. 128·192·320kbps와 모노를 고르고 한 시간짜리 강의 녹음도 되며, 파일은 서버에 올리지 않고 브라우저 안에서 바꿉니다.',
+                alt=['MP4 MP3 변환', '동영상 MP3 변환', '영상 소리 추출', 'M4A MP3 변환', 'WAV MP3 변환', '아이폰 녹음 MP3 변환'],
+                feat=['MP4·MOV·M4A·WAV·AAC·OGG·WebM·FLAC를 MP3로', '동영상에서 소리만 뽑기', '128·192·320kbps', '녹음·강의용 모노', '긴 파일은 조금씩 읽어 바꾸기(크롬·엣지)', '20개 한 번에·ZIP', '바꾼 MP3 바로 들어 보기']),
+    'video-to-gif': dict(js='video-gif.js', title='동영상 GIF 변환 무료 — MP4 움짤 만들기, 원하는 구간만 GIF로(업로드 없이)',
+                desc='휴대폰 영상·화면 녹화(MP4·MOV·WebM)에서 원하는 몇 초만 골라 움직이는 GIF로 만듭니다. 가로 크기·초당 장면·속도·반복을 고르면 예상 용량을 먼저 알려 주고, 영상은 서버에 올리지 않고 브라우저 안에서 처리합니다.',
+                alt=['동영상 GIF 변환', 'MP4 GIF 변환', '움짤 만들기', 'GIF 만들기', '영상 GIF 만들기'],
+                feat=['MP4·MOV·WebM을 GIF로', '시작 위치·길이 고르기(20초까지)', '가로 320·480·720', '초당 8·12·20장면', '1배·1.5배·2배 속도', '계속 반복·한 번만', '예상 용량 미리 보기']),
+    'excel-to-csv': dict(js='excel-csv.js', title='엑셀 CSV 변환 무료 — XLSX CSV 변환, CSV 엑셀 변환, JSON 엑셀 변환(한글 깨짐 없이)',
+                desc='엑셀(.xlsx)을 CSV로, CSV를 엑셀로, 엑셀·CSV를 JSON으로, JSON을 엑셀·CSV로 바꿉니다. 엑셀용 UTF-8(BOM)·EUC-KR로 저장해 한글이 깨지지 않고, 시트가 여러 장이면 시트마다 파일을 만듭니다. 파일은 서버에 올리지 않습니다.',
+                alt=['엑셀 CSV 변환', 'CSV 엑셀 변환', 'XLSX CSV 변환', 'JSON 엑셀 변환', '엑셀 JSON 변환', 'CSV JSON 변환'],
+                feat=['XLSX → CSV·TSV·JSON', 'CSV·TSV → 엑셀·JSON', 'JSON(목록·표·JSON Lines) → 엑셀·CSV', '엑셀용 UTF-8(BOM)·UTF-8·EUC-KR(CP949)', '시트마다 파일·첫 시트만', '0으로 시작하는 번호 지키기', '숫자·날짜는 엑셀 값으로', '20개 한 번에·ZIP']),
+    'markdown-to-word': dict(js='md-docx.js', title='챗GPT 답변 워드 변환 무료 — 마크다운 DOCX·PDF 변환, 제목·표·목록 서식 그대로',
+                desc='챗GPT·클로드·제미나이 답(마크다운)을 붙여 넣으면 제목·번호 목록·표·굵은 글씨·링크를 살린 워드(.docx)나 PDF 파일로 만듭니다. ** # 기호를 지울 필요가 없고, 한글(한컴오피스)·구글 문서에서도 열립니다. 글은 어디에도 보내지 않습니다.',
+                alt=['챗GPT 워드 변환', 'AI 답변 워드 변환', '마크다운 워드 변환', '마크다운 DOCX 변환', 'MD DOCX 변환', '마크다운 PDF 변환', '챗GPT PDF 저장'],
+                feat=['마크다운 → 워드(.docx)·PDF', '제목 1~4 스타일(목차·탐색 창)', '워드 자동 번호·글머리 목록', '테두리·머리 줄 있는 표', '굵게·기울임·취소선·코드·링크', '출처 표시·이모지 지우기', '맑은 고딕·바탕·나눔고딕, 10~12pt', 'PDF는 프리텐다드 글꼴로', '미리 보기']),
+    # 12/12 PDF 양방향(사용자 요청): 워드·한글·엑셀 → PDF 는 한 위젯(doc-pdf.js), 검색어마다 한 쪽
+    'word-to-pdf': dict(js='doc-pdf.js', title='워드 PDF 변환 무료 — DOCX PDF 변환, 워드 없이 여러 파일 한 번에(업로드 없이)',
+                desc='워드 문서(.docx)를 넣으면 바로 PDF로 바꿉니다. 제목·목록·표·그림을 옮겨 A4 PDF로 만들고, 워드가 없는 컴퓨터·휴대폰에서도 20개까지 한 번에 바꿉니다. 파일은 서버에 올리지 않고 브라우저 안에서 바꿉니다.',
+                alt=['워드 PDF 변환', 'DOCX PDF 변환', '워드 파일 PDF로', '워드 없이 PDF 변환', 'DOCX to PDF'],
+                feat=['워드(.docx) → PDF', '제목·번호 목록·표·그림', '각주는 문서 끝에', 'A4 세로·가로, 글자 크기·여백', '한글·엑셀·텍스트 파일도', '20개 한 번에·ZIP', '첫 쪽 미리 보기', '프리텐다드 글꼴로 어느 기기에서나 같게']),
+    'hwp-to-pdf': dict(js='doc-pdf.js', title='한글 PDF 변환 무료 — HWP PDF 변환, HWPX PDF 변환(한글 프로그램 없이, 업로드 없이)',
+                desc='한글 문서(.hwp·.hwpx)를 넣으면 바로 PDF로 바꿉니다. 한컴오피스가 없는 회사 컴퓨터·맥·휴대폰에서도 되고, 표와 번호 목록을 옮겨 A4 PDF로 만듭니다. 파일은 서버에 올리지 않고 브라우저 안에서 바꿉니다.',
+                alt=['한글 PDF 변환', 'HWP PDF 변환', 'HWPX PDF 변환', '한글 파일 PDF로', '한글 없이 PDF 변환', '맥 HWP PDF'],
+                feat=['HWP·HWPX → PDF', '표·번호 목록·각주', 'HWPX 속 그림', 'A4 세로·가로, 글자 크기·여백', '워드·엑셀·텍스트 파일도', '20개 한 번에·ZIP', '첫 쪽 미리 보기', '한컴오피스 없이']),
+    'excel-to-pdf': dict(js='doc-pdf.js', title='엑셀 PDF 변환 무료 — XLSX PDF 변환, 표를 A4 한 장 너비에 맞춰(업로드 없이)',
+                desc='엑셀(.xlsx)·CSV 표를 A4 PDF로 바꿉니다. 열 너비를 글자에 맞춰 나누고, 열이 많으면 가로 용지로 돌리며, 쪽이 넘어가면 제목 줄을 다시 보여 줍니다. 시트가 여러 장이면 한 PDF에 모두 넣고, 파일은 서버에 올리지 않습니다.',
+                alt=['엑셀 PDF 변환', 'XLSX PDF 변환', 'CSV PDF 변환', '엑셀 한 장에 PDF', '엑셀 표 PDF로'],
+                feat=['XLSX·CSV·TSV → PDF', '열 너비 자동·긴 글은 칸 안에서 줄 바꿈', '열 7개 이상이면 가로 용지', '쪽마다 제목 줄 다시', '숫자 열 오른쪽 맞춤', '시트마다 새 쪽', '20개 한 번에·ZIP', '첫 쪽 미리 보기']),
+    # PDF → 워드·엑셀·PPT 는 한 위젯(pdf-out.js), 페이지마다 처음 고른 형식만 다름
+    'pdf-to-word': dict(js='pdf-out.js', title='PDF 워드 변환 무료 — PDF DOCX 변환, 글자 고칠 수 있게(업로드 없이)',
+                desc='PDF를 넣으면 글자를 고칠 수 있는 워드(.docx) 파일로 바꿉니다. 글자 크기로 제목을, 줄 간격으로 문단을, 글자 자리로 표를 다시 짓고, 모양을 지켜야 하면 쪽마다 그림으로 넣습니다. 파일은 서버에 올리지 않고 브라우저 안에서 바꿉니다.',
+                alt=['PDF 워드 변환', 'PDF DOCX 변환', 'PDF 워드로 바꾸기', 'PDF 편집 가능하게', 'PDF to Word'],
+                feat=['PDF → 워드(.docx)', '제목·문단·표 다시 짓기', '쪽 모양 그대로(쪽 그림) 방식', '머리말·쪽 번호 빼기', '스캔 PDF는 쪽 그림으로', '10개 한 번에·ZIP', '300쪽까지', '한글(HWP)에서도 열림']),
+    'pdf-to-excel': dict(js='pdf-out.js', title='PDF 엑셀 변환 무료 — PDF 표 XLSX 변환, 숫자는 계산되게(업로드 없이)',
+                desc='PDF 속 표를 엑셀(.xlsx) 칸에 나눠 넣습니다. 글자 자리로 열을 나누고 1,234 같은 숫자는 엑셀 숫자로 바꾸며, 쪽마다 되풀이되는 머리말·쪽 번호는 뺍니다. 거래 내역·견적서·통계표를 다시 입력하지 않아도 되고, 파일은 서버에 올리지 않습니다.',
+                alt=['PDF 엑셀 변환', 'PDF XLSX 변환', 'PDF 표 엑셀로', 'PDF 표 추출', 'PDF to Excel'],
+                feat=['PDF 표 → 엑셀(.xlsx)', '글자 자리로 열 나누기', '숫자는 계산되는 숫자로', '0으로 시작하는 번호 지키기', '한 시트에 이어서·쪽마다 시트', '머리말·쪽 번호 빼기', '10개 한 번에·ZIP', '첫 줄 미리 보기']),
+    'pdf-to-ppt': dict(js='pdf-out.js', title='PDF PPT 변환 무료 — PDF 파워포인트 PPTX 변환, 쪽마다 슬라이드 한 장(업로드 없이)',
+                desc='PDF를 넣으면 쪽마다 슬라이드 한 장이 된 파워포인트(.pptx) 파일로 바꿉니다. 슬라이드 크기는 PDF 비율에 맞추고 모양은 PDF와 똑같아서, 받은 발표 자료를 파워포인트·구글 슬라이드·키노트로 바로 띄울 수 있습니다. 파일은 서버에 올리지 않습니다.',
+                alt=['PDF PPT 변환', 'PDF 파워포인트 변환', 'PDF PPTX 변환', 'PDF 슬라이드로', 'PDF to PPT'],
+                feat=['PDF → 파워포인트(.pptx)', '쪽마다 슬라이드 한 장', '슬라이드 크기는 PDF 비율대로', '구글 슬라이드·키노트에서 열림', '10개 한 번에·ZIP', '300쪽까지']),
+    'id-photo':dict(js='id-photo.js', title='증명사진 만들기 무료 — 여권사진 규격 3.5×4.5·반명함 3×4 자르기, 413×531픽셀·인화용까지',
                 desc='휴대폰으로 찍은 사진을 여권·주민등록증·운전면허증용 3.5×4.5cm, 이력서용 반명함 3×4cm, 명함판 5×7cm에 맞춰 자릅니다. 정수리·턱 안내선으로 머리 길이(여권 3.2~3.6cm)를 맞추고 300dpi 사진 한 장(여권 413×531픽셀)과 10×15cm 인화용 한 장으로 저장합니다. 사진은 서버에 올리지 않습니다.',
                 alt=['증명사진 만들기', '여권사진 규격', '여권사진 만들기', '반명함 사진 크기', '증명사진 사이즈', '증명사진 배경 바꾸기', '증명사진 인화'],
                 feat=['여권·주민등록증·운전면허증 3.5×4.5cm', '반명함 3×4cm·명함판 5×7cm·직접 입력', '얼굴 찾아 정수리·턱 자동 맞춤', '머리 길이·여백·가운데 확인표', '끌어서 옮기기·크기·기울기 조절', '반명함·명함판은 흰색·하늘색·연회색 배경(AI)', '300dpi JPG(여권 413×531픽셀)', '10×15cm 인화용 한 장에 여러 장']),
@@ -672,7 +719,7 @@ def rel_item(r):  # tools.json rel: 사이트 안 주소(/tutorial/·/column/·/
     if r in _tutBy: return r, _tutBy[r], '튜토리얼'
     if r in _colBy: return r, _colBy[r], '칼럼'
     if r == '/vs/': return r, '챗GPT·클로드·제미나이·그록 둘씩 비교', 'AI 서비스 비교'
-    if r == '/tools/convert/': return r, '파일 변환표 — JPG·PDF·한글·워드·엑셀을 무엇으로 바꿀까', '무료 도구'
+    if r == '/tools/convert/': return r, '파일 변환표 — JPG·PNG·PDF·MP3·엑셀·워드를 무엇으로 바꿀까', '무료 도구'
     if r == '/prompts/': return r, '복붙 프롬프트 모음', '프롬프트'
     if r.startswith('/guide/'):
         g = next(x for x in json.load(open(SRC + 'news/guides.json'))['guides'] if f"/guide/{x['id']}/" == r); return r, g['h1'], 'AI 길잡이'
@@ -731,15 +778,16 @@ def cv_nav(cur):
             + ''.join(f'<a href="{h}#use"{" aria-current=\"page\"" if h == cur else ""}>{esc(n)}</a>' for h, n in CV['nav'])
             + '<a class="cvall" href="/tools/convert/">전체 변환표 →</a></nav>')
 def cv_table(cur=None, h2='다른 파일로 바꾸기'):
-    cell = {(c['from'], c['to']): c for c in CV['cells']}
-    head = '<tr><th scope="col">가진 파일 ＼ 바꿀 결과</th>' + ''.join(f'<th scope="col">{esc(t["name"])}{"<small>" + esc(t["sub"]) + "</small>" if t.get("sub") else ""}</th>' for t in CV['to']) + '</tr>'
+    cell = {}   # 12/12: 한 칸에 도구 여러 개(예: 동영상 → MP3·GIF)면 차례로 늘어놓는다
+    for c in CV['cells']: cell.setdefault((c['from'], c['to']), []).append(c)
+    head ='<tr><th scope="col">가진 파일 ＼ 바꿀 결과</th>' + ''.join(f'<th scope="col">{esc(t["name"])}{"<small>" + esc(t["sub"]) + "</small>" if t.get("sub") else ""}</th>' for t in CV['to']) + '</tr>'
     rows = []
     for f in CV['from']:
         tds = []
         for t in CV['to']:
-            c = cell.get((f['k'], t['k'])); lab = f' data-to="{esc(t["name"])}"'
-            if c and c.get('href'): tds.append(f'<td{lab}><a href="{c["href"]}#use"{" aria-current=\"page\"" if c["href"] == cur else ""} data-ev="convert:{c["href"]}">{esc(c["label"])}</a></td>')
-            elif c and c.get('tip'): tds.append(f'<td{lab} class="cvtip"><span>{esc(c["tip"])}</span></td>')
+            cs = cell.get((f['k'], t['k'])) or []; lab = f' data-to="{esc(t["name"])}"'; ln = [c for c in cs if c.get('href')]
+            if ln: tds.append(f'<td{lab}>' + ''.join(f'<a href="{c["href"]}#use"{" aria-current=\"page\"" if c["href"] == cur else ""} data-ev="convert:{c["href"]}">{esc(c["label"])}</a>' for c in ln) + '</td>')
+            elif cs and cs[0].get('tip'): tds.append(f'<td{lab} class="cvtip"><span>{esc(cs[0]["tip"])}</span></td>')
             else: tds.append('<td class="cvno"><span aria-label="없음">–</span></td>')
         rows.append(f'<tr><th scope="row">{esc(f["name"])}{"<small>" + esc(f["sub"]) + "</small>" if f.get("sub") else ""}</th>{"".join(tds)}</tr>')
     return (f'<section class="cvtbl" id="convert" aria-label="파일 변환표">\n    <h2>{h2}</h2>\n    <p>가진 파일(왼쪽)과 바꾸고 싶은 결과(위)가 만나는 칸을 누르면 그 도구로 갑니다. 모두 설치·가입 없이 브라우저 안에서 처리합니다.</p>\n'
@@ -962,18 +1010,20 @@ _cvtools = [x for x in TOOLS if x['href'] in _CVH]
 _cvfaq = [('파일이 서버로 올라가나요?', '올라가지 않습니다. 이 표에 있는 변환은 모두 내 브라우저 안에서 합니다. 변환 프로그램만 처음 한 번 SHIFT AI 서버에서 받아 오고, 넣은 파일은 어디에도 보내지 않습니다.'),
           ('한글(HWP)·워드를 PDF로 바꾸는 칸은 왜 링크가 없나요?', '한글·워드 문서를 쪽 모양 그대로 PDF로 만들려면 글꼴과 쪽 배치를 그 프로그램처럼 그려야 해서 브라우저만으로는 정확히 만들 수 없습니다. 한글은 \'파일 → PDF로 저장하기\', 워드·파워포인트는 \'다른 이름으로 저장 → PDF\'를 쓰는 편이 가장 정확합니다. 글자와 표만 필요하면 <a href="/tools/doc-to-text/">한글·워드·PPT 글자 뽑기</a>를 쓰세요.'),
           ('JPG를 PDF로, PDF를 JPG로 바꾸려면요?', '사진을 PDF로 묶을 때는 <a href="/tools/jpg-to-pdf/">JPG → PDF 변환</a>, PDF 쪽을 사진으로 저장할 때는 <a href="/tools/pdf-to-jpg/">PDF → JPG 변환</a>을 쓰세요. 둘 다 여러 장을 한 번에 처리합니다.'),
-          ('AI에 올리기 좋은 형식은 무엇인가요?', '챗GPT·클로드·제미나이에는 글자로 바꾼 마크다운이 가장 가볍고 정확합니다. PDF는 <a href="/tools/pdf-to-text/">PDF 글자 뽑기</a>, 한글·워드·파워포인트는 <a href="/tools/doc-to-text/">글자 뽑기</a>, 엑셀은 <a href="/tools/table-to-markdown/">마크다운 표 변환</a>으로 바꾼 뒤 붙여 넣으면 표가 깨지지 않습니다.')]
+          ('AI에 올리기 좋은 형식은 무엇인가요?', '챗GPT·클로드·제미나이에는 글자로 바꾼 마크다운이 가장 가볍고 정확합니다. PDF는 <a href="/tools/pdf-to-text/">PDF 글자 뽑기</a>, 한글·워드·파워포인트는 <a href="/tools/doc-to-text/">글자 뽑기</a>, 엑셀은 <a href="/tools/table-to-markdown/">마크다운 표 변환</a>으로 바꾼 뒤 붙여 넣으면 표가 깨지지 않습니다.'),
+          ('PNG를 JPG로, 동영상을 MP3·GIF로 바꾸려면요?', '그림 형식은 <a href="/tools/image-convert/">이미지 확장자 변환</a>에서 PNG·JPG·WebP를 서로 바꿉니다. 영상에서 소리만 뽑을 때는 <a href="/tools/mp4-to-mp3/">MP3 변환</a>, 몇 초를 움직이는 그림으로 만들 때는 <a href="/tools/video-to-gif/">동영상 GIF 만들기</a>를 쓰세요.'),
+          ('챗GPT 답을 워드 파일로 만들 수 있나요?', '<a href="/tools/markdown-to-word/">AI 답변 워드 변환</a>에 답을 붙여 넣으면 제목·목록·표를 살린 워드(.docx) 파일을 만듭니다. 엑셀·CSV·JSON 사이는 <a href="/tools/excel-to-csv/">엑셀 CSV 변환</a>으로 바꿉니다.')]
 _cvmain = ('<main id="v-convert">\n<article class="article tool">\n  <a class="back" href="/tools/">← 무료 도구</a>\n  <span class="cat">무료 도구 · 파일 변환</span>\n'
-           '  <h1>파일 변환표 — JPG·PDF·한글·워드·엑셀 무료 변환</h1>\n'
-           '  <p class="deck">가진 파일과 바꾸고 싶은 결과를 고르면 맞는 무료 도구로 바로 갑니다. JPG를 PDF로, PDF를 JPG나 텍스트로, 한글(HWP)·워드·파워포인트를 텍스트로, 엑셀 표를 마크다운 표나 차트 그림으로 바꿉니다. 모두 설치·가입 없이 이 브라우저 안에서 처리합니다.</p>\n'
+           '  <h1>파일 변환표 — JPG·PNG·PDF·MP3·GIF·엑셀·워드 무료 변환</h1>\n'
+           '  <p class="deck">가진 파일과 바꾸고 싶은 결과를 고르면 맞는 무료 도구로 바로 갑니다. PNG·JPG·WebP를 서로, JPG를 PDF로, PDF를 JPG나 텍스트로, 동영상을 MP3·GIF로, 엑셀을 CSV·JSON으로, AI 답변을 워드로, 한글(HWP)·워드·파워포인트를 텍스트로 바꿉니다. 모두 설치·가입 없이 이 브라우저 안에서 처리합니다.</p>\n'
            '  <div class="tbadges"><span>무료</span><span>설치·가입 없음</span><span>파일은 이 브라우저 안에서만 처리 · 어디에도 올리지 않음</span></div>\n'
            + cv_table(None, '파일 변환표')
            + '  <div class="sec"><h2>변환 도구 모두 보기</h2></div>\n  <div class="trel-tools">' + ''.join(f'<a href="{o["href"]}"><b>{esc(o["title"])}</b><span>{esc(o["desc"])}</span></a>' for o in _cvtools) + '</div>\n'
            + _faq(_cvfaq).replace('<section class="tfaq"', '  <section class="tfaq"', 1) + FOLLOWBOX + '\n</article>\n</main>')
 _cvld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'SHIFT AI 무료 파일 변환', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + x['href'], 'name': x['title']} for i, x in enumerate(_cvtools)]}
 _cvq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': html.unescape(re.sub(r'href="/', f'href="{SITE}/', a))}} for q, a in _cvfaq]}
-page('/tools/convert/', 'tool-convert', '파일 변환 무료 — JPG PDF 변환, PDF JPG 변환, 한글 HWP·워드·PPT 텍스트 변환 · SHIFT AI',
-     'JPG를 PDF로, PDF를 JPG·텍스트로, 한글(HWP·HWPX)·워드·파워포인트를 텍스트로, 엑셀 표를 마크다운 표·차트 그림으로 바꾸는 무료 변환표입니다. 설치·가입 없이 브라우저 안에서 처리하고 파일은 서버에 올리지 않습니다.',
+page('/tools/convert/', 'tool-convert', '파일 변환 무료 — PNG JPG 변환, JPG PDF 변환, MP4 MP3 변환, 엑셀 CSV 변환, 한글 HWP 텍스트 변환 · SHIFT AI',
+     'PNG·JPG·WebP 확장자, JPG를 PDF로, PDF를 JPG·텍스트로, 동영상을 MP3·GIF로, 엑셀을 CSV·JSON으로, AI 답변을 워드로, 한글(HWP·HWPX)·워드·파워포인트를 텍스트로 바꾸는 무료 변환표입니다. 설치·가입 없이 브라우저 안에서 처리하고 파일은 서버에 올리지 않습니다.',
      _cvmain, OG_SITE, 'website', LD(crumbs(('무료 도구', '/tools/'), ('파일 변환표', '/tools/convert/')), _cvld, _cvq))
 # ---- 사이트맵·RSS·robots ----
 last = {'/': max(a['date'] for a in A)}

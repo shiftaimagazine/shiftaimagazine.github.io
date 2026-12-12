@@ -1,0 +1,65 @@
+<main id="v-tool-image-convert">
+<article class="article tool">
+  <a class="back" href="/tools/">← 무료 도구</a>
+  <span class="cat">무료 도구 · 사진 변환</span>
+  <h1>이미지 확장자 변환 — PNG·JPG·WebP 서로 바꾸기</h1>
+  <p class="deck">PNG를 JPG로, WebP를 JPG·PNG로, SVG를 PNG로 바꿉니다. 그림을 넣으면 바로 바뀌고, 여러 장은 ZIP 한 번으로 받습니다. 홈페이지 아이콘(ICO)도 만들고, 그림은 서버에 올리지 않습니다.</p>
+  <div class="tbadges"><span>무료</span><span>설치·가입 없음</span><span>그림은 브라우저 안에서만 바꿈 · 어디에도 올리지 않음</span></div>
+
+  <section class="tstep">
+    <h2><i>1</i>그림 넣기</h2>
+    <label class="odrop" id="icDrop" tabindex="0">
+      <input type="file" id="icFile" accept="image/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.avif,.svg,.ico" multiple>
+      <b>여기를 눌러 그림을 고르거나 끌어다 놓으세요</b>
+      <span>PNG·JPG·WebP·GIF·BMP·AVIF·SVG·ICO, 한 번에 50장까지 · 캡처는 Ctrl+V로 붙여 넣기</span>
+    </label>
+    <div class="trow"><button class="ghost" type="button" id="icSample">견본 그림 넣어 보기</button></div>
+    <p class="hint" id="icHeic" hidden>아이폰 HEIC 사진은 <a href="/tools/heic-to-jpg/">HEIC → JPG 변환</a>에서 바꿔 주세요. 이 도구에서는 뺐습니다.</p>
+  </section>
+
+  <section class="tstep">
+    <h2><i>2</i>바꿀 형식</h2>
+    <div class="trow">
+      <div class="seg mini" role="radiogroup" aria-label="바꿀 형식">
+        <label><input type="radio" name="icType" value="jpg" checked><span><b>JPG</b></span></label>
+        <label><input type="radio" name="icType" value="png"><span><b>PNG</b></span></label>
+        <label><input type="radio" name="icType" value="webp"><span><b>WebP</b></span></label>
+        <label><input type="radio" name="icType" value="ico"><span><b>ICO</b> 아이콘</span></label>
+      </div>
+    </div>
+    <div class="trow">
+      <label class="inl" id="icQWrap">화질 <input id="icQ" type="range" min="50" max="100" step="1" value="90"> <output id="icQv">90</output></label>
+      <label class="inl" id="icBgWrap">투명한 곳 채울 색 <input id="icBg" type="color" value="#ffffff"></label>
+      <label class="inl" id="icSvgRow" hidden>SVG 그릴 크기 <select id="icSvg"><option value="1">원래 크기</option><option value="2" selected>2배</option><option value="4">4배</option></select></label>
+    </div>
+    <p class="hint" id="icTip"></p>
+  </section>
+
+  <section class="tstep">
+    <h2><i>3</i>바뀐 그림 내려받기 <small id="icStatus">그림을 넣으면 바로 바꿉니다.</small></h2>
+    <div class="obar" id="icBar" hidden><i></i></div>
+    <div class="hlist" id="icList"></div>
+    <div class="trow"><button class="btn" type="button" id="icZip" data-ev="tool-done:/tools/image-convert/" disabled>모두 ZIP으로 내려받기</button><button class="ghost" type="button" id="icClear" hidden>모두 지우기</button></div>
+  </section>
+
+  <div class="box">
+    <b>먼저 알아 둘 것</b>
+    <ul class="plain">
+      <li>형식을 바꾸면 넣어 둔 그림이 모두 새 형식으로 다시 바뀝니다. 다시 넣을 필요가 없습니다.</li>
+      <li>바꾼 그림에는 촬영 위치(GPS)·기종 같은 사진 정보가 남지 않습니다. 사진의 가로·세로 방향은 휴대폰에서 보던 그대로 맞춰 저장합니다.</li>
+      <li>움직이는 GIF·WebP는 첫 장면만 그림 한 장으로 저장합니다. 영상을 움직이는 GIF로 만들 때는 <a href="/tools/video-to-gif/">동영상 GIF 만들기</a>를 쓰세요.</li>
+      <li>그림은 SHIFT 서버로 올라가지 않습니다. 이 브라우저가 그림을 열어 다시 그린 뒤 저장합니다.</li>
+    </ul>
+    <p>함께 쓰면 좋은 도구: <a href="/tools/image-resize/">이미지 압축·인스타 규격 자르기</a> (용량·크기까지 줄일 때) · <a href="/tools/jpg-to-pdf/">JPG → PDF 변환</a></p>
+  </div>
+  <section class="tfaq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>PNG를 JPG로 바꾸면 무엇이 달라지나요?</summary><p>JPG는 파일이 훨씬 작아지고 어디서나 열립니다. 대신 투명한 배경을 담지 못해 고른 바탕색(기본 흰색)으로 채우고, 압축 방식이라 아주 조금 화질 손실이 생깁니다. 화질 90 이상이면 눈으로 차이를 느끼기 어렵습니다.</p></details>
+    <details><summary>WebP 사진이 안 열려요. JPG로 바꿀 수 있나요?</summary><p>네. 웹사이트에서 저장한 WebP 사진을 넣고 JPG나 PNG를 고르면 됩니다. 한글·옛 포토샵·일부 회사 시스템처럼 WebP를 못 여는 곳에 올릴 때 씁니다.</p></details>
+    <details><summary>SVG를 PNG로 바꾸면 흐려지지 않나요?</summary><p>SVG는 크기를 키워도 깨지지 않는 그림이라, 'SVG 그릴 크기'를 2배·4배로 고르면 선명한 큰 PNG를 얻습니다. 다만 바깥 글꼴이나 바깥 그림을 불러오는 SVG는 그 부분이 빠질 수 있습니다.</p></details>
+    <details><summary>파비콘(ICO)은 어떻게 만드나요?</summary><p>정사각형에 가까운 로고 그림을 넣고 'ICO 아이콘'을 고르면 16·32·48·256픽셀 네 장이 든 아이콘 파일을 만듭니다. 길쭉한 그림은 가운데에 놓고 남는 곳은 투명하게 둡니다.</p></details>
+    <details><summary>그림이 서버로 올라가나요?</summary><p>올라가지 않습니다. 그림을 열고 바꾸는 일은 모두 이 브라우저 안에서 합니다. 개인 사진이나 회사 자료도 밖으로 나가지 않습니다.</p></details>
+    <details><summary>아이폰 HEIC 사진도 되나요?</summary><p>HEIC는 <a href="/tools/heic-to-jpg/">HEIC → JPG 변환</a>에서 바꿉니다. 그 도구는 HEIC를 여는 프로그램을 따로 받아 와서 씁니다.</p></details>
+  </section>
+</article>
+</main>

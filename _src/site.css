@@ -2352,3 +2352,40 @@ footer .fsw p{margin:0;font-size:12.5px;color:#8A8A87}
 .cktable{border-collapse:collapse;font-size:13.5px;min-width:100%}
 .cktable th,.cktable td{border:1px solid var(--line);padding:6px 9px;text-align:left;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
 .cktable th{background:var(--bg2);font-weight:700}
+/* 파일 변환기 5개(12/12): 이미지 확장자 .ic* · MP3 .m3* · 동영상 GIF .vg* · 엑셀 CSV .ec* · AI 답변 워드 .mw* */
+.hitem .hthumb.icico,.hitem .hthumb.m3ic,.hitem .hthumb.ecic{display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--sub);letter-spacing:.02em}
+.hitem .hthumb.m3ic{font-size:22px;color:var(--accent)}
+.m3list .hitem audio{display:block;width:100%;max-width:340px;height:34px;margin-top:6px}
+.m3list .hitem .obar{margin:6px 0 0;max-width:340px}
+.ecitem{align-items:start}
+.ecprev{margin-top:6px;overflow-x:auto;max-width:100%}
+.ecprev table{border-collapse:collapse;font-size:12.5px}
+.ecprev th,.ecprev td{border:1px solid var(--line);padding:3px 7px;text-align:left;white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.ecprev th{background:var(--bg2);font-weight:700}
+.vgout{margin-top:12px;display:grid;gap:10px}
+.vgout img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--bg2)}
+.mwfile{position:relative;overflow:hidden;cursor:pointer}
+.mwfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mwprev{border:1px solid var(--line);border-radius:12px;background:#fff;color:#1a1a1a;padding:26px 30px;max-height:520px;overflow:auto;font-size:15px;line-height:1.65;margin:6px 0 12px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.mwprev .mwempty{color:#8a8a8a;margin:0}
+.mwprev .mwh{margin:18px 0 8px;line-height:1.35;color:#111}
+.mwprev h2.mwh{font-size:22px}.mwprev h3.mwh{font-size:19px}.mwprev h4.mwh{font-size:17px}.mwprev h5.mwh{font-size:16px}
+.mwprev .mwh:first-child{margin-top:0}
+.mwprev p{margin:0 0 8px}
+.mwprev .mwli{margin-bottom:4px;display:flex;gap:8px}
+.mwprev .mwb{flex:none;min-width:1.1em;color:#333}
+.mwprev .mwq{border-left:3px solid #c8c8c8;padding-left:12px;color:#555}
+.mwprev pre.mwcode{background:#f4f4f4;padding:10px 12px;border-radius:6px;font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap;margin:0 0 10px;color:#1a1a1a}
+.mwprev code{font-family:Consolas,monospace;background:#f1f1f1;padding:0 3px;border-radius:3px}
+.mwprev a{color:#0563c1}
+.mwprev hr{border:0;border-top:1px solid #bfbfbf;margin:14px 0}
+.mwprev .mwtbl{overflow-x:auto;margin:0 0 12px}
+.mwprev table{border-collapse:collapse;font-size:14px;min-width:60%}
+.mwprev th,.mwprev td{border:1px solid #bfbfbf;padding:6px 10px;vertical-align:top}
+.mwprev th{background:#f2f2f2}
+.cvtbl td a+a{margin-top:6px}
+@media (max-width:640px){ .cvtbl td{flex-wrap:wrap} .cvtbl td a+a{margin-top:0} }
+.cvtbl th,.cvtbl td{padding:10px 8px}
+/* 문서 → PDF(12/12): 첫 쪽 미리 보기 */
+.hitem .hthumb.dpic{display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--sub)}
+.hitem .hthumb.dpthumb{height:64px;object-fit:cover;object-position:top;border:1px solid var(--line);background:#fff}
