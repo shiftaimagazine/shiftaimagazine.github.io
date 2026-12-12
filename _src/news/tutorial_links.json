@@ -268,6 +268,10 @@
   "t-interview-followup": [
    "img/ph/t-interview-followup.webp",
    "자소서 → 면접관 꼬리질문 예시 · SHIFT 가 만든 그림(실제 앱 화면 아님)"
+  ],
+  "t-excel-cleanup": [
+   "img/ph/t-excel-cleanup.webp",
+   "엉망인 가상 명단 → Claude 가 돌려준 정리본 · SHIFT 가 실제로 한 번 돌린 결과를 옮긴 그림(실제 앱 화면 아님)"
   ]
  }
 }
