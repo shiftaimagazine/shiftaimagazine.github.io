@@ -1,0 +1,69 @@
+{
+ "ans": "Claude Opus 5.5",
+ "app": "클로드 코드 · claude.ai",
+ "cards": {
+  "1": {
+   "t": "table",
+   "do": "내가 쓰는 곳부터 고르기",
+   "title": "어디서 쓸지 한눈에 고르기",
+   "note": "믿을 수 있는 곳의 스킬만 설치하세요."
+  },
+  "2": {
+   "t": "term",
+   "do": "교사 플러그인 설치하기",
+   "title": "클로드 코드",
+   "cmds": [
+    "/plugin marketplace add anthropics/k12-teacher-skills",
+    "/plugin install k12-education@k12-teacher-skills"
+   ],
+   "ok": "문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다"
+  },
+  "3": {
+   "t": "chat",
+   "do": "우리 반 상황 넣고 보내기",
+   "fill": [
+    "읽기 수준 차이가 큰",
+    "수업안"
+   ],
+   "ai": "**교사용 수준별 수업 계획 1개**\n**학습지 3개**: 기초 · 보통 · 심화\n세 학습지 모두 같은 핵심 과제를 해요.\n기초 학습지에는 문장 틀과 낱말 풀이를 더했어요."
+  },
+  "4": {
+   "t": "chat",
+   "do": "단원 넣고 한 줄 보내기",
+   "fill": [
+    "초등 5학년 분모가 다른 분수의 덧셈"
+   ],
+   "ai": "**문제 1** 1/2 + 1/3 = ?\n① 2/5  ② 5/6  ③ 2/6\n**① 고르면**: 분모끼리 더하는 오개념 → 그림으로 통분 다시 보기\n**③ 고르면**: 분모만 곱한 경우 → 분자 맞추기 연습\n**② 고르면**: 다음 단계로"
+  },
+  "5": {
+   "t": "term",
+   "do": "국어 스킬 설치하기",
+   "title": "클로드 코드",
+   "cmds": [
+    "/plugin marketplace add pblsketch/korean-teacher-skills",
+    "/plugin install korean-teacher-skills@korean-teacher-skills"
+   ],
+   "ok": "문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다"
+  },
+  "6": {
+   "t": "term",
+   "do": "평가 설계 스킬 설치하기",
+   "title": "클로드 코드",
+   "cmds": [
+    "/plugin marketplace add pblsketch/k-teacher-skills",
+    "/plugin install k-teacher-skills@k-teacher"
+   ],
+   "ok": "문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다"
+  },
+  "7": {
+   "t": "chat",
+   "do": "자료 붙여 넣고 보내기",
+   "fill": [
+    "과학",
+    "1500바이트",
+    "보고서·관찰 메모"
+   ],
+   "ai": "**교과세특 초안 (과학)**\n물질의 상태 변화 탐구에서 가설을 세우고 온도 조건을 바꿔 가며 결과를 비교함…\n**측정**: 1,386 / 1,500 byte (92.4%)\n자료에 없는 활동은 넣지 않았어요."
+  }
+ }
+}
