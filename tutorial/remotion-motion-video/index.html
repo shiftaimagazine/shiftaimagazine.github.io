@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="클로드 코드와 리모션으로 15초 쇼츠 만들기, 편집 프로그램 없이 7단계 · SHIFT AI 튜토리얼">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<script src="/assets/theme.js?v=318dfae9"></script>
+<script src="/assets/theme.js?v=316bd3ab"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
 <meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=318dfae9">
+<link rel="stylesheet" href="/assets/site.css?v=316bd3ab">
 </head>
 <body data-route="t-remotion-motion-video" id="top" class="has-sub" data-pre="1">
 <a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 11개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
@@ -130,8 +130,8 @@
     <div class="items"><section class="ti" id="s1"><div class="tb">
         <h2><span class="sn">STEP 1</span>프로젝트 만들기<small>5분</small></h2>
         <p class="d">공식 명령 한 줄이면 빈 리모션 프로젝트가 생깁니다.</p>
-        
-        <div class="how">먼저 Node.js가 설치돼 있어야 합니다. 영상 프로젝트를 둘 폴더로 터미널에서 이동한 뒤 아래 명령을 실행하면 my-video 폴더에 빈⁠(blank) 템플릿 프로젝트가 생기고 필요한 패키지까지 설치됩니다. npx가 create-video 패키지를 내려받아도 되는지 물으면 y를 누릅니다. 공식 문서 기준으로 맥은 macOS 15(Sequoia) 이상, 리눅스는 glibc&nbsp;2.35 이상이 필요하고 알파인 리눅스와 NixOS는 지원하지 않습니다.</div>
+        <figure class="tfig"><a href="img/ph/t-remotion-motion-video-s1.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-remotion-motion-video-s1.webp" alt="프로젝트 만들기: 입력할 명령 예시 화면" loading="lazy"></a><figcaption>입력할 명령 예시&nbsp;· SHIFT가 만든 그림(실제 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">먼저 Node.js가 설치돼 있어야 합니다. 영상 프로젝트를 둘 폴더로 터미널에서 이동한 뒤 아래 명령을 실행하면 my-video 폴더에 빈⁠(blank) 템플릿 프로젝트가 생기고 필요한 패키지까지 설치됩니다. npx가 create-video 패키지를 내려받아도 되는지 물으면 y를 누릅니다. 공식 문서 기준으로 맥은 macOS 15(Sequoia) 이상, 리눅스는 glibc&nbsp;2.35 이상이 필요하고 알파인 리눅스와 NixOS는 지원하지 않습니다.</div></details>
         <p class="tp">공식 문서의 최소 요구 사항은 Node 16(또는 Bun&nbsp;1.0.3)⁠이지만 직접 만들어 본 빈 템플릿 프로젝트의 package.json에는 리모션&nbsp;4.0.539와 함께 Node.js 버전 조건이 '^20.19.0 || ^22.13.0 || &gt;=24'로 적혀 있었습니다. 이 템플릿으로 시작한다면 Node.js 버전도 이 조건에 맞춥니다. 옵션 없이 npx create-video@latest를 실행하면 템플릿과 스킬 설치 여부를 고르는 마법사가 열립니다. 패키지 관리자는 실행한 명령에 따라 정해지므로 다른 관리자를 쓰려면 pnpm create video, yarn create video, bun create video로 실행합니다.</p>
         <div class="term2"><b>용어&nbsp;· 빈 템플릿⁠(blank)</b>장면이 하나도 없는 시작용 프로젝트입니다. 비어 있는 컴포지션 하나만 들어 있습니다.</div>
         <div class="code"><div class="cl"><span>터미널</span><button class="copy" data-copy="npx create-video@latest --yes --blank my-video
@@ -144,8 +144,8 @@ cd my-video</pre><p class="ok"><b>확인</b>설치가 끝나면 'Copied to my-vi
       </div></section><section class="ti" id="s2"><div class="tb">
         <h2><span class="sn">STEP 2</span>Claude Code에 리모션 스킬&nbsp;붙이기<small>5분</small></h2>
         <p class="d">Claude Code가 리모션 코드를 쓸 때 참고할 공식 스킬을 프로젝트에 넣어&nbsp;둡니다.</p>
-        
-        <div class="how">프로젝트 폴더에서 npx remotion skills add를 실행합니다. 리모션 팀이 관리하는 작업 지침 묶음인 스킬은 프로젝트의&nbsp;.agents/skills 폴더에 설치된 뒤 Claude Code가 읽도록&nbsp;.claude/skills 폴더로 연결(심볼릭 링크)⁠됩니다. 직접 실행해 보니 remotion-create, remotion-markup, remotion-studio, remotion-render를 비롯해 12개가 설치됐습니다. 설치가 끝나면 새 터미널 창을 열어 같은 폴더에서 claude를 실행하고 Claude Code를 시작합니다.</div>
+        <figure class="tfig"><a href="img/ph/t-remotion-motion-video-s2.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-remotion-motion-video-s2.webp" alt="Claude Code에 리모션 스킬 붙이기: 입력할 명령 예시 화면" loading="lazy"></a><figcaption>입력할 명령 예시&nbsp;· SHIFT가 만든 그림(실제 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">프로젝트 폴더에서 npx remotion skills add를 실행합니다. 리모션 팀이 관리하는 작업 지침 묶음인 스킬은 프로젝트의&nbsp;.agents/skills 폴더에 설치된 뒤 Claude Code가 읽도록&nbsp;.claude/skills 폴더로 연결(심볼릭 링크)⁠됩니다. 직접 실행해 보니 remotion-create, remotion-markup, remotion-studio, remotion-render를 비롯해 12개가 설치됐습니다. 설치가 끝나면 새 터미널 창을 열어 같은 폴더에서 claude를 실행하고 Claude Code를 시작합니다.</div></details>
         <p class="tp">Claude Code 플러그인으로 설치하는 방법도 있는데 공식 문서 기준으로는 터미널에서 리모션 마켓플레이스를 추가하고 플러그인을 설치한 뒤 Claude Code를 다시 시작합니다. 플러그인에도 같은 스킬이 들어 있어서 영상을 만들 폴더에서 Claude Code 새 세션을 열고 /remotion:remotion-create 뒤에 원하는 영상을 적으면 프로젝트 만들기부터 맡길 수 있습니다. 이 플러그인 설치와 /remotion:remotion-create 호출은 편집부가 해 보지 못했습니다. npx remotion skills add로 스킬 설치가 끝날 때 화면에는 스킬이 에이전트 권한 그대로 실행되니 쓰기 전에 살펴보라는 안내가 나옵니다.</p>
         
         <div class="code"><div class="cl"><span>터미널 (my-video 폴더에서)</span><button class="copy" data-copy="npx remotion skills add">복사</button></div><pre>npx remotion skills add</pre><p class="ok"><b>확인</b>설치된 스킬 목록(./.agents/skills/remotion-...)⁠마다 'symlinked: Claude Code'가 표시되고 'Done!'으로 끝납니다</p></div><div class="code"><div class="cl"><span>플러그인으로 설치할 때 (공식 문서의 명령, 이 글에서는 실행하지&nbsp;않음)</span><button class="copy" data-copy="claude plugin marketplace add remotion-dev/claude-code-plugin
@@ -184,8 +184,8 @@ claude plugin install remotion@remotion</pre><p class="ok"><b>확인</b>공식 �
       </div></section><section class="ti" id="s4"><div class="tb">
         <h2><span class="sn">STEP 4</span>Claude Code에게 장면&nbsp;맡기기<small>10분</small></h2>
         <p class="d">장면 구성과 문구, 지켜야 할 규칙을 한 번에 적어 Claude Code에게 코드를 맡깁니다.</p>
-        
-        <div class="how">장면마다 몇 초부터 몇 초까지 무엇이 나오는지, 들어갈 한국어 문구와 색을 구체적으로 적습니다. 리모션은 프레임을 한 장씩 따로 그리기 때문에 CSS 애니메이션(transition, @keyframes)⁠이나 setTimeout으로 움직임을 만들면 렌더링할 때 깜빡이거나 빈 화면이 나올 수도 있습니다. 공식 문서는 모든 움직임을 useCurrentFrame()⁠으로 얻은 프레임 번호에서 계산하라고 하며 interpolate()⁠를 예로 듭니다. 이 규칙도 프롬프트에 넣습니다.</div>
+        <figure class="tfig"><a href="img/ph/t-remotion-motion-video-s4.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-remotion-motion-video-s4.webp" alt="Claude Code에게 장면 맡기기: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">장면마다 몇 초부터 몇 초까지 무엇이 나오는지, 들어갈 한국어 문구와 색을 구체적으로 적습니다. 리모션은 프레임을 한 장씩 따로 그리기 때문에 CSS 애니메이션(transition, @keyframes)⁠이나 setTimeout으로 움직임을 만들면 렌더링할 때 깜빡이거나 빈 화면이 나올 수도 있습니다. 공식 문서는 모든 움직임을 useCurrentFrame()⁠으로 얻은 프레임 번호에서 계산하라고 하며 interpolate()⁠를 예로 듭니다. 이 규칙도 프롬프트에 넣습니다.</div></details>
         <p class="tp">Claude Code가 아래 프롬프트로 같은 결과를 내는지는 확인하지 못했습니다. 편집부가 같은 조건으로 직접 쓴 데모 코드에는 리모션 기본 기능인 Sequence, interpolate, spring, useCurrentFrame만 들어갔습니다. 한글 글꼴은 컴퓨터마다 설치된 것이 달라서 데모는 작업 환경⁠(리눅스)⁠에 있던 Noto Sans CJK 글꼴로 렌더링됐습니다. 어느 컴퓨터에서나 같은 글꼴로 뽑으려면 공식 문서에 나온 @remotion/google-fonts 패키지로 글꼴을 불러오는 방법이 있습니다. 패키지에는 Noto Sans KR과 'korean' 서브셋이 들어 있지만 렌더링할 때 글꼴 파일을 fonts.gstatic.com에서 받아 오므로 인터넷이 막힌 곳에서는 쓸 수 없습니다. 편집부도 이 방법으로는 렌더링해 보지 못했습니다. 인터넷 없이 쓰려면 글꼴 파일을 public/ 폴더에 넣고 @remotion/fonts의 loadFont()⁠로 불러옵니다.</p>
         
         
@@ -263,7 +263,7 @@ claude plugin install remotion@remotion</pre><p class="ok"><b>확인</b>공식 �
   </div>
 </section>
     <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/claude-code-skills-mcp/"><img class="thumb" src="img/cover/t-claude-code-skills-mcp.webp" alt="" loading="lazy">
-  <div class="b"><span class="cat">스킬⁠·MCP&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">클로드 코드에 스킬⁠⁠·MCP 붙이는&nbsp;법,</span> <span class="tph">설치부터 떼기까지&nbsp;8단계</span></span></h3><p>스킬은 Claude에게 일하는 방법을 알려 주는 SKILL.md 폴더입니다. MCP 서버는 Claude Code를 바깥 도구와 이어 주는 프로그램입니다. 앤트로픽 공식 스킬 저장소와 Playwright MCP를 예로 설치부터 삭제까지 공식 문서의 명령으로 따라갑니다.</p><div class="meta"><span>2026.10.27</span><span class="dot"></span><span>STEP 8개</span><span class="dot"></span><span>읽는 데&nbsp;18분</span></div></div></a></div></div>
+  <div class="b"><span class="cat">스킬⁠·MCP&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">클로드 코드 MCP⁠⁠·스킬&nbsp;설치법,</span> <span class="tph">붙이기부터 떼기까지&nbsp;8단계</span></span></h3><p>스킬은 Claude에게 일하는 방법을 알려 주는 SKILL.md 폴더입니다. MCP 서버는 Claude Code를 바깥 도구와 이어 주는 프로그램입니다. 앤트로픽 공식 스킬 저장소와 Playwright MCP를 예로 설치부터 삭제까지 공식 문서의 명령으로 따라갑니다.</p><div class="meta"><span>2026.10.27</span><span class="dot"></span><span>STEP 8개</span><span class="dot"></span><span>읽는 데&nbsp;18분</span></div></div></a></div></div>
   </article></main>
 <section class="subbox" aria-label="주간 메일 구독">
   <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 두세 줄 요약과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
@@ -294,8 +294,8 @@ claude plugin install remotion@remotion</pre><p class="ok"><b>확인</b>공식 �
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/data-lite.js?v=318dfae9" defer=""></script>
-<script src="/assets/app.js?v=318dfae9" defer=""></script>
+<script src="/assets/data-lite.js?v=316bd3ab" defer=""></script>
+<script src="/assets/app.js?v=316bd3ab" defer=""></script>
 
 
 </body></html>
