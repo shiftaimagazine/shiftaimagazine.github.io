@@ -388,6 +388,11 @@ def g_gif(p):
     hl(p, '#vgStart', '#vgLen'); yield cap(p, T(1), maxh=900)
     p.click('#vgMake'); _wait(p, '()=>!!window.__vg.out()', 240); p.wait_for_timeout(600)
     hl(p, T(2) + ' >> .seg >> nth=0', '#vgMake'); yield cap(p, T(2), maxh=1100)
+def g_gif_mp4(p):
+    hl(p, '#gmDrop', '#gmSample'); yield cap(p, T(0))
+    p.click('#gmSample'); _wait(p, '()=>window.__gm.files().some(f=>f.out)', 120); p.wait_for_timeout(900)
+    hl(p, T(1) + ' >> .seg >> nth=0', T(1) + ' >> .seg >> nth=1'); yield cap(p, T(1), maxh=700)
+    hl(p, '#gmList'); yield cap(p, T(2), maxh=600)
 def g_excel_csv(p):
     hl(p, '#ecDrop'); yield cap(p, T(0))
     p.click('#ecSample'); poll(p, '#ecStatus', '바꿨습니다', 60)
@@ -407,11 +412,11 @@ G = {'ai-format': g_ai_format, 'exif-remove': g_exif, 'image-resize': g_image, '
      'id-photo': g_id_photo, 'qr-code': g_qr_code, 'csv-korean': g_csv_korean, 'pdf-compress': g_pdf_compress, 'video-trim': g_video_trim, 'table-ocr': g_table_ocr,
      'photo-mosaic': g_photo_mosaic, 'bg-remove': g_bg_remove, 'upscale': g_upscale, 'audio-to-text': g_audio_to_text, 'video-subtitle': g_video_subtitle,
      'word-to-pdf': g_word_pdf, 'hwp-to-pdf': g_hwp_pdf, 'excel-to-pdf': g_excel_pdf, 'pdf-to-word': g_pdf_word, 'pdf-to-excel': g_pdf_excel, 'pdf-to-ppt': g_pdf_ppt,
-     'image-convert': g_image_convert, 'mp4-to-mp3': g_mp3, 'video-to-gif': g_gif, 'excel-to-csv': g_excel_csv, 'markdown-to-word': g_md_word}
+     'image-convert': g_image_convert, 'mp4-to-mp3': g_mp3, 'video-to-gif': g_gif, 'gif-to-mp4': g_gif_mp4, 'excel-to-csv': g_excel_csv, 'markdown-to-word': g_md_word}
 # #bot 갈고리를 쓰는 도구(주소 끝 #bot 으로 열고 도구 탭을 띄움)
-BOT = {'id-photo', 'qr-code', 'csv-korean', 'photo-mosaic', 'bg-remove', 'audio-to-text', 'video-subtitle', 'upscale', 'image-convert', 'mp4-to-mp3', 'video-to-gif'}
+BOT = {'id-photo', 'qr-code', 'csv-korean', 'photo-mosaic', 'bg-remove', 'audio-to-text', 'video-subtitle', 'upscale', 'image-convert', 'mp4-to-mp3', 'video-to-gif', 'gif-to-mp4'}
 # 영상·녹음(H.264·AAC)을 푸는 도구는 구글 크롬으로 찍는다(Playwright 의 크로미움은 못 품)
-CHROME = {'video-trim', 'audio-to-text', 'video-subtitle', 'mp4-to-mp3', 'video-to-gif'}
+CHROME = {'video-trim', 'audio-to-text', 'video-subtitle', 'mp4-to-mp3', 'video-to-gif', 'gif-to-mp4'}
 
 if __name__ == '__main__':
     guides = {k: v for k, v in json.load(open(SRC + 'news/tool_guides.json')).items() if not k.startswith('_')}

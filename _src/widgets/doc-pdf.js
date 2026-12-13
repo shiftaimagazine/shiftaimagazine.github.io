@@ -67,7 +67,7 @@ async function convert(f){
     for(const b of r.blocks) if(b.t==="img"){ if(!(await fixImg(b))){ lost++; b.data = null; } }
     B = dm.fromDT(r.blocks);
     if(r.notes && r.notes.length){ B.push({t:"hr"}); r.notes.forEach((t,i)=>B.push({t:"p", rs:[{x:`[각주${i+1}] ${t}`}]})); }
-    if(imgOn && lost) note.push(e==="hwp" ? `그림 ${lost}개는 넣지 못함(HWP 그림은 HWPX로 저장하면 들어갑니다)` : `그림 ${lost}개는 넣지 못함`);
+    if(imgOn && lost) note.push(`그림 ${lost}개는 넣지 못함(도형 · 차트 · WMF·EMF 그림 · 바깥 파일에 연결된 그림)`);
     if(!B.length) throw new Error("문서에서 글을 찾지 못했습니다. 글이 그림으로만 된 문서일 수 있습니다.");
   } else if(/^(xlsx|xlsm|csv|tsv)$/.test(e) || (e==="txt" && KIND==="excel")){
     const xl = await XL(), r = await xl.readAny(f.file);

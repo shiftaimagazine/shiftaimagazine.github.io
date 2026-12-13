@@ -132,6 +132,7 @@
 - [AI 팩트체크, 답변 속 숫자·날짜·가격을 원문으로 확인하는 프롬프트 9개](https://shiftaimagazine.com/tutorial/verify-numbers/): AI 답변에 나오는 숫자는 그럴듯해서 더 위험합니다. 출처 붙이기부터 단위·기준일·자체 발표 구분까지, 숫자를 믿기 전에 던질 팩트체크 질문을 모았습니다.
 
 ## 무료 도구
+- [GIF MP4 변환 (움짤 → 동영상)](https://shiftaimagazine.com/tools/gif-to-mp4/): GIF(움짤)를 MP4 동영상으로 바꿔 용량을 몇 분의 일로 줄입니다. 장면 시간을 그대로 옮기고, 짧은 움짤은 3번 반복이나 10초 채우기로 늘릴 수 있으며, 파일은 서버에 올리지 않습니다.
 - [워드 PDF 변환 (DOCX → PDF)](https://shiftaimagazine.com/tools/word-to-pdf/): 워드 문서(.docx)를 넣으면 바로 PDF로 바꿉니다. 워드가 없는 컴퓨터·휴대폰에서도 되고, 여러 파일을 한 번에 바꿉니다. 파일은 서버에 올리지 않습니다.
 - [한글 PDF 변환 (HWP·HWPX → PDF)](https://shiftaimagazine.com/tools/hwp-to-pdf/): 한글 문서(.hwp·.hwpx)를 넣으면 바로 PDF로 바꿉니다. 한컴오피스가 없는 컴퓨터·맥·휴대폰에서도 됩니다. 파일은 서버에 올리지 않습니다.
 - [엑셀 PDF 변환 (XLSX·CSV → PDF)](https://shiftaimagazine.com/tools/excel-to-pdf/): 엑셀·CSV 표를 A4 PDF로 바꿉니다. 열이 많으면 가로로 돌려 한 쪽 너비에 맞추고, 쪽마다 제목 줄을 다시 보여 줍니다. 파일은 서버에 올리지 않습니다.
