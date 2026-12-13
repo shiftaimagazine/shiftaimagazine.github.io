@@ -107,7 +107,7 @@ function records(u8){
   }
   return root;
 }
-const T_NUM = 23, T_BULLET = 24, T_PSHAPE = 25, T_STYLE = 26, T_PARA = 66, T_TEXT = 67, T_CTRL = 71, T_LIST = 72, T_TABLE = 77, T_EQ = 88;
+const T_BIN = 18, T_NUM = 23, T_BULLET = 24, T_PSHAPE = 25, T_STYLE = 26, T_PARA = 66, T_TEXT = 67, T_CTRL = 71, T_LIST = 72, T_TABLE = 77, T_PIC = 85, T_EQ = 88;
 const u16 = (d,o)=>o+2<=d.length ? d[o] | (d[o+1]<<8) : 0, u32 = (d,o)=>o+4<=d.length ? (d[o] | (d[o+1]<<8) | (d[o+2]<<16) | (d[o+3]<<24))>>>0 : 0;
 const ctrlId = d=>{ const v = u32(d,0); return String.fromCharCode((v>>>24)&255, (v>>>16)&255, (v>>>8)&255, v&255); };
 const wstr = (d,o,n)=>{ let s = ""; for(let i=0;i<n && o+i*2+1<d.length;i++) s += String.fromCharCode(u16(d,o+i*2)); return s; };
@@ -130,11 +130,13 @@ async function parseHwp(buf, opt){
     throw new DocErr("배포용(읽기 전용) 한글 문서라 글자를 꺼낼 수 없습니다.");
   }
   // DocInfo: 스타일 이름(제목·개요) · 문단 모양(문단 머리 종류) · 문단 번호 · 글머리표
-  const styles = [], pshapes = [], nums = [], bullets = [];
+  const styles = [], pshapes = [], nums = [], bullets = [], bins = [];
   try{ const di = await getS("DocInfo"); if(di){ const walkS = r=>{ for(const k of r.kids){ const d = k.data;
       if(k.tag===T_STYLE){ const n = u16(d,0); styles.push(wstr(d,2,n)); }
       else if(k.tag===T_PSHAPE){ const a = u32(d,0); pshapes.push({head:(a>>>23)&3, lv:(a>>>25)&7, ref:u16(d,30)}); }
       else if(k.tag===T_BULLET) bullets.push(bulletChar(String.fromCharCode(u16(d,12))));
+      else if(k.tag===T_BIN){ const a = u16(d,0), type = a & 15;   // 그림 목록: 0 = 바깥 파일 연결(못 읽음) · 1 = 파일 안 BinData · 2 = OLE
+        bins.push(type===1 || type===2 ? {id:u16(d,2), ext: type===1 ? wstr(d,6,u16(d,4)).toLowerCase() : "ole", comp:(a>>>4)&3} : null); }
       else if(k.tag===T_NUM){ const lvs = []; let o = 0;
         for(let i=0;i<7 && o+14<=d.length;i++){ const fl = u32(d,o), n = u16(d,o+12); lvs.push({fmt:wstr(d,o+14,n), shape:HSHAPE[(fl>>>5)&15] || "DIGIT", start:1}); o += 14 + n*2; }
         const st = u16(d,o); o += 2; lvs.forEach((L,i)=>{ L.start = o + i*4 + 4 <= d.length ? (u32(d, o+i*4) || 1) : (st || 1); });
@@ -147,7 +149,35 @@ async function parseHwp(buf, opt){
     let raw; try{ raw = await getS(sp); }catch(e){ warn.push(`${sp.replace("BodyText/Section","")}번째 구역을 읽지 못했습니다.`); continue; }
     hwpList(records(raw).kids, blocks, {opt, styles, pshapes, nums, bullets, heads:{}, notes, depth:0});
   }
+  if(opt.imgData) await hwpImgData(f, blocks, bins, zipped);
   return {blocks, notes, warn, meta:{sections: secs.length}};
+}
+// HWP 그림 바이트 붙이기(opt.imgData): 그림 개체의 BinItem 번호 → DocInfo 그림 목록(1부터) → BinData/BIN000N.확장자 스트림.
+// 압축은 그림마다(0 = 문서 설정 따름 · 1 = 압축 · 2 = 안 함). 실제 바이트 앞부분으로 형식을 다시 정한다(확장자가 틀린 파일이 있어서).
+const sniff = d=>d[0]===0x89 && d[1]===0x50 ? "png" : d[0]===0xFF && d[1]===0xD8 ? "jpg" : d[0]===0x47 && d[1]===0x49 && d[2]===0x46 ? "gif" : d[0]===0x42 && d[1]===0x4D ? "bmp"
+  : d[0]===0x52 && d[1]===0x49 && d[8]===0x57 && d[9]===0x45 ? "webp" : (d[0]===0x49 && d[1]===0x49 && d[2]===42) || (d[0]===0x4D && d[1]===0x4D && d[3]===42) ? "tif" : "";
+async function hwpImgData(f, blocks, bins, zipped){
+  const names = {}; f.list().forEach(p=>{ if(/^BinData\//i.test(p)) names[p.toLowerCase()] = p; });
+  const cache = {};
+  const load = async n=>{
+    const it = bins[n-1] || bins.find(x=>x && x.id===n);   // 보통 순서(1부터) = 저장 번호
+    if(!it) return null;
+    const key = it.id + "." + it.ext; if(key in cache) return cache[key];
+    const hex = it.id.toString(16).toUpperCase().padStart(4, "0"), want = `bindata/bin${hex}.${it.ext}`.toLowerCase();
+    const p = names[want] || Object.keys(names).filter(k=>k.startsWith(`bindata/bin${hex}.`.toLowerCase())).map(k=>names[k])[0];
+    let d = p ? f.read(p) : null, out = null;
+    if(d && d.length){
+      if(sniff(d) || it.comp===2 || (it.comp===0 && !zipped)) out = d;
+      if(!out || !sniff(out)){ try{ const u = await inflateRaw(d); if(u.length) out = u; }catch(_){ out = out || d; } }
+    }
+    return cache[key] = out ? {data: out, ext: sniff(out) || it.ext} : null;
+  };
+  const pics = blocks.filter(b=>b.t==="img" && b.bin);
+  for(const b of pics){ try{ const r = await load(b.bin); if(r){ b.data = r.data; b.ext = r.ext; } }catch(_){} }
+  // 번호로 하나도 못 찾았으면(드문 저장 방식) 그림 목록 차례대로 붙인다
+  if(pics.length && !pics.some(b=>b.data)){ let i = 0;
+    for(const b of pics){ while(i < bins.length && !(bins[i] && bins[i].ext!=="ole")) i++; if(i >= bins.length) break;
+      try{ const r = await load(i + 1); if(r){ b.data = r.data; b.ext = r.ext; } }catch(_){} i++; } }
 }
 function headOf(style){   // 문단 모양 이름 → 마크다운 제목 단계(0 = 제목 아님). '제목' = #, '개요 1~3' = ##~####
   const m = /^(?:개요|Outline)\s*(\d+)/i.exec(style||""); if(m) return +m[1] <= 3 ? +m[1] + 1 : 0;
@@ -185,8 +215,7 @@ function hwpPara(pr, out, ctx){
             if(id==="tbl "){ flush(); hwpTable(cr, out, ctx); }
             else if(id==="fn  " || id==="en  "){ if(ctx.opt.notes){ const sub = []; hwpBody(cr, sub, {...ctx, depth:ctx.depth+1}); const k = ctx.notes.push(plain(sub, ctx.opt).trim()); s += `[각주${k}]`; } }
             else if(id==="head" || id==="foot"){ if(ctx.opt.hf){ const sub = []; hwpBody(cr, sub, {...ctx, depth:ctx.depth+1}); const t = plain(sub, ctx.opt).trim(); if(t && !ctx.hfSeen?.has(t)){ (ctx.hfSeen = ctx.hfSeen || new Set()).add(t); flush(); out.push({t:"p", s:(id==="head"?"[머리말] ":"[꼬리말] ")+t}); } } }
-            else if(id==="gso "){ const sub = []; hwpBody(cr, sub, {...ctx, depth:ctx.depth+1});
-              if(sub.length){ flush(); out.push(...sub); } else if(ctx.opt.img){ flush(); out.push({t:"img"}); } }
+            else if(id==="gso ") hwpGso(cr, out, ctx, flush);
             else if(id==="eqed"){ const eq = findTag(cr, T_EQ); if(eq){ const n = u16(eq.data, 4); const sc = wstr(eq.data, 6, n).trim(); if(sc) s += ` [수식: ${sc}] `; } }
           }
           o += 16; continue;
@@ -199,9 +228,21 @@ function hwpPara(pr, out, ctx){
     // 글자는 없고 표·그림만 있는 문단
     for(const cr of ctrls){ const id = ctrlId(cr.data);
       if(id==="tbl ") hwpTable(cr, out, ctx);
-      else if(id==="gso "){ const sub = []; hwpBody(cr, sub, {...ctx, depth:ctx.depth+1}); if(sub.length) out.push(...sub); else if(ctx.opt.img) out.push({t:"img"}); } }
+      else if(id==="gso ") hwpGso(cr, out, ctx, ()=>{}); }
   }
   flush();
+}
+// 그리기 개체(gso): 그림이면 그림 블록(BinItem 번호 · 크기 pt) 뒤에 캡션 글, 글상자면 그 안 글, 둘 다 없으면 그림 자리만
+function hwpGso(cr, out, ctx, flush){
+  const pics = [], find = r=>{ for(const k of r.kids){ if(k.tag===T_PIC) pics.push(k); else if(k.tag!==T_PARA) find(k); } };
+  if(ctx.opt.img) find(cr);
+  const sub = []; hwpBody(cr, sub, {...ctx, depth:ctx.depth+1});
+  if(pics.length || sub.length || ctx.opt.img) flush();
+  // 크기: 개체 공통 속성의 너비·높이(HWPUNIT, 1/7200인치 → pt 는 ÷100). 묶음 개체 속 그림 여러 개는 원래 픽셀 크기로
+  const W = u32(cr.data, 16) / 100, H = u32(cr.data, 20) / 100, one = pics.length===1 && W > 0 && H > 0 && W < 5000 && H < 5000;
+  pics.forEach(p=>out.push({t:"img", bin: u16(p.data, 71), w: one ? W : 0, h: one ? H : 0}));
+  if(!pics.length && !sub.length && ctx.opt.img) out.push({t:"img"});
+  out.push(...sub);
 }
 function findTag(r, tag){ for(const k of r.kids){ if(k.tag===tag) return k; const f = findTag(k, tag); if(f) return f; } return null; }
 // 조절 문자 아래 어딘가에 있는 문단들(글상자·각주 안)을 모두 블록으로

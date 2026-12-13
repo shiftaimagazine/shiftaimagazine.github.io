@@ -1,7 +1,7 @@
 {
   "_설명": "파일 변환표(11/5~). /tools/convert/ 페이지와, 변환 도구 페이지의 <!--CVNAV-->(위쪽 바로가기)·<!--CVTABLE-->(아래 변환표)에 build.py 가 넣는다. from = 가진 파일(줄), to = 바꿀 결과(열), cells = 칸. 칸에 href 가 있으면 링크, tip 만 있으면 '프로그램에서 직접' 안내(링크 없음). nav = 위쪽 바로가기 순서(href, 짧은 이름). 한 칸에 도구가 여럿이면(같은 from·to) 적힌 차례로 늘어놓는다(12/12).",
   "from": [
-    {"k": "img", "name": "사진·그림", "sub": "JPG·PNG·WebP·SVG"},
+    {"k": "img", "name": "사진·그림", "sub": "JPG·PNG·WebP·GIF·SVG"},
     {"k": "heic", "name": "아이폰 사진", "sub": "HEIC"},
     {"k": "video", "name": "동영상", "sub": "MP4·MOV·WebM"},
     {"k": "audio", "name": "녹음·소리", "sub": "M4A·WAV·AAC"},
@@ -19,7 +19,7 @@
     {"k": "txt", "name": "텍스트·마크다운"},
     {"k": "tbl", "name": "표", "sub": "엑셀·CSV·마크다운"},
     {"k": "docx", "name": "워드·PPT", "sub": "DOCX·PPTX"},
-    {"k": "media", "name": "소리·움짤", "sub": "MP3·GIF"}
+    {"k": "media", "name": "소리·움짤·영상", "sub": "MP3·GIF·MP4"}
   ],
   "cells": [
     {"from": "img", "to": "pdf", "label": "JPG → PDF", "href": "/tools/jpg-to-pdf/"},
@@ -44,6 +44,7 @@
     {"from": "shot", "to": "img", "label": "용량 줄이기·크기 자르기", "href": "/tools/image-resize/"},
     {"from": "shot", "to": "txt", "label": "이미지 → 텍스트(OCR)", "href": "/tools/ocr/"},
     {"from": "img", "to": "img", "label": "PNG ↔ JPG ↔ WebP", "href": "/tools/image-convert/"},
+    {"from": "img", "to": "media", "label": "GIF → MP4", "href": "/tools/gif-to-mp4/"},
     {"from": "video", "to": "media", "label": "MP4 → MP3", "href": "/tools/mp4-to-mp3/"},
     {"from": "video", "to": "media", "label": "동영상 → GIF", "href": "/tools/video-to-gif/"},
     {"from": "video", "to": "txt", "label": "말소리 → 자막·글자", "href": "/tools/video-subtitle/"},
@@ -74,6 +75,7 @@
     ["/tools/pdf-to-jpg/", "PDF → JPG"],
     ["/tools/mp4-to-mp3/", "MP4 → MP3"],
     ["/tools/video-to-gif/", "동영상 → GIF"],
+    ["/tools/gif-to-mp4/", "GIF → MP4"],
     ["/tools/excel-to-csv/", "엑셀 ↔ CSV"],
     ["/tools/markdown-to-word/", "AI 답변 → 워드"],
     ["/tools/pdf-merge/", "PDF 합치기·나누기"],

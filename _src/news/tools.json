@@ -1,5 +1,31 @@
 [
  {
+  "id": "gif-to-mp4",
+  "title": "GIF MP4 변환 (움짤 → 동영상)",
+  "desc": "GIF(움짤)를 MP4 동영상으로 바꿔 용량을 몇 분의 일로 줄입니다. 장면 시간을 그대로 옮기고, 짧은 움짤은 3번 반복이나 10초 채우기로 늘릴 수 있으며, 파일은 서버에 올리지 않습니다.",
+  "href": "/tools/gif-to-mp4/",
+  "tag": "영상 변환",
+  "cover": {
+   "t": "GIF를\nMP4로",
+   "line": "움짤 용량을\n몇 분의 일로"
+  },
+  "rel": [
+   "/tools/video-to-gif/",
+   "/tools/video-trim/",
+   "/tools/image-convert/"
+  ],
+  "thumb": "img/tools/gif-to-mp4.webp",
+  "date": "2026-12-14",
+  "mod": "2026-12-14",
+  "glyph": "MP4",
+  "where": "내 브라우저",
+  "kw": "GIF MP4 변환, GIF 동영상 변환, 움짤 MP4 변환, GIF 용량 줄이기, GIF를 동영상으로, 움짤 동영상 만들기, GIF MP4 바꾸기, 애니메이션 GIF 변환",
+  "cats": [
+   "파일 변환",
+   "사진·이미지"
+  ]
+ },
+ {
   "id": "word-to-pdf",
   "title": "워드 PDF 변환 (DOCX → PDF)",
   "desc": "워드 문서(.docx)를 넣으면 바로 PDF로 바꿉니다. 워드가 없는 컴퓨터·휴대폰에서도 되고, 여러 파일을 한 번에 바꿉니다. 파일은 서버에 올리지 않습니다.",

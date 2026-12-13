@@ -1,0 +1,64 @@
+<main id="v-tool-gif-to-mp4">
+<article class="article tool">
+  <a class="back" href="/tools/">← 무료 도구</a>
+  <span class="cat">무료 도구 · 영상 변환</span>
+  <h1>GIF MP4 변환 — 움짤을 가벼운 동영상으로</h1>
+  <p class="deck">GIF(움짤)를 넣으면 바로 MP4 동영상으로 바꿉니다. 용량은 보통 몇 분의 일로 줄고, 동영상만 받는 SNS·발표 자료에도 넣을 수 있습니다. 파일은 서버에 올리지 않습니다.</p>
+  <div class="tbadges"><span>무료</span><span>설치·가입 없음</span><span>GIF는 브라우저 안에서만 처리 · 어디에도 올리지 않음</span></div>
+
+  <section class="tstep">
+    <h2><i>1</i>GIF 넣기</h2>
+    <label class="odrop" id="gmDrop" tabindex="0">
+      <input type="file" id="gmFile" accept="image/gif,.gif" multiple>
+      <b>여기를 눌러 GIF를 고르거나 끌어다 놓으세요</b>
+      <span>움직이는 GIF · 한 번에 20개까지</span>
+    </label>
+    <div class="trow"><button class="ghost" type="button" id="gmSample">견본 움짤로 해 보기</button></div>
+  </section>
+
+  <section class="tstep">
+    <h2><i>2</i>바꾸는 방법 고르기 <small>고르면 다시 바꿉니다</small></h2>
+    <div class="trow">
+      <span class="meta">반복</span>
+      <div class="seg mini" role="radiogroup" aria-label="반복">
+        <label><input type="radio" name="gmLoop" value="1" checked><span><b>한 번</b> 그대로</span></label>
+        <label><input type="radio" name="gmLoop" value="3"><span><b>3번</b> 이어 붙이기</span></label>
+        <label><input type="radio" name="gmLoop" value="10s"><span><b>10초</b> 채우기</span></label>
+      </div>
+    </div>
+    <div class="trow">
+      <span class="meta">투명한 곳</span>
+      <div class="seg mini" role="radiogroup" aria-label="투명한 곳 색">
+        <label><input type="radio" name="gmBg" value="white" checked><span><b>흰색</b></span></label>
+        <label><input type="radio" name="gmBg" value="black"><span><b>검정</b></span></label>
+      </div>
+    </div>
+    <p class="hint" id="gmHint">GIF는 끝없이 반복되지만 MP4는 한 번 재생하고 멈춥니다. 짧은 움짤은 '3번'이나 '10초 채우기'로 늘려 두면 보기 좋습니다.</p>
+  </section>
+
+  <section class="tstep">
+    <h2><i>3</i>MP4 내려받기 <small id="gmStatus" aria-live="polite">GIF를 넣으면 바로 MP4로 바꿉니다.</small></h2>
+    <div class="hlist" id="gmList"></div>
+    <div class="trow"><button class="btn" type="button" id="gmZip" data-ev="tool-done:/tools/gif-to-mp4/" hidden>모두 ZIP으로 내려받기</button><button class="ghost" type="button" id="gmClear" hidden>모두 지우기</button></div>
+  </section>
+
+  <div class="box">
+    <b>먼저 알아 둘 것</b>
+    <ul class="plain">
+      <li>GIF는 장면마다 그림을 통째로 저장하지만 MP4는 달라진 곳만 저장해서, 같은 움짤이 보통 몇 분의 일 크기가 됩니다. 장면 시간은 GIF에 적힌 그대로 옮깁니다.</li>
+      <li>MP4에는 투명한 부분을 담을 수 없어 고른 색(흰색·검정)으로 채웁니다. 소리는 들어가지 않습니다.</li>
+      <li>아주 작은 움짤(긴 쪽 200 미만)은 2~4배로 또렷하게 키우고, 아주 큰 움짤은 긴 쪽 1920에 맞춥니다.</li>
+      <li>압축은 브라우저에 들어 있는 동영상 기능(WebCodecs, H.264)으로 해서 따로 받는 프로그램이 없고, GIF는 이 브라우저 밖으로 나가지 않습니다.</li>
+    </ul>
+    <p>함께 쓰면 좋은 도구: <a href="/tools/video-to-gif/">동영상 GIF 만들기</a> · <a href="/tools/video-trim/">영상 자르기·용량 줄이기</a> · <a href="/tools/image-convert/">이미지 확장자 변환</a></p>
+  </div>
+  <section class="tfaq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>GIF를 MP4로 바꾸면 왜 용량이 줄어드나요?</summary><p>GIF는 장면마다 그림을 한 장씩 따로 저장하는 오래된 형식이고, MP4는 앞 장면과 달라진 부분만 저장합니다. 그래서 움직임이 적은 움짤일수록 많이 줄어듭니다.</p></details>
+    <details><summary>바꾼 MP4는 어디에 올릴 수 있나요?</summary><p>H.264 영상을 담은 MP4라 휴대폰 갤러리, 메신저, SNS, 파워포인트 등 대부분의 프로그램이 동영상으로 받습니다. 끝없이 반복되게 보이고 싶으면 '10초 채우기'로 늘려서 올리세요.</p></details>
+    <details><summary>MP4가 GIF보다 더 커졌어요.</summary><p>몇 KB짜리 아주 작은 움짤이나 장면이 몇 개 안 되는 GIF는 MP4 머리 정보 때문에 오히려 조금 커질 수 있습니다. 이런 파일은 GIF 그대로 쓰는 편이 낫습니다.</p></details>
+    <details><summary>바꾸는 데 오래 걸려요.</summary><p>크롬·엣지·사파리 최신판은 몇 초 안에 끝납니다. 빠른 영상 압축(WebCodecs)을 지원하지 않는 브라우저는 움짤 길이만큼 실시간으로 녹화해 만들어서 더 걸립니다.</p></details>
+    <details><summary>GIF가 서버로 올라가나요?</summary><p>올라가지 않습니다. 이 브라우저가 GIF를 장면마다 풀어 MP4로 압축하고, 결과도 이 브라우저 안에서 바로 내려받습니다.</p></details>
+  </section>
+</article>
+</main>

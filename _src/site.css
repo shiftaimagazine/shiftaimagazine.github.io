@@ -2388,4 +2388,8 @@ footer .fsw p{margin:0;font-size:12.5px;color:#8A8A87}
 .cvtbl th,.cvtbl td{padding:10px 8px}
 /* 문서 → PDF(12/12): 첫 쪽 미리 보기 */
 .hitem .hthumb.dpic{display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--sub)}
+/* GIF → MP4(12/14) */
+.hitem .hthumb.gmic{display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--sub)}
+.hitem .gmsave{font-style:normal;font-weight:800;color:var(--accent)}
+.hitem video.hthumb{display:block}
 .hitem .hthumb.dpthumb{height:64px;object-fit:cover;object-position:top;border:1px solid var(--line);background:#fff}
