@@ -1,0 +1,3 @@
+{"ans": "Claude Opus 5.5", "app": "Poly Haven", "cards": {
+"4": {"t": "table", "title": "텍스처 묶음 안의 맵 (Aerial Rocks 02 예시)", "do": "해상도·형식 골라 받기", "head": ["맵", "담긴 것"], "rows": [["Diffuse", "색"], ["Normal · Displacement", "울퉁불퉁한 정도"], ["Rough", "표면이 얼마나 반짝이는지"], ["AO", "묶음에 함께 든 맵"]], "note": "Normal (GL)과 (DX) 중 쓰는 프로그램에 맞는 하나만 넣어요."}
+}}
