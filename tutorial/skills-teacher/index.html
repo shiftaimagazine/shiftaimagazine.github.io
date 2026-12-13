@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지 · SHIFT AI 튜토리얼</title>
+<meta name="description" content="수업 지도안, 수준별 학습지, 수학 이해도 확인 문제, 국어 수업 설계, 평가부터 짜는 수업, 교과세특 초안에 쓰는 스킬을 골랐습니다. 앤트로픽 공식 k12-teacher-skills와 한국 교사들이 만든 스킬 세 묶음이 중심입니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/skills-teacher/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지 · SHIFT AI 튜토리얼">
+<meta property="og:description" content="수업 지도안, 수준별 학습지, 수학 이해도 확인 문제, 국어 수업 설계, 평가부터 짜는 수업, 교과세특 초안에 쓰는 스킬을 골랐습니다. 앤트로픽 공식 k12-teacher-skills와 한국 교사들이 만든 스킬 세 묶음이 중심입니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/skills-teacher/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-skills-teacher.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지 · SHIFT AI 튜토리얼">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=8063da36"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-12-14T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지", "description": "수업 지도안, 수준별 학습지, 수학 이해도 확인 문제, 국어 수업 설계, 평가부터 짜는 수업, 교과세특 초안에 쓰는 스킬을 골랐습니다. 앤트로픽 공식 k12-teacher-skills와 한국 교사들이 만든 스킬 세 묶음이 중심입니다.", "image": ["https://shiftaimagazine.com/og/t-skills-teacher.jpg"], "datePublished": "2026-12-14T09:00:00+09:00", "dateModified": "2026-12-14T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "@id": "https://shiftaimagazine.com/#org", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/skills-teacher/", "articleSection": "튜토리얼 · 스킬·MCP", "keywords": "Claude Code, Claude", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://github.com/anthropics/k12-teacher-skills", "https://github.com/pblsketch/korean-teacher-skills", "https://github.com/pblsketch/k-teacher-skills", "https://github.com/1000ssam/skills-for-teachers", "https://support.claude.com/en/articles/12512180-using-skills-in-claude"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지", "item": "https://shiftaimagazine.com/tutorial/skills-teacher/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지: 무엇이 필요하고 얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "필요한 것: 클로드 코드(프로 이상) 또는 claude.ai(무료도 가능), 성취기준·수업 자료. 걸리는 시간: 20분."}}, {"@type": "Question", "name": "교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지: 왜 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "수업 준비는 목표, 활동, 평가, 학습지라는 같은 틀을 매주 채우는 일입니다. 스킬을 깔아 두면 학년·과목·주제만 말해도 수업안과 학생용 학습지, 관찰 기록표가 한 번에 나오고 교사는 우리 반에 맞게 고치는 데 시간을 씁니다."}}, {"@type": "Question", "name": "교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지: 가장 빨리 하는 방법은?", "acceptedAnswer": {"@type": "Answer", "text": "/plugin marketplace add anthropics/k12-teacher-skills → /plugin install k12-education@k12-teacher-skills. 국어 수업이면 pblsketch/korean-teacher-skills를 먼저 설치합니다. 교과세특 초안은 1000ssam/skills-for-teachers의 student-record-writer로 씁니다."}}, {"@type": "Question", "name": "교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지: AI로 할 수 없는 것은?", "acceptedAnswer": {"@type": "Answer", "text": "별 수와 마지막 커밋은 2026년 12월 14일 기준입니다. 스킬 이름과 설치 명령은 저장소 쪽에서 자주 바뀌니 설치 전에 README를 한 번 더 확인하세요. 편집부는 각 스킬의 SKILL.md와 README를 읽고 골랐고 모든 스킬을 실제 업무 자료로 돌려 보지는 않았습니다. 앤트로픽 교사 스킬은 미국 성취기준과 Claude for Teachers에 들어 있는 러닝 커먼스 지식 그래프 커넥터를 쓰도록 짜여 있지만 커넥터 없이도 돌아갑니다. Claude for Teachers는 미국 K-12 교사 인증을 받아야 쓸 수 있어 한국에서는 성취기준을 직접 붙여 넣어야 합니다. 교과세특과 학생 자료에는 학생 개인정보가 들어 있습니다. 이름 대신 번호를 쓰고 학교와 교육청의 AI 사용 지침을 먼저 확인하세요. 학생부 문장이 교사가 직접 관찰한 사실과 맞는지는 마지막에 꼭 직접 확인하세요. 한국 교사 스킬 세 묶음은 교사 개인이 만든 작은 저장소(별 3~22개)입니다. 설치 스크립트와 SKILL.md를 먼저 열어 보고 쓰세요."}}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=8063da36">
+</head>
+<body data-route="t-skills-teacher" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 11개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img class="lg-day" src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"><img class="lg-night" src="img/logo-wide-dark.webp" alt="" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 스킬⁠·MCP&nbsp;·&nbsp;입문</span>
+    <h1><span class="tphw"><span class="tph">교사가 깔아 두면 좋은 AI 스킬&nbsp;6개,</span> <span class="tph">수업 지도안⁠⁠·수준별 학습지⁠⁠·평가 설계⁠⁠·교과세특까지</span></span></h1><p class="deck">수업 지도안, 수준별 학습지, 수학 이해도 확인 문제, 국어 수업 설계, 평가부터 짜는 수업, 교과세특 초안에 쓰는 스킬을 골랐습니다. 앤트로픽 공식 k12-teacher-skills와 한국 교사들이 만든 스킬 세 묶음이 중심입니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.12.14</span><span class="dot"></span><span>읽는 데&nbsp;12분</span><span class="dot"></span><span>STEP 7개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=Claude%20Code">Claude Code</a><a href="/tutorial/?tool=Claude">Claude</a></div>
+    <figure class="lead-fig"><img src="img/ph/t-skills-teacher.webp" alt="" fetchpriority="high"><figcaption>빈 교실&nbsp;· Wikimedia Commons&nbsp;· Darklanlan&nbsp;(CC0)</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>STEP 7개&nbsp;· 따라 하는 데&nbsp;20분</span></div>
+      <ol><li><a href="#s1"><span>STEP 1</span>설치 전에 알아&nbsp;둘&nbsp;것</a></li><li><a href="#s2"><span>STEP 2</span>수업 지도안&nbsp;· k12-lesson-plan-creation</a></li><li><a href="#s3"><span>STEP 3</span>수준별 학습지&nbsp;· k12-lesson-differentiation</a></li><li><a href="#s4"><span>STEP 4</span>수학 이해도 확인&nbsp;· k12-check-for-understanding</a></li><li><a href="#s5"><span>STEP 5</span>국어 수업 설계&nbsp;· korean-teacher-skills</a></li><li><a href="#s6"><span>STEP 6</span>평가부터 짜는 수업&nbsp;· k-teacher-skills</a></li><li><a href="#s7"><span>STEP 7</span>교과세특 초안&nbsp;· student-record-writer</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>/plugin marketplace add anthropics⁠/⁠k12-teacher-skills → /plugin install k12-education@k12-teacher-skills.</li><li>국어 수업이면 pblsketch/korean-teacher-skills를 먼저 설치합니다.</li><li>교과세특 초안은 1000ssam/skills-for-teachers의 student-record-writer로 씁니다.</li></ol><div class="ql"><a href="https://github.com/anthropics/k12-teacher-skills" target="_blank" rel="noopener">GitHub&nbsp;· anthropics⁠/⁠k12-teacher-skills ↗</a><a href="https://github.com/pblsketch/korean-teacher-skills" target="_blank" rel="noopener">GitHub&nbsp;· pblsketch/korean-teacher-skills ↗</a></div></div>
+    
+    <div class="prep"><div><b>필요한 것</b>클로드 코드(프로 이상) 또는 claude.ai(무료도 가능), 성취기준⁠·수업&nbsp;자료</div><div><b>걸리는 시간</b>20분</div><div><b>왜 필요한가요</b>수업 준비는 목표, 활동, 평가, 학습지라는 같은 틀을 매주 채우는 일입니다. 스킬을 깔아 두면 학년⁠·과목⁠·주제만 말해도 수업안과 학생용 학습지, 관찰 기록표가 한 번에 나오고 교사는 우리 반에 맞게 고치는 데 시간을&nbsp;씁니다.</div></div>
+    <div class="intro">앤트로픽 k12-teacher-skills는 러닝 커먼스(Learning Commons)⁠와 함께 만든 수업 설계, 수준별 수업, 수업 준비, 수학 이해도 확인 스킬 4개를 담았습니다. 미국 50개 주 성취기준을 기준으로 짜여 있어서 한국 교육과정에 맞추려면 한국 교사가 만든 스킬을 함께 씁니다. 국어는 이 스킬을 2022&nbsp;개정 교육과정에 맞게 다시 설계한 korean-teacher-skills가 있습니다. 평가부터 설계하는 k-teacher-skills와 교과세특 초안을 쓰는 student-record-writer도 한국 교사들이 만들어 공개했습니다.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h2><span class="sn">STEP 1</span>설치 전에 알아&nbsp;둘&nbsp;것<small>5분</small></h2>
+        <p class="d">스킬은 SKILL.md 설명서와 보조 파일이 든 폴더이고 필요한 순간에만 AI가 꺼내 읽습니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-teacher-s1.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-teacher-s1.webp" alt="설치 전에 알아 둘 것: 한눈에 비교 그림" loading="lazy"></a><figcaption>SHIFT가 만든 정리&nbsp;그림</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">클로드 코드에서는 저장소를 플러그인 마켓플레이스로 등록한 뒤 필요한 플러그인만 설치합니다. claude.ai에서는 무료를 포함한 모든 요금제에서 사이드바의 Plugins(claude.ai/plugins) → Add → Upload plugin으로 스킬 폴더 ZIP을 올립니다. 사이드바에 Customize가 보이는 화면이라면 Customize → Skills → +에서 올립니다. 이때 설정 → Capabilities의 코드 실행과 파일 만들기(새 화면에서는 Create and edit files)⁠가 켜져 있어야 합니다. 앤트로픽 도움말은 믿을 수 있는 곳의 스킬만 설치하고 그렇지 않은 스킬은 안에 든 스크립트와 외부 접속 지시를 먼저 읽어 보라고 안내합니다.</div></details>
+        <p class="tp">영어로 쓰인 스킬도 한국어로 요청하면 상황에 맞게 불려 나옵니다. 잘 안 불리면 '○○ 스킬을 써서'라고 이름을 적어 줍니다. 설치와 삭제 방법은 '클로드 코드 MCP⁠·스킬 설치법, 붙이기부터 떼기까지 8단계'에 자세히 정리했습니다.</p>
+        
+        
+        
+        <div class="tbl"><table class="dtable"><thead><tr><th>어디서&nbsp;쓰나</th><th>설치&nbsp;방법</th><th>조건</th></tr></thead><tbody><tr><td>클로드&nbsp;코드</td><td>/plugin marketplace add 저장소 → /plugin install 플러그인@마켓플레이스</td><td>클로드 프로 이상 또는 Console&nbsp;계정</td></tr><tr><td>claude.ai⁠(웹⁠·⁠앱)</td><td>사이드바 Plugins → Add → Upload plugin에 스킬 폴더&nbsp;ZIP</td><td>무료부터 모든 요금제, 코드 실행&nbsp;켜기</td></tr><tr><td>코덱스⁠·커서 등 다른 에이전트</td><td>npx skills add 저장소 (-a 로 대상 에이전트&nbsp;지정)</td><td>Node.js&nbsp;22.20&nbsp;이상</td></tr></tbody></table></div>
+        
+        
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h2><span class="sn">STEP 2</span>수업 지도안&nbsp;· k12-lesson-plan-creation<small>3분</small></h2>
+        <p class="d">수업안, 학생용 자료, 수업 관찰 기록표를 한 번에 만듭니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-teacher-s2.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-teacher-s2.webp" alt="수업 지도안 · k12-lesson-plan-creation: 입력할 명령 예시 화면" loading="lazy"></a><figcaption>입력할 명령 예시&nbsp;· SHIFT가 만든 그림(실제 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">수학, 과학, 사회, 영어권 국어⁠(ELA) 수업을 처음부터 짤 때 씁니다. 교사가 쓰는 교육과정에 맞출 수 있게 되어 있어 한국 교육과정 성취기준 원문을 붙여 넣고 요청하면 됩니다. 저장소는 anthropics⁠/⁠k12-teacher-skills이고 별 약 690, 라이선스 Apache&nbsp;2.0, 마지막 커밋은 12월 7일입니다.</div></details>
+        
+        
+        <div class="code"><div class="cl"><span>클로드 코드</span><button class="copy" data-copy="/plugin marketplace add anthropics/k12-teacher-skills
+/plugin install k12-education@k12-teacher-skills">복사</button></div><pre>/plugin marketplace add anthropics/k12-teacher-skills
+/plugin install k12-education@k12-teacher-skills</pre><p class="ok"><b>확인</b>문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다</p></div>
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">k12-lesson-plan-creation 스킬로 [중학교 1학년 과학, 물질의 상태 변화] 45분 수업을 만들어 줘. 성취기준은 [붙여 넣기]⁠야. 수업안, 학생 학습지, 관찰 기록표를&nbsp;따로&nbsp;줘.</div><button class="copy dark" data-copy="k12-lesson-plan-creation 스킬로 [중학교 1학년 과학, 물질의 상태 변화] 45분 수업을 만들어 줘. 성취기준은 [붙여 넣기]야. 수업안, 학생 학습지, 관찰 기록표를 따로 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h2><span class="sn">STEP 3</span>수준별 학습지&nbsp;· k12-lesson-differentiation<small>3분</small></h2>
+        <p class="d">이미 있는 수업을 학생 수준 세 단계(기초⁠·보통⁠·심화)⁠에 맞게 바꿉니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-teacher-s3.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-teacher-s3.webp" alt="수준별 학습지 · k12-lesson-differentiation: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">교사용 수준별 수업 계획 한 개와 학생에게 바로 나눠 줄 수준별 학습지 세 개가 한 번에 나옵니다. 공통 내용은 한 번만 쓰고 나눠 쓰기 때문에 세 학습지의 내용이 어긋나지 않습니다. 저장소는 anthropics⁠/⁠k12-teacher-skills이고 별 약 690, 라이선스 Apache&nbsp;2.0, 마지막 커밋은 12월 7일입니다.</div></details>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">k12-lesson-differentiation 스킬로 아래 수업을 세 수준으로 나눠 줘. 우리 반은 [읽기 수준 차이가 큰] 편이야. 세 수준 모두 같은 핵심 과제를 하게 해 줘. 수업: [붙여&nbsp;넣기]</div><button class="copy dark" data-copy="k12-lesson-differentiation 스킬로 아래 수업을 세 수준으로 나눠 줘. 우리 반은 [읽기 수준 차이가 큰] 편이야. 세 수준 모두 같은 핵심 과제를 하게 해 줘. 수업: [붙여 넣기]">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h2><span class="sn">STEP 4</span>수학 이해도 확인&nbsp;· k12-check-for-understanding<small>3분</small></h2>
+        <p class="d">수학 개념 하나에 대해 1~3문항짜리 이해도 확인 문제와 답에 따른 다음 지도 안내를 만듭니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-teacher-s4.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-teacher-s4.webp" alt="수학 이해도 확인 · k12-check-for-understanding: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">오답 선택지를 학생들이 자주 갖는 오개념에서 뽑기 때문에 학생이 고른 답만 보고도 어디서 막혔는지 알 수 있습니다. 수학 전용 스킬입니다. 저장소는 anthropics⁠/⁠k12-teacher-skills이고 별 약 690, 라이선스 Apache&nbsp;2.0, 마지막 커밋은 12월 7일입니다.</div></details>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">k12-check-for-understanding 스킬로 [초등 5학년 분모가 다른 분수의 덧셈] 수업 끝에 쓸 이해도 확인 문제를 만들어 줘. 학생이 고른 답마다 다음에 할 지도를&nbsp;적어&nbsp;줘.</div><button class="copy dark" data-copy="k12-check-for-understanding 스킬로 [초등 5학년 분모가 다른 분수의 덧셈] 수업 끝에 쓸 이해도 확인 문제를 만들어 줘. 학생이 고른 답마다 다음에 할 지도를 적어 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h2><span class="sn">STEP 5</span>국어 수업 설계&nbsp;· korean-teacher-skills<small>3분</small></h2>
+        <p class="d">2022&nbsp;개정 교육과정 국어 6개 영역의 수업안, 학생 학습지, 관찰 기록표를 한글⁠(HWPX) 문서로 만듭니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-teacher-s5.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-teacher-s5.webp" alt="국어 수업 설계 · korean-teacher-skills: 입력할 명령 예시 화면" loading="lazy"></a><figcaption>입력할 명령 예시&nbsp;· SHIFT가 만든 그림(실제 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">앤트로픽 스킬의 ELA 부분을 한국 국어과로 다시 설계했습니다. 성취기준과 세부 학습 주제는 한국 교육과정 학습맵 MCP 2종에서 가져옵니다. 학습맵 MCP는 npx로 자동 실행되고 문서를 만들 때는 파이썬 3을 씁니다. 수준별 학습지(가⁠·나⁠·다 모둠)⁠와 수업 준비 노트 스킬도 함께 들어 있습니다. 설치한 뒤 클로드 코드를 다시 시작해야 잡힙니다. 아직 미리 보기(0.1.0-preview.1) 단계입니다. 저장소는 pblsketch/korean-teacher-skills이고 별 약 3, 라이선스 Apache&nbsp;2.0, 마지막 커밋은 9월 2일입니다.</div></details>
+        
+        
+        <div class="code"><div class="cl"><span>클로드 코드</span><button class="copy" data-copy="/plugin marketplace add pblsketch/korean-teacher-skills
+/plugin install korean-teacher-skills@korean-teacher-skills">복사</button></div><pre>/plugin marketplace add pblsketch/korean-teacher-skills
+/plugin install korean-teacher-skills@korean-teacher-skills</pre><p class="ok"><b>확인</b>문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다</p></div>
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">[중2&nbsp;국어], [글쓴이의 관점을 추론하며 읽기] 45분 수업을 만들어 줘. 수업안, 학습지, 관찰 기록표를 한글 문서로&nbsp;줘.</div><button class="copy dark" data-copy="[중2 국어], [글쓴이의 관점을 추론하며 읽기] 45분 수업을 만들어 줘. 수업안, 학습지, 관찰 기록표를 한글 문서로 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s6"><div class="tb">
+        <h2><span class="sn">STEP 6</span>평가부터 짜는 수업&nbsp;· k-teacher-skills<small>3분</small></h2>
+        <p class="d">활동지나 수업안을 만들기 전에 학습 증거, 성공 기준, 루브릭부터 설계합니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-teacher-s6.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-teacher-s6.webp" alt="평가부터 짜는 수업 · k-teacher-skills: 입력할 명령 예시 화면" loading="lazy"></a><figcaption>입력할 명령 예시&nbsp;· SHIFT가 만든 그림(실제 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">자료를 바로 만들지 않고 수업 목표, 학생 맥락, 예상 오개념을 먼저 묻습니다. 평가부터 설계하는 assessment-first-design과 루브릭의 평가 준거⁠·배점을 점검하는 rubric-quality-guard가 같은 묶음에 있습니다. 학생 실명이나 민감 정보 없이 학급 수준의 익명 정보만 쓰도록 만들었습니다. 저장소는 pblsketch⁠/⁠k-teacher-skills이고 별 약 22, 라이선스 MIT, 마지막 커밋은 7월 17일입니다.</div></details>
+        
+        
+        <div class="code"><div class="cl"><span>클로드 코드</span><button class="copy" data-copy="/plugin marketplace add pblsketch/k-teacher-skills
+/plugin install k-teacher-skills@k-teacher">복사</button></div><pre>/plugin marketplace add pblsketch/k-teacher-skills
+/plugin install k-teacher-skills@k-teacher</pre><p class="ok"><b>확인</b>문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다</p></div>
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">assessment-first-design 스킬로 [고1 통합사회 인권] 단원 수행평가를 평가부터 설계해 줘. 학생이 무엇을 하면 배웠다고 볼지부터 같이&nbsp;정하자.</div><button class="copy dark" data-copy="assessment-first-design 스킬로 [고1 통합사회 인권] 단원 수행평가를 평가부터 설계해 줘. 학생이 무엇을 하면 배웠다고 볼지부터 같이 정하자.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s7"><div class="tb">
+        <h2><span class="sn">STEP 7</span>교과세특 초안&nbsp;· student-record-writer<small>3분</small></h2>
+        <p class="d">학생 보고서와 교사 관찰 메모로 교과세특 초안을 쓰고 NEIS 바이트 한도에 맞춥니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-teacher-s7.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-teacher-s7.webp" alt="교과세특 초안 · student-record-writer: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">「2025학년도 학교생활기록부 기재요령」⁠의 작성 원칙에 따라 성취 수준, 수행 과정, 역량, 교사 총평 순서로 씁니다. 과목당 1,500바이트(한글 약 500자) 같은 한도를 스크립트로 재서 넘치면 줄인 안을 보여 줍니다. 여러 학생을 한 번에 처리하는 방식도 있습니다. 윈도우는 PowerShell 명령 한 줄로, 맥은 터미널 명령 한 줄로 설치하는데 두 스크립트 모두 저장소 ZIP을 받아 스킬 폴더를&nbsp;.claude/skills에 복사합니다. 설치한 뒤 클로드 코드를 다시 시작합니다. 저장소는 1000ssam/skills-for-teachers이고 별 약 11, 라이선스 MIT, 마지막 커밋은 10월 13일입니다.</div></details>
+        
+        
+        <div class="code"><div class="cl"><span>윈도우 PowerShell</span><button class="copy" data-copy="irm https://raw.githubusercontent.com/1000ssam/skills-for-teachers/main/skills/student-record-writer/install.ps1 | iex">복사</button></div><pre>irm https://raw.githubusercontent.com/1000ssam/skills-for-teachers/main/skills/student-record-writer/install.ps1 | iex</pre><p class="ok"><b>확인</b>문서 기준: 설치한 뒤 클로드 코드를 다시 시작하면 '세특 써줘'로 불러 쓸 수 있습니다</p></div><div class="code"><div class="cl"><span>맥 터미널(스킬 8개&nbsp;전체)</span><button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/1000ssam/skills-for-teachers/main/install.sh | bash">복사</button></div><pre>curl -fsSL https://raw.githubusercontent.com/1000ssam/skills-for-teachers/main/install.sh | bash</pre><p class="ok"><b>확인</b>문서 기준: 설치한 뒤 클로드 코드를 다시 시작하면 '세특 써줘'로 불러 쓸 수 있습니다</p></div>
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">student-record-writer 스킬로 아래 탐구 보고서와 관찰 메모로 [과학] 교과세특 초안을 [1500바이트] 안으로 써 줘. 자료에 없는 내용은 넣지 마. 자료: [붙여&nbsp;넣기]</div><button class="copy dark" data-copy="student-record-writer 스킬로 아래 탐구 보고서와 관찰 메모로 [과학] 교과세특 초안을 [1500바이트] 안으로 써 줘. 자료에 없는 내용은 넣지 마. 자료: [붙여 넣기]">복사하기</button></div>
+        
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>별 수와 마지막 커밋은 2026년 12월 14일 기준입니다. 스킬 이름과 설치 명령은 저장소 쪽에서 자주 바뀌니 설치 전에 README를 한 번 더 확인하세요.</li><li>편집부는 각 스킬의 SKILL.md와 README를 읽고 골랐고 모든 스킬을 실제 업무 자료로 돌려 보지는 않았습니다.</li><li>앤트로픽 교사 스킬은 미국 성취기준과 Claude for Teachers에 들어 있는 러닝 커먼스 지식 그래프 커넥터를 쓰도록 짜여 있지만 커넥터 없이도 돌아갑니다. Claude for Teachers는 미국 K-⁠12&nbsp;교사 인증을 받아야 쓸 수 있어 한국에서는 성취기준을 직접 붙여 넣어야&nbsp;합니다.</li><li>교과세특과 학생 자료에는 학생 개인정보가 들어 있습니다. 이름 대신 번호를 쓰고 학교와 교육청의 AI 사용 지침을 먼저 확인하세요. 학생부 문장이 교사가 직접 관찰한 사실과 맞는지는 마지막에 꼭 직접 확인하세요.</li><li>한국 교사 스킬 세 묶음은 교사 개인이 만든 작은 저장소(별 3~22개)⁠입니다. 설치 스크립트와 SKILL.md를 먼저 열어 보고&nbsp;쓰세요.</li></ul></div>
+    <div class="src"><b>공식 자료</b><a href="https://github.com/anthropics/k12-teacher-skills" target="_blank" rel="noopener">GitHub&nbsp;· anthropics⁠/⁠k12-teacher-skills&nbsp;· https://github.com/anthropics⁠/⁠k12-teacher-skills</a><a href="https://github.com/pblsketch/korean-teacher-skills" target="_blank" rel="noopener">GitHub&nbsp;· pblsketch/korean-teacher-skills&nbsp;· https://github.com/pblsketch/korean-teacher-skills</a><a href="https://github.com/pblsketch/k-teacher-skills" target="_blank" rel="noopener">GitHub&nbsp;· pblsketch⁠/⁠k-teacher-skills&nbsp;· https://github.com/pblsketch⁠/⁠k-teacher-skills</a><a href="https://github.com/1000ssam/skills-for-teachers" target="_blank" rel="noopener">GitHub&nbsp;· 1000ssam/skills-for-teachers&nbsp;· https://github.com/1000ssam/skills-for-teachers</a><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener">앤트로픽 도움말&nbsp;· 클로드에서 스킬 쓰기&nbsp;· https://support.claude.com⁠/⁠en/articles/12512180-using-skills-in-claude</a></div>
+    
+    <div class="next"><div class="lbl">관련 기사</div><div class="list"><a class="post" href="/news/2026-10-22-anthropic-agent-skills-aaif/"><img class="thumb" src="img/ph/anthropic-skills.webp" alt="앤트로픽 로고" loading="lazy">
+  <div class="b"><span class="cat">커뮤니티⁠·문화</span><h3><span class="tphw"><span class="tph">앤트로픽,</span> <span class="tph">‘에이전트 스킬’ 표준 AAIF에&nbsp;넘긴다</span></span></h3><p>앤트로픽이 AI 에이전트에 업무 절차를 가르치는 개방형 표준 ‘에이전트 스킬’⁠을 리눅스재단 산하 에이전틱 AI 재단에 기부했습니다. 챗GPT⁠·커서 등 70개 넘는 플랫폼이 이미 이 표준을 쓰고 있습니다. 재단에 대한 기부는 MCP에 이어 두 번째입니다.</p><div class="meta"><span>2026.10.22</span><span class="dot"></span><span>3분 읽기</span></div></div></a></div></div>
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/skills-teacher/" data-copy="https://shiftaimagazine.com/tutorial/skills-teacher/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%20%EA%B5%90%EC%82%AC%EA%B0%80%20%EA%B9%94%EC%95%84%20%EB%91%90%EB%A9%B4%20%EC%A2%8B%EC%9D%80%20AI%20%EC%8A%A4%ED%82%AC%206%EA%B0%9C%2C%20%EC%88%98%EC%97%85%20%EC%A7%80%EB%8F%84%EC%95%88%C2%B7%EC%88%98%EC%A4%80%EB%B3%84%20%ED%95%99%EC%8A%B5%EC%A7%80%C2%B7%ED%8F%89%EA%B0%80%20%EC%84%A4%EA%B3%84%C2%B7%EA%B5%90%EA%B3%BC%EC%84%B8%ED%8A%B9%EA%B9%8C%EC%A7%80&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Fskills-teacher%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/skills-support/"><img class="thumb" src="img/cover/t-skills-support.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">스킬⁠·MCP&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">고객 상담 담당자가 깔아 두면 좋은 AI 스킬&nbsp;6개,</span> <span class="tph">문의 분류⁠⁠·답변 초안⁠⁠·도움말 문서까지</span></span></h3><p>새 문의 우선순위 정하기, 답변 초안, 개발팀에 넘기는 에스컬레이션, 도움말 문서, 고객 이력 조사, 답변 말투 맞추기에 쓰는 스킬을 골랐습니다. 앤트로픽 공식 customer-support 플러그인과 같은 마켓플레이스의 brand-voice가 중심입니다.</p><div class="meta"><span>2026.12.14</span><span class="dot"></span><span>STEP 7개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;9분</span></div></div></a></div></div>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 두세 줄 요약과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide-dark.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=8063da36" defer=""></script>
+<script src="/assets/app.js?v=8063da36" defer=""></script>
+
+
+</body></html>
