@@ -1,5 +1,19 @@
 [
  {
+  "id": "2026-12-13-1139-howto",
+  "date": "2026-12-13",
+  "tag": "Copy Prompt",
+  "title": "같은 안내 메일 업체별로 10개",
+  "sub": "공통 내용에 인사말만 바꾸기",
+  "parts": [
+   "같은 안내 메일을 거래처 10곳에 맞춤으로 보내야 하시나요?\n\n공통 안내문 한 개와\n거래처별 메모만 붙이면\n업체마다 인사말이 다른 초안 10개가 나와요.\n\n날짜·금액은 안내문 그대로인지 확인하세요.\n회사명은 가명으로 붙여도 돼요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/Dg31StOjJgU",
+  "sources": []
+ },
+ {
   "id": "2026-12-13-0738-howto",
   "date": "2026-12-13",
   "tag": "Copy Prompt",
