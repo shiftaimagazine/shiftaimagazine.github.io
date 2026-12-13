@@ -14,7 +14,12 @@
   "t-skills-data": "2026-10-22-anthropic-agent-skills-aaif",
   "t-skills-developer": "2026-10-22-anthropic-agent-skills-aaif",
   "t-skills-researcher": "2026-10-22-anthropic-agent-skills-aaif",
-  "t-skills-creator": "2026-10-22-anthropic-agent-skills-aaif"
+  "t-skills-creator": "2026-10-22-anthropic-agent-skills-aaif",
+  "t-skills-hr": "2026-10-22-anthropic-agent-skills-aaif",
+  "t-skills-finance": "2026-10-22-anthropic-agent-skills-aaif",
+  "t-skills-legal": "2026-10-22-anthropic-agent-skills-aaif",
+  "t-skills-support": "2026-10-22-anthropic-agent-skills-aaif",
+  "t-skills-teacher": "2026-10-22-anthropic-agent-skills-aaif"
  },
  "TFIG": {
   "t-redact-before-upload": [
@@ -276,6 +281,26 @@
   "t-report-references": [
    "img/ph/t-report-references.webp",
    "링크만 붙인 참고문헌 → Claude 가 돌려준 APA 7판 목록 · SHIFT 가 실제로 한 번 돌린 결과를 옮긴 그림(실제 앱 화면 아님)"
+  ],
+  "t-skills-hr": [
+   "img/ph/t-skills-hr.webp",
+   "면접 채점표와 입사 첫 주 체크리스트 예시 · SHIFT가 만든 그림(실제 앱 화면 아님)"
+  ],
+  "t-skills-finance": [
+   "img/ph/t-skills-finance.webp",
+   "가상 숫자로 만든 자금일보와 검산 예시 · SHIFT가 만든 그림(실제 앱 화면 아님)"
+  ],
+  "t-skills-legal": [
+   "img/ph/t-skills-legal.webp",
+   "법전과 저울 · Wikimedia Commons · Vdollero (CC BY-SA 4.0)"
+  ],
+  "t-skills-support": [
+   "img/ph/t-skills-support.webp",
+   "고객 상담 센터 · Wikimedia Commons · Defensoría del Pueblo de la Ciudad de Buenos Aires (CC BY-SA 4.0)"
+  ],
+  "t-skills-teacher": [
+   "img/ph/t-skills-teacher.webp",
+   "빈 교실 · Wikimedia Commons · Darklanlan (CC0)"
   ]
  }
 }
