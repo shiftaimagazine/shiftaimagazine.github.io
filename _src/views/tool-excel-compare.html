@@ -1,0 +1,107 @@
+<main id="v-tool-excel-compare">
+<article class="article tool">
+  <a class="back" href="/tools/">← 무료 도구</a>
+  <span class="cat">무료 도구 · 엑셀</span>
+  <h1>엑셀 두 명단 비교 (겹치는 사람·빠진 사람 찾기)</h1>
+  <p class="deck">신청 명단과 입금 명단, 지난달 명단과 이번 달 명단처럼 두 표를 넣으면 양쪽에 다 있는 사람, 한쪽에만 있는 사람, 정보가 바뀐 사람을 바로 나눠 보여 줍니다. 띄어쓰기·전화번호 하이픈 차이는 같은 값으로 보고, 한 글자 다른 이름은 따로 알려 줍니다. VLOOKUP 수식 없이, 명단은 서버에 올리지 않고 이 브라우저 안에서만 비교합니다.</p>
+  <div class="tbadges"><span>무료</span><span>설치·가입 없음</span><span>명단은 이 브라우저 안에서만 처리 · 어디에도 올리지 않음</span></div>
+
+  <section class="tstep">
+    <h2><i>1</i>두 명단 넣기</h2>
+    <p class="hint">엑셀(.xlsx)·CSV 파일을 넣거나, 엑셀에서 칸을 복사해 붙여 넣으세요. 이름만 한 줄에 하나씩 적어도 됩니다. 시트가 두 장인 엑셀 파일 하나를 넣으면 두 시트를 비교합니다.</p>
+    <div class="lcin">
+      <div class="lcside" id="lcSideA">
+        <div class="lchead"><span class="lctag" aria-hidden="true">A</span><label class="lcnamew"><span class="sr">A 명단 이름</span><input class="lcname" id="lcNameA" type="text" value="A 명단" maxlength="20" autocomplete="off" spellcheck="false"></label></div>
+        <label class="odrop lcdrop" id="lcDropA" tabindex="0">
+          <input type="file" id="lcFileA" accept=".xlsx,.xlsm,.csv,.tsv,.txt,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" multiple>
+          <b>엑셀·CSV 파일 고르기</b>
+          <span>또는 여기로 끌어다 놓기</span>
+        </label>
+        <div class="lcfile" id="lcFileBoxA" hidden>
+          <div class="lcfrow"><span class="lcxl" aria-hidden="true">XLS</span><span class="lcfn"><b id="lcFNameA"></b><small id="lcFMetaA"></small></span><button type="button" class="ghost mini" id="lcOtherA">다른 파일</button><button type="button" class="ghost mini" id="lcDelA">빼기</button></div>
+        </div>
+        <textarea id="lcTextA" rows="7" aria-label="A 명단 붙여 넣기" placeholder="또는 여기에 붙여 넣기&#10;예) 김민수&#10;이서연&#10;박지훈"></textarea>
+        <div class="lcset" id="lcSetA" hidden>
+          <label hidden>시트 <select id="lcSheetA"></select></label>
+          <label>열 이름 줄 <select id="lcHeadA"><option value="auto">자동</option><option value="1">1번째 줄</option><option value="2">2번째 줄</option><option value="3">3번째 줄</option><option value="4">4번째 줄</option><option value="5">5번째 줄</option><option value="0">열 이름 없음</option></select></label>
+        </div>
+        <p class="lcinfo" id="lcInfoA" aria-live="polite"></p>
+        <div class="lcprev" id="lcPrevA" hidden></div>
+      </div>
+      <div class="lcside" id="lcSideB">
+        <div class="lchead"><span class="lctag" aria-hidden="true">B</span><label class="lcnamew"><span class="sr">B 명단 이름</span><input class="lcname" id="lcNameB" type="text" value="B 명단" maxlength="20" autocomplete="off" spellcheck="false"></label></div>
+        <label class="odrop lcdrop" id="lcDropB" tabindex="0">
+          <input type="file" id="lcFileB" accept=".xlsx,.xlsm,.csv,.tsv,.txt,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" multiple>
+          <b>엑셀·CSV 파일 고르기</b>
+          <span>또는 여기로 끌어다 놓기</span>
+        </label>
+        <div class="lcfile" id="lcFileBoxB" hidden>
+          <div class="lcfrow"><span class="lcxl" aria-hidden="true">XLS</span><span class="lcfn"><b id="lcFNameB"></b><small id="lcFMetaB"></small></span><button type="button" class="ghost mini" id="lcOtherB">다른 파일</button><button type="button" class="ghost mini" id="lcDelB">빼기</button></div>
+        </div>
+        <textarea id="lcTextB" rows="7" aria-label="B 명단 붙여 넣기" placeholder="또는 여기에 붙여 넣기&#10;예) 김민수&#10;이서연&#10;문성호"></textarea>
+        <div class="lcset" id="lcSetB" hidden>
+          <label hidden>시트 <select id="lcSheetB"></select></label>
+          <label>열 이름 줄 <select id="lcHeadB"><option value="auto">자동</option><option value="1">1번째 줄</option><option value="2">2번째 줄</option><option value="3">3번째 줄</option><option value="4">4번째 줄</option><option value="5">5번째 줄</option><option value="0">열 이름 없음</option></select></label>
+        </div>
+        <p class="lcinfo" id="lcInfoB" aria-live="polite"></p>
+        <div class="lcprev" id="lcPrevB" hidden></div>
+      </div>
+    </div>
+    <div class="trow">
+      <button class="ghost" type="button" data-lcsample="pay">예시: 신청·입금 명단</button>
+      <button class="ghost" type="button" data-lcsample="month">예시: 지난달·이번 달 명단</button>
+      <button class="ghost" type="button" id="lcSwap">A·B 바꾸기</button>
+      <button class="ghost" type="button" id="lcClear">지우기</button>
+    </div>
+  </section>
+
+  <section class="tstep" id="lcOpts">
+    <h2><i>2</i>무엇으로 맞출까요</h2>
+    <p class="hint">두 명단에서 같은 사람(같은 항목)을 알아보는 열입니다. 알아서 고르니, 다르면 바꿔 주세요.</p>
+    <div class="lckeys" id="lcKeys"></div>
+    <div class="trow"><button class="ghost mini" type="button" id="lcAddKey" hidden>+ 기준 열 더하기 <small>(동명이인 가리기)</small></button></div>
+    <div class="ochecks">
+      <label><input type="checkbox" id="lcOSp" checked> 띄어쓰기 차이는 같은 값으로 <small>(김 민수 = 김민수)</small></label>
+      <label><input type="checkbox" id="lcODg" checked> 전화번호·번호는 숫자만 비교 <small>(010-1234-5678 = 01012345678 = 10-1234-5678)</small></label>
+      <label><input type="checkbox" id="lcOCs" checked> 영어 대소문자 차이는 같은 값으로 <small>(Kim@a.com = kim@a.com)</small></label>
+      <label><input type="checkbox" id="lcOPr"> 기준 열의 괄호 속 글자는 빼고 비교 <small>(김민수(영업팀) = 김민수)</small></label>
+    </div>
+    <details class="lccols" id="lcColsW" hidden><summary>값이 바뀌었는지 볼 열 <small id="lcColsN"></small></summary><p class="hint">기준값이 같은 줄끼리 이 열들의 값이 같은지 봅니다. 이름이 다른 열은 직접 짝지어 주세요(예: 회비 ↔ 입금액).</p><div class="lccolgrid" id="lcCols"></div></details>
+  </section>
+
+  <section class="tstep" id="lcRes">
+    <h2><i>3</i>비교 결과 <small id="lcStatus" aria-live="polite">두 명단을 넣으면 바로 비교합니다.</small></h2>
+    <div class="lcsum" id="lcSum"></div>
+    <ul class="plain lcnote" id="lcNote" hidden></ul>
+    <div class="lcsim" id="lcSim" hidden></div>
+    <div id="lcOut"></div>
+    <div class="trow">
+      <button class="btn" type="button" id="lcGo" data-ev="tool-done:/tools/excel-compare/" disabled>결과 엑셀(.xlsx) 받기</button>
+      <button class="ghost" type="button" id="lcCopy" data-ev="tool-done:/tools/excel-compare/#copy" disabled>보이는 표 복사</button>
+      <button class="ghost" type="button" id="lcKeysCopy" data-ev="tool-done:/tools/excel-compare/#keys" disabled>기준값만 복사</button>
+    </div>
+    <p class="hint" id="lcGoHint">엑셀 파일에는 요약·한쪽에만 있는 값·값이 다른 줄·둘 다 있는 줄 시트와, 원래 표 맨 앞에 '비교 결과' 열을 붙여 색으로 칠한 '전체' 시트가 들어 있습니다. '기준값만 복사'는 지금 보이는 목록의 이름만 한 줄에 하나씩 복사해 카톡·메일에 바로 붙일 수 있습니다.</p>
+  </section>
+
+  <div class="box">
+    <b>먼저 알아 둘 것</b>
+    <ul class="plain">
+      <li>값만 비교합니다. 글꼴·색 같은 서식은 보지 않고, 수식 칸은 마지막으로 계산된 값으로 비교합니다.</li>
+      <li>'비슷한 값'은 제안입니다. 같은 사람인지 직접 확인한 뒤 '같음'을 눌러 주세요. 누르기 전에는 서로 다른 값으로 둡니다.</li>
+      <li>같은 기준값이 한 명단에 두 번 이상 나오면 '한 명단 안 겹침'으로 따로 알려 주고, 값 비교는 첫 줄끼리 합니다.</li>
+      <li>옛 엑셀(.xls)·암호가 걸린 파일은 읽지 못합니다. 엑셀에서 '다른 이름으로 저장'으로 .xlsx로 바꿔 넣으세요.</li>
+    </ul>
+    <p>함께 쓰면 좋은 도구: <a href="/tools/excel-merge/">엑셀 합치기</a> · <a href="/tools/csv-korean/">CSV 한글 깨짐 고치기</a> · <a href="/tools/redact/">개인정보 자동 가리기</a></p>
+  </div>
+  <section class="tfaq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>명단 파일이 서버로 가나요?</summary><p>가지 않습니다. 파일을 여는 일과 비교하는 일, 결과 엑셀을 만드는 일 모두 이 브라우저 안에서만 합니다. 엑셀 압축을 푸는 프로그램(JSZip, MIT)만 처음 한 번 SHIFT 서버에서 받아 옵니다. 이름·연락처가 든 명단도 밖으로 나가지 않습니다.</p></details>
+    <details><summary>VLOOKUP·COUNTIF 수식 대신 쓸 수 있나요?</summary><p>됩니다. 두 표를 기준 열로 맞춰 한쪽에만 있는 줄, 둘 다 있는 줄, 값이 다른 줄을 나눠 줍니다. 수식을 쓰지 않으니 #N/A 오류나 범위 고정($) 실수가 없고, 결과는 원래 표에 '비교 결과' 열을 붙인 엑셀 파일로 받습니다.</p></details>
+    <details><summary>엑셀 한 파일 안의 두 시트도 비교할 수 있나요?</summary><p>됩니다. 시트가 두 장 이상인 엑셀 파일을 한쪽에 넣으면 첫 시트와 두 번째 시트를 A·B에 나눠 넣고 바로 비교합니다. 다른 시트끼리 비교하려면 각 칸의 '시트'에서 고르세요.</p></details>
+    <details><summary>이름이 조금 다르게 적혀 있으면 어떻게 되나요?</summary><p>띄어쓰기·전화번호 하이픈·대소문자 차이는 같은 값으로 봅니다. '박지훈'과 '박지운'처럼 한 글자 다르거나, 입금 내역의 '권나래회비'처럼 이름이 들어 있는 값은 '비슷한 값'으로 따로 보여 주고, '같음'을 누르면 같은 사람으로 묶습니다.</p></details>
+    <details><summary>동명이인은 어떻게 가리나요?</summary><p>'기준 열 더하기'로 연락처나 생년월일을 더하세요. 이름과 연락처가 모두 같아야 같은 사람으로 봅니다. 한 명단에 같은 이름이 두 번 이상 있으면 결과 위에 알려 줍니다.</p></details>
+    <details><summary>열 이름이 서로 달라도 되나요?</summary><p>됩니다. '이름'과 '입금자명', '연락처'와 '휴대폰 번호'처럼 뜻이 같은 열 이름은 알아서 짝짓고, 열 순서가 달라도 맞춥니다. 짝이 틀리면 2단계에서 직접 고를 수 있습니다.</p></details>
+    <details><summary>몇 줄까지 비교할 수 있나요?</summary><p>한쪽에 수만 줄도 몇 초 안에 비교합니다. 엑셀 한 시트의 한도(1,048,576줄)까지 읽을 수 있지만, 수십만 줄이 넘으면 컴퓨터 메모리에 따라 느려질 수 있습니다. 화면에는 200줄씩 보여 주고, 엑셀 파일에는 모든 줄이 들어갑니다.</p></details>
+  </section>
+</article>
+</main>
