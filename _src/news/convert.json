@@ -30,6 +30,7 @@
     {"from": "pdf", "to": "pdf", "label": "합치기·나누기·쪽 뽑기", "href": "/tools/pdf-merge/"},
     {"from": "pdf", "to": "img", "label": "PDF → JPG·PNG", "href": "/tools/pdf-to-jpg/"},
     {"from": "pdf", "to": "txt", "label": "PDF → 텍스트", "href": "/tools/pdf-to-text/"},
+    {"from": "pdf", "to": "txt", "label": "스캔 PDF → 텍스트", "href": "/tools/pdf-ocr/"},
     {"from": "hwp", "to": "pdf", "label": "HWP → PDF", "href": "/tools/hwp-to-pdf/"},
     {"from": "hwp", "to": "txt", "label": "HWP → 텍스트", "href": "/tools/doc-to-text/"},
     {"from": "hwp", "to": "tbl", "label": "HWP 속 표 → 마크다운 표", "href": "/tools/doc-to-text/"},

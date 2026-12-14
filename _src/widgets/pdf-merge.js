@@ -1,4 +1,4 @@
-// SHIFT AI 무료 도구 — PDF 합치기·나누기·쪽 뽑기. /lib/pdf-lib/(pdf-lib, MIT)로 쪽을 그대로 옮겨 붙이고, 쪽 미리 보기는 /lib/pdfjs/(PDF.js, Apache-2.0).
+// SHIFT AI 무료 도구 — PDF 합치기·나누기·쪽 뽑기·쪽 순서 바꾸기(12/15). /lib/pdf-lib/(pdf-lib, MIT)로 쪽을 그대로 옮겨 붙이고, 쪽 미리 보기는 /lib/pdfjs/(PDF.js, Apache-2.0).
 // 파일은 이 브라우저 안에서만 처리한다. ZIP 은 /lib/jszip/(MIT).
 (function(){
 "use strict";
@@ -6,6 +6,7 @@ const $ = id=>document.getElementById(id);
 if(!$("pmDrop")) return;
 const LIB = "/lib/pdf-lib/pdf-lib.min.js", ZIP = "/lib/jszip/jszip.min.js";
 let files = [], sel = new Set(), outs = [], pdfjs = null, thumbDoc = null, obs = null, busy = false;
+let ord = [], ordThumbs = new Map(), ordDoc = null, ordDrag = null;   // 쪽 순서 바꾸기: ord = [{p: 원래 쪽(1부터), r: 더 돌릴 각도}]
 let toastT; const toast = m=>{ const t=$("toast"); if(!t) return; t.textContent=m; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),2000); };
 const esc = s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const kb = n=>n>=1048576 ? (n/1048576).toFixed(1)+"MB" : Math.max(1,Math.round(n/1024))+"KB";
@@ -49,11 +50,11 @@ async function addFiles(list){
     files.push(it);
   }
   if(single && fs.length>1) toast("나누기·쪽 뽑기는 한 번에 PDF 하나만 씁니다. 첫 파일을 넣었습니다");
-  clearOut(); draw(); if(job()==="pick") thumbs();
+  clearOut(); draw(); if(job()==="pick") thumbs(); if(job()==="order") ordInit();
 }
 function draw(){
   const j = job();
-  $("pmSplit").hidden = j!=="split"; $("pmPick").hidden = j!=="pick";
+  $("pmSplit").hidden = j!=="split"; $("pmPick").hidden = j!=="pick"; $("pmOrd").hidden = j!=="order";
   $("pmEveryRow").hidden = how()!=="every"; $("pmRangesRow").hidden = how()!=="ranges";
   $("pmDropT").textContent = j==="merge" ? "여기를 눌러 PDF를 고르거나 끌어다 놓으세요" : "여기를 눌러 PDF 하나를 고르거나 끌어다 놓으세요";
   $("pmDropS").textContent = j==="merge" ? "합칠 PDF를 여러 개 넣고 순서를 바꿀 수 있습니다" : files.length ? "다른 PDF를 넣으면 바뀝니다" : "PDF 한 개";
@@ -65,9 +66,9 @@ function draw(){
   const ok = files.filter(f=>!f.err), total = ok.reduce((a,f)=>a+f.n,0);
   say(!files.length ? "" : j==="merge" ? `${ok.length}개 파일 · 모두 ${total}쪽` : ok[0] ? `${ok[0].n}쪽` : "");
   if(j==="pick") syncSel();
-  const nm = $("pmName"); if(!nm.dataset.touched) nm.value = j==="merge" ? "합친파일" : ok[0] ? base(ok[0].name)+(j==="split"?"-나눔":"-뽑은쪽") : "";
-  $("pmGo").disabled = busy || !ok.length || (j==="merge" && ok.length<2 && !ok.some(f=>f.range)) || (j==="pick" && !sel.size);
-  $("pmGo").textContent = j==="merge" ? "PDF 합치기" : j==="split" ? "나눠서 ZIP으로 받기" : keepSel() ? `고른 ${sel.size}쪽으로 PDF 만들기` : `고른 ${sel.size}쪽 빼고 저장`;
+  const nm = $("pmName"); if(!nm.dataset.touched) nm.value = j==="merge" ? "합친파일" : ok[0] ? base(ok[0].name)+(j==="split"?"-나눔":j==="order"?"-순서":"-뽑은쪽") : "";
+  $("pmGo").disabled = busy || !ok.length || (j==="merge" && ok.length<2 && !ok.some(f=>f.range)) || (j==="pick" && !sel.size) || (j==="order" && !ord.length);
+  $("pmGo").textContent = j==="merge" ? "PDF 합치기" : j==="split" ? "나눠서 ZIP으로 받기" : j==="order" ? `바꾼 순서로 PDF 만들기(${ord.length}쪽)` : keepSel() ? `고른 ${sel.size}쪽으로 PDF 만들기` : `고른 ${sel.size}쪽 빼고 저장`;
   $("pmHint").textContent = j==="merge" && ok.length===1 ? "합칠 PDF를 하나 더 넣으세요. 한 파일만 넣었다면 쪽 범위를 적어 그 쪽만 저장할 수 있습니다." : "";
 }
 // 쪽 고르기(미리 보기)
@@ -119,6 +120,12 @@ async function build(){
     for(let k=0;k<groups.length;k++){ const [a,b] = groups[k], d = await mk();
       (await d.copyPages(src, Array.from({length:b-a+1},(_,i)=>a-1+i))).forEach(p=>d.addPage(p));
       res.push(await save(d, `${nm}-${a===b?String(a).padStart(w,"0"):String(a).padStart(w,"0")+"~"+String(b).padStart(w,"0")}쪽.pdf`)); bar((k+1)/groups.length); }
+  }else if(j==="order"){
+    const f = ok[0], src = await load(f);
+    if(!ord.length) throw new Error("남은 쪽이 없습니다. '처음 순서로'를 눌러 다시 시작하세요.");
+    const d = await mk(), cp = await d.copyPages(src, ord.map(o=>o.p-1));
+    cp.forEach((pg,i)=>{ if(ord[i].r) pg.setRotation(L.degrees(((pg.getRotation().angle||0) + ord[i].r) % 360)); d.addPage(pg); });
+    res.push(await save(d, nm+".pdf"));
   }else{
     const f = ok[0], src = await load(f), n = src.getPageCount(), keep = keepSel(), rot = $("pmRot").checked;
     const chosen = [...sel].filter(p=>p>=1&&p<=n).sort((a,b)=>a-b);
@@ -155,7 +162,7 @@ drop.addEventListener("drop", e=>addFiles(e.dataTransfer.files));
 drop.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("pmFile").click(); } });
 const L0 = $("pmList");
 L0.addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return;
-  if(b.dataset.rm!=null){ files.splice(+b.dataset.rm,1); if(job()==="pick"){ sel.clear(); thumbs(); } }
+  if(b.dataset.rm!=null){ files.splice(+b.dataset.rm,1); if(job()==="pick"){ sel.clear(); thumbs(); } if(job()==="order") ordInit(); }
   else if(b.dataset.up!=null){ const i=+b.dataset.up; [files[i-1],files[i]]=[files[i],files[i-1]]; }
   else if(b.dataset.dn!=null){ const i=+b.dataset.dn; [files[i+1],files[i]]=[files[i],files[i+1]]; }
   clearOut(); draw(); });
@@ -173,11 +180,50 @@ $("pmAll").addEventListener("click", ()=>{ sel = new Set(Array.from({length:pick
 $("pmNone").addEventListener("click", ()=>{ sel.clear(); clearOut(); syncSel(); draw(); });
 document.querySelectorAll('input[name=pmJob]').forEach(r=>r.addEventListener("change", ()=>{
   if(job()!=="merge" && files.length>1){ files = files.slice(0,1); toast("나누기·쪽 뽑기는 PDF 하나만 씁니다. 첫 파일만 남겼습니다"); }
-  sel.clear(); clearOut(); draw(); if(job()==="pick") thumbs(); }));
+  sel.clear(); clearOut(); draw(); if(job()==="pick") thumbs(); if(job()==="order") ordInit(); }));
 document.querySelectorAll('input[name=pmHow],input[name=pmKeep]').forEach(r=>r.addEventListener("change", ()=>{ clearOut(); draw(); }));
 ["pmEvery","pmRanges","pmRot"].forEach(id=>$(id).addEventListener("input", clearOut));
 $("pmRanges").addEventListener("input", e=>{ const r = e.target, n = pickN(); r.classList.toggle("bad", !!r.value.trim() && !!n && !ranges(r.value, n)?.length); });
 $("pmName").addEventListener("input", ()=>{ $("pmName").dataset.touched = "1"; });
 $("pmGo").addEventListener("click", go);
+
+// ---------- 쪽 순서 바꾸기(12/15) ----------
+function ordInit(){
+  const f = files.find(x=>!x.err); ord = f ? Array.from({length:f.n}, (_,i)=>({p:i+1, r:0})) : []; ordThumbs.clear(); ordRender(); ordLoad(f);
+}
+async function ordLoad(f){   // 쪽 미리 보기를 차례로 그려 둔다(300쪽까지)
+  if(ordDoc){ ordDoc.destroy(); ordDoc = null; } if(!f) return;
+  try{
+    if(!pdfjs){ pdfjs = await import("/lib/pdfjs/pdf.min.js"); pdfjs.GlobalWorkerOptions.workerSrc = "/lib/pdfjs/pdf.worker.min.js"; }
+    const doc = ordDoc = await pdfjs.getDocument({data: f.bytes.slice(0), cMapUrl:"/lib/pdfjs/cmaps/", cMapPacked:true, isEvalSupported:false}).promise;
+    for(let p=1; p<=Math.min(doc.numPages, 300); p++){
+      if(ordDoc!==doc) return;
+      const pg = await doc.getPage(p), v1 = pg.getViewport({scale:1}), vp = pg.getViewport({scale: 200/Math.max(v1.width, v1.height)}), cv = document.createElement("canvas");
+      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height); await pg.render({canvasContext: cv.getContext("2d"), viewport: vp}).promise;
+      ordThumbs.set(p, cv.toDataURL("image/jpeg", 0.7)); cv.width = cv.height = 0;
+      const im = document.querySelector(`#pmOrdList img[data-p="${p}"]`); if(im) im.src = ordThumbs.get(p);
+    }
+  }catch(_){ /* 미리 보기가 없어도 쪽 번호로 옮길 수 있다 */ }
+}
+function ordRender(){
+  const n = (files.find(x=>!x.err)||{}).n || 0, same = ord.length===n && ord.every((o,i)=>o.p===i+1 && !o.r);
+  $("pmOrdInfo").textContent = n ? (same ? `${n}쪽 · 원래 순서` : `${ord.length}쪽 · 바꾼 순서` + (ord.length<n ? ` (${n - ord.length}쪽 뺌)` : "")) : "";
+  $("pmOrdList").innerHTML = ord.map((o,i)=>`<li draggable="true" data-i="${i}" aria-label="${i+1}번째: 원래 ${o.p}쪽${o.r ? `, ${o.r}° 돌림` : ""}">
+      <div class="pothumb"><img data-p="${o.p}" alt="" src="${ordThumbs.get(o.p) || "data:image/gif;base64,R0lGODlhAQABAAAAACw="}" style="transform:rotate(${o.r}deg)"></div>
+      <span>${i+1} · 원래 ${o.p}쪽</span>
+      <span class="pobtn"><button type="button" data-mv="-1" aria-label="앞으로" ${i?"":"disabled"}>◀</button><button type="button" data-rt="1" aria-label="오른쪽으로 90° 돌리기">↻</button><button type="button" data-mv="1" aria-label="뒤로" ${i<ord.length-1?"":"disabled"}>▶</button><button type="button" data-dl="1" aria-label="이 쪽 빼기">✕</button></span></li>`).join("");
+  clearOut(); draw();
+}
+const OL = $("pmOrdList");
+OL.addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; const li = b.closest("li"), i = +li.dataset.i;
+  if(b.dataset.mv){ const j = i + +b.dataset.mv; if(j<0 || j>=ord.length) return; [ord[i], ord[j]] = [ord[j], ord[i]]; ordRender(); const nb = OL.querySelector(`li[data-i="${j}"] button[data-mv="${b.dataset.mv}"]`) || OL.querySelector(`li[data-i="${j}"] button`); if(nb) nb.focus(); }
+  else if(b.dataset.rt){ ord[i].r = (ord[i].r + 90) % 360; ordRender(); }
+  else if(b.dataset.dl){ ord.splice(i, 1); ordRender(); } });
+OL.addEventListener("dragstart", e=>{ const li = e.target.closest("li"); if(!li) return; ordDrag = +li.dataset.i; e.dataTransfer.effectAllowed = "move"; try{ e.dataTransfer.setData("text/plain", String(ordDrag)); }catch(_){} li.classList.add("dragging"); });
+OL.addEventListener("dragover", e=>{ if(ordDrag==null) return; e.preventDefault(); OL.querySelectorAll("li.over").forEach(x=>x.classList.remove("over")); const li = e.target.closest("li"); if(li) li.classList.add("over"); });
+OL.addEventListener("drop", e=>{ if(ordDrag==null) return; e.preventDefault(); const li = e.target.closest("li"); if(li){ const to = +li.dataset.i, [m] = ord.splice(ordDrag, 1); ord.splice(to, 0, m); } ordDrag = null; ordRender(); });
+OL.addEventListener("dragend", ()=>{ ordDrag = null; OL.querySelectorAll("li").forEach(x=>x.classList.remove("dragging","over")); });
+$("pmOrdReset").addEventListener("click", ()=>{ const f = files.find(x=>!x.err); ord = f ? Array.from({length:f.n}, (_,i)=>({p:i+1, r:0})) : []; ordRender(); });
+$("pmOrdRev").addEventListener("click", ()=>{ ord.reverse(); ordRender(); });
 draw();
 })();

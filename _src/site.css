@@ -2451,3 +2451,16 @@ footer .fsw p{margin:0;font-size:12.5px;color:#8A8A87}
 .rddraw{margin:4px 0 0;cursor:pointer;font-size:13px}
 .rddraw[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.rddraw{display:none}}
+.seg.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:820px){.seg.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.seg.four{grid-template-columns:1fr}}
+.pmord{list-style:none;margin:10px 0;padding:2px;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;max-height:620px;overflow:auto}
+.pmord:empty{display:none}
+.pmord li{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:8px;background:var(--bg2);padding:6px;cursor:grab;font-size:12.5px;color:var(--sub)}
+.pmord li.dragging{opacity:.4}
+.pmord li.over{border-color:var(--accent)}
+.pmord .pothumb{width:100%;aspect-ratio:3/4;display:grid;place-items:center;background:#fff;border-radius:4px;overflow:hidden}
+.pmord .pothumb img{max-width:100%;max-height:100%;transition:transform .15s}
+.pmord .pobtn{display:flex;gap:3px}
+.pmord .pobtn button{border:1px solid var(--line);background:var(--bg);border-radius:6px;width:26px;height:26px;cursor:pointer;color:var(--ink);font-size:12px;padding:0}
+.pmord .pobtn button:disabled{opacity:.35;cursor:default}
