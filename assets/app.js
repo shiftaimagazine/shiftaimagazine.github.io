@@ -298,10 +298,13 @@ $("#prQ") && $("#prQ").addEventListener("input",e=>{ prQ=e.target.value.trim(); 
 $("#prList") && $("#prList").addEventListener("click",e=>{const b=e.target.closest(".prmore"); if(!b) return; const box=b.closest(".pr"); box.classList.toggle("open"); b.textContent=box.classList.contains("open")?"접기":"전체 보기"; });
 function renderAbout(){
   if(!$("#stats")) return;
-  const n=[["기사",ARTICLES.length,"/news/"],["튜토리얼",TUTORIALS.length,"/tutorial/"],["칼럼",COLUMNS.length,"/news/?cat=칼럼"],["데일리 이슈",DAILY.length,"/daily/"],["AI 사전",TERMS.length,"/dict/"]];
+  // 12/10~ 무료 도구 칸 추가, 튜토리얼·무료 도구를 앞에
+  const n=[["튜토리얼",TUTORIALS.length,"/tutorial/"],...(typeof TOOLS!=="undefined"?[["무료 도구",TOOLS.length,"/tools/"]]:[]),["기사",ARTICLES.length,"/news/"],["데일리 이슈",DAILY.length,"/daily/"],["칼럼",COLUMNS.length,"/news/?cat=칼럼"],["AI 사전",TERMS.length,"/dict/"]];
   $("#stats").innerHTML = n.map(([k,v,h])=>`<a class="stat" href="${h}"><b>${k}</b><span>${v}</span></a>`).join("");
-  const f = ARTICLES.find(a=>a.featured) || sorted[0];
-  const last = (f.body.filter(x=>x.p).slice(-1)[0]||{}).p||f.hook;
+  // 12/10~ 왼쪽 카드와 같은 소식의 기사(#two 의 data-article)를 붙이고, 마지막 문단 대신 첫 요약(hook)을 보여 준다
+  const want = $("#two").dataset.article;
+  const f = (want && ARTICLES.find(a=>a.id===want)) || ARTICLES.find(a=>a.featured) || sorted[0];
+  const last = f.hook || (f.body.filter(x=>x.p)[0]||{}).p || "";
   $("#two").innerHTML = `<figure><img src="${ABOUT_CARD.src}" alt="스레드·인스타그램 카드 예시"><figcaption>${esc(ABOUT_CARD.caption)}</figcaption></figure>
     <div class="long"><small>매거진 기사 · ${esc(f.title)}</small>${esc(last)}<div class="acts"><a href="${P("a-"+f.id)}">기사 전문 읽기</a><a href="${IG}" target="_blank" rel="noopener">30초 영상은 인스타그램에서</a></div></div>`;
 }
