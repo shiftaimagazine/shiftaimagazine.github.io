@@ -166,7 +166,8 @@ async function readXlsx(buf){
         row[col] = x;
       });
     });
-    sheets.push({name: s.getAttribute("name") || `시트${sheets.length+1}`, rows: Array.from(rows, r=>trimRow(Array.from(r||[], x=>x??"")))});
+    // merges: 합친 칸 범위(예: "A2:A5"). 두 명단 비교가 세로로 합친 칸을 채울 때 쓴다(다른 도구는 rows 만 씀)
+    sheets.push({name: s.getAttribute("name") || `시트${sheets.length+1}`, rows: Array.from(rows, r=>trimRow(Array.from(r||[], x=>x??""))), merges: kids(D,"mergeCell").map(m=>m.getAttribute("ref")).filter(Boolean)});
   }
   return sheets;
 }
