@@ -1,5 +1,186 @@
 [
  {
+  "id": "ppt-to-pdf",
+  "title": "PPT PDF 변환 (PPTX → PDF · 파워포인트 없이)",
+  "desc": "파워포인트(.pptx) 파일을 슬라이드 한 장당 PDF 한 쪽으로 바꿉니다. 글 상자·그림·표·도형을 원래 자리에 그리고 글자는 찾기·복사가 되게 넣으며, 파워포인트 없이 되고 파일은 서버에 올리지 않습니다.",
+  "href": "/tools/ppt-to-pdf/",
+  "tag": "문서 파일 변환",
+  "cover": {
+   "t": "PPT를\nPDF로",
+   "line": "파워포인트 없이\n슬라이드 한 장 = 한 쪽"
+  },
+  "rel": [
+   "/tools/pdf-to-ppt/",
+   "/tools/word-to-pdf/",
+   "/tools/pdf-merge/"
+  ],
+  "thumb": "img/tools/ppt-to-pdf.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "PDF",
+  "where": "내 브라우저",
+  "kw": "ppt pdf 변환, pptx pdf 변환, 파워포인트 pdf 변환, ppt pdf, 피피티 pdf 변환, ppt를 pdf로, 파워포인트 없이 pdf, pptx를 pdf로, 발표 자료 pdf",
+  "cats": [
+   "파일 변환",
+   "PDF·문서"
+  ]
+ },
+ {
+  "id": "pdf-redact",
+  "title": "PDF 개인정보 가리기 (주민번호·전화번호 자동 찾기 · 글자까지 지움)",
+  "desc": "PDF에서 주민번호·전화번호·이메일·계좌번호·카드번호를 찾아 검게 가리고, 가린 쪽은 그림으로 바꿔 밑의 글자까지 지웁니다. 이름·주소는 낱말을 적거나 칸을 직접 그려 가리고, PDF는 서버에 올리지 않습니다.",
+  "href": "/tools/pdf-redact/",
+  "tag": "개인정보",
+  "cover": {
+   "t": "PDF\n개인정보 가리기",
+   "line": "주민번호·전화번호를 찾아\n글자까지 지우기"
+  },
+  "rel": [
+   "/tools/redact/",
+   "/tools/watermark/",
+   "/tools/pdf-password/"
+  ],
+  "thumb": "img/tools/pdf-redact.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "■",
+  "where": "내 브라우저",
+  "kw": "pdf 개인정보 가리기, pdf 마스킹, pdf 블랙아웃, pdf 가리기, pdf 검열, pdf 리댁션, 주민번호 가리기 pdf, pdf 개인정보 삭제, pdf 비식별화, 개인정보 마스킹 pdf",
+  "cats": [
+   "개인정보",
+   "PDF·문서"
+  ]
+ },
+ {
+  "id": "pdf-ocr",
+  "title": "스캔 PDF 글자 인식 (PDF OCR · 글자 검색되는 PDF)",
+  "desc": "스캔하거나 사진으로 만든 PDF에서 한국어·영어 글자를 읽어 텍스트로 뽑거나, 찾기·복사가 되는 PDF로 다시 만듭니다. 글자 인식은 서버가 아니라 이 브라우저 안에서 합니다.",
+  "href": "/tools/pdf-ocr/",
+  "tag": "글자 인식",
+  "cover": {
+   "t": "스캔 PDF\n글자 인식",
+   "line": "드래그 안 되는 PDF를\n찾기·복사 되게"
+  },
+  "rel": [
+   "/tools/pdf-to-text/",
+   "/tools/ocr/",
+   "/tools/redact/"
+  ],
+  "thumb": "img/tools/pdf-ocr.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "OCR",
+  "where": "내 브라우저",
+  "kw": "pdf ocr, 스캔 pdf 텍스트 변환, 스캔 pdf 글자 추출, pdf 문자 인식, pdf 텍스트 인식, 이미지 pdf 텍스트, pdf 검색 가능하게, 스캔본 텍스트 추출, 한국어 ocr pdf",
+  "cats": [
+   "PDF·문서",
+   "AI 활용"
+  ]
+ },
+ {
+  "id": "image-crop",
+  "title": "이미지 크기 조절·자르기·회전 (픽셀·퍼센트·여러 장)",
+  "desc": "사진 크기를 픽셀이나 퍼센트로 바꾸고, 원하는 부분만 자르고, 90°씩 돌리거나 뒤집습니다. 1:1·4:3·16:9 같은 비율로 자르거나 가로×세로를 정확히 맞추고, 30장까지 한 번에 바꾸며 사진은 서버에 올리지 않습니다.",
+  "href": "/tools/image-crop/",
+  "tag": "사진 편집",
+  "cover": {
+   "t": "이미지 크기\n자르기·회전",
+   "line": "픽셀·비율로 자르고\n90°씩 돌리기"
+  },
+  "rel": [
+   "/tools/image-resize/",
+   "/tools/image-convert/",
+   "/tools/watermark/"
+  ],
+  "thumb": "img/tools/image-crop.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "⤢",
+  "where": "내 브라우저",
+  "kw": "이미지 크기 조절, 사진 크기 조절, 이미지 자르기, 사진 자르기, 이미지 회전, 사진 회전, 사진 뒤집기, 이미지 리사이즈, 픽셀 크기 변경, 사진 해상도 변경, 이미지 크롭, 정사각형 자르기, 1:1 자르기",
+  "cats": [
+   "사진·이미지"
+  ]
+ },
+ {
+  "id": "pdf-password",
+  "title": "PDF 암호 걸기·풀기 (AES-256 · 아는 암호로 해제)",
+  "desc": "PDF에 여는 암호를 AES-256으로 걸거나, 아는 암호로 잠긴 PDF를 풀어 암호 없는 사본을 만듭니다. 인쇄·복사·고치기를 막는 권한 암호도 걸 수 있고, 파일과 암호는 서버에 보내지 않습니다.",
+  "href": "/tools/pdf-password/",
+  "tag": "PDF",
+  "cover": {
+   "t": "PDF 암호\n걸기·풀기",
+   "line": "AES-256으로 잠그고,\n아는 암호로 풀기"
+  },
+  "rel": [
+   "/tools/pdf-merge/",
+   "/tools/pdf-compress/",
+   "/tools/watermark/"
+  ],
+  "thumb": "img/tools/pdf-password.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "🔒",
+  "where": "내 브라우저",
+  "kw": "pdf 암호, pdf 암호 걸기, pdf 암호 설정, pdf 비밀번호, pdf 비밀번호 걸기, pdf 암호 해제, pdf 암호 풀기, pdf 비밀번호 해제, pdf 잠금, pdf 잠금 해제, pdf 보안, pdf 인쇄 금지, pdf 복사 방지",
+  "cats": [
+   "PDF·문서",
+   "개인정보"
+  ]
+ },
+ {
+  "id": "watermark",
+  "title": "워터마크 넣기 (PDF·사진 · 신분증 사본 제출용)",
+  "desc": "PDF나 사진에 '대외비', '○○은행 제출용' 같은 글자나 로고를 비치게 넣습니다. 가운데 대각선·바둑판·모서리, 크기·진하기를 고르고, 사진은 여러 장을 한 번에 처리하며 파일은 서버에 올리지 않습니다.",
+  "href": "/tools/watermark/",
+  "tag": "PDF·사진",
+  "cover": {
+   "t": "워터마크\n넣기",
+   "line": "PDF·사진에 '제출용'·로고를\n비치게"
+  },
+  "rel": [
+   "/tools/photo-mosaic/",
+   "/tools/pdf-page-number/",
+   "/tools/pdf-password/"
+  ],
+  "thumb": "img/tools/watermark.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "W",
+  "where": "내 브라우저",
+  "kw": "워터마크, 워터마크 넣기, pdf 워터마크, 사진 워터마크, 이미지 워터마크, 워터마크 만들기, 신분증 사본 워터마크, 제출용 워터마크, 대외비 표시, 로고 넣기, 사진 로고 넣기",
+  "cats": [
+   "PDF·문서",
+   "사진·이미지",
+   "개인정보"
+  ]
+ },
+ {
+  "id": "pdf-page-number",
+  "title": "PDF 쪽 번호 넣기 (페이지 번호 매기기)",
+  "desc": "PDF 모든 쪽에 쪽 번호를 넣습니다. 위·아래 여섯 자리와 '1 / 10' 같은 모양을 고르고, 표지를 건너뛰거나 시작 번호를 바꿀 수 있으며, 파일은 서버에 올리지 않습니다.",
+  "href": "/tools/pdf-page-number/",
+  "tag": "PDF",
+  "cover": {
+   "t": "PDF\n쪽 번호 넣기",
+   "line": "표지는 빼고 1부터,\n위·아래 여섯 자리"
+  },
+  "rel": [
+   "/tools/pdf-merge/",
+   "/tools/watermark/",
+   "/tools/pdf-sign/"
+  ],
+  "thumb": "img/tools/pdf-page-number.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "1/9",
+  "where": "내 브라우저",
+  "kw": "pdf 페이지 번호, pdf 쪽 번호, pdf 페이지 번호 넣기, pdf 페이지 번호 매기기, pdf 쪽수 넣기, 페이지 번호 삽입, pdf 번호 매기기, pdf 쪽 번호 매기기",
+  "cats": [
+   "PDF·문서"
+  ]
+ },
+ {
   "id": "excel-compare",
   "title": "엑셀 두 명단 비교 (겹치는 사람·빠진 사람 찾기)",
   "desc": "엑셀 두 파일이나 한 파일의 두 시트, 붙여 넣은 목록을 이름·연락처 같은 기준 열로 맞춰 양쪽에 다 있는 사람, 한쪽에만 있는 사람, 정보가 바뀐 사람을 나눠 줍니다. 결과는 색을 칠한 엑셀로 받고, 파일은 서버에 올리지 않습니다.",
@@ -940,7 +1121,7 @@
  {
   "id": "pdf-merge",
   "title": "PDF 합치기·나누기·쪽 뽑기",
-  "desc": "PDF 여러 개를 하나로 합치고, 쪽마다·범위마다 나누고, 필요한 쪽만 골라 새 PDF로 만듭니다. 계약서·지원 서류도 서버에 올리지 않고 브라우저 안에서 처리합니다.",
+  "desc": "PDF 여러 개를 하나로 합치고, 쪽마다·범위마다 나누고, 필요한 쪽만 골라 새 PDF로 만들고, 쪽 순서를 끌어서 바꿉니다. 계약서·지원 서류도 서버에 올리지 않고 브라우저 안에서 처리합니다.",
   "href": "/tools/pdf-merge/",
   "tag": "PDF",
   "cover": {
@@ -955,12 +1136,12 @@
   "glyph": "PDF+",
   "where": "내 브라우저",
   "date": "2026-11-04",
-  "mod": "2026-11-05",
+  "mod": "2026-12-15",
   "thumb": "img/tools/pdf-merge.webp",
   "cats": [
    "PDF·문서"
   ],
-  "kw": "병합, 합치기, 분할, 나누기, 페이지 추출, 페이지 삭제, 쪽 빼기, 회전"
+  "kw": "병합, 합치기, 분할, 나누기, 페이지 추출, 페이지 삭제, 쪽 빼기, 회전, pdf 페이지 순서 바꾸기, pdf 순서 변경, pdf 페이지 이동"
  },
  {
   "id": "table-to-markdown",

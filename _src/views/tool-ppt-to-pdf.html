@@ -1,0 +1,49 @@
+<main id="v-tool-ppt-to-pdf">
+<article class="article tool">
+  <a class="back" href="/tools/">← 무료 도구</a>
+  <span class="cat">무료 도구 · 문서 파일 변환</span>
+  <h1>PPT → PDF 변환 (파워포인트 없이)</h1>
+  <p class="deck">파워포인트(.pptx) 파일을 슬라이드 한 장당 PDF 한 쪽으로 바꿉니다. 글 상자·그림·표·도형을 원래 자리에 그리고, 글자는 글자 그대로 넣어 PDF에서 찾기·복사가 됩니다. 파워포인트가 깔리지 않은 컴퓨터에서도 되고, 파일은 서버에 올리지 않습니다.</p>
+  <div class="tbadges"><span>무료</span><span>설치·가입 없음</span><span>파일은 이 브라우저 안에서만 바꿈 · 어디에도 올리지 않음</span></div>
+  <!--CVNAV-->
+
+  <section class="tstep" id="use">
+    <h2><i>1</i>파워포인트 파일 넣기 <small id="ppStatus" aria-live="polite"></small></h2>
+    <label class="odrop" id="ppDrop" tabindex="0">
+      <input type="file" id="ppFile" accept=".pptx,.ppsx,.potx,application/vnd.openxmlformats-officedocument.presentationml.presentation" multiple>
+      <b>여기를 눌러 PPTX 파일을 고르거나 끌어다 놓으세요</b>
+      <span>.pptx·.ppsx, 한 번에 10개까지 · .ppt 옛 형식은 파워포인트에서 .pptx로 다시 저장해 주세요</span>
+    </label>
+    <ol class="pmlist" id="ppList"></ol>
+    <div class="trow topts"><label class="inl"><input type="checkbox" id="ppHidden"> 숨긴 슬라이드도 넣기</label></div>
+  </section>
+
+  <section class="tstep">
+    <h2><i>2</i>PDF로 바꿔 받기</h2>
+    <div class="trow"><button class="btn" type="button" id="ppGo" data-ev="tool-done:/tools/ppt-to-pdf/" disabled>PDF로 바꾸기</button></div>
+    <div class="obar" id="ppBar" hidden><i></i></div>
+    <div class="hlist" id="ppOut"></div>
+    <p class="hint" id="ppHint" aria-live="polite"></p>
+    <div class="pnprev" id="ppPrev" aria-label="앞쪽 미리 보기"></div>
+  </section>
+
+  <div class="box">
+    <b>먼저 알아 둘 것</b>
+    <ul class="plain">
+      <li>파워포인트가 그리는 모양을 이 브라우저에서 다시 그리는 방식이라 원본과 똑같지는 않습니다. 글꼴은 모두 프리텐다드로 바뀌어 줄 바꿈 자리가 조금 달라질 수 있고, 기울임 글꼴은 비스듬히 흉내만 냅니다.</li>
+      <li>차트는 옮기지 못하고 그 자리에 '차트' 표시만 남깁니다. EMF·WMF 그림, 그림자·3D·반사 같은 효과, 애니메이션·동영상·소리도 빠지고, 그러데이션은 비슷한 색으로 칠합니다.</li>
+      <li>발표 자료를 그대로 보내야 하거나 차트가 중요하면 파워포인트의 '다른 이름으로 저장 → PDF'나 '내보내기'를 쓰세요. 이 도구는 파워포인트가 없을 때 내용을 PDF로 빨리 나눠 보는 데 알맞습니다.</li>
+      <li>쓰는 프로그램: 파일 풀기 <a href="https://github.com/Stuk/jszip" target="_blank" rel="noopener">JSZip</a>(MIT), PDF 쓰기 <a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener">pdf-lib</a>(MIT), 글꼴 프리텐다드(OFL). 슬라이드를 읽고 그리는 코드는 SHIFT가 직접 만들었습니다.</li>
+    </ul>
+  </div>
+  <!--CVTABLE-->
+  <section class="tfaq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>파일이 서버로 올라가나요?</summary><p>올라가지 않습니다. 파워포인트 파일을 이 브라우저 안에서 풀어 PDF로 그리고, 결과도 이 컴퓨터에 바로 저장됩니다.</p></details>
+    <details><summary>파워포인트가 없는데 PPT를 PDF로 바꿀 수 있나요?</summary><p>됩니다. 이 도구는 파워포인트 프로그램 없이 .pptx 파일 안의 슬라이드 정보를 직접 읽어 PDF로 그립니다. 브라우저만 있으면 됩니다.</p></details>
+    <details><summary>원본과 모양이 다른 곳이 있어요.</summary><p>글꼴이 프리텐다드로 바뀌고 차트·특수 효과는 옮기지 못합니다. 모양이 정확해야 하면 파워포인트의 'PDF로 저장'을 쓰세요.</p></details>
+    <details><summary>PDF에서 글자를 복사할 수 있나요?</summary><p>됩니다. 글 상자의 글자를 그림이 아니라 글자로 넣기 때문에 PDF에서 찾기(Ctrl+F)와 복사가 됩니다.</p></details>
+    <details><summary>숨긴 슬라이드도 넣을 수 있나요?</summary><p>처음에는 파워포인트처럼 숨긴 슬라이드를 빼고 바꿉니다. '숨긴 슬라이드도 넣기'를 켜면 모두 넣습니다.</p></details>
+  </section>
+</article>
+</main>

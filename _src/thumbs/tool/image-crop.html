@@ -1,0 +1,12 @@
+t: 이미지 크기\n자르기·회전
+sub: 픽셀·비율로 자르고\n90°씩 돌리기
+---
+<div class="chips sm"><span class="chip">자유롭게</span><span class="chip on">1:1 정사각형</span><span class="chip">4:3</span><span class="chip">16:9</span></div>
+<div style="position:relative;height:200px;border-radius:12px;overflow:hidden">
+  {{photo:a}}
+  <div style="position:absolute;inset:0;background:rgba(22,23,27,.55);-webkit-mask:linear-gradient(#000,#000) 0 0/102px 100% no-repeat,linear-gradient(#000,#000) 100% 0/150px 100% no-repeat;mask:linear-gradient(#000,#000) 0 0/102px 100% no-repeat,linear-gradient(#000,#000) 100% 0/150px 100% no-repeat"></div>
+  <div style="position:absolute;left:102px;width:200px;top:0;bottom:0;border:3px solid #fff;border-radius:4px"></div>
+  <span style="position:absolute;left:114px;top:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:800;border-radius:6px;padding:3px 8px">1080×1080</span>
+</div>
+<div class="chips sm"><span class="chip">↺ 왼쪽 90°</span><span class="chip">↻ 오른쪽 90°</span><span class="chip">⇋ 좌우 뒤집기</span></div>
+<div class="btns"><span class="btn">바꾼 사진 받기</span></div>
