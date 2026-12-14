@@ -465,7 +465,7 @@ def export_docs(batch, docs):
                 if h['seg']:
                     flagged.setdefault(h['seg'], set()).add(f['rule'])
         lines = [f'# {doc["id"]}  등급 {res["grade"]} (S1 {res["S1"]} · S2 {res["S2"]})',
-                 '# 규칙: 한 줄 = 한 칸. [[칸 이름]] 표시는 그대로 두고 그 뒤 문장만 고칩니다. 줄을 지우거나 합치지 않습니다.',
+                 '# 규칙: [[칸 이름]] 한 줄 = 한 칸(① ② 처럼 줄바꿈이 든 칸은 다음 [[칸]] 전까지 이어진 줄까지 한 칸). [[칸 이름]] 표시는 그대로 두고 그 뒤 문장만 고칩니다. [[칸]] 줄을 지우거나 합치지 않습니다.',
                  '# 숫자·날짜·고유명사·영문·따옴표 안 문장은 한 글자도 바꾸지 않습니다. 걸린 규칙은 ## 줄에 적혀 있습니다.',
                  KIND_TIPS.get(doc['kind'], ''), '']
         if any(f['rule'] == 'TPL' for f in res['findings']):
@@ -533,11 +533,27 @@ def keep_sets(texts):
 
 
 def _read_lines(p):
-    segs = {}
+    """before/after.txt 를 {칸 이름: 글} 로 읽습니다.
+    튜토리얼 how 칸처럼 줄바꿈이 든 칸은 export 가 여러 줄로 씁니다. 그래서 다음 [[칸]] 줄이 나올 때까지
+    이어지는 줄은 앞 칸에 줄바꿈으로 붙입니다(12/15 고침 — 전엔 첫 줄만 읽어 'JSON 원본이 바뀌었습니다'로
+    막히거나, 그 검사가 없으면 나머지 줄이 잘려 들어갈 수 있었음). '# ' · '##' 로 시작하는 줄은 안내 줄이라 뺍니다."""
+    segs, key, buf = {}, None, []
+
+    def flush():
+        if key is not None:
+            segs[key] = '\n'.join(buf).strip()
+
     for line in open(p, encoding='utf-8'):
-        m = re.match(r'\[\[([^\]]+)\]\]\s?(.*)$', line.rstrip('\n'))
+        line = line.rstrip('\r\n')
+        m = re.match(r'\[\[([^\]]+)\]\]\s?(.*)$', line)
         if m:
-            segs[m.group(1)] = m.group(2).strip()
+            flush()
+            key, buf = m.group(1), [m.group(2)]
+        elif line == '#' or line.startswith('# ') or line.startswith('##'):
+            continue
+        elif key is not None:
+            buf.append(line)
+    flush()
     return segs
 
 
