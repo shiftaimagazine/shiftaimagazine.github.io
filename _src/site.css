@@ -2393,3 +2393,18 @@ footer .fsw p{margin:0;font-size:12.5px;color:#8A8A87}
 .hitem .gmsave{font-style:normal;font-weight:800;color:var(--accent)}
 .hitem video.hthumb{display:block}
 .hitem .hthumb.dpthumb{height:64px;object-fit:cover;object-position:top;border:1px solid var(--line);background:#fff}
+/* 새 도구(12/15): 쪽 번호 · 워터마크 · PDF 암호 · 이미지 자르기 · 스캔 PDF 글자 인식 · PDF 개인정보 가리기 · PPT → PDF */
+.tool input.bad{border-color:#b42318!important;outline-color:#b42318}
+.pnpos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:420px;margin:10px 0}
+.pnpos label{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px 6px;font-size:13.5px;color:var(--sub);cursor:pointer;text-align:center}
+.pnpos label:has(input:checked){border-color:var(--ink);background:var(--bg2);color:var(--ink);font-weight:700}
+.pnpos input{accent-color:var(--accent)}
+.pnprev{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:8px 0 12px}
+.pnprev:empty{display:none}
+.pnprev figure{margin:0;display:flex;flex-direction:column;gap:4px;align-items:center}
+.pnprev canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.pnprev figcaption{font-size:12.5px;color:var(--sub)}
+.trow.topts{gap:8px 16px}
+.trow.topts .inl select,.trow.topts .inl input[type=number]{flex:none;min-width:0;width:auto}
+.trow.topts .inl input[type=number]{width:76px}
+.trow.topts .inl input[type=checkbox],.trow.topts .inl input[type=radio]{width:auto;accent-color:var(--accent)}

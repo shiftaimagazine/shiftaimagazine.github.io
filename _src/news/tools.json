@@ -1,5 +1,29 @@
 [
  {
+  "id": "pdf-page-number",
+  "title": "PDF 쪽 번호 넣기 (페이지 번호 매기기)",
+  "desc": "PDF 모든 쪽에 쪽 번호를 넣습니다. 위·아래 여섯 자리와 '1 / 10' 같은 모양을 고르고, 표지를 건너뛰거나 시작 번호를 바꿀 수 있으며, 파일은 서버에 올리지 않습니다.",
+  "href": "/tools/pdf-page-number/",
+  "tag": "PDF",
+  "cover": {
+   "t": "PDF\n쪽 번호 넣기",
+   "line": "표지는 빼고 1부터,\n위·아래 여섯 자리"
+  },
+  "rel": [
+   "/tools/pdf-merge/",
+   "/tools/pdf-sign/"
+  ],
+  "thumb": "img/tools/pdf-page-number.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "1/9",
+  "where": "내 브라우저",
+  "kw": "pdf 페이지 번호, pdf 쪽 번호, pdf 페이지 번호 넣기, pdf 페이지 번호 매기기, pdf 쪽수 넣기, 페이지 번호 삽입, pdf 번호 매기기, pdf 쪽 번호 매기기",
+  "cats": [
+   "PDF·문서"
+  ]
+ },
+ {
   "id": "gif-to-mp4",
   "title": "GIF MP4 변환 (움짤 → 동영상)",
   "desc": "GIF(움짤)를 MP4 동영상으로 바꿔 용량을 몇 분의 일로 줄입니다. 장면 시간을 그대로 옮기고, 짧은 움짤은 3번 반복이나 10초 채우기로 늘릴 수 있으며, 파일은 서버에 올리지 않습니다.",
