@@ -2415,3 +2415,23 @@ footer .fsw p{margin:0;font-size:12.5px;color:#8A8A87}
 .trow.topts input[type=range]{width:150px;accent-color:var(--accent)}
 .trow.topts output{min-width:3em;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
 .trow.topts small{color:var(--sub);font-size:12.5px}
+.iethumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:6px 0}
+.iethumbs:empty{display:none}
+.iethumbs button{position:relative;flex:none;display:grid;place-items:center;width:78px;height:78px;border:2px solid var(--line);border-radius:10px;background:var(--bg2);cursor:pointer;padding:4px}
+.iethumbs button.on{border-color:var(--accent)}
+.iethumbs canvas{max-width:64px;max-height:64px}
+.iethumbs span{position:absolute;left:4px;bottom:2px;font-size:11px;font-weight:800;color:var(--ink);background:var(--bg);border-radius:4px;padding:0 4px}
+.iethumbs b{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px;display:grid;place-items:center;line-height:1}
+.iestage{position:relative;overflow:hidden;display:flex;justify-content:center;background:repeating-conic-gradient(#e9e9e6 0 25%,#f6f6f3 0 50%) 0 0/18px 18px;border-radius:12px;padding:14px;margin:8px 0;touch-action:none;user-select:none}
+.iestage canvas{display:block}
+.iecrop{position:absolute;box-sizing:border-box;border:2px solid #fff;outline:1px solid rgba(0,0,0,.6);box-shadow:0 0 0 9999px rgba(0,0,0,.45);cursor:move;touch-action:none}
+.iecrop.full{box-shadow:none;border-style:dashed}
+.iecrop:focus-visible{outline:3px solid var(--accent)}
+.iecrop i{position:absolute;width:18px;height:18px;background:#fff;border:2px solid #111;border-radius:4px;box-sizing:border-box}
+.iecrop i[data-h=nw]{left:-9px;top:-9px;cursor:nwse-resize}.iecrop i[data-h=ne]{right:-9px;top:-9px;cursor:nesw-resize}
+.iecrop i[data-h=sw]{left:-9px;bottom:-9px;cursor:nesw-resize}.iecrop i[data-h=se]{right:-9px;bottom:-9px;cursor:nwse-resize}
+.iecrop i[data-h=n],.iecrop i[data-h=s]{left:calc(50% - 12px);width:24px;height:10px;cursor:ns-resize}.iecrop i[data-h=n]{top:-6px}.iecrop i[data-h=s]{bottom:-6px}
+.iecrop i[data-h=w],.iecrop i[data-h=e]{top:calc(50% - 12px);width:10px;height:24px;cursor:ew-resize}.iecrop i[data-h=w]{left:-6px}.iecrop i[data-h=e]{right:-6px}
+.ierot .ghost{cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iestage{background:repeating-conic-gradient(#26272a 0 25%,#1d1e21 0 50%) 0 0/18px 18px}}
+:root[data-theme="dark"] .iestage{background:repeating-conic-gradient(#26272a 0 25%,#1d1e21 0 50%) 0 0/18px 18px}

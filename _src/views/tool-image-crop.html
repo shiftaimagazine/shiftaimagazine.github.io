@@ -1,0 +1,105 @@
+<main id="v-tool-image-crop">
+<article class="article tool">
+  <a class="back" href="/tools/">← 무료 도구</a>
+  <span class="cat">무료 도구 · 사진 편집</span>
+  <h1>이미지 크기 조절·자르기·회전</h1>
+  <p class="deck">사진 크기를 픽셀이나 퍼센트로 바꾸고, 원하는 부분만 잘라 내고, 90°씩 돌리거나 뒤집습니다. 여러 장을 한 번에 같은 크기로 맞출 수 있고, 사진은 서버에 올리지 않고 이 브라우저 안에서 바꿉니다.</p>
+  <div class="tbadges"><span>무료</span><span>설치·가입 없음</span><span>사진은 이 브라우저 안에서만 바꿈 · 어디에도 올리지 않음</span></div>
+
+  <section class="tstep">
+    <h2><i>1</i>사진 넣기 <small id="ieStatus" aria-live="polite"></small></h2>
+    <label class="odrop" id="ieDrop" tabindex="0">
+      <input type="file" id="ieFile" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple>
+      <b>여기를 눌러 사진을 고르거나 끌어다 놓으세요</b>
+      <span>JPG·PNG·WebP·GIF·BMP·AVIF, 한 번에 30장까지 · 캡처는 Ctrl+V로 붙여 넣어도 됩니다 · 아이폰 HEIC는 먼저 <a href="/tools/heic-to-jpg/">HEIC → JPG</a>로</span>
+    </label>
+  </section>
+
+  <section class="tstep" id="ieEdit" hidden>
+    <h2><i>2</i>자르고 돌리기</h2>
+    <div class="iethumbs" id="ieThumbs" role="listbox" aria-label="고칠 사진 고르기"></div>
+    <div class="trow topts">
+      <label class="inl">자르기 비율 <select id="ieAspect">
+        <option value="0" selected>자유롭게</option>
+        <option value="orig">원래 비율</option>
+        <option value="1">1:1 정사각형</option>
+        <option value="1.3333">4:3</option>
+        <option value="0.75">3:4</option>
+        <option value="1.5">3:2</option>
+        <option value="0.6667">2:3</option>
+        <option value="1.7778">16:9</option>
+        <option value="0.5625">9:16</option>
+        <option value="0.8">4:5 (인스타 세로)</option>
+        <option value="0.7143">5:7 (사진 인화)</option>
+      </select></label>
+      <button type="button" class="ghost" id="ieNoCrop">자르지 않기</button>
+    </div>
+    <div class="iestage" id="ieStage">
+      <canvas id="ieCanvas" aria-hidden="true"></canvas>
+      <div class="iecrop" id="ieCrop" tabindex="0" role="group" aria-label="자를 부분: 끌어서 옮기고 모서리로 크기를 바꿉니다. 화살표 키로도 옮깁니다.">
+        <i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i><i data-h="n"></i><i data-h="s"></i><i data-h="w"></i><i data-h="e"></i>
+      </div>
+    </div>
+    <p class="hint" id="ieInfo"></p>
+    <div class="trow ierot" role="group" aria-label="돌리기·뒤집기">
+      <button type="button" class="ghost" id="ieRotL">↺ 왼쪽으로 90°</button>
+      <button type="button" class="ghost" id="ieRotR">↻ 오른쪽으로 90°</button>
+      <button type="button" class="ghost" id="ieFlipH">⇋ 좌우 뒤집기</button>
+      <button type="button" class="ghost" id="ieFlipV">⇅ 위아래 뒤집기</button>
+    </div>
+    <div class="trow topts">
+      <label class="inl"><input type="checkbox" id="ieAll" checked> 돌리기·뒤집기와 자르기 비율을 모든 사진에 똑같이</label>
+      <button type="button" class="ghost" id="ieReset">이 사진 처음으로</button>
+    </div>
+  </section>
+
+  <section class="tstep" id="ieSizeBox" hidden>
+    <h2><i>3</i>크기와 형식</h2>
+    <div class="trow topts">
+      <label class="inl">크기 <select id="ieMode">
+        <option value="keep" selected>자른 크기 그대로</option>
+        <option value="pct">퍼센트로</option>
+        <option value="w">너비 맞추기(px)</option>
+        <option value="h">높이 맞추기(px)</option>
+        <option value="long">긴 변 맞추기(px)</option>
+        <option value="exact">가로×세로 정확히(px)</option>
+      </select></label>
+      <label class="inl" id="iePctL" hidden><input id="iePct" type="number" min="1" max="400" value="50"> %</label>
+      <label class="inl" id="ieWL" hidden>가로 <input id="ieW" type="number" min="1" max="16000" value="1080"></label>
+      <label class="inl" id="ieHL" hidden>세로 <input id="ieH" type="number" min="1" max="16000" value="1080"></label>
+    </div>
+    <div class="trow topts">
+      <label class="inl">형식 <select id="ieFmt"><option value="same" selected>원래 형식</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+      <label class="inl" id="ieQL">화질 <input id="ieQ" type="range" min="50" max="100" step="1" value="92"> <output id="ieQv">92</output></label>
+    </div>
+    <p class="hint">'가로×세로 정확히'를 고르면 자르기 비율이 그 크기에 맞춰집니다. 늘이거나 찌그러뜨리지 않고, 남는 부분은 자르기 상자 밖으로 잘라 냅니다. 사진을 원래보다 크게 키우면 흐려질 수 있으니 <a href="/tools/upscale/">사진 화질 올리기</a>를 쓰세요.</p>
+  </section>
+
+  <section class="tstep">
+    <h2><i>4</i>내려받기</h2>
+    <div class="trow">
+      <button class="btn" type="button" id="ieGo" data-ev="tool-done:/tools/image-crop/" disabled>바꾼 사진 받기</button>
+      <label class="inl">파일 이름 뒤에 <input id="ieSuffix" type="text" value="-편집" style="width:110px"></label>
+    </div>
+    <div class="obar" id="ieBar" hidden><i></i></div>
+    <div class="hlist" id="ieOut"></div>
+    <p class="hint" id="ieHint" aria-live="polite"></p>
+  </section>
+
+  <div class="box">
+    <b>먼저 알아 둘 것</b>
+    <ul class="plain">
+      <li>휴대폰으로 찍은 사진은 사진 속 방향 정보대로 바로 세운 뒤 보여 줍니다. 저장한 사진에는 방향 정보·위치·촬영 기기 같은 사진 정보가 남지 않습니다.</li>
+      <li>JPG로 저장하면 투명한 부분은 흰색으로 채웁니다. 투명함을 남기려면 PNG나 WebP를 고르세요. GIF 움짤은 첫 장면만 씁니다.</li>
+      <li>인스타그램 1080×1350·1080×1920 규격으로 여러 장을 한 번에 맞추거나 용량을 1MB 이하로 줄이려면 <a href="/tools/image-resize/">이미지 압축·인스타 규격 자르기</a>가 더 빠릅니다.</li>
+    </ul>
+  </div>
+  <section class="tfaq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>사진이 서버로 올라가나요?</summary><p>올라가지 않습니다. 자르기·돌리기·크기 바꾸기 모두 이 브라우저 안에서 하고, 결과도 이 컴퓨터에 바로 저장됩니다.</p></details>
+    <details><summary>사진 크기를 정확히 몇 픽셀로 맞추려면요?</summary><p>'크기'에서 '가로×세로 정확히'를 고르고 숫자를 적으세요. 자르기 비율이 그 크기에 맞춰지니, 남길 부분에 자르기 상자를 옮긴 뒤 받으면 됩니다.</p></details>
+    <details><summary>옆으로 누운 사진을 바로 세우려면요?</summary><p>'오른쪽으로 90°'나 '왼쪽으로 90°'를 누르세요. 여러 장이면 '모든 사진에 똑같이'를 끄고 사진마다 따로 돌릴 수 있습니다.</p></details>
+    <details><summary>여러 장을 같은 크기로 맞출 수 있나요?</summary><p>30장까지 넣고 '너비 맞추기'나 '긴 변 맞추기'에 숫자를 적으면 모두 그 크기로 바뀌고, ZIP 파일 하나로 받을 수 있습니다.</p></details>
+  </section>
+</article>
+</main>
