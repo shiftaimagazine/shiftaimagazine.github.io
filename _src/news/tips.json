@@ -1,5 +1,33 @@
 [
  {
+  "id": "2026-12-14-1136-howto",
+  "date": "2026-12-14",
+  "tag": "Copy Prompt",
+  "title": "회의 공지와 안건표를 한 번에",
+  "sub": "메모만 주면 메일까지",
+  "parts": [
+   "회의 전날, 안건 정리하고 공지 메일 쓰는 데 30분 쓰셨나요?\n\n안건 메모만 던지고\n아래 프롬프트를 쓰면\n공지 메일과 안건 순서표가 같이 나와요.\n\n시간 배분은 내 일정에 맞게 고쳐 쓰세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/Dg6aGbXnICR",
+  "sources": []
+ },
+ {
+  "id": "2026-12-14-0735-howto",
+  "date": "2026-12-14",
+  "tag": "Copy Prompt",
+  "title": "예약 메일로 출장 일정표",
+  "sub": "항공·숙소·미팅을 날짜순으로",
+  "parts": [
+   "출장 가기 전, 예약 메일 뒤져서 일정표 만드시나요?\n\n항공·숙소·미팅 확인 메일을 한꺼번에 붙이고\n아래 프롬프트를 쓰면\n날짜순 출장 일정표가 나와요.\n\n시간과 예약번호는 원본 메일과 꼭 맞춰 보세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/Dg5-oHvlvPz",
+  "sources": []
+ },
+ {
   "id": "2026-12-13-1139-howto",
   "date": "2026-12-13",
   "tag": "Copy Prompt",

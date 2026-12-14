@@ -181,6 +181,31 @@
   ]
  },
  {
+  "id": "excel-compare",
+  "title": "엑셀 두 명단 비교 (겹치는 사람·빠진 사람 찾기)",
+  "desc": "엑셀 두 파일이나 한 파일의 두 시트, 붙여 넣은 목록을 이름·연락처 같은 기준 열로 맞춰 양쪽에 다 있는 사람, 한쪽에만 있는 사람, 정보가 바뀐 사람을 나눠 줍니다. 결과는 색을 칠한 엑셀로 받고, 파일은 서버에 올리지 않습니다.",
+  "href": "/tools/excel-compare/",
+  "tag": "엑셀",
+  "cover": {
+   "t": "엑셀 두 명단\n비교",
+   "line": "신청했는데 입금 안 한 사람\n한 번에 찾기"
+  },
+  "rel": [
+   "/tutorial/excel-cleanup/",
+   "/tools/excel-merge/",
+   "/tools/csv-korean/"
+  ],
+  "thumb": "img/tools/excel-compare.webp",
+  "date": "2026-12-14",
+  "mod": "2026-12-14",
+  "glyph": "A↔B",
+  "where": "내 브라우저",
+  "kw": "엑셀 두 파일 비교, 엑셀 명단 비교, 엑셀 두 시트 비교, 두 명단 비교, 엑셀 중복값 찾기, 엑셀 차이 찾기, 엑셀 대조, 명단 대조, 엑셀 데이터 비교, VLOOKUP 없이 비교, 엑셀 누락 찾기, 입금 명단 대조",
+  "cats": [
+   "PDF·문서"
+  ]
+ },
+ {
   "id": "gif-to-mp4",
   "title": "GIF MP4 변환 (움짤 → 동영상)",
   "desc": "GIF(움짤)를 MP4 동영상으로 바꿔 용량을 몇 분의 일로 줄입니다. 장면 시간을 그대로 옮기고, 짧은 움짤은 3번 반복이나 10초 채우기로 늘릴 수 있으며, 파일은 서버에 올리지 않습니다.",
@@ -818,7 +843,8 @@
   "rel": [
    "/tutorial/excel-data-analysis/",
    "/tools/table-to-markdown/",
-   "/tools/table-to-chart/"
+   "/tools/table-to-chart/",
+   "/tools/excel-compare/"
   ],
   "thumb": "img/tools/excel-merge.webp",
   "date": "2026-11-09",

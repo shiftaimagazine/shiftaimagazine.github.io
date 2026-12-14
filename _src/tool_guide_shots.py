@@ -403,6 +403,12 @@ def g_md_word(p):
     hl(p, '#mwIn'); yield cap(p, T(0), maxh=520)
     hl(p, S2 + ' >> .trow', S2 + ' >> .ochecks'); yield cap(p, T(1))
     hl(p, '#mwSave', '#mwPdf'); yield cap(p, T(2))
+def g_excel_compare(p):
+    p.click('[data-lcsample="pay"]'); poll(p, '#lcStatus', '비교했습니다', 60); p.wait_for_timeout(300)
+    hl(p, '.lcin'); yield cap(p, T(0), maxh=1000)
+    hl(p, '#lcKeys', '#lcAddKey'); yield cap(p, T(1), maxh=640)
+    hl(p, '#lcSum', '#lcSim'); yield cap(p, T(2), '#lcSim', maxh=900)
+    hl(p, '#lcGo', '#lcKeysCopy'); yield cap(p, '#lcGo >> xpath=..', '#lcGoHint')
 
 G = {'ai-format': g_ai_format, 'exif-remove': g_exif, 'image-resize': g_image, 'pdf-merge': g_pdf_merge, 'table-to-markdown': g_table,
      'prompt-diff': g_diff, 'ai-subscriptions': g_subs, 'ai-cost': g_ai_cost, 'pdf-to-text': g_pdf, 'free-alternatives': g_free,
@@ -412,7 +418,8 @@ G = {'ai-format': g_ai_format, 'exif-remove': g_exif, 'image-resize': g_image, '
      'id-photo': g_id_photo, 'qr-code': g_qr_code, 'csv-korean': g_csv_korean, 'pdf-compress': g_pdf_compress, 'video-trim': g_video_trim, 'table-ocr': g_table_ocr,
      'photo-mosaic': g_photo_mosaic, 'bg-remove': g_bg_remove, 'upscale': g_upscale, 'audio-to-text': g_audio_to_text, 'video-subtitle': g_video_subtitle,
      'word-to-pdf': g_word_pdf, 'hwp-to-pdf': g_hwp_pdf, 'excel-to-pdf': g_excel_pdf, 'pdf-to-word': g_pdf_word, 'pdf-to-excel': g_pdf_excel, 'pdf-to-ppt': g_pdf_ppt,
-     'image-convert': g_image_convert, 'mp4-to-mp3': g_mp3, 'video-to-gif': g_gif, 'gif-to-mp4': g_gif_mp4, 'excel-to-csv': g_excel_csv, 'markdown-to-word': g_md_word}
+     'image-convert': g_image_convert, 'mp4-to-mp3': g_mp3, 'video-to-gif': g_gif, 'gif-to-mp4': g_gif_mp4, 'excel-to-csv': g_excel_csv, 'markdown-to-word': g_md_word,
+     'excel-compare': g_excel_compare}
 # #bot 갈고리를 쓰는 도구(주소 끝 #bot 으로 열고 도구 탭을 띄움)
 BOT = {'id-photo', 'qr-code', 'csv-korean', 'photo-mosaic', 'bg-remove', 'audio-to-text', 'video-subtitle', 'upscale', 'image-convert', 'mp4-to-mp3', 'video-to-gif', 'gif-to-mp4'}
 # 영상·녹음(H.264·AAC)을 푸는 도구는 구글 크롬으로 찍는다(Playwright 의 크로미움은 못 품)
