@@ -1,0 +1,68 @@
+<main id="v-tool-pdf-redact">
+<article class="article tool">
+  <a class="back" href="/tools/">← 무료 도구</a>
+  <span class="cat">무료 도구 · 개인정보</span>
+  <h1>PDF 개인정보 가리기</h1>
+  <p class="deck">PDF에서 주민번호·전화번호·이메일·계좌번호·카드번호를 찾아 검게 가리고, 가린 쪽은 그림으로 바꿔 밑에 있던 글자까지 지웁니다. 이름·주소처럼 규칙으로 못 찾는 곳은 낱말을 적거나 쪽 위에 직접 칸을 그려 가립니다. PDF는 서버에 올리지 않고 이 브라우저 안에서 처리합니다.</p>
+  <div class="tbadges"><span>무료</span><span>설치·가입 없음</span><span>PDF는 이 브라우저 안에서만 처리 · 어디에도 올리지 않음</span></div>
+  <nav class="pdfset" aria-label="PDF 도구"><span>PDF 도구</span><a href="/tools/pdf-redact/" aria-current="page">개인정보 가리기</a><a href="/tools/watermark/">워터마크</a><a href="/tools/pdf-password/">암호 걸기·풀기</a><a href="/tools/pdf-ocr/">스캔 PDF 글자 인식</a><a href="/tools/pdf-merge/">합치기·나누기·순서</a></nav>
+
+  <section class="tstep">
+    <h2><i>1</i>PDF 넣기 <small id="rdStatus" aria-live="polite"></small></h2>
+    <label class="odrop" id="rdDrop" tabindex="0">
+      <input type="file" id="rdFile" accept="application/pdf,.pdf">
+      <b>여기를 눌러 PDF를 고르거나 끌어다 놓으세요</b>
+      <span>PDF 한 개 · 넣으면 바로 개인정보를 찾아 표시합니다</span>
+    </label>
+  </section>
+
+  <section class="tstep">
+    <h2><i>2</i>무엇을 찾을까요? <small id="rdCount" aria-live="polite"></small></h2>
+    <div class="ochecks rdtypes" id="rdTypes" aria-label="찾을 개인정보"></div>
+    <div class="trow"><input id="rdWords" type="text" placeholder="직접 가릴 낱말: 이름·주소·회사 이름을 쉼표로 (예: 김하늘, 세종대로 175)" aria-label="직접 가릴 낱말"></div>
+    <div class="trow topts" id="rdScanRow" hidden>
+      <button type="button" class="ghost" id="rdOcr">스캔 쪽은 글자 인식으로 찾기</button>
+      <span class="meta" id="rdOcrMsg">글자가 그림으로만 든 쪽이 있습니다. 글자 인식으로 찾거나 아래에서 칸을 직접 그리세요.</span>
+    </div>
+  </section>
+
+  <section class="tstep">
+    <h2><i>3</i>확인하고 칸 더하기</h2>
+    <p class="hint">빨간 칸이 가릴 곳입니다. 잘못 잡힌 칸은 눌러서 빼고(점선으로 바뀜), 더 가릴 곳은 쪽 위를 끌어 칸을 그리세요. 그린 칸을 다시 누르면 지워집니다.</p>
+    <div class="rdpages" id="rdPages"></div>
+  </section>
+
+  <section class="tstep">
+    <h2><i>4</i>가린 PDF 받기</h2>
+    <div class="trow topts">
+      <label class="inl">칸 색 <select id="rdColor"><option value="#000000" selected>검정</option><option value="#ffffff">흰색</option></select></label>
+      <label class="inl"><input type="checkbox" id="rdAll"> 가린 칸이 없는 쪽도 모두 그림으로 바꾸기</label>
+    </div>
+    <div class="trow">
+      <button class="btn" type="button" id="rdGo" data-ev="tool-done:/tools/pdf-redact/" disabled>가린 PDF 받기</button>
+      <label class="inl">파일 이름 <input id="rdName" type="text" value="" placeholder="문서-가림" style="width:200px"></label>
+    </div>
+    <div class="obar" id="rdBar" hidden><i></i></div>
+    <p class="hint" id="rdHint" aria-live="polite"></p>
+  </section>
+
+  <div class="box">
+    <b>먼저 알아 둘 것</b>
+    <ul class="plain">
+      <li>PDF 위에 검은 칸만 덮으면 그 밑의 글자를 복사해 꺼낼 수 있습니다. 이 도구는 가린 쪽을 200dpi 그림으로 바꿔 밑의 글자를 지우고, 다 만든 뒤 결과 PDF에서 가린 글자를 다시 찾아 남아 있지 않은지 알려 줍니다.</li>
+      <li>그림으로 바뀐 쪽은 글자 검색·복사가 안 되고 용량이 늘어납니다. 가린 칸이 없는 쪽은 원래대로 둡니다.</li>
+      <li>자동으로 찾는 것은 주민·외국인등록번호, 전화번호, 이메일, 사업자등록번호, 운전면허번호, 카드번호, 계좌번호, 여권번호, IP 주소입니다. 이름·주소·얼굴은 규칙으로 찾을 수 없으니 낱말을 적거나 칸을 그리세요. 받기 전에 모든 쪽을 눈으로 한 번 훑어보세요.</li>
+      <li>칸 자리는 글자 너비를 어림해 잡으므로 조금 넉넉하게 덮습니다. 원래 PDF의 책갈피·입력 칸·첨부 파일·문서 정보는 결과에 옮기지 않습니다.</li>
+      <li>쓰는 프로그램: <a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener">PDF.js</a>(Apache-2.0), <a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener">pdf-lib</a>(MIT), 스캔 쪽 글자 인식 <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener">tesseract.js</a>(Apache-2.0). 처음 한 번 SHIFT 서버에서 받아 옵니다.</li>
+    </ul>
+    <p>다음 단계: PDF 대신 글만 가리려면 <a href="/tools/redact/">개인정보 자동 가리기</a>, 사진 속 얼굴·번호판은 <a href="/tools/photo-mosaic/">얼굴·번호판 모자이크</a>를 쓰세요.</p>
+  </div>
+  <section class="tfaq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>PDF가 서버로 올라가나요?</summary><p>올라가지 않습니다. 찾기·가리기·그림으로 바꾸기 모두 이 브라우저 안에서 하고, 결과도 이 컴퓨터에 바로 저장됩니다.</p></details>
+    <details><summary>검은 칸으로 덮기만 하면 안 되나요?</summary><p>PDF 편집 프로그램에서 칸만 덮으면 밑의 글자가 그대로 남아 드래그·복사로 꺼낼 수 있습니다. 이 도구는 가린 쪽을 그림으로 바꿔 글자 자체를 없앱니다.</p></details>
+    <details><summary>스캔한 PDF도 가릴 수 있나요?</summary><p>스캔본은 글자가 그림이라 '스캔 쪽은 글자 인식으로 찾기'를 누르면 글자를 읽어 찾습니다. 인식이 틀릴 수 있으니 결과를 확인하고, 빠진 곳은 칸을 직접 그리세요.</p></details>
+    <details><summary>주민번호 뒷자리만 가릴 수 있나요?</summary><p>자동으로 잡은 칸은 번호 전체를 덮습니다. 뒷자리만 가리려면 그 칸을 눌러 빼고 뒷자리 위에 칸을 직접 그리세요.</p></details>
+  </section>
+</article>
+</main>

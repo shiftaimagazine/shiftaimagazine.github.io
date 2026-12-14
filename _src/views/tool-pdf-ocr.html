@@ -1,0 +1,71 @@
+<main id="v-tool-pdf-ocr">
+<article class="article tool">
+  <a class="back" href="/tools/">← 무료 도구</a>
+  <span class="cat">무료 도구 · 글자 인식</span>
+  <h1>스캔 PDF 글자 인식 (PDF OCR)</h1>
+  <p class="deck">스캔하거나 사진으로 만든 PDF에서 한국어·영어 글자를 읽어 텍스트로 뽑거나, 글자 검색·복사가 되는 PDF로 다시 만듭니다. 글자 인식은 서버가 아니라 이 브라우저 안에서 합니다.</p>
+  <div class="tbadges"><span>무료</span><span>설치·가입 없음</span><span>PDF는 이 브라우저 안에서만 읽음 · 어디에도 올리지 않음</span></div>
+  <nav class="pdfset" aria-label="PDF 도구"><span>PDF 도구</span><a href="/tools/pdf-to-text/">글자 뽑기(글자 있는 PDF)</a><a href="/tools/pdf-ocr/" aria-current="page">스캔 PDF 글자 인식</a><a href="/tools/pdf-to-word/">PDF → 워드</a><a href="/tools/pdf-redact/">개인정보 가리기</a><a href="/tools/pdf-merge/">합치기·나누기·순서</a></nav>
+
+  <section class="tstep">
+    <h2><i>1</i>PDF 넣기 <small id="poStatus" aria-live="polite"></small></h2>
+    <label class="odrop" id="poDrop" tabindex="0">
+      <input type="file" id="poFile" accept="application/pdf,.pdf">
+      <b>여기를 눌러 스캔 PDF를 고르거나 끌어다 놓으세요</b>
+      <span>PDF 한 개 · 스캔본·사진으로 만든 PDF · 한 번에 50쪽까지 읽습니다</span>
+    </label>
+    <p class="hint warn" id="poHasText" hidden></p>
+  </section>
+
+  <section class="tstep">
+    <h2><i>2</i>읽는 방법</h2>
+    <div class="seg mini" role="radiogroup" aria-label="글자 종류">
+      <label><input type="radio" name="poLang" value="kor+eng" checked><span><b>한국어+영어</b></span></label>
+      <label><input type="radio" name="poLang" value="kor"><span><b>한국어만</b></span></label>
+      <label><input type="radio" name="poLang" value="eng"><span><b>영어만</b></span></label>
+    </div>
+    <div class="trow topts">
+      <label class="inl">읽는 해상도 <select id="poDpi"><option value="200">보통(200dpi, 빠름)</option><option value="300" selected>정밀(300dpi)</option></select></label>
+      <label class="inl"><input type="checkbox" id="poJoin"> 문장 중간에 끊긴 줄 잇기</label>
+    </div>
+    <div class="trow"><input id="poRange" type="text" inputmode="numeric" placeholder="읽을 쪽만: 예 1-5, 8 (비우면 모든 쪽, 50쪽까지)" aria-label="읽을 쪽"></div>
+    <div class="trow">
+      <button class="btn" type="button" id="poRun" data-ev="tool-done:/tools/pdf-ocr/" disabled>글자 읽기 시작</button>
+      <button class="ghost" type="button" id="poStop" hidden>멈추기</button>
+    </div>
+    <div class="obar" id="poBar" hidden><i></i></div>
+    <p class="hint" id="poProg" aria-live="polite">SHIFT가 PC 크롬에서 시험했을 때 A4 한 쪽에 3초 안팎 걸렸습니다. 휴대폰이나 글자가 빽빽한 쪽은 더 걸릴 수 있고, 처음 한 번은 글자 인식 데이터(한국어+영어 약 4.5MB)를 받습니다.</p>
+  </section>
+
+  <section class="tstep">
+    <h2><i>3</i>결과 받기</h2>
+    <p class="hint" id="poSum"></p>
+    <textarea id="poOut" rows="14" placeholder="읽은 글자가 여기에 나옵니다. 고쳐 쓸 수도 있습니다." aria-label="읽은 글자"></textarea>
+    <div class="trow">
+      <button class="btn" type="button" id="poPdf" disabled>글자 검색되는 PDF 받기</button>
+      <button class="ghost" type="button" id="poCopy" disabled>글자 복사</button>
+      <button class="ghost" type="button" id="poTxt" disabled>텍스트로 저장(.txt)</button>
+      <button class="ghost" type="button" id="poAi" disabled>AI에게 다듬어 달라는 프롬프트로 복사</button>
+    </div>
+    <p class="hint" id="poHint" aria-live="polite"></p>
+  </section>
+
+  <div class="box">
+    <b>먼저 알아 둘 것</b>
+    <ul class="plain">
+      <li>'글자 검색되는 PDF'는 원래 쪽은 그대로 두고, 읽은 글자를 보이지 않게 쪽 위 같은 자리에 깔아 둔 것입니다. 찾기(Ctrl+F)·복사가 되고, 보이는 모습은 원래 PDF와 같습니다.</li>
+      <li>위 칸에서 글자를 고쳐도 PDF 속 숨은 글자는 고쳐지지 않습니다. PDF는 처음 읽은 그대로 만듭니다.</li>
+      <li>손글씨, 흐리거나 기울어진 스캔, 아주 작은 글자, 세로쓰기는 잘 못 읽습니다. 논문처럼 2단으로 된 쪽은 왼쪽·오른쪽 단의 줄이 섞여 나올 수 있습니다. 숫자·이름은 꼭 원본과 대조하세요. 표는 칸 구조 없이 글자만 나오니, 표가 중요하면 <a href="/tools/table-ocr/">표 사진 → 엑셀</a>을 쓰세요.</li>
+      <li>쓰는 프로그램: 오픈소스 <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener">tesseract.js</a>(Apache-2.0)와 한국어·영어 인식 데이터, 쪽 그리기 <a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener">PDF.js</a>(Apache-2.0), PDF 쓰기 <a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener">pdf-lib</a>(MIT). 처음 한 번 SHIFT 서버에서 받아 옵니다.</li>
+    </ul>
+    <p>다음 단계: 읽은 글을 챗GPT·클로드에 올리기 전에 <a href="/tools/redact/">개인정보 자동 가리기</a>로 주민번호·전화번호를 가리세요.</p>
+  </div>
+  <section class="tfaq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>PDF가 서버로 올라가나요?</summary><p>올라가지 않습니다. 쪽을 그림으로 그리고 글자를 읽는 일 모두 이 브라우저 안에서 합니다. 인식 데이터만 처음 한 번 SHIFT 서버에서 받습니다.</p></details>
+    <details><summary>'PDF 글자 뽑기'와 무엇이 다른가요?</summary><p>워드·한글에서 만든 PDF처럼 글자가 들어 있는 PDF는 <a href="/tools/pdf-to-text/">PDF 글자 뽑기</a>가 더 빠르고 정확합니다. 이 도구는 스캔본처럼 글자가 그림으로만 들어 있어 드래그·복사가 안 되는 PDF에 씁니다.</p></details>
+    <details><summary>스캔한 PDF에서 Ctrl+F로 찾게 하려면요?</summary><p>글자를 다 읽은 뒤 '글자 검색되는 PDF 받기'를 누르세요. 원래 모습은 그대로이고, 찾기와 글자 복사가 됩니다.</p></details>
+    <details><summary>얼마나 걸리나요?</summary><p>SHIFT가 PC 크롬에서 정밀(300dpi)로 시험했을 때 A4 한 쪽에 3초 안팎이었습니다. 휴대폰이나 글자가 빽빽한 쪽은 더 걸리니, 쪽이 많으면 '읽을 쪽' 칸에 필요한 쪽만 적거나 '보통(200dpi)'을 고르세요.</p></details>
+  </section>
+</article>
+</main>

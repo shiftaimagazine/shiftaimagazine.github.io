@@ -410,6 +410,89 @@ def g_excel_compare(p):
     hl(p, '#lcSum', '#lcSim'); yield cap(p, T(2), '#lcSim', maxh=900)
     hl(p, '#lcGo', '#lcKeysCopy'); yield cap(p, '#lcGo >> xpath=..', '#lcGoHint')
 
+# ---------- 12/15 새 도구 7개(쪽 번호·워터마크·암호·사진 자르기·스캔 PDF 글자 인식·PPT→PDF·PDF 개인정보 가리기) ----------
+# 견본 PDF 는 그 자리에서 크로미움 page.pdf 로 만든다(한글 글꼴은 시스템 Noto CJK). 스캔본은 그 PDF 를 그림으로 바꿔 만든다.
+_CSS_PDF = '<style>@page{size:A4;margin:22mm 20mm}body{font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;color:#222;font-size:12.5pt;line-height:1.75}h1{font-size:24pt;margin:0 0 6mm}h2{font-size:15pt;margin:8mm 0 3mm}.pb{page-break-after:always}.cv{height:230mm;display:flex;flex-direction:column;justify-content:center}.cv h1{font-size:32pt}.cv p{color:#666}table{border-collapse:collapse;width:100%;margin-top:4mm}td{border:1px solid #999;padding:3mm 4mm}td:first-child{width:32%;background:#f3f3f3}</style>'
+def _pdf(p, name, body):
+    d = _files(); f = d + name
+    if not os.path.exists(f):
+        q = p.context.browser.new_page(); q.set_content('<html><head><meta charset="utf-8">' + _CSS_PDF + '</head><body>' + body + '</body></html>')
+        q.pdf(path=f, format='A4', print_background=True); q.close()
+    return f
+_PARA = '<p>올해 상반기 신제품 세 가지의 반응을 지역별로 나눠 살폈습니다. 서울·경기는 온라인 주문이 매장보다 두 배 많았고, 부산·대구는 매장 체험 뒤 구매가 많았습니다. 하반기에는 지역마다 판촉 방식을 다르게 가져갑니다.</p>' * 3
+def _report(p):
+    body = '<div class="cv pb"><h1>2027 상반기 판매 보고서</h1><p>영업기획팀 · 2027년 7월</p></div>'
+    for i, h in enumerate(['요약', '지역별 판매', '온라인·매장 비교', '고객 의견', '하반기 계획'], 1):
+        body += f'<div class="{"pb" if i < 5 else ""}"><h2>{i}. {h}</h2>{_PARA}</div>'
+    return _pdf(p, '판매보고서.pdf', body)
+def _contract(p):
+    return _pdf(p, '근로계약서.pdf', '<h1>근로계약서</h1><p>(주)시프트상사(이하 "회사")와 아래 근로자는 다음과 같이 근로계약을 맺습니다.</p>'
+        '<table><tr><td>근로자</td><td>김하늘</td></tr><tr><td>주민등록번호</td><td>900101-1234567</td></tr><tr><td>연락처</td><td>010-2481-3579</td></tr>'
+        '<tr><td>이메일</td><td>haneul.kim@example.com</td></tr><tr><td>주소</td><td>서울특별시 종로구 세종대로 175</td></tr></table>'
+        '<h2>제1조 (계약 기간)</h2><p>2027년 1월 5일부터 2027년 12월 31일까지로 한다.</p><h2>제2조 (근무 장소와 업무)</h2><p>회사 본사에서 고객 상담 업무를 맡는다.</p>'
+        '<h2>제3조 (임금)</h2><p>월 3,000,000원을 매월 25일에 근로자 명의 계좌로 지급한다.</p>')
+def _scan(p):
+    d = _files(); f = d + '스캔계약서.pdf'
+    if not os.path.exists(f):
+        import pypdfium2 as pdfium
+        im = pdfium.PdfDocument(_contract(p))[0].render(scale=200 / 72).to_pil().convert('L').rotate(0.6, fillcolor=255, expand=False)
+        im.save(f, 'PDF', resolution=200)
+    return f
+def _enabled(p, sel, t=120): _wait(p, f'()=>{{const e=document.querySelector("{sel}");return e&&!e.disabled}}', t)
+
+def g_pdf_page_number(p):
+    hl(p, '#pnDrop'); yield cap(p, T(0))
+    p.set_input_files('#pnFile', _report(p)); _enabled(p, '#pnGo'); p.wait_for_timeout(800)
+    hl(p, '.pnpos', '#pnFmt'); yield cap(p, T(1), maxh=560)
+    p.check('#pnSkip', force=True); p.wait_for_timeout(900)
+    hl(p, '#pnStart', '#pnSkip'); yield cap(p, T(1), maxh=900)
+    hl(p, '#pnPrev', '#pnGo'); yield cap(p, T(2), maxh=1000)
+def g_watermark(p):
+    hl(p, '#wmDrop'); yield cap(p, T(0))
+    p.set_input_files('#wmFile', _contract(p)); _enabled(p, '#wmGo'); p.wait_for_timeout(600)
+    p.click('.wmchips [data-t="견본"]'); p.wait_for_timeout(500)
+    hl(p, '#wmText', '.wmchips'); yield cap(p, T(1), '.wmchips')
+    p.select_option('#wmPos', index=1); p.wait_for_timeout(900)
+    hl(p, '#wmPos', '#wmSize', '#wmAlpha'); yield cap(p, T(1), maxh=900)
+    hl(p, '#wmPrev', '#wmGo'); yield cap(p, T(2), maxh=1000)
+def g_pdf_password(p):
+    hl(p, T(0) + ' >> .seg'); yield cap(p, T(0))
+    p.set_input_files('#pwFile', _contract(p)); poll(p, '#pwStatus', '암호', 60); p.wait_for_timeout(400)
+    hl(p, '#pwDrop'); yield cap(p, T(1))
+    p.fill('#pwNew', 'shift2027'); p.fill('#pwNew2', 'shift2027'); p.check('#pwNoPrint', force=True); p.check('#pwNoCopy', force=True); p.wait_for_timeout(300); p.fill('#pwOwn', 'admin2027'); p.wait_for_timeout(400)
+    hl(p, '#pwNew', '#pwNew2'); yield cap(p, '#pwLockBox')
+    _enabled(p, '#pwGo', 30); hl(p, '#pwShow', '#pwGo'); yield cap(p, T(4))
+def g_image_crop(p):
+    hl(p, '#ieDrop'); yield cap(p, T(0))
+    p.set_input_files('#ieFile', [TH + 'guide/책상사진.jpg', TH + 'guide/상품사진.jpg']); _enabled(p, '#ieGo', 60); p.wait_for_timeout(900)
+    p.select_option('#ieAspect', '1'); p.wait_for_timeout(700)
+    hl(p, '#ieAspect', '#ieCrop'); yield cap(p, '#ieEdit', '#ieStage', maxh=1000)
+    hl(p, '.ierot'); yield cap(p, '.ierot', '#ieReset', pad=10)
+    p.select_option('#ieMode', index=2); p.wait_for_timeout(400)
+    hl(p, '#ieMode', '#ieFmt'); yield cap(p, '#ieSizeBox')
+    hl(p, '#ieGo'); yield cap(p, T(3))
+def g_pdf_ocr(p):
+    hl(p, '#poDrop'); yield cap(p, T(0))
+    p.set_input_files('#poFile', _scan(p)); _enabled(p, '#poRun', 60); p.wait_for_timeout(400)
+    hl(p, T(1) + ' >> .seg', '#poRange'); yield cap(p, T(1), '#poRange', pad=8)
+    p.click('#poRun'); p.wait_for_timeout(1500)
+    hl(p, '#poRun', '#poBar'); yield cap(p, T(1), maxh=900)
+    _enabled(p, '#poPdf', 240); p.wait_for_timeout(500)
+    hl(p, '#poPdf', '#poTxt'); yield cap(p, T(2), maxh=900)
+def g_ppt_to_pdf(p):
+    hl(p, '#ppDrop'); yield cap(p, T(0))
+    p.set_input_files('#ppFile', TH + 'guide/신제품출시계획.pptx'); _enabled(p, '#ppGo', 60); p.wait_for_timeout(500)
+    hl(p, '#ppGo'); yield cap(p, T(0), T(1), maxh=900)
+    p.click('#ppGo'); _wait(p, '()=>document.querySelector("#ppPrev").children.length>0', 180); p.wait_for_timeout(1200)
+    hl(p, '#ppOut', '#ppPrev'); yield cap(p, T(1), maxh=1100)
+def g_pdf_redact(p):
+    hl(p, '#rdDrop'); yield cap(p, T(0))
+    p.set_input_files('#rdFile', _contract(p)); _wait(p, '()=>document.querySelectorAll(".rdb").length>0', 60); p.wait_for_timeout(800)
+    p.fill('#rdWords', '김하늘, 세종대로 175'); p.dispatch_event('#rdWords', 'input'); p.dispatch_event('#rdWords', 'change'); p.wait_for_timeout(900)
+    hl(p, '#rdTypes', '#rdWords'); yield cap(p, T(1))
+    hl(p, '.rdpage'); yield cap(p, T(2), maxh=1000)
+    _enabled(p, '#rdGo', 30); hl(p, '#rdGo'); yield cap(p, T(3))
+
 G = {'ai-format': g_ai_format, 'exif-remove': g_exif, 'image-resize': g_image, 'pdf-merge': g_pdf_merge, 'table-to-markdown': g_table,
      'prompt-diff': g_diff, 'ai-subscriptions': g_subs, 'ai-cost': g_ai_cost, 'pdf-to-text': g_pdf, 'free-alternatives': g_free,
      'char-count': g_char, 'heic-to-jpg': g_heic, 'ocr': g_ocr, 'ai-tell': g_ai_tell, 'prompt': g_prompt, 'redact': g_redact,
@@ -419,7 +502,8 @@ G = {'ai-format': g_ai_format, 'exif-remove': g_exif, 'image-resize': g_image, '
      'photo-mosaic': g_photo_mosaic, 'bg-remove': g_bg_remove, 'upscale': g_upscale, 'audio-to-text': g_audio_to_text, 'video-subtitle': g_video_subtitle,
      'word-to-pdf': g_word_pdf, 'hwp-to-pdf': g_hwp_pdf, 'excel-to-pdf': g_excel_pdf, 'pdf-to-word': g_pdf_word, 'pdf-to-excel': g_pdf_excel, 'pdf-to-ppt': g_pdf_ppt,
      'image-convert': g_image_convert, 'mp4-to-mp3': g_mp3, 'video-to-gif': g_gif, 'gif-to-mp4': g_gif_mp4, 'excel-to-csv': g_excel_csv, 'markdown-to-word': g_md_word,
-     'excel-compare': g_excel_compare}
+     'excel-compare': g_excel_compare, 'pdf-page-number': g_pdf_page_number, 'watermark': g_watermark, 'pdf-password': g_pdf_password,
+     'image-crop': g_image_crop, 'pdf-ocr': g_pdf_ocr, 'ppt-to-pdf': g_ppt_to_pdf, 'pdf-redact': g_pdf_redact}
 # #bot 갈고리를 쓰는 도구(주소 끝 #bot 으로 열고 도구 탭을 띄움)
 BOT = {'id-photo', 'qr-code', 'csv-korean', 'photo-mosaic', 'bg-remove', 'audio-to-text', 'video-subtitle', 'upscale', 'image-convert', 'mp4-to-mp3', 'video-to-gif', 'gif-to-mp4'}
 # 영상·녹음(H.264·AAC)을 푸는 도구는 구글 크롬으로 찍는다(Playwright 의 크로미움은 못 품)
