@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="클로드 코드 사용량 줄이기, 한도가 금방 바닥날 때 기본 기능으로 오래 쓰는 7단계 · SHIFT AI 튜토리얼">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<script src="/assets/theme.js?v=35ffe7f1"></script>
+<script src="/assets/theme.js?v=da815bdc"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
 <meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=35ffe7f1">
+<link rel="stylesheet" href="/assets/site.css?v=da815bdc">
 </head>
 <body data-route="t-claude-code-save-usage" id="top" class="has-sub" data-pre="1">
 <a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 2개, 엑셀 두 명단 비교와 GIF MP4 변환이 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
@@ -182,7 +182,7 @@
         <p class="d">세션마다 빠짐없이 읽히는 지시 파일은 가벼울수록 좋습니다.</p>
         <figure class="tfig"><a href="img/ph/t-claude-code-save-usage-s5.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-claude-code-save-usage-s5.webp" alt="CLAUDE.md를 200줄 아래로 줄이기: 해야 할 일 정리 그림" loading="lazy"></a><figcaption>SHIFT가 만든 정리&nbsp;그림</figcaption></figure>
         <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">CLAUDE.md는 세션마다 컨텍스트에 들어가므로, 특정 작업에만 필요한 긴 설명도 늘 토큰을 씁니다. 공식 문서 안내대로 파일당 200줄 아래를 목표로 잡고 빌드 명령, 코드 규칙, 폴더 구조처럼 매번 필요한 내용만 남깁니다. 여러 단계로 된 절차는 필요할 때만 불러오는 스킬로, 코드 일부에만 해당하는 규칙은&nbsp;.claude/rules/ 폴더의 경로 지정 규칙으로 옮깁니다.</div></details>
-        <p class="tp">경로 지정 규칙은 맨 위에 paths를 적어 두면 Claude가 그 경로의 파일을 다룰 때만 읽힙니다. @경로로 다른 파일을 가져오는 방식은 정리에는 좋지만 가져온 파일도 함께 읽혀서 토큰은 줄지 않습니다. 사람만 볼 메모는 &lt;!-- --&gt; 주석 블록으로 적으면 Claude에게 보내기 전에 빠집니다.</p><p class="tp">/memory로 파일을 열어 고치고, /context의 Memory files 목록에서 읽힌 파일을 확인합니다. 세션 도중에 프로젝트 루트나 사용자 CLAUDE.md를 고친 내용은 /clear나 /compact 또는 다시 시작한 뒤부터 적용됩니다. 아직 읽히지 않은 하위 폴더 CLAUDE.md와 paths 규칙은 읽히는 시점의 내용이 들어갑니다.</p>
+        <p class="tp">경로 지정 규칙은 맨 위에 paths를 적어 두면 Claude가 그 경로의 파일을 다룰 때만 읽힙니다. @경로로 다른 파일을 가져오는 방식은 정리에는 좋지만 가져온 파일도 함께 읽혀서 토큰은 줄지 않습니다. 사람만 볼 메모는 &lt;!-- --&gt; 주석 블록으로 적으면 Claude에게 보내기 전에 빠집니다.</p><p class="tp">/memory로 파일을 열어 고치고, /context all의 Memory files 목록에서 읽힌 파일을 확인합니다. 세션 도중에 프로젝트 루트나 사용자 CLAUDE.md를 고친 내용은 /clear나 /compact 또는 다시 시작한 뒤부터 적용됩니다. 아직 읽히지 않은 하위 폴더 CLAUDE.md와 paths 규칙은 읽히는 시점의 내용이 들어갑니다.</p>
         
         <div class="code"><div class="cl"><span>.claude/rules/api.md&nbsp;(예시)</span><button class="copy" data-copy="---
 paths:
@@ -286,8 +286,8 @@ paths:
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/data-lite.js?v=35ffe7f1" defer=""></script>
-<script src="/assets/app.js?v=35ffe7f1" defer=""></script>
+<script src="/assets/data-lite.js?v=da815bdc" defer=""></script>
+<script src="/assets/app.js?v=da815bdc" defer=""></script>
 
 
 </body></html>
