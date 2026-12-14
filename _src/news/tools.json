@@ -1,5 +1,31 @@
 [
  {
+  "id": "ppt-to-pdf",
+  "title": "PPT PDF 변환 (PPTX → PDF · 파워포인트 없이)",
+  "desc": "파워포인트(.pptx) 파일을 슬라이드 한 장당 PDF 한 쪽으로 바꿉니다. 글 상자·그림·표·도형을 원래 자리에 그리고 글자는 찾기·복사가 되게 넣으며, 파워포인트 없이 되고 파일은 서버에 올리지 않습니다.",
+  "href": "/tools/ppt-to-pdf/",
+  "tag": "문서 파일 변환",
+  "cover": {
+   "t": "PPT를\nPDF로",
+   "line": "파워포인트 없이\n슬라이드 한 장 = 한 쪽"
+  },
+  "rel": [
+   "/tools/pdf-to-ppt/",
+   "/tools/word-to-pdf/",
+   "/tools/pdf-merge/"
+  ],
+  "thumb": "img/tools/ppt-to-pdf.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "PDF",
+  "where": "내 브라우저",
+  "kw": "ppt pdf 변환, pptx pdf 변환, 파워포인트 pdf 변환, ppt pdf, 피피티 pdf 변환, ppt를 pdf로, 파워포인트 없이 pdf, pptx를 pdf로, 발표 자료 pdf",
+  "cats": [
+   "파일 변환",
+   "PDF·문서"
+  ]
+ },
+ {
   "id": "pdf-redact",
   "title": "PDF 개인정보 가리기 (주민번호·전화번호 자동 찾기 · 글자까지 지움)",
   "desc": "PDF에서 주민번호·전화번호·이메일·계좌번호·카드번호를 찾아 검게 가리고, 가린 쪽은 그림으로 바꿔 밑의 글자까지 지웁니다. 이름·주소는 낱말을 적거나 칸을 직접 그려 가리고, PDF는 서버에 올리지 않습니다.",
