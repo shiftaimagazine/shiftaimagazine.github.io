@@ -1,0 +1,83 @@
+SHIFT AI 주간 방문 통계  2026-12-07 ~ 2026-12-13 (한국 시간)  · 비교: 2026-11-30 ~ 2026-12-06
+
+== 페이지 조회수: 236 (지난주 142, +66%)
+== 전체 합계(/stats/total): 462 = 페이지 조회 236 + 이벤트 226  (위 페이지 조회수와 같아야 맞음)
+   날짜별: 12-07 43 · 12-08 76 · 12-09 108 · 12-10 70 · 12-11 66 · 12-12 45 · 12-13 50 · 12-14 4
+   [진단] /stats/hits?limit=100&daily=true&start=2026-12-06T15%3A00%3A00Z&end=2026-12-13T15%3A00%3A00Z → 404 b'{"error":"not found"}'
+   [진단] 대체 요청 ['end', 'limit', 'start'] 로 목록 100개 받음
+== 많이 본 페이지 상위 20 (조회수 · 지난주 대비)
+      34    +55%  /  SHIFT AI MAGAZINE(시프트 AI 매거진) — 일하는 사람을 위한 AI 매거진
+      16   +129%  /tutorial/skills-researcher  연구자·대학원생이 깔아 두면 좋은 AI 스킬 7개, 문헌 조사·통계·논문 쓰기·동료 평가까
+      12   +140%  /tools  무료 AI 도구 37가지 — 설치·가입 없이 브라우저에서 바로 · SHIFT AI
+      11      새로  /tutorial/excel-data-analysis  엑셀 파일 올려서 요약·차트·이상한 숫자 찾기, AI 데이터 분석 프롬프트 8개 · SHI
+       7      새로  /tutorial/interview-intro-levels  면접 1분 자기소개, AI 프롬프트 레벨 1·2·3과 꼬리 질문 대비 8개 · SHIFT 
+       7   +133%  /tutorial/final-exam-quiz  강의 PDF로 기말고사 예상 문제 뽑는 프롬프트 8개, 과목별로 · SHIFT AI 튜토리
+       5      새로  /about  소개 · SHIFT AI
+       4      새로  /tutorial/slow-pc-ai-check  느려진 윈도우 노트북, 수리 맡기기 전에 AI에게 점검시키는 프롬프트 8개 · SHIFT 
+       4      새로  /tutorial/resume-reject-panel  이력서 내기 전에, AI 탈락 심사단에게 먼저 보여 주는 프롬프트 8개 · SHIFT AI
+       4   +100%  /column/korean-ai-models  하이퍼클로바X·엑사원·카나나·솔라·A.X, 국산 AI 모델 한 번에 정리 · SHIFT A
+       4    -33%  /tutorial/claude-animation-styles  클로드로 만드는 애니메이션 스타일 10가지, 프롬프트 모음 · SHIFT AI 튜토리얼
+       4      새로  /news  AI 뉴스 — 오늘의 인공지능 소식 · SHIFT AI
+       4    -60%  /tools/interpreter  실시간 번역 자막 무료 — 영어 회의·유튜브를 한국어 자막으로(크롬) · SHIFT AI
+       4   +100%  /tutorial  튜토리얼 · AI 실전 꿀팁 · SHIFT AI
+       3      새로  /dict/gemini-minis  제미나이 미니(Gemini minis) — 뜻과 최신 소식 · SHIFT AI 사전
+       3      새로  /tutorial/meeting-notes-gemini  조별과제 회의록, 녹음 파일 하나로 Gemini에게 맡기는 4단계 · SHIFT AI 튜토
+       3      새로  /tools/qr-code  QR 코드 만들기 무료 — 링크·와이파이·연락처 QR, 로고 넣기, 기간 제한 없음(PNG
+       3   +200%  /tutorial/hwp-documents  한글(HWP) 공문·보고서, AI로 요약하고 회신 초안 잡는 프롬프트 8개 · SHIFT 
+       3   +200%  /dict/bank-of-england  영란은행(Bank of England) 뜻 — 쉽게 풀이한 AI 용어 · SHIFT AI 
+       2      새로  /tutorial/excel-cleanup  엑셀 표 정리, AI에 파일 올리고 한 줄로 날짜 서식·중복 정리하는 프롬프트 8개 · S
+== 종류별 조회수: 튜토리얼 102 · 첫 화면 34 · AI 사전 34 · 기타 23 · 무료 도구 20 · 뉴스·기사 11 · 데일리 5 · 칼럼 4 · AI 길잡이 2 · AI 서비스 비교 1
+
+== 행동(이벤트) 이번 주 · 지난주
+-- 무료 도구 사용(페이지에서 처음 넣거나 누름): 8 (지난주 6)
+         2  /tools/qr-code/
+         1  /tools/free-alternatives/
+         1  /tools/csv-korean/
+         1  /tools/id-photo/
+         1  /tools/ai-tell/
+         1  /tools/table-ocr/
+         1  /tools/
+-- 무료 도구 실행 버튼: 2 (지난주 5)
+         2  /tools/interpreter/
+-- 무료 도구 결과 가져감(복사·저장): 1 (지난주 3)
+         1  /tools/table-ocr/
+-- 프롬프트 복사: 4 (지난주 2)
+         1  /tutorial/claude-animation-styles/
+         1  /tutorial/hwp-documents/
+         1  /tutorial/excel-data-analysis/
+         1  /tutorial/slow-pc-ai-check/
+-- 링크 복사: 0 (지난주 0)
+-- 무료 대체 프로그램 찾음: 0 (지난주 0)
+-- 대체 프로그램 못 찾음: 0 (지난주 0)
+-- 기사 끝 '함께 보면 좋은 콘텐츠' 클릭(간 곳): 0 (지난주 0)
+-- AI 사전 '바로 써 보기' 클릭(간 곳): 0 (지난주 0)
+-- 밖으로 나간 링크(사이트): 7 (지난주 3)
+         2  youtube.com
+         2  github.com
+         2  play.shiftaimagazine.com
+         1  support.google.com
+-- 틀린 곳 알려 주기 누름: 0 (지난주 0)
+
+== 들어온 곳 상위 20 (조회수)
+     126  Google
+      98  (직접 들어옴·알 수 없음)
+      28  www.threads.com
+      28  shiftaimagazine.com
+      18  threads
+      17  search.daum.net/search
+      16  m.search.daum.net/search
+      13  shiftaimagazine.com/tools
+      12  play.shiftaimagazine.com
+      11  www.facebook.com
+      10  chatgpt.com
+       6  Newsletter
+       6  search.naver.com
+       6  www.bing.com
+       5  instagram.com
+       5  m.search.daum.net
+       5  www.instagram.com
+       5  gemini.google.com
+       5  shiftaimagazine.com/notify-Samsung_new
+       4  chatgpt.com
+
+== 화면 크기: 휴대폰 28% · 태블릿·작은 노트북 2% · 컴퓨터 50% · 큰 모니터 19% · 알 수 없음 1%
