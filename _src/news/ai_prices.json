@@ -2,12 +2,29 @@
  "asof": "2026-12-01",
  "note": "표준 요금(실시간 호출) 기준, 100만 토큰당 달러. 일괄 처리(Batch) 할인·무료 사용량·세금 제외.",
  "fx": {
-  "rate": 1324.3,
-  "date": "2026-10-26",
+  "rate": 1319.6,
+  "date": "2026-12-11",
   "source": "한국자금중개 미화 매매기준율",
   "url": "https://kmbco.com/kor/rate/financial_rate.do"
  },
  "models": [
+  {
+   "provider": "OpenAI",
+   "name": "GPT-6.3 Astra",
+   "id": "gpt-6.3-astra",
+   "tier": "최상위",
+   "in": 8,
+   "cached": 0.4,
+   "out": 40,
+   "long": {
+    "over": 272000,
+    "in": 16,
+    "cached": 0.8,
+    "out": 60.0,
+    "note": "입력 27만 2천 토큰 초과"
+   },
+   "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+  },
   {
    "provider": "OpenAI",
    "name": "GPT-6.2 Astra",
@@ -182,24 +199,6 @@
    "cached": 0.075,
    "out": 7.5,
    "free": true,
-   "url": "https://ai.google.dev/gemini-api/docs/pricing"
-  },
-  {
-   "provider": "Google",
-   "name": "Gemini 4 Argon",
-   "id": "gemini-4-argon",
-   "tier": "최상위",
-   "in": 2,
-   "cached": 0.1,
-   "out": 10,
-   "changes": [
-    {
-     "from": "2026-12-01",
-     "in": 4,
-     "cached": 0.2,
-     "out": 20
-    }
-   ],
    "url": "https://ai.google.dev/gemini-api/docs/pricing"
   },
   {
