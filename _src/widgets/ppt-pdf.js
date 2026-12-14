@@ -555,7 +555,7 @@ function addFiles(fs){
   clearOut(); draw();
 }
 function draw(){
-  $("ppList").innerHTML = files.map((f,i)=>`<li><div class="pmn"><b>${K.esc(f.name)}</b><span>${K.kb(f.size)}</span></div><span class="pmbtn"><button type="button" data-rm="${i}" aria-label="빼기">✕</button></span></li>`).join("");
+  $("ppList").innerHTML = files.map((f,i)=>`<li class="one"><div class="pmn"><b>${K.esc(f.name)}</b><span>${K.kb(f.size)}</span></div><span class="pmbtn"><button type="button" data-rm="${i}" aria-label="빼기">✕</button></span></li>`).join("");
   $("ppGo").disabled = busy || !files.length;
   $("ppGo").textContent = files.length > 1 ? `${files.length}개 PDF로 바꾸기` : "PDF로 바꾸기";
   $("ppStatus").textContent = files.length ? `파일 ${files.length}개` : "";

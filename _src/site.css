@@ -486,7 +486,7 @@ html.theme-anim,html.theme-anim *{transition:background-color .35s ease,border-c
 .tstep .hint.warn{color:var(--text);background:var(--bg2);border-radius:8px;padding:10px 12px;margin-top:12px}
 .trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .trow .meta{font-size:13px;color:var(--sub)}
-.trow input[type=text],.trow input[type=number],.trow select{flex:1;min-width:200px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.trow input[type=text],.trow input[type=number],.trow input[type=password],.trow select{flex:1;min-width:200px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
 .tool textarea{width:100%;box-sizing:border-box;font:14.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans KR",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;resize:vertical;tab-size:12}
 .tool textarea:focus,.trow input:focus,.trow select:focus{outline:2px solid var(--ink);outline-offset:1px}
 .tool button.ghost{cursor:pointer;font-family:inherit}
@@ -2247,12 +2247,12 @@ footer .fsw p{margin:0;font-size:12.5px;color:#8A8A87}
 .totable td:focus{outline:2px solid var(--accent);outline-offset:-2px}
 .totable td.num{text-align:right;font-variant-numeric:tabular-nums}
 
-/* 사진 얼굴·번호판 모자이크(11/26) */
-.pmlist{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
-.pmlist button{position:relative;flex:none;width:64px;height:64px;border:2px solid var(--line);border-radius:8px;padding:0;overflow:hidden;background:var(--bg2);cursor:pointer}
-.pmlist button.on{border-color:var(--accent)}
-.pmlist img{width:100%;height:100%;object-fit:cover;display:block}
-.pmlist span{position:absolute;right:3px;bottom:3px;font-size:11px;font-weight:800;background:var(--ink);color:var(--bg);border-radius:999px;padding:0 6px}
+/* 사진 얼굴·번호판 모자이크(11/26) — 사진 목록은 div.pmlist 로만(ol.pmlist 파일 목록은 PDF 합치기·JPG→PDF·PPT→PDF·엑셀 합치기, 12/15) */
+div.pmlist{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
+div.pmlist button{position:relative;flex:none;width:64px;height:64px;border:2px solid var(--line);border-radius:8px;padding:0;overflow:hidden;background:var(--bg2);cursor:pointer}
+div.pmlist button.on{border-color:var(--accent)}
+div.pmlist img{width:100%;height:100%;object-fit:cover;display:block}
+div.pmlist span{position:absolute;right:3px;bottom:3px;font-size:11px;font-weight:800;background:var(--ink);color:var(--bg);border-radius:999px;padding:0 6px}
 .pmstage{display:flex;justify-content:center;background:var(--bg2);border-radius:10px;padding:8px}
 .pmwrap{position:relative;line-height:0}
 .pmwrap canvas{display:block;border-radius:4px}
@@ -2290,7 +2290,7 @@ footer .fsw p{margin:0;font-size:12.5px;color:#8A8A87}
 .bgstage canvas.brush{cursor:crosshair}
 .bgsplit input{width:180px}
 #bgColor{width:44px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.pmlist canvas{width:100%;height:100%;display:block}
+div.pmlist canvas{width:100%;height:100%;display:block}
 .upwarn{border:2px solid #b42318;background:#FEF3F2;color:#7a271a;border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.6}
 .upwarn b{display:block;color:#b42318;margin-bottom:2px}
 :root[data-theme="dark"] .upwarn{background:#2a1513;color:#fecdca}
