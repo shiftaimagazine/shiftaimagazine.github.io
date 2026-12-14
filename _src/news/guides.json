@@ -309,7 +309,8 @@
     "table-to-markdown",
     "redact",
     "table-to-chart",
-    "excel-merge"
+    "excel-merge",
+    "excel-compare"
    ],
    "prompts": [
     "spreadsheet-formulas-1",

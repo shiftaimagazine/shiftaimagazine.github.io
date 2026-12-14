@@ -1,0 +1,16 @@
+t: 엑셀 두 명단\n비교
+sub: 신청 명단과 입금 명단에서\n빠진 사람만 한 번에
+---
+<div class="row" style="gap:8px"><span class="badge b-xls">XLSX</span><span class="fname" style="font-size:15px">송년회 신청.xlsx</span><span class="meta">↔</span><span class="badge b-xls">XLSX</span><span class="fname" style="font-size:15px">회비 입금.xlsx</span></div>
+<div class="stats" style="grid-template-columns:1fr 1.35fr 1fr">
+  <div class="stat" style="background:var(--ok-bg)"><b style="color:var(--ok)">10</b><span>둘 다 있음</span></div>
+  <div class="stat" style="background:var(--bad-bg)"><b style="color:var(--bad)">5</b><span>송년회 신청에만</span></div>
+  <div class="stat" style="background:#FFF1C2"><b style="color:#6B4E00">1</b><span>값이 다름</span></div>
+</div>
+<div class="tbl" style="--cols:154px minmax(0,1fr) auto;font-size:15.5px">
+  <div class="tr th"><span>비교 결과</span><span>이름</span><span class="num">회비</span></div>
+  <div class="tr"><span><i class="chip bad" style="font-style:normal;font-size:13.5px;padding:3px 9px">회비 입금에 없음</i></span><span>장예린</span><span class="num">30,000</span></div>
+  <div class="tr"><span><i class="chip bad" style="font-style:normal;font-size:13.5px;padding:3px 9px">회비 입금에 없음</i></span><span>서다은</span><span class="num">30,000</span></div>
+  <div class="tr"><span><i class="chip warn" style="font-style:normal;font-size:13.5px;padding:3px 9px">값이 다름</i></span><span>정하늘</span><span class="num"><span class="del" style="padding:0 3px">30,000</span> → <span class="ins" style="padding:0 3px">20,000</span></span></div>
+</div>
+<div class="btns"><span class="btn">결과 엑셀(.xlsx) 받기</span><span class="btn ghost fit">기준값만 복사</span></div>
