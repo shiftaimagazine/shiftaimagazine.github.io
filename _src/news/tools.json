@@ -1,5 +1,31 @@
 [
  {
+  "id": "pdf-redact",
+  "title": "PDF 개인정보 가리기 (주민번호·전화번호 자동 찾기 · 글자까지 지움)",
+  "desc": "PDF에서 주민번호·전화번호·이메일·계좌번호·카드번호를 찾아 검게 가리고, 가린 쪽은 그림으로 바꿔 밑의 글자까지 지웁니다. 이름·주소는 낱말을 적거나 칸을 직접 그려 가리고, PDF는 서버에 올리지 않습니다.",
+  "href": "/tools/pdf-redact/",
+  "tag": "개인정보",
+  "cover": {
+   "t": "PDF\n개인정보 가리기",
+   "line": "주민번호·전화번호를 찾아\n글자까지 지우기"
+  },
+  "rel": [
+   "/tools/redact/",
+   "/tools/watermark/",
+   "/tools/pdf-password/"
+  ],
+  "thumb": "img/tools/pdf-redact.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "■",
+  "where": "내 브라우저",
+  "kw": "pdf 개인정보 가리기, pdf 마스킹, pdf 블랙아웃, pdf 가리기, pdf 검열, pdf 리댁션, 주민번호 가리기 pdf, pdf 개인정보 삭제, pdf 비식별화, 개인정보 마스킹 pdf",
+  "cats": [
+   "개인정보",
+   "PDF·문서"
+  ]
+ },
+ {
   "id": "pdf-ocr",
   "title": "스캔 PDF 글자 인식 (PDF OCR · 글자 검색되는 PDF)",
   "desc": "스캔하거나 사진으로 만든 PDF에서 한국어·영어 글자를 읽어 텍스트로 뽑거나, 찾기·복사가 되는 PDF로 다시 만듭니다. 글자 인식은 서버가 아니라 이 브라우저 안에서 합니다.",

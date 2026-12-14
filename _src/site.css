@@ -2435,3 +2435,19 @@ footer .fsw p{margin:0;font-size:12.5px;color:#8A8A87}
 .ierot .ghost{cursor:pointer}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iestage{background:repeating-conic-gradient(#26272a 0 25%,#1d1e21 0 50%) 0 0/18px 18px}}
 :root[data-theme="dark"] .iestage{background:repeating-conic-gradient(#26272a 0 25%,#1d1e21 0 50%) 0 0/18px 18px}
+.rdtypes{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.rdpages{display:flex;flex-direction:column;gap:18px;align-items:center;max-height:80vh;overflow:auto;padding:12px;background:var(--bg2);border-radius:12px;margin-top:8px}
+.rdpages:empty{display:none}
+.rdpage{position:relative;width:100%;max-width:760px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.15);cursor:crosshair;flex:none;user-select:none}
+.rdpages.draw .rdpage{touch-action:none}
+.rdpage canvas{display:block;width:100%;height:auto}
+.rdpage:not(.done){min-height:200px}
+.rdbx{position:absolute;inset:0}
+.rdb{position:absolute;padding:0;margin:0;border:2px solid #c8102e;background:rgba(200,16,46,.28);border-radius:2px;cursor:pointer}
+.rdb.hand{background:rgba(17,17,17,.55);border-color:#111}
+.rdb.off{background:transparent;border-style:dashed;border-color:#8a8a8a}
+.rdb:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.rdghost{position:absolute;border:2px dashed #111;background:rgba(17,17,17,.15);pointer-events:none}
+.rddraw{margin:4px 0 0;cursor:pointer;font-size:13px}
+.rddraw[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.rddraw{display:none}}
