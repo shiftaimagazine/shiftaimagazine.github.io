@@ -1,5 +1,31 @@
 [
  {
+  "id": "pdf-password",
+  "title": "PDF 암호 걸기·풀기 (AES-256 · 아는 암호로 해제)",
+  "desc": "PDF에 여는 암호를 AES-256으로 걸거나, 아는 암호로 잠긴 PDF를 풀어 암호 없는 사본을 만듭니다. 인쇄·복사·고치기를 막는 권한 암호도 걸 수 있고, 파일과 암호는 서버에 보내지 않습니다.",
+  "href": "/tools/pdf-password/",
+  "tag": "PDF",
+  "cover": {
+   "t": "PDF 암호\n걸기·풀기",
+   "line": "AES-256으로 잠그고,\n아는 암호로 풀기"
+  },
+  "rel": [
+   "/tools/pdf-merge/",
+   "/tools/pdf-compress/",
+   "/tools/watermark/"
+  ],
+  "thumb": "img/tools/pdf-password.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "🔒",
+  "where": "내 브라우저",
+  "kw": "pdf 암호, pdf 암호 걸기, pdf 암호 설정, pdf 비밀번호, pdf 비밀번호 걸기, pdf 암호 해제, pdf 암호 풀기, pdf 비밀번호 해제, pdf 잠금, pdf 잠금 해제, pdf 보안, pdf 인쇄 금지, pdf 복사 방지",
+  "cats": [
+   "PDF·문서",
+   "개인정보"
+  ]
+ },
+ {
   "id": "watermark",
   "title": "워터마크 넣기 (PDF·사진 · 신분증 사본 제출용)",
   "desc": "PDF나 사진에 '대외비', '○○은행 제출용' 같은 글자나 로고를 비치게 넣습니다. 가운데 대각선·바둑판·모서리, 크기·진하기를 고르고, 사진은 여러 장을 한 번에 처리하며 파일은 서버에 올리지 않습니다.",
@@ -11,7 +37,8 @@
   },
   "rel": [
    "/tools/photo-mosaic/",
-   "/tools/pdf-page-number/"
+   "/tools/pdf-page-number/",
+   "/tools/pdf-password/"
   ],
   "thumb": "img/tools/watermark.webp",
   "date": "2026-12-15",
