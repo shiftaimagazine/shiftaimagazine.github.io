@@ -2408,3 +2408,10 @@ footer .fsw p{margin:0;font-size:12.5px;color:#8A8A87}
 .trow.topts .inl select,.trow.topts .inl input[type=number]{flex:none;min-width:0;width:auto}
 .trow.topts .inl input[type=number]{width:76px}
 .trow.topts .inl input[type=checkbox],.trow.topts .inl input[type=radio]{width:auto;accent-color:var(--accent)}
+.wmchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.wmchips .ghost{font-size:13px;padding:5px 10px;font-weight:600;cursor:pointer}
+.odrop.small{padding:16px 14px;margin:8px 0}
+.odrop.small b{font-size:14.5px}
+.trow.topts input[type=range]{width:150px;accent-color:var(--accent)}
+.trow.topts output{min-width:3em;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.trow.topts small{color:var(--sub);font-size:12.5px}

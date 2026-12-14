@@ -31,6 +31,11 @@ async function font(doc, w="Regular"){
   const b = await getFont(w); padFix(b); doc.registerFontkit(window.fontkit);
   return doc.embedFont(b, {subset:true});
 }
+// 캔버스(미리 보기·사진)에도 PDF 와 같은 글꼴을 쓴다 → 미리 본 모양과 결과가 같다. 이름: "SHIFT Pretendard"
+const faces = {};
+function canvasFont(w="Bold"){
+  return faces[w] || (faces[w] = getFont(w).then(b=>{ const f = new FontFace("SHIFT Pretendard", b.slice(0), {weight: w==="Bold" ? "700" : "400"}); document.fonts.add(f); return f.load(); }).then(()=>"SHIFT Pretendard").catch(()=>"sans-serif"));
+}
 // 암호: pdf-lib 는 암호 PDF 를 열어도 내용을 못 읽는다. 열람 암호든 편집 제한이든 /Encrypt 가 있으면 먼저 알린다.
 function encrypted(bytes){
   const u = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), d = new TextDecoder("latin1");
@@ -90,5 +95,5 @@ function pages(s, n){
   }
   return set;
 }
-window.SHIFT_PK = {script, lib, zip, js, openJs, font, encrypted, load, frame, place, hex, safeName, save, kb, esc, toast, dropZone, isPdf, pages, LOCKED};
+window.SHIFT_PK = {script, lib, zip, js, openJs, font, canvasFont, encrypted, load, frame, place, hex, safeName, save, kb, esc, toast, dropZone, isPdf, pages, LOCKED};
 })();

@@ -1,5 +1,31 @@
 [
  {
+  "id": "watermark",
+  "title": "워터마크 넣기 (PDF·사진 · 신분증 사본 제출용)",
+  "desc": "PDF나 사진에 '대외비', '○○은행 제출용' 같은 글자나 로고를 비치게 넣습니다. 가운데 대각선·바둑판·모서리, 크기·진하기를 고르고, 사진은 여러 장을 한 번에 처리하며 파일은 서버에 올리지 않습니다.",
+  "href": "/tools/watermark/",
+  "tag": "PDF·사진",
+  "cover": {
+   "t": "워터마크\n넣기",
+   "line": "PDF·사진에 '제출용'·로고를\n비치게"
+  },
+  "rel": [
+   "/tools/photo-mosaic/",
+   "/tools/pdf-page-number/"
+  ],
+  "thumb": "img/tools/watermark.webp",
+  "date": "2026-12-15",
+  "mod": "2026-12-15",
+  "glyph": "W",
+  "where": "내 브라우저",
+  "kw": "워터마크, 워터마크 넣기, pdf 워터마크, 사진 워터마크, 이미지 워터마크, 워터마크 만들기, 신분증 사본 워터마크, 제출용 워터마크, 대외비 표시, 로고 넣기, 사진 로고 넣기",
+  "cats": [
+   "PDF·문서",
+   "사진·이미지",
+   "개인정보"
+  ]
+ },
+ {
   "id": "pdf-page-number",
   "title": "PDF 쪽 번호 넣기 (페이지 번호 매기기)",
   "desc": "PDF 모든 쪽에 쪽 번호를 넣습니다. 위·아래 여섯 자리와 '1 / 10' 같은 모양을 고르고, 표지를 건너뛰거나 시작 번호를 바꿀 수 있으며, 파일은 서버에 올리지 않습니다.",
@@ -11,6 +37,7 @@
   },
   "rel": [
    "/tools/pdf-merge/",
+   "/tools/watermark/",
    "/tools/pdf-sign/"
   ],
   "thumb": "img/tools/pdf-page-number.webp",
