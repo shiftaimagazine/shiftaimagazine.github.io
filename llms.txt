@@ -137,6 +137,13 @@
 - [AI 팩트체크, 답변 속 숫자·날짜·가격을 원문으로 확인하는 프롬프트 9개](https://shiftaimagazine.com/tutorial/verify-numbers/): AI 답변에 나오는 숫자는 그럴듯해서 더 위험합니다. 출처 붙이기부터 단위·기준일·자체 발표 구분까지, 숫자를 믿기 전에 던질 팩트체크 질문을 모았습니다.
 
 ## 무료 도구
+- [PPT PDF 변환 (PPTX → PDF · 파워포인트 없이)](https://shiftaimagazine.com/tools/ppt-to-pdf/): 파워포인트(.pptx) 파일을 슬라이드 한 장당 PDF 한 쪽으로 바꿉니다. 글 상자·그림·표·도형을 원래 자리에 그리고 글자는 찾기·복사가 되게 넣으며, 파워포인트 없이 되고 파일은 서버에 올리지 않습니다.
+- [PDF 개인정보 가리기 (주민번호·전화번호 자동 찾기 · 글자까지 지움)](https://shiftaimagazine.com/tools/pdf-redact/): PDF에서 주민번호·전화번호·이메일·계좌번호·카드번호를 찾아 검게 가리고, 가린 쪽은 그림으로 바꿔 밑의 글자까지 지웁니다. 이름·주소는 낱말을 적거나 칸을 직접 그려 가리고, PDF는 서버에 올리지 않습니다.
+- [스캔 PDF 글자 인식 (PDF OCR · 글자 검색되는 PDF)](https://shiftaimagazine.com/tools/pdf-ocr/): 스캔하거나 사진으로 만든 PDF에서 한국어·영어 글자를 읽어 텍스트로 뽑거나, 찾기·복사가 되는 PDF로 다시 만듭니다. 글자 인식은 서버가 아니라 이 브라우저 안에서 합니다.
+- [이미지 크기 조절·자르기·회전 (픽셀·퍼센트·여러 장)](https://shiftaimagazine.com/tools/image-crop/): 사진 크기를 픽셀이나 퍼센트로 바꾸고, 원하는 부분만 자르고, 90°씩 돌리거나 뒤집습니다. 1:1·4:3·16:9 같은 비율로 자르거나 가로×세로를 정확히 맞추고, 30장까지 한 번에 바꾸며 사진은 서버에 올리지 않습니다.
+- [PDF 암호 걸기·풀기 (AES-256 · 아는 암호로 해제)](https://shiftaimagazine.com/tools/pdf-password/): PDF에 여는 암호를 AES-256으로 걸거나, 아는 암호로 잠긴 PDF를 풀어 암호 없는 사본을 만듭니다. 인쇄·복사·고치기를 막는 권한 암호도 걸 수 있고, 파일과 암호는 서버에 보내지 않습니다.
+- [워터마크 넣기 (PDF·사진 · 신분증 사본 제출용)](https://shiftaimagazine.com/tools/watermark/): PDF나 사진에 '대외비', '○○은행 제출용' 같은 글자나 로고를 비치게 넣습니다. 가운데 대각선·바둑판·모서리, 크기·진하기를 고르고, 사진은 여러 장을 한 번에 처리하며 파일은 서버에 올리지 않습니다.
+- [PDF 쪽 번호 넣기 (페이지 번호 매기기)](https://shiftaimagazine.com/tools/pdf-page-number/): PDF 모든 쪽에 쪽 번호를 넣습니다. 위·아래 여섯 자리와 '1 / 10' 같은 모양을 고르고, 표지를 건너뛰거나 시작 번호를 바꿀 수 있으며, 파일은 서버에 올리지 않습니다.
 - [엑셀 두 명단 비교 (겹치는 사람·빠진 사람 찾기)](https://shiftaimagazine.com/tools/excel-compare/): 엑셀 두 파일이나 한 파일의 두 시트, 붙여 넣은 목록을 이름·연락처 같은 기준 열로 맞춰 양쪽에 다 있는 사람, 한쪽에만 있는 사람, 정보가 바뀐 사람을 나눠 줍니다. 결과는 색을 칠한 엑셀로 받고, 파일은 서버에 올리지 않습니다.
 - [GIF MP4 변환 (움짤 → 동영상)](https://shiftaimagazine.com/tools/gif-to-mp4/): GIF(움짤)를 MP4 동영상으로 바꿔 용량을 몇 분의 일로 줄입니다. 장면 시간을 그대로 옮기고, 짧은 움짤은 3번 반복이나 10초 채우기로 늘릴 수 있으며, 파일은 서버에 올리지 않습니다.
 - [워드 PDF 변환 (DOCX → PDF)](https://shiftaimagazine.com/tools/word-to-pdf/): 워드 문서(.docx)를 넣으면 바로 PDF로 바꿉니다. 워드가 없는 컴퓨터·휴대폰에서도 되고, 여러 파일을 한 번에 바꿉니다. 파일은 서버에 올리지 않습니다.
@@ -173,7 +180,7 @@
 - [AI 답변 서식 정리기 (마크다운 기호 지우기)](https://shiftaimagazine.com/tools/ai-format/): 챗GPT·클로드 답을 카톡·한글에 붙이면 생기는 **, #, 표 기호를 지우고 제목·목록·표를 붙일 곳에 맞게 정리합니다. 한글·워드에는 서식째, 엑셀에는 칸이 나뉜 표로 복사합니다.
 - [사진 위치정보(EXIF) 지우기](https://shiftaimagazine.com/tools/exif-remove/): 사진에 숨은 GPS 위치·휴대폰 기종·찍은 날짜를 보여 주고, 화질은 그대로 둔 채 그 정보만 지웁니다. 중고 거래·블로그에 집에서 찍은 사진을 올리기 전에 쓰세요.
 - [이미지 압축·인스타 규격 자르기](https://shiftaimagazine.com/tools/image-resize/): 사진 용량을 1MB·500KB 이하로 줄이거나 인스타그램 피드 1080×1350, 스토리·릴스 1080×1920 크기로 여러 장을 한 번에 자릅니다. 자를 자리는 끌어서 고릅니다.
-- [PDF 합치기·나누기·쪽 뽑기](https://shiftaimagazine.com/tools/pdf-merge/): PDF 여러 개를 하나로 합치고, 쪽마다·범위마다 나누고, 필요한 쪽만 골라 새 PDF로 만듭니다. 계약서·지원 서류도 서버에 올리지 않고 브라우저 안에서 처리합니다.
+- [PDF 합치기·나누기·쪽 뽑기](https://shiftaimagazine.com/tools/pdf-merge/): PDF 여러 개를 하나로 합치고, 쪽마다·범위마다 나누고, 필요한 쪽만 골라 새 PDF로 만들고, 쪽 순서를 끌어서 바꿉니다. 계약서·지원 서류도 서버에 올리지 않고 브라우저 안에서 처리합니다.
 - [엑셀·CSV → 마크다운 표 변환](https://shiftaimagazine.com/tools/table-to-markdown/): 엑셀·구글 시트에서 복사한 칸이나 .xlsx·CSV 파일을 AI가 잘 읽는 마크다운 표로 바꿉니다. 필요한 열만 고르고 빈 줄을 빼서 AI에 보낼 양과 토큰을 줄입니다.
 - [프롬프트 비교 (바뀐 부분 표시)](https://shiftaimagazine.com/tools/prompt-diff/): 고치기 전과 고친 뒤의 프롬프트를 나란히 놓고 더한 말은 초록, 뺀 말은 빨강으로 표시합니다. 낱말·글자·줄 단위로 보고 토큰 수 변화까지 확인합니다.
 - [AI 구독료 계산기](https://shiftaimagazine.com/tools/ai-subscriptions/): 챗GPT·클로드·제미나이·그록 요금제를 고르면 한 달·1년 구독료를 원화로 더하고, 겹치는 챗봇 구독과 연간 결제로 아끼는 돈을 보여 줍니다.
