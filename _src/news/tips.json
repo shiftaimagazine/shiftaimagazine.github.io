@@ -1,5 +1,36 @@
 [
  {
+  "id": "2026-12-15-1138-howto",
+  "date": "2026-12-15",
+  "tag": "Copy Prompt",
+  "title": "줄글 보고서를 개조식으로",
+  "sub": "~함·~임, □·○로 한 장 정리",
+  "parts": [
+   "줄글로 쓴 보고서, '~함·~임' 개조식으로 다시 고치고 계신가요?\n\n초안을 그대로 붙이고\n아래 프롬프트를 쓰면\n□·○ 항목으로 나뉜\n한 장짜리 개조식 보고서가 나와요.\n\n숫자·날짜·이름이 그대로인지 확인하세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/Dg8-3m_Cdzs",
+  "sources": []
+ },
+ {
+  "id": "2026-12-15-0737-howto",
+  "date": "2026-12-15",
+  "tag": "Copy Prompt",
+  "title": "팀별 엑셀 7개 한 표로 취합",
+  "sub": "열 이름이 달라도 맞춰서 합치기",
+  "parts": [
+   "팀별로 받은 엑셀 7개, 양식이 다 달라서 복붙하고 계신가요?\n\n파일을 AI 채팅에 한꺼번에 올리고\n아래 프롬프트를 쓰면\n열 이름을 맞춘 취합표 하나가 나와요.\n어느 파일에서 온 줄인지도 같이요.\n\n합계는 원본과 꼭 맞춰 보세요.",
+   "회사 파일이라 AI에 올리기 꺼려지면, 열 이름이 같은 파일끼리는 브라우저 안에서 바로 합치는 무료 도구(SHIFT 엑셀 합치기)도 있어요. 가입 없이 쓰고, 파일은 밖으로 안 나가요.\nhttps://shiftaimagazine.com/tools/excel-merge/?utm_source=threads"
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/Dg8jbE0myBi",
+  "sources": [
+   "https://shiftaimagazine.com/tools/excel-merge/"
+  ]
+ },
+ {
   "id": "2026-12-14-1136-howto",
   "date": "2026-12-14",
   "tag": "Copy Prompt",
