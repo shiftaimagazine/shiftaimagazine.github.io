@@ -1,5 +1,19 @@
 [
  {
+  "id": "2026-12-16-0736-howto",
+  "date": "2026-12-16",
+  "tag": "Copy Prompt",
+  "title": "인수인계서 메모로 초안 쓰기",
+  "sub": "업무·주기·파일 위치를 한 표로",
+  "parts": [
+   "연말 인사이동, 인수인계서 아직 한 줄도 못 쓰셨나요?\n\n업무 메모·자주 쓰는 폴더 이름·\n매달 보내는 메일 제목을 통째로 붙이고\n아래 프롬프트를 쓰면\n업무별 인수인계 표가 나와요.\n\n비밀번호·개인정보는 빼고 붙이세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/Dg_IM9gjMvD",
+  "sources": []
+ },
+ {
   "id": "2026-12-15-1138-howto",
   "date": "2026-12-15",
   "tag": "Copy Prompt",
