@@ -1,0 +1,492 @@
+{
+ "articles": [
+  {
+   "id": "2026-12-18-gemini-titanium-cyber",
+   "cat": "보안·안전",
+   "date": "2026-12-18",
+   "time": "06:50",
+   "title": "제미나이 티타늄, 크로미움 취약점 140개",
+   "sub": "구글 딥마인드의 사이버 방어 모델 · 승인된 파트너만 사용 · 입력 100만 토큰당 6달러",
+   "hook": "구글(Google)이 12월 16일 사이버 방어용 프런티어 모델 제미나이 티타늄(Gemini Titanium)을 공개했습니다. 크롬 보안팀 시험에서 알려지지 않은 크로미움 취약점 140개를 찾았다고 밝혔고(자체 발표 기준) 심사를 거친 파트너만 쓸 수 있습니다.",
+   "try": "크롬을 쓰고 있다면 설정의 Chrome 정보 화면을 열어 브라우저가 최신 버전으로 업데이트됐는지 확인해 보세요.",
+   "who": "회사 보안을 맡거나 크롬 기반 서비스를 운영하는 담당자",
+   "facts": [
+    [
+     "발표 주체",
+     "구글(Google) 딥마인드"
+    ],
+    [
+     "날짜",
+     "2026년 12월 16일"
+    ],
+    [
+     "무엇",
+     "사이버 방어용 프런티어 모델 제미나이 티타늄"
+    ],
+    [
+     "핵심 숫자",
+     "크로미움 미공개 취약점 140개(자체 발표 기준)"
+    ],
+    [
+     "이용",
+     "페어윈드 비컨 등급의 승인 파트너, API 입력 100만 토큰당 6달러·출력 30달러"
+    ],
+    [
+     "원문",
+     "구글 블로그"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "구글(Google)이 12월 16일 블로그에서 사이버 방어용 프런티어 모델 제미나이 티타늄(Gemini Titanium)을 공개했습니다. 크롬 보안팀이 크로미움 코드에 시험한 결과 이전에 알려지지 않은 취약점 140개를 찾았다고 밝혔습니다(자체 발표 기준). 모델은 심사를 거친 파트너에게만 열려 있고 한국 기관의 참여 여부는 글에 나오지 않습니다."
+    },
+    {
+     "ul": [
+      [
+       "크로미움 미공개 취약점 140개",
+       "같은 급 경쟁 모델보다 검증된 취약점이 5배 많았습니다"
+      ],
+      [
+       "승인 파트너만 사용",
+       "페어윈드 프로그램의 새 등급 페어윈드 비컨으로 제공합니다"
+      ],
+      [
+       "입력 100만 토큰당 6달러",
+       "출력은 100만 토큰당 30달러이고 API로 씁니다"
+      ]
+     ]
+    },
+    {
+     "h": "크롬 코드에서 찾은 것"
+    },
+    {
+     "p": "크롬 보안팀은 코드멘더(CodeMender)로 티타늄을 크로미움의 멀티 프로세스 C++ 코드에 시험했습니다. 티타늄은 같은 급 경쟁 모델보다 검증된 취약점을 5배 많이 찾았고 그 가운데 140개는 이전 모델들이 놓친 구성 요소 사이의 결함을 포함해 처음 발견된 것이었습니다. 다른 주요 모델과 비교한 패치 품질은 97% 넘는 경우에서 더 높았습니다(자체 발표 기준). 크롬의 이 작업 흐름으로 2026년에 들어간 보안 수정은 2,000건이 넘습니다."
+    },
+    {
+     "h": "일곱 가지 방어 업무를 맡도록 만들었습니다"
+    },
+    {
+     "p": "티타늄은 취약점 찾기, 공격 재현, 침투 테스트, 패치, 악성코드 역분석, 보안 운영, AI 레드팀까지 일곱 가지 일을 하도록 설계됐습니다. 위즈(Wiz) 시험에서는 프록시 허용 목록 우회에서 인증 없는 클라우드 접근까지 이어지는 새 경로를 15분 만에 찾았는데 이전 에이전트들은 370시간 넘게 돌려도 치명적인 결과가 없었습니다. 맨디언트(Mandiant) 시험에서는 독립 실행 프로그램의 99.05%를 바이트 단위로 다시 만들었고 컴퓨터 9대와 취약점 37개로 된 시험망에서 알려진 권한 상승 경로를 2시간 안에 모두 찾았습니다. 48시간 동안 미리 써 본 연구자 다섯 명 또는 팀은 책임 있는 공개 절차로 제로데이 100개 넘게를 보고했습니다."
+    },
+    {
+     "h": "쓸 수 있는 곳은 심사를 거친 조직입니다"
+    },
+    {
+     "p": "페어윈드 비컨은 구글의 신뢰된 사이버 방어자 프로그램인 페어윈드의 새 등급으로 승인된 핵심 기반시설 운영자, 동맹국 정부, 허가받은 레드팀·보안 연구 업체가 대상이고 심사가 더 엄격합니다. 기본 페어윈드 등급은 심사를 거친 기업과 방어 업체가 안전장치를 건 제미나이 모델을 쓰는 곳입니다. 티타늄은 비컨 파트너에게 API로 제공되고 코드멘더 연결은 앞으로 몇 주 안에 열립니다. 화생방·핵(CBRN) 관련 보호와 증류 방지 보호는 계속 켜져 있으며 간접 프롬프트 인젝션 시험(Gray Swan IPI 2.0)의 공격 성공률은 0.3%로 제미나이 4 네온의 2.3%보다 낮았습니다."
+    }
+   ],
+   "ask": "보안 점검에 AI 모델을 쓴다면 어디까지 맡기고 어디부터 사람이 확인해야 할까요?",
+   "sources": [
+    [
+     "구글 블로그 — Gemini Titanium",
+     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    ]
+   ],
+   "terms": [
+    "제미나이 티타늄",
+    "페어윈드 프로그램",
+    "크로미움",
+    "취약점",
+    "제로데이",
+    "침투 테스트",
+    "레드팀",
+    "패치",
+    "프롬프트 인젝션",
+    "위즈",
+    "제미나이 4 네온"
+   ],
+   "image": {
+    "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "og": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png",
+    "credit": "이미지: Google",
+    "alt": "구글 제미나이 티타늄 소개 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "12월 16일 게시",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) Published Dec 16, 2026, by Raluca Ada Popa, Google DeepMind."
+    },
+    {
+     "claim": "140개 취약점, 5배",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) 5x more verified vulnerabilities than competing models in its class. 140 previously unknown vulnerabilities, including cross-component flaws earlier models missed."
+    },
+    {
+     "claim": "패치 품질 97%",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) Higher-quality patches than other leading models tested in over 97% of cases."
+    },
+    {
+     "claim": "2026년 보안 수정 2,000건",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) The Chrome pipeline landed over 2,000 security fixes in 2026."
+    },
+    {
+     "claim": "일곱 가지 능력",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) seven capabilities: vulnerability discovery, exploitation, penetration testing, patching, malware reverse engineering, security operations, and AI red teaming"
+    },
+    {
+     "claim": "위즈 15분, 370시간",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) chained a previously unknown route ... in 15 minutes. Prior agents logged 370+ hours with zero critical findings."
+    },
+    {
+     "claim": "맨디언트 99.05%, 9대·37개·2시간",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) Rebuilt nearly 99.05% of a standalone program byte-for-byte. On a 9-computer, 37-vulnerability test network, it found all known privilege escalation paths in under two hours."
+    },
+    {
+     "claim": "연구자 5명·48시간·100개",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) Five researchers or groups had 48 hours of access and reported more than 100 zero-days, all under responsible disclosure."
+    },
+    {
+     "claim": "페어윈드 비컨 대상",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) Fairwind Beacon: approved critical infrastructure operators, allied governments, and authorized red-team and security research providers, with stricter vetting."
+    },
+    {
+     "claim": "가격",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) $6 per million input tokens, $30 per million output tokens."
+    },
+    {
+     "claim": "코드멘더 몇 주 안에",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) Available via API to Fairwind Beacon partners, with CodeMender access in the coming weeks."
+    },
+    {
+     "claim": "CBRN·증류 방지, IPI 2.0 0.3% vs 2.3%",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "quote": "(열람 요약) CBRN and anti-distillation protections stay active. Gray Swan IPI 2.0: 0.3% ASR@15, versus 2.3% for Neon."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-adobe-genai-off-switch",
+   "cat": "모델·제품",
+   "date": "2026-12-18",
+   "time": "06:49",
+   "title": "포토샵·라이트룸, 생성형 AI 끄는 설정",
+   "sub": "환경 설정에서 체크 하나로 끄고 켜기 · 기본값은 켜짐 · 일러스트레이터·인디자인은 1월",
+   "hook": "어도비(Adobe)가 12월 16일 포토샵과 라이트룸에 생성형 AI 기능을 끄는 설정을 넣었다고 밝혔습니다. 환경 설정의 'Enable generative AI features' 항목으로 끄고 켜며 피사체 선택 같은 생성형이 아닌 AI 도구는 그대로 남습니다.",
+   "try": "포토샵 28.1 이상을 쓰고 있다면 환경 설정에서 'Enable generative AI features' 항목을 찾아 지금 켜져 있는지 확인해 보세요.",
+   "who": "포토샵·라이트룸으로 사진과 디자인 작업을 하는 분",
+   "facts": [
+    [
+     "발표 주체",
+     "어도비(Adobe)"
+    ],
+    [
+     "날짜",
+     "2026년 12월 16일"
+    ],
+    [
+     "무엇",
+     "포토샵·라이트룸의 생성형 AI 끄기 설정"
+    ],
+    [
+     "필요 버전",
+     "포토샵 28.1, 라이트룸 클래식 16.1, 라이트룸 10.1"
+    ],
+    [
+     "다음 적용",
+     "일러스트레이터·인디자인 1월, 프리미어·애프터 이펙트 봄"
+    ],
+    [
+     "원문",
+     "어도비 블로그"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "어도비(Adobe)가 12월 16일 블로그에서 포토샵(데스크톱·웹)과 라이트룸(데스크톱·클래식·웹)에 생성형 AI 기능을 끄는 설정을 넣었다고 밝혔습니다. 환경 설정에서 'Enable generative AI features' 체크를 해제하면 되고 기본값은 켜짐입니다. 일러스트레이터와 인디자인에는 1월에, 프리미어와 애프터 이펙트에는 봄에 같은 설정이 들어갑니다."
+    },
+    {
+     "ul": [
+      [
+       "환경 설정 체크 하나로 끄고 켭니다",
+       "포토샵 28.1, 라이트룸 클래식 16.1, 라이트룸 10.1부터"
+      ],
+      [
+       "피사체 선택·마스킹은 남습니다",
+       "생성형이 아닌 AI 도구는 그대로 씁니다"
+      ],
+      [
+       "다음은 일러스트레이터·인디자인",
+       "1월, 프리미어·애프터 이펙트는 봄"
+      ]
+     ]
+    },
+    {
+     "h": "꺼도 남는 도구와 바뀌는 화면"
+    },
+    {
+     "p": "설정을 꺼도 포토샵의 피사체 선택(Select Subject)이나 라이트룸의 마스킹처럼 생성형이 아닌 AI 도구는 계속 쓸 수 있습니다. 블로그는 \"Even without generative AI features, you'll still have access to a broad range of pro-grade tools\"라고 적었습니다. 포토샵에서는 생성형 기능이 화면에 남되 회색으로 바뀌고 라이트룸에서는 위치에 따라 회색으로 바뀌거나 숨겨집니다. 어도비는 앞서 어도비 카메라 로(Camera Raw)에도 생성형 AI를 끄는 기능을 넣었습니다."
+    },
+    {
+     "h": "설정이 바꾸지 않는 것"
+    },
+    {
+     "p": "이 설정은 이미 파일이나 가져온 콘텐츠에 붙은 생성형 AI 메타데이터를 지우지 않고 다른 회사 플러그인의 생성형 AI도 끄지 않습니다. 어도비 제품으로 생성형 AI를 써서 만들거나 고친 콘텐츠에는 C2PA 메타데이터가 자동으로 붙으며 생성형 AI 표시를 보여 줄지는 어도비가 아니라 각 플랫폼이 정한다고 어도비는 설명합니다. 기업 관리자가 이 설정을 제품별로 정하는 기능은 아직 없고 준비 중입니다."
+    },
+    {
+     "h": "생성형 기능을 쓰는 사람도 적지 않습니다"
+    },
+    {
+     "p": "어도비에 따르면 생성형 채우기(Generative Fill)는 포토샵에서 가장 많이 쓰는 기능 다섯 개에 들고 라이트룸 사용자의 3분의 1 가까이가 생성형 AI 기능을 씁니다. 어도비는 어떤 생성형 기능을 쓸지 더 잘게 고르는 설정, 기능 이름 통일, 꺼진 기능의 표시 방식 통일을 다음 작업으로 들었고 웹과 모바일 적용 시기는 밝히지 않았습니다."
+    }
+   ],
+   "ask": "사진 편집에서 생성형 AI를 끄고 작업해야 하는 경우가 있나요?",
+   "sources": [
+    [
+     "어도비 블로그 — Expanding choice, control and transparency over generative AI across Creative Cloud",
+     "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud"
+    ]
+   ],
+   "terms": [
+    "어도비",
+    "포토샵",
+    "생성형 AI",
+    "C2PA 콘텐츠 자격 증명"
+   ],
+   "image": {
+    "page": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+    "og": "https://blog.adobe.com/en/publish/2026/12/16/media_1237fea1e79590fed1dfa31dc7eb86e2d3ac0e617.png?width=1200&format=pjpg&optimize=medium",
+    "credit": "이미지: Adobe",
+    "alt": "어도비 생성형 AI 설정 안내 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "12월 16일 게시",
+     "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+     "quote": "(열람 요약) Published 12-16-2026 by Deepa Subramaniam."
+    },
+    {
+     "claim": "기본값 켜짐, 환경 설정",
+     "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+     "quote": "Generative AI features are enabled by default, and you can turn them off in your Preferences"
+    },
+    {
+     "claim": "필요 버전",
+     "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+     "quote": "(열람 요약) Required versions are Photoshop 28.1, Lightroom Classic 16.1, and Lightroom 10.1."
+    },
+    {
+     "claim": "다음 적용 일정",
+     "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+     "quote": "(열람 요약) Illustrator and InDesign in January. Premiere and After Effects in the spring."
+    },
+    {
+     "claim": "남는 도구",
+     "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+     "quote": "Even without generative AI features, you'll still have access to a broad range of pro-grade tools"
+    },
+    {
+     "claim": "화면 표시",
+     "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+     "quote": "(열람 요약) In Photoshop, generative features stay visible but are grayed out. In Lightroom, they are grayed out or hidden."
+    },
+    {
+     "claim": "메타데이터·플러그인",
+     "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+     "quote": "(열람 요약) It does not remove existing generative AI metadata ... does not disable generative AI in third-party plugins."
+    },
+    {
+     "claim": "C2PA 자동 첨부, 플랫폼이 표시 결정",
+     "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+     "quote": "(열람 요약) C2PA metadata is automatically attached ... platforms, not Adobe, decide whether and how generative AI labels appear."
+    },
+    {
+     "claim": "관리자 기능 준비 중",
+     "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+     "quote": "(열람 요약) working to extend the new generative AI setting to enterprise admins"
+    },
+    {
+     "claim": "Generative Fill 상위 5, 라이트룸 3분의 1",
+     "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+     "quote": "(열람 요약) Generative Fill is one of the five most-used features in Photoshop. Nearly a third of users use Lightroom's generative AI features."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-anthropic-economic-index-jobs",
+   "cat": "비즈니스·일자리",
+   "date": "2026-12-18",
+   "time": "06:48",
+   "title": "AI 노출 직군, 실업률 차이는 아직 없어",
+   "sub": "앤트로픽 경제 지수 12월 보고서 · 노출 산업 생산성 20% 넘게 상승 · 신입 채용은 약세",
+   "hook": "앤트로픽(Anthropic)이 12월 15일 경제 지수 보고서에서 AI 노출이 큰 직군과 다른 직군의 실업률 차이가 2022년부터 약 -1%포인트로 그대로라고 밝혔습니다. 노출 산업의 생산성은 크게 올랐고 신입 채용과 컴퓨터 전공 입학은 줄었습니다.",
+   "try": "보고서 원문의 AI 노출이 큰 산업 목록을 열어 내가 일하는 업종이 어느 쪽에 들어 있는지 확인해 보세요.",
+   "who": "AI가 내 직무와 채용에 주는 영향이 궁금한 직장인과 취업 준비생",
+   "facts": [
+    [
+     "발표 주체",
+     "앤트로픽(Anthropic) 경제팀"
+    ],
+    [
+     "날짜",
+     "2026년 12월 15일(미국 시각)"
+    ],
+    [
+     "무엇",
+     "앤트로픽 경제 지수 보고서 'Undercurrents'"
+    ],
+    [
+     "핵심 숫자",
+     "노출 산업 생산성 2022년 11월 이후 20% 넘게 상승, 덜 노출된 산업 3%"
+    ],
+    [
+     "범위",
+     "미국 자료 중심, 한국 자료 없음"
+    ],
+    [
+     "원문",
+     "앤트로픽 리서치 글"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "앤트로픽(Anthropic) 경제팀이 12월 15일(미국 시각) 경제 지수 보고서 'Undercurrents'를 내고 AI 노출이 큰 직군과 다른 직군의 실업률 차이가 2022년부터 약 -1%포인트로 유지되고 있다고 밝혔습니다. 실질 시급도 두 집단이 거의 같은 속도로 움직였습니다. 생산성은 AI 노출 산업에서 크게 올랐고 신입 채용과 컴퓨터 전공 입학에서는 변화가 먼저 보였습니다."
+    },
+    {
+     "ul": [
+      [
+       "실업률·임금 차이는 아직 없습니다",
+       "실업률 차이는 약 -1%포인트로 유지됐고 실질 시급도 함께 움직였습니다"
+      ],
+      [
+       "노출 산업 생산성 20% 넘게 상승",
+       "덜 노출된 산업은 3%였습니다"
+      ],
+      [
+       "신입과 전공 선택에는 변화",
+       "4년제 컴퓨터 전공 입학이 2024년 정점보다 20% 가까이 줄었습니다"
+      ]
+     ]
+    },
+    {
+     "h": "생산성은 노출 산업에서 크게 올랐습니다"
+    },
+    {
+     "p": "미국 노동생산성은 2023년 이후 해마다 2.8% 늘어 2012~2019년의 1.3%를 웃돌았습니다. 2022년 11월 이후 AI 노출이 큰 산업의 생산성은 20% 넘게 올랐지만 덜 노출된 산업은 3%였습니다. 저자들은 2025년 이후 AI가 미국 생산성 증가율을 해마다 0.3~1%포인트 끌어올린 것으로 추정하면서 AI가 유일한 원인은 아닐 것이라고 적었습니다. 분석에는 2026년 2분기까지 63개 산업의 자료가 쓰였습니다."
+    },
+    {
+     "h": "실업률과 임금은 같이 움직였습니다"
+    },
+    {
+     "p": "현재 미국 실업률은 4.0%로 2026년 1월보다 조금 낮아졌습니다. 노출 직군의 실질 시급은 다른 직군과 거의 같은 속도로 올랐고 2025년부터는 두 집단 모두 정체됐습니다. 노출이 가장 큰 쪽은 데이터 처리, 보험, 출판, 증권, 컴퓨터 시스템, 은행, 소프트웨어이고 가장 작은 쪽은 트럭 운송, 영화, 금속 가공, 석유, 소매업입니다."
+    },
+    {
+     "h": "신입 채용과 전공 선택에서 먼저 나타난 변화"
+    },
+    {
+     "p": "AI 노출 직군에서는 신입 고용이 다른 직군보다 크게 줄었다는 스탠퍼드 연구를 보고서가 인용했습니다. 4년제 컴퓨터 전공 입학은 2017~2024년에 54% 늘었다가 2024년 정점 이후 20% 가까이 줄었습니다. 앤트로픽 설문에서 노출 직군의 34%가 최근 석 달 동안 채용이 느려졌다고 답했고 다른 직군은 25%였습니다. 다만 설문은 개인용 클로드 요금제 사용자만 대상으로 했고 원격 근무, 금리, 무역 같은 다른 변화도 같은 기간에 겹쳤다고 보고서는 적었습니다."
+    }
+   ],
+   "ask": "내 업무에서 AI가 먼저 바꾼 것은 일의 양인가요, 뽑는 사람의 수인가요?",
+   "sources": [
+    [
+     "앤트로픽 — Anthropic Economic Index report: Undercurrents",
+     "https://www.anthropic.com/research/economic-index-december-2026-report"
+    ]
+   ],
+   "terms": [
+    "앤트로픽",
+    "앤트로픽 경제 지수",
+    "클로드"
+   ],
+   "image": {
+    "page": "https://www.anthropic.com/research/economic-index-december-2026-report",
+    "og": "https://assets.claude.com/c4d57c1e4b675f80b6dd1f22d5e57aadbfcecf9f.jpg",
+    "credit": "이미지: Anthropic",
+    "alt": "앤트로픽 경제 지수 보고서 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "12월 15일 게시",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) Published Dec 15, 2026; modified Dec 16, 2026."
+    },
+    {
+     "claim": "실업률 차이 약 -1%포인트",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) The unemployment gap between AI-exposed and other workers has held at about −1 percentage point since 2022."
+    },
+    {
+     "claim": "실질 시급 함께, 2025년부터 정체",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) Real hourly pay grew in near lockstep ... Pay growth stagnated for both groups since 2025."
+    },
+    {
+     "claim": "생산성 2.8% vs 1.3%",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) US labor productivity grew 2.8% per year since 2023, versus 1.3% in 2012–2019."
+    },
+    {
+     "claim": "노출 산업 20%+ vs 3%",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) Productivity in AI-exposed industries is up more than 20% since Nov 2022, versus 3% in less-exposed industries."
+    },
+    {
+     "claim": "AI 기여 0.3~1%포인트",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) AI added 0.3–1 percentage points per year to US productivity growth since 2025. likely not the only cause"
+    },
+    {
+     "claim": "63개 산업, 2026년 2분기",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) Data: 63 industries through Q2 2026"
+    },
+    {
+     "claim": "실업률 4.0%",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) Unemployment is 4.0% (CPS), down slightly since January 2026."
+    },
+    {
+     "claim": "노출 많은·적은 산업",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) Most exposed: data processing, insurance, publishing, securities, computer systems, banks, software. Least exposed: trucking, movies, fabricated metals, petroleum, retail."
+    },
+    {
+     "claim": "컴퓨터 전공 54%·20%",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) Four-year computing enrollment fell almost 20% from its 2024 peak, after rising 54% from 2017 to 2024."
+    },
+    {
+     "claim": "설문 34% vs 25%",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) 34% of exposed workers reported slower hiring in the past three months, versus 25% of others."
+    },
+    {
+     "claim": "한계",
+     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "quote": "(열람 요약) Survey covers only personal Claude plans; remote work, interest rates, and trade also changed over the period."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "topic": "구글 10억 달러 FTC 아동 개인정보 합의",
+   "reason": "법원 승인 전 단계이고 분류가 겹쳐 다음으로 미룸"
+  },
+  {
+   "topic": "미국 4개 주의 AI 기업 소송",
+   "reason": "한국 독자에게 바로 해 볼 거리가 적음"
+  },
+  {
+   "topic": "메타 뮤즈 이미지 2·비디오 2",
+   "reason": "모델·제품 분류가 어도비 기사와 겹침"
+  },
+  {
+   "topic": "오픈AI 에이전트 차단 감소",
+   "reason": "공식 원문을 찾지 못함"
+  }
+ ]
+}
