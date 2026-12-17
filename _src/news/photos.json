@@ -786,5 +786,23 @@
   "credit": "이미지: EFF",
   "alt": "EFF Just the Links 확장 프로그램 배너",
   "auto": true
+ },
+ "2026-12-18-gemini-titanium-cyber": {
+  "src": "img/ph/2026-12-18-gemini-titanium-cyber.webp",
+  "credit": "이미지: Google",
+  "alt": "구글 제미나이 티타늄 소개 이미지",
+  "auto": true
+ },
+ "2026-12-18-adobe-genai-off-switch": {
+  "src": "img/ph/2026-12-18-adobe-genai-off-switch.webp",
+  "credit": "이미지: Adobe",
+  "alt": "어도비 생성형 AI 설정 안내 이미지",
+  "auto": true
+ },
+ "2026-12-18-anthropic-economic-index-jobs": {
+  "src": "img/ph/2026-12-18-anthropic-economic-index-jobs.webp",
+  "credit": "이미지: Anthropic",
+  "alt": "앤트로픽 경제 지수 보고서 이미지",
+  "auto": true
  }
 }
