@@ -1,5 +1,36 @@
 [
  {
+  "id": "2026-12-18-1136-howto",
+  "date": "2026-12-18",
+  "tag": "Copy Prompt",
+  "title": "송년회 총무 공지까지 한 번에",
+  "sub": "회비·장소 비교·단톡 공지",
+  "parts": [
+   "송년회 총무, 회비 계산하고 공지 쓰다 하루 가셨나요?\n\n인원·예산·후보 장소 메모만 붙이고\n아래 프롬프트를 쓰면\n1인당 회비, 장소 비교표,\n단톡방 공지 문구가 한 번에 나와요.\n\n예약 전에 가격·인원은 가게에 다시 확인하세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhEtRJYjqry",
+  "sources": []
+ },
+ {
+  "id": "2026-12-18-0735-howto",
+  "date": "2026-12-18",
+  "tag": "Copy Prompt",
+  "title": "내년 업무 일정표 엑셀 파일로 받기",
+  "sub": "월별 칸 색칠까지 자동(간트 차트)",
+  "parts": [
+   "내년 업무 계획, 엑셀 칸 하나하나 색칠해서 일정표 만드시나요?\n\n할 일과 대략 기간만 적어 주면\n클로드가 월별 일정표(간트 차트)를\n엑셀 파일로 만들어 줘요. 무료 요금제도 돼요.\n\n일정이 바뀌면 같은 대화에\n'3월 일정 2주 미뤄 줘'라고만 하세요.",
+   "출처: Claude 도움말 https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhERz_PHSJ4",
+  "sources": [
+   "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+  ]
+ },
+ {
   "id": "2026-12-17-1139-howto",
   "date": "2026-12-17",
   "tag": "Copy Prompt",
