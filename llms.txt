@@ -65,6 +65,7 @@
 - [시루도, 패치 나오기 전 리눅스 방어](https://shiftaimagazine.com/news/2026-11-25-shirudo-linux/): 시스코(Cisco)와 오픈AI(OpenAI)가 11월 23일 오픈소스 보안 플랫폼 '시루도(Shirudo)'를 공개했습니다. 패치가 적용되기 전까지 실행 중인 시스템에 작은 임시 방어 코드를 에이전트가 만들어 재시작 없이 넣어 줍니다.
 
 ## 튜토리얼
+- [자소서 AI 티 나는 문장, AI에게 먼저 찾게 하고 내 경험으로 고치는 프롬프트 8개](https://shiftaimagazine.com/tutorial/cover-letter-ai-tone/): AI로 다듬은 자소서는 단어를 바꾸거나 '다시 써 줘'를 반복해도 어디가 티 나는지 모르면 그대로입니다. 자소서를 붙여 넣고 한 줄만 쓰면 AI가 티 나는 문장을 표시하고, 문장마다 내 경험을 묻는 질문을 해 줍니다.
 - [교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지](https://shiftaimagazine.com/tutorial/skills-teacher/): 수업 지도안, 수준별 학습지, 수학 이해도 확인 문제, 국어 수업 설계, 평가부터 짜는 수업, 교과세특 초안에 쓰는 스킬을 골랐습니다. 앤트로픽 공식 k12-teacher-skills와 한국 교사들이 만든 스킬 세 묶음이 중심입니다.
 - [고객 상담 담당자가 깔아 두면 좋은 AI 스킬 6개, 문의 분류·답변 초안·도움말 문서까지](https://shiftaimagazine.com/tutorial/skills-support/): 새 문의 우선순위 정하기, 답변 초안, 개발팀에 넘기는 에스컬레이션, 도움말 문서, 고객 이력 조사, 답변 말투 맞추기에 쓰는 스킬을 골랐습니다. 앤트로픽 공식 customer-support 플러그인과 같은 마켓플레이스의 brand-voice가 중심입니다.
 - [법무 담당자가 깔아 두면 좋은 AI 스킬 6개, 계약서 검토·NDA 분류·한국 법령 조사까지](https://shiftaimagazine.com/tutorial/skills-legal/): 계약서 검토, 비밀유지계약(NDA) 1차 분류, 규제 확인, 위험 등급 매기기, 광고 문구 점검, 한국 법령·판례 조사에 쓰는 스킬을 골랐습니다. 앤트로픽 공식 legal 플러그인과 claude-for-legal이 중심이고 한국 법은 법순이(beopsuny)로 보완합니다.
