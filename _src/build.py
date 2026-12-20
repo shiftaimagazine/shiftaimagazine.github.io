@@ -1042,7 +1042,7 @@ if TIPS:
          f'{FOLLOWBOX}\n</div></main>', OG_SITE, 'website',
          LD(crumbs(('실용 팁 모음', '/tips/')), {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'SHIFT AI 실용 팁 모음', 'url': SITE + '/tips/', 'inLanguage': 'ko', 'publisher': PUBLISHER,
             'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t['title'], 'url': f"{SITE}/tips/#{_tid(t)}"} for i, t in enumerate(TIPS[:100])]}}))
-page('/search/', 'search', '검색 · SHIFT AI', 'SHIFT의 AI 뉴스·데일리 이슈·튜토리얼·AI 사전을 한 번에 찾습니다.', STATIC['search'], OG_SITE, 'website', '', 'noindex,follow')
+page('/search/', 'search', '검색 · SHIFT AI', 'SHIFT의 무료 도구·AI 뉴스·데일리 이슈·튜토리얼·AI 사전을 한 번에 찾습니다.', STATIC['search'], OG_SITE, 'website', '', 'noindex,follow')
 
 # 파일 변환 모음(/tools/convert/, 11/5~): 변환표 + 변환 도구 카드 + 자주 묻는 질문. 변환표 칸은 news/convert.json.
 _cvtools = [x for x in TOOLS if x['href'] in _CVH]

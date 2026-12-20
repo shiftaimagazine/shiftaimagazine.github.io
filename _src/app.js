@@ -314,7 +314,10 @@ function renderAbout(){
 if($("#searchForm")) $("#searchForm").addEventListener("submit",e=>{e.preventDefault(); const q=$("#q").value.trim();
   if(ROUTE==="search"){ $("#sq").value=q; renderSearch(true); return; } location.href="/search/"+(q?"?q="+encodeURIComponent(q):"");});
 const norm = s=>String(s??"").toLowerCase().replace(/\s+/g,"");
-const SKINDS = ["기사","칼럼","데일리 이슈","튜토리얼","AI 사전"];
+const SKINDS = ["무료 도구","기사","칼럼","데일리 이슈","튜토리얼","AI 사전"];
+// 12/21~ 같은 서비스를 한글·영문 어느 쪽으로 찾아도 같은 결과가 나오게(검색어 안의 이름을 서로 바꿔서도 찾음)
+const SALIAS = [["챗gpt","chatgpt"],["클로드","claude"],["제미나이","gemini"],["그록","grok"],["오픈ai","openai"],["앤트로픽","anthropic"],["코파일럿","copilot"],["노트북lm","notebooklm"],["퍼플렉시티","perplexity"],["딥시크","deepseek"],["미드저니","midjourney"],["피그마","figma"],["캔바","canva"],["엑셀","excel"],["파워포인트","powerpoint"],["워드","word"],["노션","notion"],["구글","google"],["마이크로소프트","microsoft"],["메타","meta"],["엔비디아","nvidia"],["어도비","adobe"]];
+const sVariants = w=>{ const out=[w]; for(const g of SALIAS) for(const a of g) if(w.includes(a)) for(const b of g) if(b!==a){ const v=w.split(a).join(b); if(!out.includes(v)) out.push(v); } return out; };
 let SIDX = null;
 function buildIndex(){
   const it = (k,o,date,title,meta,body)=>({k,o,date,title:norm(title),meta:norm(meta),body:norm(body)});
@@ -324,6 +327,7 @@ function buildIndex(){
     ...DAILY.map(d=>it("데일리 이슈",d,d.date,d.title,[d.summary,(d.three||[]).join(" "),korDate(d.date)].join(" "),dayItems(d).map(a=>a.title).join(" "))),
     ...TUTORIALS.map(t=>it("튜토리얼",t,t.date,t.title,[t.deck,t.cat,t.tools].join(" "),[t.why,t.intro,...t.items.map(x=>[x.h,x.d,x.how,x.prompt].join(" "))].join(" "))),
     ...TERMS.map(x=>it("AI 사전",x,"",x.t+" "+(x.en||""),x.d,"")),
+    ...(typeof TOOLS!=="undefined"?TOOLS:[]).map(t=>it("무료 도구",t,t.date||"",t.title,[t.tag,(t.cats||[]).join(" "),t.kw].join(" "),t.desc)),
   ];
 }
 function searchAll(q){
@@ -331,8 +335,8 @@ function searchAll(q){
   SIDX = SIDX || buildIndex(); const whole = norm(q); const out = [];
   for(const x of SIDX){
     let score = 0, ok = true;
-    for(const w of words){ const s = x.title.includes(w)?10 : x.meta.includes(w)?4 : x.body.includes(w)?1 : 0; if(!s){ ok=false; break; } score += s; }
-    if(!ok && words.length>1 && (x.title+x.meta+x.body).includes(whole)){ ok = true; score = 2; }
+    for(const w of words){ const vs = sVariants(w), has = f=>vs.some(v=>f.includes(v)); const s = has(x.title)?10 : has(x.meta)?4 : has(x.body)?1 : 0; if(!s){ ok=false; break; } score += s; }
+    if(!ok && words.length>1 && sVariants(whole).some(v=>(x.title+x.meta+x.body).includes(v))){ ok = true; score = 2; }
     if(ok){ if(x.title===whole) score += 20; out.push([score,x]); }
   }
   return out.sort((a,b)=>b[0]-a[0] || b[1].date.localeCompare(a[1].date)).map(p=>p[1]);
@@ -341,7 +345,7 @@ const termCard = t=>`<a class="sterm" href="${TP(t)}"><b>${esc(t.t)}</b>${t.en?`
 function groupHTML(k, xs){
   if(k==="AI 사전") return `<div class="sterms">${xs.map(x=>termCard(x.o)).join("")}</div>`;
   if(k==="데일리 이슈") return `<div class="dlist">${xs.map(x=>drowHTML(x.o)).join("")}</div>`;
-  const f = k==="기사"?postHTML : k==="칼럼"?colHTML : tutHTML;
+  const f = k==="기사"?postHTML : k==="칼럼"?colHTML : k==="무료 도구"?toolHTML : tutHTML;
   return `<div class="list">${xs.map(x=>f(x.o)).join("")}</div>`;
 }
 let sTab = "all";
