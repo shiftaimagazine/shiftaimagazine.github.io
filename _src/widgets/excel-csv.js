@@ -149,7 +149,7 @@ async function readXlsx(buf){
     const rid = s.getAttribute("r:id") || s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
     let p = relMap[rid] || ""; p = p.startsWith("/") ? p.slice(1) : "xl/" + p.replace(/^\.\//,"");
     const sx2 = await get(p); if(!sx2) continue;
-    const D = xml(sx2), rows = [];
+    const D = xml(sx2), rows = []; let nf = 0;
     kids(D,"row").forEach((r, ri)=>{
       const rn = (+r.getAttribute("r") || ri+1) - 1; if(rn>=MAXROWS) return;
       const row = rows[rn] = rows[rn] || [];
@@ -157,6 +157,7 @@ async function readXlsx(buf){
         const ref = c.getAttribute("r"), col = ref ? colN(ref.replace(/\d+/g,"")) : ci, t = c.getAttribute("t"), sIdx = +(c.getAttribute("s")||0);
         let v = kids(c,"v")[0]; const is = kids(c,"is")[0]; let x = "";
         if(v && v.textContent==="") v = null;
+        if(!v && !is && kids(c,"f")[0]) nf++;   // 수식은 있는데 계산된 값이 저장 안 된 칸(엑셀 말고 다른 프로그램이 만든 파일)
         if(t==="s") x = v ? ss[+v.textContent] ?? "" : "";
         else if(t==="inlineStr") x = is ? kids(is,"t").map(y=>y.textContent).join("") : "";
         else if(t==="b") x = v ? v.textContent==="1" : "";
@@ -167,7 +168,7 @@ async function readXlsx(buf){
       });
     });
     // merges: 합친 칸 범위(예: "A2:A5"). 두 명단 비교가 세로로 합친 칸을 채울 때 쓴다(다른 도구는 rows 만 씀)
-    sheets.push({name: s.getAttribute("name") || `시트${sheets.length+1}`, rows: Array.from(rows, r=>trimRow(Array.from(r||[], x=>x??""))), merges: kids(D,"mergeCell").map(m=>m.getAttribute("ref")).filter(Boolean)});
+    sheets.push({name: s.getAttribute("name") || `시트${sheets.length+1}`, nf, rows: Array.from(rows, r=>trimRow(Array.from(r||[], x=>x??""))), merges: kids(D,"mergeCell").map(m=>m.getAttribute("ref")).filter(Boolean)});
   }
   return sheets;
 }
@@ -222,6 +223,7 @@ const safeSheet = n=>Array.from(String(n).replace(/[\\/?*[\]:]/g,"_").replace(/^
 // ---------- 바꾸기 ----------
 const files = [];   // {file, name, size, kind, sheets, outs:[{name, blob, url, rows, note}], err}
 const target = ()=>val("ecTo");
+const nfNote = n=>n ? `계산 결과가 저장 안 된 수식 칸 ${n.toLocaleString()}개는 빈칸(엑셀에서 한 번 열어 저장한 뒤 넣으면 채워짐)` : "";
 async function build(f){
   f.outs.forEach(o=>URL.revokeObjectURL(o.url)); f.outs = [];
   if(f.err) return;
@@ -232,13 +234,13 @@ async function build(f){
   if(t==="xlsx"){
     const used = new Set(), list = ss.map(s=>{ let n = safeSheet(s.name), k = 2; while(used.has(n.toLowerCase())) n = safeSheet(s.name).slice(0,27) + ` (${k++})`; used.add(n.toLowerCase()); return {name:n, rows:s.rows, head: !!$("ecHead").checked}; });
     const blob = await writeXlsx(list);
-    f.outs.push({name: base + ".xlsx", blob, rows: ss[0].rows, note: list.length>1 ? `시트 ${list.length}장` : ""});
+    f.outs.push({name: base + ".xlsx", blob, rows: ss[0].rows, note: [list.length>1 ? `시트 ${list.length}장` : "", nfNote(ss.reduce((n,s)=>n + (s.nf||0), 0))].filter(Boolean).join(" · ")});
     return;
   }
   for(const s of one){
     const r = t==="csv" ? csvBlob(s.rows) : jsonBlob(s.rows);
     const nm = base + (one.length>1 || (f.kind==="xlsx" && ss.length>1) ? "-" + s.name.replace(/[\\/:*?"<>|]/g,"_") : "") + (t==="csv" ? (val("ecSep")==="tab" ? ".tsv" : ".csv") : ".json");
-    f.outs.push({name: nm, blob: r.blob, rows: s.rows, note: r.miss ? `EUC-KR에 없는 글자 ${r.miss}개는 '?'로 바뀜` : t==="json" && val("ecJson")==="obj" ? `항목 ${r.n.toLocaleString()}개` : ""});
+    f.outs.push({name: nm, blob: r.blob, rows: s.rows, note: [r.miss ? `EUC-KR에 없는 글자 ${r.miss}개는 '?'로 바뀜` : t==="json" && val("ecJson")==="obj" ? `항목 ${r.n.toLocaleString()}개` : "", nfNote(s.nf)].filter(Boolean).join(" · ")});
   }
 }
 let gen = 0, busy = false;
