@@ -879,6 +879,8 @@ _ymd = lambda d: f"{int(d[:4])}년 {int(d[5:7])}월 {int(d[8:])}일"
 def _mx(k): return f'<td class="mx-{"n" if k == "-" else "q" if k == "?" else k}"><span aria-hidden="true">{_MXL[k][0]}</span><span class="sr">{_MXL[k][1]}</span></td>'
 def _faq(qa): return '<section class="tfaq" id="faq">\n    <h2>자주 묻는 질문</h2>\n' + ''.join(f'    <details><summary>{q}</summary><p>{a}</p></details>\n' for q, a in qa) + '  </section>\n'
 def _vscard(q): return f'<a href="/vs/{q["id"]}/"><b>{esc(_VS[q["a"]]["name"])} vs {esc(_VS[q["b"]]["name"])}</b><span>{esc(q["deck"])}</span></a>'
+_FXP = json.load(open(SRC + 'news/ai_prices.json'))['fx']   # 12/21: 비교 페이지 원화 환산 환율도 요금 계산기와 같은 값(ai_prices.json fx)
+_fx_vs, _fx_vs_d = f"{_FXP['rate']:,}", f"{int(_FXP['date'][5:7])}월 {int(_FXP['date'][8:10])}일"
 _VSROWS = [('무료', 'free'), ('가장 싼 유료', 'low'), ('많이 쓰는 유료', 'pop'), ('최상위 개인 요금제', 'top'), ('팀 요금제 (1인 월)', 'team'), ('원화 결제', 'krw')]
 for pr in VS['pairs']:
     X, Y = _VS[pr['a']], _VS[pr['b']]; u = f"/vs/{pr['id']}/"; xn, yn = X['name'], Y['name']
@@ -899,7 +901,7 @@ for pr in VS['pairs']:
             f'  <div class="vspick"><div><b>{esc(xn)} 쪽이 맞는 사람</b><p>{esc(X["fit"])}</p></div><div><b>{esc(yn)} 쪽이 맞는 사람</b><p>{esc(Y["fit"])}</p></div></div>\n'
             f'  <h2>한 달 요금</h2>\n'
             f'  <div class="tbl"><table class="dtable"><thead><tr><th></th><th>{esc(xn)}</th><th>{esc(yn)}</th></tr></thead><tbody>{price}</tbody></table></div>\n'
-            f'  <p class="vsnote">각 사 공식 요금 페이지·도움말 기준({ck} 확인). 원화 금액은 1달러=1,324.3원(한국자금중개 10월 26일 매매기준율)으로 바꾼 값이고, 달러 요금에는 세금이 따로 붙을 수 있습니다.</p>\n'
+            f'  <p class="vsnote">각 사 공식 요금 페이지·도움말 기준({ck} 확인). 원화 금액은 1달러={_fx_vs}원(한국자금중개 {_fx_vs_d} 매매기준율)으로 바꾼 값이고, 달러 요금에는 세금이 따로 붙을 수 있습니다.</p>\n'
             f'  <h2>무료로 되는 기능</h2>\n'
             f'  <div class="tbl"><table class="dtable mx"><thead><tr><th></th><th>{esc(xn)}</th><th>{esc(yn)}</th></tr></thead><tbody>{mxr}</tbody></table></div>\n'
             f'  <p class="vsnote"><span class="vz-key"><i class="mk mk-o mx-o"></i> 무료로 됨 · <i class="mk mk-p mx-p"></i> 무료는 조금만 · <i class="mk mk-x mx-x"></i> 유료부터 · – 기능 없음 · ? 공식 자료로 확인 못 함.</span> {esc(VS["mxNote"])}</p>\n'
