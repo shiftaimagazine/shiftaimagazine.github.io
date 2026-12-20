@@ -401,11 +401,11 @@
     "라이선스"
    ],
    "image": {
-    "page": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-doj-issue-antitrust-policy-statement-reverse-acquihires",
-    "og": null,
-    "credit": "화면: FTC",
-    "alt": "미국 연방거래위원회 역인수 고용 정책 성명 보도자료 화면",
-    "mode": "screenshot"
+    "page": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Trade_Commission.svg",
+    "og": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Seal_of_the_United_States_Federal_Trade_Commission.svg/1280px-Seal_of_the_United_States_Federal_Trade_Commission.svg.png",
+    "credit": "이미지: FTC(위키미디어 공용)",
+    "alt": "미국 연방거래위원회 문장",
+    "mode": null
    },
    "verify": [
     {
