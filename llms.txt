@@ -6,7 +6,7 @@
 - [AI 뉴스](https://shiftaimagazine.com/news/): 오늘의 인공지능 소식
 - [데일리 이슈](https://shiftaimagazine.com/daily/): 날마다 정리하는 AI 뉴스
 - [튜토리얼](https://shiftaimagazine.com/tutorial/): 단계별 AI 실전 가이드
-- [AI 사전](https://shiftaimagazine.com/dict/): AI 용어 398개 뜻
+- [AI 사전](https://shiftaimagazine.com/dict/): AI 용어 403개 뜻
 - [무료 도구](https://shiftaimagazine.com/tools/): 설치 없이 쓰는 AI 도구
 - [복붙 프롬프트 모음](https://shiftaimagazine.com/prompts/): 튜토리얼 프롬프트를 주제별로
 - [AI 서비스 비교](https://shiftaimagazine.com/vs/): 챗GPT·클로드·제미나이·그록 요금과 무료 범위
@@ -33,6 +33,9 @@
 - [내 사이트와 AI 계정, 보안 점검하기](https://shiftaimagazine.com/guide/security/): 작은 사이트의 업데이트 설정, AI 서비스의 대화 학습 설정, 사진에 숨은 위치 정보를 차례로 점검합니다. 워드프레스 공식 문서와 각 서비스 공식 도움말을 기준으로 쓴 튜토리얼을 순서대로 묶었습니다.
 
 ## 최신 기사
+- [GPT-Live-1.2, 말하면서 영상까지 본다](https://shiftaimagazine.com/news/2026-12-21-gpt-live-1-2/): 오픈AI(OpenAI)가 12월 18일 듣고 말하고 보는 일을 동시에 하는 음성 모델 GPT-Live-1.2를 공개했습니다. 챗GPT 플러스 이상의 기본 음성이 됐고 iOS·안드로이드에서 실시간 영상과 화면 공유를 쓸 수 있으며 API에는 한국어 음성이 새로 들어갔습니다.
+- [구글 코젠틱, 수학 문제 8개에 새 결과](https://shiftaimagazine.com/news/2026-12-21-google-cogentic-math/): 구글 리서치가 12월 18일 제미나이 모델로 만든 다중 에이전트 시스템 코젠틱(Cogentic)이 네 분야 8개 수학 문제에서 새 결과를 냈다고 밝혔습니다. 결과는 사람 전문가가 검증했거나 린 4로 끝까지 기계 검증됐습니다.
+- [미 FTC, AI 인재 인수도 사전 신고 대상](https://shiftaimagazine.com/news/2026-12-21-ftc-reverse-acquihire/): 미국 연방거래위원회(FTC)와 법무부가 12월 17일 기술 라이선스와 핵심 인력 채용을 묶은 '역인수 고용'도 HSR법에 따른 사전 신고 대상이 될 수 있다는 공동 정책 성명을 냈습니다. 신고 없이 마무리했다가 뒤늦게 신고한 AI 거래도 사례로 들었습니다.
 - [제미나이 티타늄, 크로미움 취약점 140개](https://shiftaimagazine.com/news/2026-12-18-gemini-titanium-cyber/): 구글(Google)이 12월 16일 사이버 방어용 프런티어 모델 제미나이 티타늄(Gemini Titanium)을 공개했습니다. 크롬 보안팀 시험에서 알려지지 않은 크로미움 취약점 140개를 찾았다고 밝혔고(자체 발표 기준) 심사를 거친 파트너만 쓸 수 있습니다.
 - [포토샵·라이트룸, 생성형 AI 끄는 설정](https://shiftaimagazine.com/news/2026-12-18-adobe-genai-off-switch/): 어도비(Adobe)가 12월 16일 포토샵과 라이트룸에 생성형 AI 기능을 끄는 설정을 넣었다고 밝혔습니다. 환경 설정의 'Enable generative AI features' 항목으로 끄고 켜며 피사체 선택 같은 생성형이 아닌 AI 도구는 그대로 남습니다.
 - [AI 노출 직군, 실업률 차이는 아직 없어](https://shiftaimagazine.com/news/2026-12-18-anthropic-economic-index-jobs/): 앤트로픽(Anthropic)이 12월 15일 경제 지수 보고서에서 AI 노출이 큰 직군과 다른 직군의 실업률 차이가 2022년부터 약 -1%포인트로 그대로라고 밝혔습니다. 노출 산업의 생산성은 크게 올랐고 신입 채용과 컴퓨터 전공 입학은 줄었습니다.
@@ -60,9 +63,6 @@
 - [워크스페이스 AI 에이전트, MCP로만](https://shiftaimagazine.com/news/2026-11-27-google-workspace-mcp-tiers/): 구글이 11월 24일(미국 시각) 워크스페이스 MCP 서버와 명령줄 도구를 정식 출시하고 지메일·드라이브·캘린더 API 사용량을 표준과 확장 두 단계로 나눴습니다. AI 에이전트는 2027년 2월 1일부터 MCP로만 접근해야 합니다.
 - [챗GPT·코덱스, 12월부터 한 허용량](https://shiftaimagazine.com/news/2026-11-27-chatgpt-codex-shared-usage/): 오픈AI가 도움말 문서에서 12월부터 플러스, 프로, 비즈니스 요금제의 사용 허용량을 챗GPT와 코덱스가 함께 쓰게 된다고 안내했습니다. 인스턴트 채팅은 허용량에서 빠지지 않습니다.
 - [AI 비서의 눈치, 사람에 못 미쳤다](https://shiftaimagazine.com/news/2026-11-27-google-fuse-social-reasoning/): 구글 리서치와 히브리 대학교·케임브리지 대학교 연구진이 AI 비서가 사용자의 한쪽 이야기만 듣고 상대의 속마음을 맞히는 능력을 재는 시험 틀 '퓨즈(Fuse)'를 공개했습니다. 12개 모델 중 최고 점수는 83.7점으로 사람 다수결 89.8점에 못 미쳤습니다.
-- [클로드 쉽, PR 검토부터 승인까지](https://shiftaimagazine.com/news/2026-11-25-claude-ship/): 앤트로픽(Anthropic)이 11월 23일 풀 리퀘스트를 검토하고 고치고 승인하는 기능 묶음 '클로드 쉽(Claude Ship)'을 베타로 내놓았습니다. 팀이 저장소에 적어 둔 정책에 따라 클로드가 병합해도 되는 변경을 직접 승인합니다.
-- [아마존, 데카르트 최적화 기술 인수](https://shiftaimagazine.com/news/2026-11-25-amazon-decart/): 아마존(Amazon)이 11월 23일 데카르트(Decart)의 '데카르트 최적화 스택(DOS)' 기술을 사들이기로 계약했다고 발표했습니다. 공동 창업자 3명과 연구진이 아마존에 합류하고 가격은 발표문에 나오지 않습니다.
-- [시루도, 패치 나오기 전 리눅스 방어](https://shiftaimagazine.com/news/2026-11-25-shirudo-linux/): 시스코(Cisco)와 오픈AI(OpenAI)가 11월 23일 오픈소스 보안 플랫폼 '시루도(Shirudo)'를 공개했습니다. 패치가 적용되기 전까지 실행 중인 시스템에 작은 임시 방어 코드를 에이전트가 만들어 재시작 없이 넣어 줍니다.
 
 ## 튜토리얼
 - [채용공고 링크 하나로 면접 예상질문 뽑고 답까지 연습하는 프롬프트 8개](https://shiftaimagazine.com/tutorial/job-posting-interview/): 기출 질문만 외우면 이 회사가 진짜 뭘 물을지 모릅니다. AI에 한 줄을 쓰고 지원할 공고 링크를 붙이면, 면접관이 물어볼 질문 10개와 질문마다 공고의 어느 문장 때문에 묻는지까지 받을 수 있습니다.
@@ -201,15 +201,15 @@
 - [에이전트](https://shiftaimagazine.com/dict/agent/): 목표 하나를 주면 스스로 계획을 세우고 검색·코딩·파일 작업 같은 도구를 번갈아 쓰며 끝까지 처리하는 AI입니다. 계정·배포 권한을 줄 때는 사람 승인 단계를 남겨야 합니다.
 - [토큰](https://shiftaimagazine.com/dict/token/): AI가 글을 읽고 쓰는 최소 단위입니다. API 요금은 보통 '100만 토큰당 얼마'로 매깁니다.
 - [벤치마크](https://shiftaimagazine.com/dict/benchmark/): 모델 성능을 같은 조건으로 재는 시험입니다. 회사가 직접 잰 점수는 '자체 발표 기준'이고, 독립 기관이 잰 점수와 다를 수 있습니다.
+- [오픈AI](https://shiftaimagazine.com/dict/openai/): 챗GPT와 GPT 모델을 만든 미국 AI 회사입니다. 마이크로소프트가 최대 투자자이자 주요 클라우드 파트너입니다.
 - [앤트로픽](https://shiftaimagazine.com/dict/anthropic/): 클로드를 만드는 미국 AI 회사입니다. 오픈AI 출신 연구자들이 2021년 세웠고 AI 안전 연구를 앞세웁니다.
 - [제미나이](https://shiftaimagazine.com/dict/gemini/): 구글의 AI 모델이자 대화형 서비스 이름입니다. 검색·지메일·안드로이드 같은 구글 서비스 곳곳에 들어가 있습니다.
 - [오픈소스](https://shiftaimagazine.com/dict/open-source/): 소프트웨어 코드를 공개해 누구나 보고 고치고 나눌 수 있게 한 것입니다. 큰 오픈소스 프로젝트는 보안 공지와 패치도 공개적으로 냅니다.
-- [오픈AI](https://shiftaimagazine.com/dict/openai/): 챗GPT와 GPT 모델을 만든 미국 AI 회사입니다. 마이크로소프트가 최대 투자자이자 주요 클라우드 파트너입니다.
 - [클로드](https://shiftaimagazine.com/dict/claude/): 앤트로픽이 만든 AI 모델이자 대화형 서비스입니다. 크기와 성능에 따라 하이쿠(작고 빠름)·소네트(중간)·오퍼스(큼) 등급으로 나옵니다.
 - [허깅페이스](https://shiftaimagazine.com/dict/hugging-face/): AI 모델과 데이터셋을 올리고 내려받는 공유 사이트입니다. 오픈 웨이트 모델 대부분이 여기에 공개됩니다.
 - [API](https://shiftaimagazine.com/dict/api/): 프로그램끼리 기능을 주고받는 창구입니다. AI 회사는 모델을 API로 팔고, 개발자는 이를 불러 자기 앱에 AI 기능을 붙입니다. 보통 쓴 만큼(토큰 단위) 돈을 냅니다.
-- [오픈 웨이트](https://shiftaimagazine.com/dict/open-weight/): 학습이 끝난 모델의 가중치를 누구나 내려받아 쓸 수 있게 공개한 것입니다. 학습 데이터와 코드까지 다 여는 오픈소스와는 구분합니다.
 - [GPT](https://shiftaimagazine.com/dict/gpt/): 오픈AI가 만든 대규모 언어 모델 계열의 이름입니다. '미리 학습한 생성형 트랜스포머'라는 뜻으로, 챗GPT가 이 모델 위에서 돌아갑니다.
+- [오픈 웨이트](https://shiftaimagazine.com/dict/open-weight/): 학습이 끝난 모델의 가중치를 누구나 내려받아 쓸 수 있게 공개한 것입니다. 학습 데이터와 코드까지 다 여는 오픈소스와는 구분합니다.
 - [MCP](https://shiftaimagazine.com/dict/mcp/): AI가 드라이브·메일·디자인 툴 같은 바깥 앱에 접속할 때 쓰는 공통 규격입니다.
 - [엔비디아](https://shiftaimagazine.com/dict/nvidia/): AI용 GPU 시장을 이끄는 미국 반도체 회사입니다. 칩과 함께 CUDA라는 개발 도구로 생태계를 장악하고 있습니다.
 - [컨텍스트 윈도우](https://shiftaimagazine.com/dict/context-window/): AI가 한 번에 읽을 수 있는 분량입니다. 토큰으로 셉니다. 길게 넣을수록 단가가 오르는 요금제도 있습니다.
@@ -218,23 +218,23 @@
 - [GPT-6](https://shiftaimagazine.com/dict/gpt-6/): 오픈AI의 6세대 GPT 모델 계열입니다. 아스트라·솔·테라·루나처럼 등급마다 이름이 붙는데, 테라는 중간 등급이고 루나는 값이 싼 모델입니다.
 - [GPU](https://shiftaimagazine.com/dict/gpu/): 원래 그래픽용으로 만든 칩이지만 많은 계산을 동시에 처리할 수 있어 AI 학습·추론의 주력이 됐습니다. 엔비디아가 시장을 이끕니다.
 - [파라미터](https://shiftaimagazine.com/dict/parameter/): 모델이 학습하며 조정하는 숫자(매개변수)입니다. '1조 파라미터 모델'처럼 모델 크기를 말할 때 씁니다. 많을수록 대체로 똑똑하지만 돌리는 비용도 커집니다.
+- [챗GPT](https://shiftaimagazine.com/dict/chatgpt/): 오픈AI의 대화형 AI 서비스입니다. 2022년 11월 공개돼 생성형 AI 붐을 일으켰습니다. 무료판과 유료 요금제가 있고, 무료판에는 광고가 붙기 시작했습니다.
+- [코덱스](https://shiftaimagazine.com/dict/codex/): 오픈AI의 코딩 에이전트입니다. 코드를 쓰고 고치며 보안 취약점을 찾는 데도 쓰입니다.
 - [구글 딥마인드](https://shiftaimagazine.com/dict/google-deepmind/): 구글의 AI 연구 조직입니다. 바둑 AI 알파고와 제미나이 모델을 만들었습니다.
+- [제미나이 4 카본](https://shiftaimagazine.com/dict/gemini-4-carbon/): 구글이 2026년 10월 28일 발표한 최상위 AI 모델입니다. 취약점 찾기와 패치 같은 사이버 보안 작업을 강점으로 내세웠고 처음에는 일부 사이버 방어 담당자에게만 열렸습니다.
 - [취약점](https://shiftaimagazine.com/dict/vulnerability/): 소프트웨어의 보안 구멍입니다. 로그인 없이 서버에서 명령을 실행하게 해 주는 원격 코드 실행(RCE)이 가장 위험한 축입니다.
 - [학습 데이터](https://shiftaimagazine.com/dict/training-data/): AI 모델을 만들 때 읽히는 글·그림·코드 뭉치입니다. 어디서 가져왔는지, 학습 중 외부와 연결되는지가 안전과 저작권 문제로 이어집니다.
 - [스킬](https://shiftaimagazine.com/dict/skill/): AI 에이전트에게 '이런 일은 이렇게 해'라고 적어 둔 작업 설명서 묶음입니다. 앤트로픽이 표준으로 공개했습니다.
 - [프롬프트 인젝션](https://shiftaimagazine.com/dict/prompt-injection/): 웹페이지·문서 속에 숨긴 문장으로 AI가 원래 지시와 다른 일을 하게 만드는 공격입니다. 에이전트가 바깥 페이지를 읽을 때 특히 조심해야 합니다.
-- [챗GPT](https://shiftaimagazine.com/dict/chatgpt/): 오픈AI의 대화형 AI 서비스입니다. 2022년 11월 공개돼 생성형 AI 붐을 일으켰습니다. 무료판과 유료 요금제가 있고, 무료판에는 광고가 붙기 시작했습니다.
-- [코덱스](https://shiftaimagazine.com/dict/codex/): 오픈AI의 코딩 에이전트입니다. 코드를 쓰고 고치며 보안 취약점을 찾는 데도 쓰입니다.
 - [클로드 코드](https://shiftaimagazine.com/dict/claude-code/): 앤트로픽의 코딩 에이전트입니다. 터미널이나 편집기에서 말로 시키면 코드를 읽고 고치고 명령까지 실행합니다.
 - [혼합 전문가(MoE)](https://shiftaimagazine.com/dict/mixture-of-experts/): 모델 안에 여러 ‘전문가’ 부분을 두고 입력마다 그중 일부만 골라 계산하는 구조입니다. 모델을 크게 만들면서도 한 번에 드는 계산은 줄일 수 있습니다.
-- [제미나이 4 카본](https://shiftaimagazine.com/dict/gemini-4-carbon/): 구글이 2026년 10월 28일 발표한 최상위 AI 모델입니다. 취약점 찾기와 패치 같은 사이버 보안 작업을 강점으로 내세웠고 처음에는 일부 사이버 방어 담당자에게만 열렸습니다.
+- [구글 리서치](https://shiftaimagazine.com/dict/google-research/): 구글의 연구 조직으로 AI와 컴퓨터 과학 분야의 연구를 블로그와 논문으로 공개합니다.
 - [제미나이 4 하이드로젠](https://shiftaimagazine.com/dict/gemini-4-hydrogen/): 구글이 2026년 11월 12일 내놓은 제미나이 모델입니다. 여러 도구를 쓰며 일하는 에이전트 작업에 맞췄고 구글 검색, 제미나이 앱, API에서 쓸 수 있습니다.
 - [추론 비용](https://shiftaimagazine.com/dict/inference-cost/): 만들어진 모델을 실제로 돌려 답을 받는 데 드는 돈입니다. 학습 비용과 달리 쓸 때마다 나갑니다. 작은 모델과 캐시가 이 비용을 줄이는 주된 방법입니다.
 - [파인튜닝](https://shiftaimagazine.com/dict/fine-tuning/): 만들어진 모델에 특정 데이터를 더 학습시켜 한 분야에 맞추는 일입니다. 좁은 분야에서는 작은 모델을 파인튜닝하는 쪽이 더 정확할 때가 있습니다.
 - [멀티모달](https://shiftaimagazine.com/dict/multimodal/): 글뿐 아니라 이미지·소리·영상을 함께 읽고 만드는 AI입니다.
 - [온디바이스 AI](https://shiftaimagazine.com/dict/on-device-ai/): 서버 대신 스마트폰·노트북 안에서 바로 돌아가는 AI입니다. 데이터가 기기 밖으로 나가지 않는 것이 장점입니다.
+- [라이선스](https://shiftaimagazine.com/dict/license/): 소프트웨어·모델·콘텐츠를 어디까지 써도 되는지 정한 이용 조건입니다. 오픈소스나 오픈 웨이트라도 상업적 이용을 제한하는 경우가 있어 확인이 필요합니다.
 - [메타](https://shiftaimagazine.com/dict/meta/): 페이스북·인스타그램·왓츠앱을 운영하는 회사입니다. 오픈 웨이트 모델 라마와 메타 AI 비서를 만듭니다.
 - [마이크로소프트](https://shiftaimagazine.com/dict/microsoft/): 윈도우·오피스를 만드는 회사입니다. 오픈AI의 최대 투자자이며 '코파일럿'이라는 이름으로 제품마다 AI 기능을 넣고 있습니다.
 - [피지컬 AI](https://shiftaimagazine.com/dict/physical-ai/): 카메라 영상이나 센서 데이터를 읽고 현실의 기계나 공간을 다루는 데 쓰는 AI입니다. 엔비디아 블로그는 도시의 카메라 분석과 공장 시뮬레이션 사례를 피지컬 AI와 에이전틱 AI로 소개합니다.
-- [구글 리서치](https://shiftaimagazine.com/dict/google-research/): 구글의 연구 조직으로 AI와 컴퓨터 과학 분야의 연구를 블로그와 논문으로 공개합니다.
-- [아마존](https://shiftaimagazine.com/dict/amazon/): 온라인 쇼핑몰과 클라우드, 알렉사 음성 비서를 운영하는 미국 회사입니다.

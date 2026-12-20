@@ -804,5 +804,23 @@
   "credit": "이미지: Anthropic",
   "alt": "앤트로픽 경제 지수 보고서 이미지",
   "auto": true
+ },
+ "2026-12-21-gpt-live-1-2": {
+  "src": "img/ph/2026-12-21-gpt-live-1-2.webp",
+  "credit": "이미지: OpenAI",
+  "alt": "오픈AI GPT-Live-1.2 소개 이미지",
+  "auto": true
+ },
+ "2026-12-21-google-cogentic-math": {
+  "src": "img/ph/2026-12-21-google-cogentic-math.webp",
+  "credit": "이미지: Google Research",
+  "alt": "구글 리서치 제미나이 수학 증명 발견 글 이미지",
+  "auto": true
+ },
+ "2026-12-21-ftc-reverse-acquihire": {
+  "src": "img/ph/2026-12-21-ftc-reverse-acquihire.webp",
+  "credit": "화면: ftc.gov",
+  "alt": "미국 연방거래위원회 역인수 고용 정책 성명 보도자료 화면",
+  "auto": true
  }
 }
