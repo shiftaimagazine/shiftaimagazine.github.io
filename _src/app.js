@@ -878,3 +878,14 @@ init();
   let q=[]; const mo=new MutationObserver(ms=>{ for(const m of ms) m.addedNodes.forEach(x=>q.push(x.nodeType===3?x.parentElement:x)); requestAnimationFrame(()=>{ const xs=q; q=[]; xs.forEach(x=>x&&x.isConnected&&run(x)); }); });
   mo.observe(document.body,{childList:true,subtree:true});
 })();
+
+// 가로·세로로 밀리는 칸(표 .tbl, 프롬프트 .pt)을 키보드로도 밀 수 있게(12/21~, axe scrollable-region-focusable). 넘칠 때만 tabindex 를 붙이고 넘치지 않으면 뗌
+(function(){
+  let t=null;
+  const fix=()=>{ t=null; document.querySelectorAll(".tbl,.pt").forEach(el=>{ const over=el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1;
+    if(over&&!el.hasAttribute("tabindex")){ el.tabIndex=0; el.dataset.sf="1"; } else if(!over&&el.dataset.sf){ el.removeAttribute("tabindex"); delete el.dataset.sf; } }); };
+  const soon=()=>{ if(!t) t=setTimeout(fix,200); };
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",soon); else soon();
+  addEventListener("load",soon); addEventListener("resize",soon);
+  new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});
+})();

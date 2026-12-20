@@ -1947,7 +1947,7 @@ html[data-tpane="tool"] #tpGuide{display:none}
 html:not([data-tpane]) .ttabs{display:none}
 .ttabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:22px 0 6px;padding:4px;background:var(--bg2);border-radius:12px;scroll-margin-top:84px}
 .ttabs button{font:inherit;font-size:15.5px;font-weight:800;border:0;border-radius:9px;padding:11px 8px;background:transparent;color:var(--sub);cursor:pointer;line-height:1.25}
-.ttabs button small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-top:1px}
+.ttabs button small{display:block;font-size:12px;font-weight:600;margin-top:1px}   /* 12/21: opacity .8 를 빼서 글자 대비 4.5:1 이상(axe color-contrast 3.82) */
 .ttabs button[aria-selected="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .ttabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .tguide{margin-top:14px}
