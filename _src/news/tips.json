@@ -1,5 +1,49 @@
 [
  {
+  "id": "2026-12-20-1138-howto",
+  "date": "2026-12-20",
+  "tag": "Free Tool",
+  "title": "AI 답변 기호 한 번에 정리",
+  "sub": "한글·카톡·엑셀에 맞춰 복사",
+  "parts": [
+   "ChatGPT 답을 한글·카톡에 붙였더니 **, ## 기호가 줄줄이 따라오나요?\n\nSHIFT 'AI 답변 서식 정리기'에 붙이고\n붙일 곳만 고르면 기호 없이 복사돼요.\n한글·워드에는 표·굵은 글씨 그대로,\n엑셀에는 칸이 나뉜 표로요.\n\n가입 없고, 글은 브라우저 밖으로 안 나가요.",
+   "바로 쓰기: https://shiftaimagazine.com/tools/ai-format/?utm_source=threads"
+  ],
+  "label": "따라 하기",
+  "steps": [
+   [
+    "AI 답을 통째로 붙여 넣기",
+    "ChatGPT·클로드·제미나이 모두"
+   ],
+   [
+    "붙일 곳 고르기",
+    "한글·워드 / 카톡 / 엑셀"
+   ],
+   [
+    "복사하기 누르기",
+    "기호는 빠지고 표는 그대로"
+   ]
+  ],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhJ25HMmxAf",
+  "sources": [
+   "https://shiftaimagazine.com/tools/ai-format/"
+  ]
+ },
+ {
+  "id": "2026-12-20-0737-howto",
+  "date": "2026-12-20",
+  "tag": "Copy Prompt",
+  "title": "한 달 근무표 조건만 주고 짜기",
+  "sub": "희망 휴무·하루 인원 맞추기",
+  "parts": [
+   "직원 8명 한 달 근무표, 휴무 희망일 맞추다 반나절 가셨나요?\n\n직원 수·하루 필요 인원·희망 휴무일을 적고\n아래 프롬프트를 쓰면\n날짜별 근무표와 사람별 근무일 수가\n같이 나와요.\n\n점검표에 '안 맞음'이 있으면 그 부분만 다시 시키세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhJbbwJiW-s",
+  "sources": []
+ },
+ {
   "id": "2026-12-19-1137-howto",
   "date": "2026-12-19",
   "tag": "Copy Prompt",
