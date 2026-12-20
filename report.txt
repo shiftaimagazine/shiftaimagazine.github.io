@@ -1,0 +1,87 @@
+SHIFT AI 주간 방문 통계  2026-12-14 ~ 2026-12-20 (한국 시간)  · 비교: 2026-12-07 ~ 2026-12-13
+
+== 페이지 조회수: 253 (지난주 236, +7%)
+== 전체 합계(/stats/total): 548 = 페이지 조회 253 + 이벤트 295  (위 페이지 조회수와 같아야 맞음)
+   날짜별: 12-14 104 · 12-15 116 · 12-16 59 · 12-17 83 · 12-18 65 · 12-19 54 · 12-20 67 · 12-21 0
+   [진단] /stats/hits?limit=100&daily=true&start=2026-12-13T15%3A00%3A00Z&end=2026-12-20T15%3A00%3A00Z → 404 b'{"error":"not found"}'
+   [진단] 대체 요청 ['end', 'limit', 'start'] 로 목록 100개 받음
+== 많이 본 페이지 상위 20 (조회수 · 지난주 대비)
+      40   +150%  /tutorial/skills-researcher  연구자·대학원생이 깔아 두면 좋은 AI 스킬 7개, 문헌 조사·통계·논문 쓰기·동료 평가까
+      25   +525%  /tutorial/claude-animation-styles  클로드로 만드는 애니메이션 스타일 10가지, 프롬프트 모음 · SHIFT AI 튜토리얼
+      12   +200%  /tools/interpreter  실시간 번역 자막 무료 — 영어 회의·유튜브를 한국어 자막으로(크롬) · SHIFT AI
+      12    -65%  /  SHIFT AI MAGAZINE(시프트 AI 매거진) — 일하는 사람을 위한 AI 매거진
+      10      새로  /tools/excel-merge  엑셀 합치기 무료 — 여러 엑셀 파일·시트를 하나로(열 이름 맞춰 취합) · SHIFT A
+       9    -25%  /tools  무료 AI 도구 37가지 — 설치·가입 없이 브라우저에서 바로 · SHIFT AI
+       7   +250%  /tools/ai-tell  AI 티 검사기 — 챗GPT가 쓴 티 나는 표현·문장 찾아 고치기(무료) · SHIFT A
+       6   +200%  /tutorial/resume-review  이력서·자기소개서, 채용 담당자 눈으로 검토받는 프롬프트 9개 · SHIFT AI 튜토리얼
+       5    +67%  /dict/gemini-minis  제미나이 미니(Gemini minis) — 뜻과 최신 소식 · SHIFT AI 사전
+       5   +150%  /tutorial/polyhaven-cc0  3D 배경·재질 무료 자료, 출처 표시도 필요 없는 Poly Haven에서 받는 5단계 (
+       4      새로  /tutorial/skills-teacher  교사가 깔아 두면 좋은 AI 스킬 6개, 수업 지도안·수준별 학습지·평가 설계·교과세특까지
+       4    +33%  /tutorial/hwp-documents  한글(HWP) 공문·보고서, AI로 요약하고 회신 초안 잡는 프롬프트 8개 · SHIFT 
+       3      새로  /column/gemini-family  제미나이·안티그래비티·제미나이 노트북, 구글 AI 서비스 한 번에 정리 · SHIFT AI
+       3    -57%  /tutorial/final-exam-quiz  강의 PDF로 기말고사 예상 문제 뽑는 프롬프트 8개, 과목별로 · SHIFT AI 튜토리
+       3   +200%  /tools/table-ocr  표 사진 엑셀 변환 무료 — 이미지·캡처 속 표를 칸 구조 그대로 엑셀로(한국어 OCR) 
+       3   +200%  /tutorial/skills-developer  개발자가 깔아 두면 좋은 AI 스킬 7개, 계획·테스트·디버깅·보안 점검까지 · SHIFT
+       3   +200%  /guide/start  AI 처음이라면 — 챗GPT·클로드·제미나이 입문 순서 7단계 · SHIFT AI
+       3    +50%  /tutorial/skills-pm  기획자·PM이 깔아 두면 좋은 AI 스킬 7개, 기획서·인터뷰 정리·로드맵·보고까지 · S
+       3    -25%  /news  AI 뉴스 — 오늘의 인공지능 소식 · SHIFT AI
+       3      새로  /tools/ai-format  AI 답변 서식 정리기 — 챗GPT 답 카톡·한글에 붙일 때 ** # 마크다운 기호 지우기
+== 종류별 조회수: 튜토리얼 124 · 무료 도구 44 · AI 사전 28 · 기타 17 · 첫 화면 12 · 뉴스·기사 10 · 칼럼 7 · AI 길잡이 7 · 프롬프트 모음 3 · 데일리 1
+
+== 행동(이벤트) 이번 주 · 지난주
+-- 무료 도구 사용(페이지에서 처음 넣거나 누름): 16 (지난주 8)
+         4  /tools/ai-tell/
+         3  /tools/table-ocr/
+         2  /tools/excel-compare/
+         2  /tools/
+         1  /tools/bg-remove/
+         1  /tools/pdf-to-excel/
+         1  /tools/audio-to-text/
+         1  /tools/free-alternatives/
+         1  /tools/excel-merge/
+-- 무료 도구 실행 버튼: 10 (지난주 2)
+         7  /tools/interpreter/
+         3  /tools/ai-tell/
+-- 무료 도구 결과 가져감(복사·저장): 7 (지난주 1)
+         4  /tools/ai-tell/
+         2  /tools/table-ocr/
+         1  /tools/pdf-to-excel/
+-- 프롬프트 복사: 5 (지난주 4)
+         2  /tutorial/resume-review/
+         1  /tutorial/skills-developer/
+         1  /tutorial/skills-pm/
+         1  /tutorial/skills-researcher/
+-- 링크 복사: 0 (지난주 0)
+-- 무료 대체 프로그램 찾음: 0 (지난주 0)
+-- 대체 프로그램 못 찾음: 0 (지난주 0)
+-- 기사 끝 '함께 보면 좋은 콘텐츠' 클릭(간 곳): 0 (지난주 0)
+-- AI 사전 '바로 써 보기' 클릭(간 곳): 0 (지난주 0)
+-- 밖으로 나간 링크(사이트): 7 (지난주 7)
+         5  github.com
+         1  play.shiftaimagazine.com
+         1  support.claude.com
+-- 틀린 곳 알려 주기 누름: 0 (지난주 0)
+
+== 들어온 곳 상위 20 (조회수)
+     284  Google
+     111  (직접 들어옴·알 수 없음)
+      27  www.threads.com
+      15  threads
+      14  chatgpt.com
+      14  shiftaimagazine.com/tools
+      10  chatgpt.com
+       7  m.search.daum.net/search
+       6  search.daum.net/search
+       6  www.facebook.com
+       5  litt.ly
+       5  shiftaimagazine.com
+       4  m.search.daum.net
+       4  www.bing.com
+       4  shiftaimagazine.com/tools/table-ocr
+       3  shiftaimagazine.com/tools/ai-format
+       3  shiftaimagazine.com/guide
+       3  shiftaimagazine.com/tools/excel-merge
+       2  Yahoo
+       2  m.search.naver.com
+
+== 화면 크기: 휴대폰 29% · 태블릿·작은 노트북 2% · 컴퓨터 56% · 큰 모니터 13%
