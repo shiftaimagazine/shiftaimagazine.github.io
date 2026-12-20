@@ -2055,6 +2055,8 @@ nav.main.ovf.end{-webkit-mask-image:none;mask-image:none}
 .cvset a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--sub);font-weight:600}
 .cvset a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cvset a.cvall{border-style:dashed;color:var(--ink)}
+/* 12/21~ 휴대폰에서는 칩을 가로로 미는 한 줄로(23개가 여러 줄로 쌓여 도구가 첫 화면 밖으로 밀리던 것) */
+@media (max-width:640px){.cvset{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}.cvset::-webkit-scrollbar{display:none}.cvset>*{flex:none;white-space:nowrap}}
 .cvtbl{margin:34px 0 0}
 .cvtbl h2{font-size:19px;margin:0 0 6px}
 .cvtbl > p{font-size:14px;color:var(--sub);margin:0 0 12px;line-height:1.6}

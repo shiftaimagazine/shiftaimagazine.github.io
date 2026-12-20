@@ -889,3 +889,8 @@ init();
   addEventListener("load",soon); addEventListener("resize",soon);
   new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});
 })();
+
+// 12/21~ 휴대폰 한 줄 변환 칩: 지금 도구 칩이 보이게 가로 위치를 맞춤
+(function(){ const nav=document.querySelector(".cvset"), cur=nav&&nav.querySelector("[aria-current]"); if(!nav||!cur) return;
+  const go=()=>{ if(nav.scrollWidth>nav.clientWidth+1) nav.scrollLeft=Math.max(0,cur.offsetLeft-nav.offsetLeft-nav.clientWidth/2+cur.offsetWidth/2); };
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go); else go(); })();
