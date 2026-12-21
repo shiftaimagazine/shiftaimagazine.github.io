@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>챗GPT 쓰던 기억, 클로드로 옮기고 바로 써먹는 법 7단계 · SHIFT AI 튜토리얼</title>
+<meta name="description" content="새 AI로 갈아탈 때마다 내 소개부터 다시 쓰면 몇 달 동안 가르친 말투와 규칙이 다 날아갑니다. Claude의 공식 '메모리 가져오기'를 쓰면 복사·붙여 넣기 두 번으로 쓰던 AI의 기억을 옮길 수 있습니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/chatgpt-memory-to-claude/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="챗GPT 쓰던 기억, 클로드로 옮기고 바로 써먹는 법 7단계 · SHIFT AI 튜토리얼">
+<meta property="og:description" content="새 AI로 갈아탈 때마다 내 소개부터 다시 쓰면 몇 달 동안 가르친 말투와 규칙이 다 날아갑니다. Claude의 공식 '메모리 가져오기'를 쓰면 복사·붙여 넣기 두 번으로 쓰던 AI의 기억을 옮길 수 있습니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/chatgpt-memory-to-claude/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-chatgpt-memory-to-claude.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="챗GPT 쓰던 기억, 클로드로 옮기고 바로 써먹는 법 7단계 · SHIFT AI 튜토리얼">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=618f6cd2"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-12-22T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "챗GPT 쓰던 기억, 클로드로 옮기고 바로 써먹는 법 7단계", "description": "새 AI로 갈아탈 때마다 내 소개부터 다시 쓰면 몇 달 동안 가르친 말투와 규칙이 다 날아갑니다. Claude의 공식 '메모리 가져오기'를 쓰면 복사·붙여 넣기 두 번으로 쓰던 AI의 기억을 옮길 수 있습니다.", "image": ["https://shiftaimagazine.com/og/t-chatgpt-memory-to-claude.jpg"], "datePublished": "2026-12-22T09:00:00+09:00", "dateModified": "2026-12-22T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "@id": "https://shiftaimagazine.com/#org", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/chatgpt-memory-to-claude/", "articleSection": "튜토리얼 · 업무", "keywords": "Claude, ChatGPT, 제미나이", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://claude.com/import-memory", "https://support.claude.com/en/articles/12123587"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "챗GPT 쓰던 기억, 클로드로 옮기고 바로 써먹는 법 7단계", "item": "https://shiftaimagazine.com/tutorial/chatgpt-memory-to-claude/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "챗GPT 쓰던 기억, 클로드로 옮기고 바로 써먹는 법 7단계: 무엇이 필요하고 얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "필요한 것: 쓰던 AI(챗GPT·제미나이 등) 계정, Claude 계정(무료 플랜도 됨). 걸리는 시간: 10분."}}, {"@type": "Question", "name": "챗GPT 쓰던 기억, 클로드로 옮기고 바로 써먹는 법 7단계: 왜 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "AI는 쓸수록 \"표로 짧게\", \"모르면 모른다고 적어\" 같은 내 규칙을 기억해 둡니다. 이 기억은 다른 AI로 저절로 넘어가지 않습니다. 가져오기를 쓰면 첫 대화부터 그 규칙대로 답을 받습니다."}}, {"@type": "Question", "name": "챗GPT 쓰던 기억, 클로드로 옮기고 바로 써먹는 법 7단계: 가장 빨리 하는 방법은?", "acceptedAnswer": {"@type": "Answer", "text": "claude.com/import-memory 에서 프롬프트를 복사합니다. 쓰던 AI에 붙여 나온 결과를 복사합니다. Claude 설정의 메모리 '가져오기'에 붙여 넣습니다."}}, {"@type": "Question", "name": "챗GPT 쓰던 기억, 클로드로 옮기고 바로 써먹는 법 7단계: AI로 할 수 없는 것은?", "acceptedAnswer": {"@type": "Answer", "text": "메모리 가져오기는 실험적 기능입니다. Claude가 가져온 내용을 모두 쓰지 않을 수도 있습니다. Claude는 일과 관련된 기억을 중심으로 남겨, 일과 무관한 개인 정보는 빠질 수 있습니다. 시크릿 대화에 붙여 넣은 내용은 다음 대화에 남지 않습니다. 오래 쓰려면 설정의 '가져오기'로 넣으세요. 예전 메모리 방식을 쓰는 Enterprise 조직은 가져오기를 쓸 수 없습니다. SHIFT가 한 계정으로 한 번 해 본 결과입니다. 같은 프롬프트라도 AI의 답은 매번 조금씩 다릅니다."}}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=618f6cd2">
+</head>
+<body data-route="t-chatgpt-memory-to-claude" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 7개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img class="lg-day" src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"><img class="lg-night" src="img/logo-wide-dark.webp" alt="" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 업무&nbsp;·&nbsp;입문</span>
+    <h1><span class="tphw"><span class="tph">챗GPT 쓰던&nbsp;기억,</span> <span class="tph">클로드로 옮기고 바로 써먹는 법&nbsp;7단계</span></span></h1><p class="deck">새 AI로 갈아탈 때마다 내 소개부터 다시 쓰면 몇 달 동안 가르친 말투와 규칙이 다 날아갑니다. Claude의 공식 '메모리 가져오기'를 쓰면 복사⁠·붙여 넣기 두 번으로 쓰던 AI의 기억을 옮길 수 있습니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.12.22</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;5분</span><span class="dot"></span><span>STEP 7개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=Claude">Claude</a><a href="/tutorial/?tool=ChatGPT">ChatGPT</a><a href="/tutorial/?tool=%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4">제미나이</a></div>
+    <figure class="lead-fig"><img src="img/ph/t-chatgpt-memory-to-claude.webp" alt="" fetchpriority="high"><figcaption>쓰던 AI 기억 → Claude 메모리 예시&nbsp;· SHIFT 가 만든 그림(실제 앱 화면&nbsp;아님)</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>STEP 7개&nbsp;· 따라 하는 데&nbsp;10분</span></div>
+      <ol><li><a href="#s1"><span>STEP 1</span>가져오기 페이지에서 프롬프트를 복사합니다</a></li><li><a href="#s2"><span>STEP 2</span>쓰던 AI에 붙여 기억을 꺼냅니다</a></li><li><a href="#s3"><span>STEP 3</span>옮기기 싫은 내용을 지웁니다</a></li><li><a href="#s4"><span>STEP 4</span>Claude 메모리 '가져오기'에 붙여 넣습니다</a></li><li><a href="#s5"><span>STEP 5</span>Claude가 무엇을 알게 됐는지 물어봅니다</a></li><li><a href="#s6"><span>STEP 6</span>틀린 기억은 한 줄로 고칩니다</a></li><li><a href="#s7"><span>STEP 7</span>평소 하던 질문을 짧게 던져&nbsp;봅니다</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>claude.com/import-memory 에서 프롬프트를 복사합니다.</li><li>쓰던 AI에 붙여 나온 결과를 복사합니다.</li><li>Claude 설정의 메모리 '가져오기'에 붙여 넣습니다.</li></ol><div class="ql"><a href="https://claude.com/import-memory" target="_blank" rel="noopener">Claude 메모리 가져오기&nbsp;↗</a></div></div>
+    
+    <div class="prep"><div><b>필요한 것</b>쓰던 AI(챗GPT⁠·제미나이 등) 계정, Claude 계정(무료 플랜도&nbsp;됨)</div><div><b>걸리는 시간</b>10분</div><div><b>왜 필요한가요</b>AI는 쓸수록 "표로 짧게", "모르면 모른다고 적어" 같은 내 규칙을 기억해 둡니다. 이 기억은 다른 AI로 저절로 넘어가지 않습니다. 가져오기를 쓰면 첫 대화부터 그 규칙대로 답을 받습니다.</div></div>
+    <div class="intro">SHIFT 계정이 쓰던 AI(Meta AI)⁠에 기억을 꺼내 달라고 해서 코드 블록 179줄을 받았습니다. 그중 '말투 규칙&nbsp;· 나&nbsp;· 하는 일' 세 갈래를 Claude Sonnet&nbsp;5.6&nbsp;새 대화에 붙여 넣고 한 줄만 물었습니다(2026년 12월 22일, 한 번). 설정의 가져오기 버튼은 SHIFT 계정 메모리를 바꾸지 않으려고 누르지 않았고, 같은 내용을 대화창에 붙여 확인했습니다.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h2><span class="sn">STEP 1</span>가져오기 페이지에서 프롬프트를 복사합니다<small>1분</small></h2>
+        <p class="d">Claude 공식 메모리 가져오기 페이지에 쓰던 AI에 붙일 프롬프트가 준비돼 있습니다.</p>
+        <figure class="tfig"><a href="img/ph/t-chatgpt-memory-to-claude-s1.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-chatgpt-memory-to-claude-s1.webp" alt="가져오기 페이지에서 프롬프트를 복사합니다: 해야 할 일 정리 그림" loading="lazy"></a><figcaption>SHIFT가 만든 정리&nbsp;그림</figcaption></figure>
+        <div class="how">claude.com/import-memory 를 열고 1단계의 '프롬프트 복사'를 누릅니다. 이 프롬프트는 쓰던 AI가 기억을 한 코드 블록으로 한 번에 내놓도록 짜여 있습니다. 가져오기는 무료 플랜에서도 쓸 수 있습니다.</div>
+        
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h2><span class="sn">STEP 2</span>쓰던 AI에 붙여 기억을 꺼냅니다<small>2분</small></h2>
+        <p class="d">챗GPT⁠·제미나이처럼 오래 쓴 AI의 새 대화에 방금 복사한 프롬프트를 붙여 보냅니다.</p>
+        <figure class="tfig"><a href="img/ph/t-chatgpt-memory-to-claude-s2.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-chatgpt-memory-to-claude-s2.webp" alt="쓰던 AI에 붙여 기억을 꺼냅니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how">공식 프롬프트가 안 열리면 아래 문장을 대신 써도 됩니다. SHIFT 실험에서 쓴 문장입니다. SHIFT 계정이 쓰던 Meta AI는 코드 블록 179줄로 답했습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">지금까지 저장된 내 기억과, 지난 대화에서 알게 된 나에 대한 내용을 전부 꺼내 줘. 다른 AI로 옮길 거야. 내가 쓴 표현을 될 수 있는 대로 살려서, 코드 블록 하나에 다섯 갈래로 나눠 줘: ①&nbsp;답할 때 말투⁠·형식 지시(항상⁠/⁠절대 규칙 포함) ②&nbsp;나에 대한 정보 ③&nbsp;하고 있는 일⁠·목표⁠·자주 나오는 주제 ④&nbsp;쓰는 도구 ⑤&nbsp;선호와 내가 고쳐 준 점. 항목마다 알게 된 날짜가 있으면 앞에&nbsp;붙여&nbsp;줘.</div><button class="copy dark" data-copy="지금까지 저장된 내 기억과, 지난 대화에서 알게 된 나에 대한 내용을 전부 꺼내 줘. 다른 AI로 옮길 거야. 내가 쓴 표현을 될 수 있는 대로 살려서, 코드 블록 하나에 다섯 갈래로 나눠 줘: ① 답할 때 말투·형식 지시(항상/절대 규칙 포함) ② 나에 대한 정보 ③ 하고 있는 일·목표·자주 나오는 주제 ④ 쓰는 도구 ⑤ 선호와 내가 고쳐 준 점. 항목마다 알게 된 날짜가 있으면 앞에 붙여 줘.">복사하기</button></div>
+        <details class="howd"><summary>예시를 글로&nbsp;보기</summary><div class="ex"><div><b>넣는 것&nbsp;(예시)</b><pre>위 문장(쓰던 AI = Meta AI, SHIFT 계정)</pre></div><div><b>나오는 것&nbsp;(예시)</b><pre>① [2026-12-18] "숫자를 지어내지 말고 확인 못 한 값은 '없음'이라고 적어." / ② "AI로 귀찮은 일을 간단히 끝내는 법을 알려 주는 계정 운영자야." / ③ 릴스 주제는 "두 갈래만: 무료 자료 · 취준생·대학생" … (Meta AI · 2026-12-22, 코드 블록 179줄 중 줄임)</pre></div></div></details>
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h2><span class="sn">STEP 3</span>옮기기 싫은 내용을 지웁니다<small>2분</small></h2>
+        <p class="d">꺼낸 기억에는 주소⁠·연락처⁠·건강⁠·가족 이야기가 섞여 있을 수 있습니다.</p>
+        <figure class="tfig"><a href="img/ph/t-chatgpt-memory-to-claude-s3.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-chatgpt-memory-to-claude-s3.webp" alt="옮기기 싫은 내용을 지웁니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how">옮기고 싶지 않은 줄은 직접 지우거나, 쓰던 AI에 한 번 더 부탁합니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">방금 꺼낸 기억에서 주소⁠·전화번호⁠·건강⁠·가족처럼 민감한 내용은 빼고, 같은 형식의 코드 블록으로 다시&nbsp;써&nbsp;줘.</div><button class="copy dark" data-copy="방금 꺼낸 기억에서 주소·전화번호·건강·가족처럼 민감한 내용은 빼고, 같은 형식의 코드 블록으로 다시 써 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h2><span class="sn">STEP 4</span>Claude 메모리 '가져오기'에 붙여 넣습니다<small>1분</small></h2>
+        <p class="d">꺼낸 결과를 통째로 복사해 Claude 설정에 넣으면 이사가 끝납니다.</p>
+        <figure class="tfig"><a href="img/ph/t-chatgpt-memory-to-claude-s4.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-chatgpt-memory-to-claude-s4.webp" alt="Claude 메모리 '가져오기'에 붙여 넣습니다: 메뉴 위치 예시 화면" loading="lazy"></a><figcaption>눌러 갈 메뉴 순서 예시&nbsp;· SHIFT가 만든 그림(앱 버전에 따라 이름과 위치가 다를 수 있습니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">Claude 설정의 메모리 항목에서 '가져오기'를 누르고, 결과를 붙여 넣은 뒤 '메모리에 추가'를 누릅니다. 가져오기 페이지 2단계의 메모리 설정 링크를 누르면 같은 창이 바로 열립니다. 반영은 곧 되지만, 예전 메모리 방식인 계정은 24시간까지 걸릴 수 있습니다.</div></details>
+        
+        
+        
+        
+        
+        
+        
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h2><span class="sn">STEP 5</span>Claude가 무엇을 알게 됐는지 물어봅니다<small>1분</small></h2>
+        <p class="d">새 대화에서 한 줄로 확인합니다.</p>
+        <figure class="tfig"><a href="img/ph/t-chatgpt-memory-to-claude-s5.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-chatgpt-memory-to-claude-s5.webp" alt="Claude가 무엇을 알게 됐는지 물어봅니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how">틀린 내용이 보이면 다음 단계에서 고칩니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">내 메모리를 업데이트했어. 나에 대해 뭘 알게&nbsp;됐어?</div><button class="copy dark" data-copy="내 메모리를 업데이트했어. 나에 대해 뭘 알게 됐어?">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s6"><div class="tb">
+        <h2><span class="sn">STEP 6</span>틀린 기억은 한 줄로 고칩니다<small>1분</small></h2>
+        <p class="d">옛날 정보나 잘못 기억된 줄이 남아 있으면 답이 그 정보를 따라갑니다.</p>
+        <figure class="tfig"><a href="img/ph/t-chatgpt-memory-to-claude-s6.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-chatgpt-memory-to-claude-s6.webp" alt="틀린 기억은 한 줄로 고칩니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <div class="how">SHIFT 실험에서도 Claude는 "11월 뒤 800회 넘은 건 두 갈래뿐"이라는 기억이 지금 숫자와 안 맞는다고 먼저 짚었습니다.</div>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">내 기억 중 '[틀린 내용]'은 이제 맞지 않아. '[바른 내용]'으로 고쳐서 기억해&nbsp;줘.</div><button class="copy dark" data-copy="내 기억 중 '[틀린 내용]'은 이제 맞지 않아. '[바른 내용]'으로 고쳐서 기억해 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s7"><div class="tb">
+        <h2><span class="sn">STEP 7</span>평소 하던 질문을 짧게 던져&nbsp;봅니다<small>2분</small></h2>
+        <p class="d">이제 규칙을 다시 설명하지 않고 한 줄로 물어도&nbsp;됩니다.</p>
+        <figure class="tfig"><a href="img/ph/t-chatgpt-memory-to-claude-s7.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-chatgpt-memory-to-claude-s7.webp" alt="평소 하던 질문을 짧게 던져 봅니다: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">SHIFT는 기억 세 갈래(말투 규칙&nbsp;· 나&nbsp;· 하는 일)⁠를 붙인 Claude Sonnet&nbsp;5.6&nbsp;새 대화에 아래 한 줄만 물었습니다. 따로 말하지 않았는데도 기억에 적힌 대로 '아이디어 / 근거 / 추측 / 검색 키워드 2개' 표로 답했고, 확인 못 한 검색량은 "없음"이라고 적었습니다.</div></details>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">내일 올릴 릴스 주제 3개만 추천해&nbsp;줘.</div><button class="copy dark" data-copy="내일 올릴 릴스 주제 3개만 추천해 줘.">복사하기</button></div>
+        <details class="howd"><summary>예시를 글로&nbsp;보기</summary><div class="ex"><div><b>넣는 것&nbsp;(예시)</b><pre>위 한 줄(기억 세 갈래를 붙인 Claude Sonnet 5.6 새 대화)</pre></div><div><b>나오는 것&nbsp;(예시)</b><pre>겨울방학 알바·과제 메모로 자소서 경험 정리표(자소서 경험정리, STAR 기법) · 과제 하나를 포트폴리오 1페이지로(대학생 포트폴리오, 포트폴리오 만드는 법) · 상업용 무료 한글 폰트 찾고 허용 범위 확인(상업용무료폰트, 눈누) + "인스타 검색량은 없음이에요." (Claude Sonnet 5.6 · 2026-12-22, 줄임)</pre></div></div></details>
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>메모리 가져오기는 실험적 기능입니다. Claude가 가져온 내용을 모두 쓰지 않을 수도 있습니다.</li><li>Claude는 일과 관련된 기억을 중심으로 남겨, 일과 무관한 개인 정보는 빠질 수 있습니다.</li><li>시크릿 대화에 붙여 넣은 내용은 다음 대화에 남지 않습니다. 오래 쓰려면 설정의 '가져오기'로 넣으세요.</li><li>예전 메모리 방식을 쓰는 Enterprise 조직은 가져오기를 쓸 수 없습니다.</li><li>SHIFT가 한 계정으로 한 번 해 본 결과입니다. 같은 프롬프트라도 AI의 답은 매번 조금씩 다릅니다.</li></ul></div>
+    <div class="src"><b>공식 자료</b><a href="https://claude.com/import-memory" target="_blank" rel="noopener">Claude 메모리 가져오기⁠(공식)&nbsp;· https://claude.com/import-memory</a><a href="https://support.claude.com/en/articles/12123587" target="_blank" rel="noopener">Claude 고객센터: 메모리 가져오기⁠·내보내기&nbsp;· https://support.claude.com⁠/⁠en/articles/12123587</a></div>
+    
+    
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/chatgpt-memory-to-claude/" data-copy="https://shiftaimagazine.com/tutorial/chatgpt-memory-to-claude/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%20%EC%B1%97GPT%20%EC%93%B0%EB%8D%98%20%EA%B8%B0%EC%96%B5%2C%20%ED%81%B4%EB%A1%9C%EB%93%9C%EB%A1%9C%20%EC%98%AE%EA%B8%B0%EA%B3%A0%20%EB%B0%94%EB%A1%9C%20%EC%8D%A8%EB%A8%B9%EB%8A%94%20%EB%B2%95%207%EB%8B%A8%EA%B3%84&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Fchatgpt-memory-to-claude%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/job-posting-interview/"><img class="thumb" src="img/cover/t-job-posting-interview.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">콘텐츠⁠·커리어&nbsp;· 입문</span><h3>채용공고 링크 하나로 면접 예상질문 뽑고 답까지 연습하는 프롬프트&nbsp;8개</h3><p>기출 질문만 외우면 이 회사가 진짜 뭘 물을지 모릅니다. AI에 한 줄을 쓰고 지원할 공고 링크를 붙이면, 면접관이 물어볼 질문 10개와 질문마다 공고의 어느 문장 때문에 묻는지까지 받을 수 있습니다.</p><div class="meta"><span>2026.12.21</span><span class="dot"></span><span>프롬프트 8개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;5분</span></div></div></a></div></div>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 두세 줄 요약과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide-dark.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=618f6cd2" defer=""></script>
+<script src="/assets/app.js?v=618f6cd2" defer=""></script>
+
+
+</body></html>
