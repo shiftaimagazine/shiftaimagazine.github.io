@@ -309,6 +309,10 @@
   "t-job-posting-interview": [
    "img/ph/t-job-posting-interview.webp",
    "공고 → 면접 예상질문과 근거 예시 · SHIFT 가 만든 그림(실제 앱 화면 아님)"
+  ],
+  "t-chatgpt-memory-to-claude": [
+   "img/ph/t-chatgpt-memory-to-claude.webp",
+   "쓰던 AI 기억 → Claude 메모리 예시 · SHIFT 가 만든 그림(실제 앱 화면 아님)"
   ]
  }
 }
