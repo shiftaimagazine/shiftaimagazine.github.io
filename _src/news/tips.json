@@ -1,5 +1,36 @@
 [
  {
+  "id": "2026-12-21-1139-howto",
+  "date": "2026-12-21",
+  "tag": "Copy Prompt",
+  "title": "교육 결과 보고서 자료 PDF로 한 장",
+  "sub": "배운 것 3가지 + 업무에 쓸 곳",
+  "parts": [
+   "외부 교육 다녀와서 결과 보고서, 뭘 배웠는지 벌써 가물가물하신가요?\n\n강의 자료 PDF와 손 메모를 같이 올리고\n아래 프롬프트를 쓰면\n배운 것 3가지와 업무에 쓸 곳까지\n한 장짜리 보고서가 나와요.\n\n강의 자료를 AI에 올려도 되는지 먼저 확인하세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhMbqm8DdsV",
+  "sources": []
+ },
+ {
+  "id": "2026-12-21-0736-howto",
+  "date": "2026-12-21",
+  "tag": "Copy Prompt",
+  "title": "실적 엑셀 지점별 파일로",
+  "sub": "12번 저장하지 않고 한 번에",
+  "parts": [
+   "전체 실적 엑셀, 지점별로 잘라서 '다른 이름으로 저장' 12번 하시나요?\n\n원본 파일을 클로드에 올리고\n아래 프롬프트를 쓰면\n지점마다 엑셀 파일이 따로 만들어져요.\n무료 요금제도 돼요.\n\n파일별 행 수가 원본과 맞는지 보세요.\n고객 연락처 열은 지우고 올리세요.",
+   "출처: Claude 도움말 https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhMAOlkH4di",
+  "sources": [
+   "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+  ]
+ },
+ {
   "id": "2026-12-20-1138-howto",
   "date": "2026-12-20",
   "tag": "Free Tool",
