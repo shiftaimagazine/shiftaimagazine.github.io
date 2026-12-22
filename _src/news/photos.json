@@ -822,5 +822,23 @@
   "credit": "이미지: FTC(위키미디어 공용)",
   "alt": "미국 연방거래위원회 문장",
   "auto": true
+ },
+ "2026-12-23-claude-opus-sonnet-5-6": {
+  "src": "img/ph/2026-12-23-claude-opus-sonnet-5-6.webp",
+  "credit": "이미지: Anthropic",
+  "alt": "앤트로픽 클로드 오퍼스 5.6·소넷 5.6 발표 이미지",
+  "auto": true
+ },
+ "2026-12-23-micro1-openhands": {
+  "src": "img/ph/2026-12-23-micro1-openhands.webp",
+  "credit": "이미지: micro1",
+  "alt": "micro1의 오픈핸즈 인수 발표 이미지",
+  "auto": true
+ },
+ "2026-12-23-liquid-dflash2": {
+  "src": "img/ph/2026-12-23-liquid-dflash2.webp",
+  "credit": "이미지: Liquid AI",
+  "alt": "리퀴드 AI LFM3 DFlash2 소개 이미지",
+  "auto": true
  }
 }
