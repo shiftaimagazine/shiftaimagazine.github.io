@@ -313,6 +313,10 @@
   "t-chatgpt-memory-to-claude": [
    "img/ph/t-chatgpt-memory-to-claude.webp",
    "쓰던 AI 기억 → Claude 메모리 예시 · SHIFT 가 만든 그림(실제 앱 화면 아님)"
+  ],
+  "t-claude-writing-voice": [
+   "img/ph/t-claude-writing-voice.webp",
+   "내 글 3개 → 내 글투 규칙 → 새 글 예시 · SHIFT 가 만든 그림(실제 앱 화면 아님)"
   ]
  }
 }
