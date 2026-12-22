@@ -1,5 +1,33 @@
 [
  {
+  "id": "2026-12-22-1138-howto",
+  "date": "2026-12-22",
+  "tag": "Copy Prompt",
+  "title": "통화 메모로 응대 기록까지",
+  "sub": "기록 표와 후속 메일 한 번에",
+  "parts": [
+   "고객 전화 끊고 나서, 응대 기록 쓰고 후속 메일까지 또 쓰시나요?\n\n통화하며 적은 메모만 붙이고\n아래 프롬프트를 쓰면\n응대 기록 표와 후속 메일 초안이 같이 나와요.\n\n약속한 날짜·금액은 메모와 꼭 맞춰 보세요.\n고객 이름·연락처는 빼고 붙이세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhPAdEdDo9Q",
+  "sources": []
+ },
+ {
+  "id": "2026-12-22-0737-howto",
+  "date": "2026-12-22",
+  "tag": "Copy Prompt",
+  "title": "규정 PDF로 FAQ 20개 만들기",
+  "sub": "같은 질문 그만 받기",
+  "parts": [
+   "사내 규정 PDF 30쪽, 같은 질문을 매번 받고 계신가요?\n\n규정 파일을 올리고\n아래 프롬프트를 쓰면\n자주 묻는 질문 20개와 답이 표로 나와요.\n\n답마다 쪽 번호가 붙으니 원문 확인도 쉬워요.\n팀 게시판에 올려 두고 써 보세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhOlCrCj4vR",
+  "sources": []
+ },
+ {
   "id": "2026-12-21-1139-howto",
   "date": "2026-12-21",
   "tag": "Copy Prompt",
