@@ -1,0 +1,509 @@
+{
+ "articles": [
+  {
+   "id": "2026-12-23-claude-opus-sonnet-5-6",
+   "cat": "모델·제품",
+   "date": "2026-12-23",
+   "time": "06:56",
+   "title": "클로드 오퍼스 5.6·소넷 5.6, 값은 그대로",
+   "sub": "앤트로픽 새 모델 2종 · 무료 플랜 기본은 소넷 5.6 · 1월 3일까지 사용 한도 최대 2배",
+   "hook": "앤트로픽(Anthropic)이 12월 21일 클로드 오퍼스 5.6과 소넷 5.6을 내놨습니다. API 가격은 이전 모델과 같고 무료 플랜의 기본 모델은 소넷 5.6으로 바뀌었습니다.",
+   "try": "클로드 앱에서 모델 선택 메뉴를 열어 오퍼스 5.6이나 소넷 5.6이 보이는지 확인하고 평소 하던 질문 하나를 다시 넣어 보세요.",
+   "who": "클로드를 업무나 코딩에 쓰는 분",
+   "facts": [
+    [
+     "발표 주체",
+     "앤트로픽(Anthropic)"
+    ],
+    [
+     "날짜",
+     "2026년 12월 21일(미국 시각)"
+    ],
+    [
+     "무엇",
+     "클로드 오퍼스 5.6·소넷 5.6"
+    ],
+    [
+     "API 가격(100만 토큰)",
+     "오퍼스 입력 4달러·출력 20달러, 소넷 입력 2달러·출력 10달러"
+    ],
+    [
+     "대상",
+     "모든 유료 플랜, 무료 플랜 기본은 소넷 5.6"
+    ],
+    [
+     "원문",
+     "앤트로픽 발표 글"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "앤트로픽(Anthropic)이 12월 21일 클로드 오퍼스 5.6과 클로드 소넷 5.6을 공개했습니다. API 이름은 claude-opus-5-6과 claude-sonnet-5-6이고 가격은 앞선 5.5 모델과 같습니다. 두 모델은 모든 유료 클로드 플랜에 들어갔고 무료 플랜에서는 소넷 5.6이 새 기본 모델이 됐습니다."
+    },
+    {
+     "ul": [
+      [
+       "가격은 5.5와 같습니다",
+       "오퍼스 5.6은 100만 토큰당 입력 4달러, 출력 20달러입니다"
+      ],
+      [
+       "무료 플랜 기본은 소넷 5.6",
+       "유료 플랜에서는 두 모델을 모두 쓸 수 있습니다"
+      ],
+      [
+       "1월 3일까지 사용 한도 최대 2배",
+       "대상 유료 플랜에 적용되는 연말 행사입니다"
+      ]
+     ]
+    },
+    {
+     "h": "오퍼스는 4달러, 소넷은 2달러"
+    },
+    {
+     "p": "100만 토큰당 가격은 오퍼스 5.6이 입력 4달러·출력 20달러, 소넷 5.6이 입력 2달러·출력 10달러입니다. API는 AWS, 구글 클라우드, 마이크로소프트 파운드리에서도 열렸습니다. 최대 2.5배 빠른 오퍼스 5.6 빠른 모드는 입력 8달러·출력 40달러이고 지금은 구글 클라우드에서 먼저 쓸 수 있으며 클로드 플랫폼에는 곧 들어온다고 적혀 있습니다. 12월 21일부터 1월 3일까지는 대상 유료 플랜의 사용 한도가 최대 2배로 늘어납니다."
+    },
+    {
+     "h": "코딩 점수는 오퍼스 57.6%"
+    },
+    {
+     "p": "앤트로픽이 공개한 표에서 에이전트 코딩 평가 FrontierCode 2.0 Main 점수는 오퍼스 5.6이 57.6%, 소넷 5.6이 52.1%입니다(자체 발표 기준). Terminal-Bench 4.1에서는 73.0%와 67.9%를 기록했습니다. 같은 표에는 GPT-6.3 아스트라와 제미나이 4 네온 같은 다른 회사 모델도 함께 실렸습니다. 회사는 오퍼스 5.6을 두고 \"a substantial improvement on Claude Opus 5.5\"라고 적었습니다."
+    },
+    {
+     "h": "걸린 요청은 이전 모델로 넘어갑니다"
+    },
+    {
+     "p": "이번 모델에는 생물학, 사이버보안, 암호학과 고급 수학, 이미지 관련 안전장치가 붙었고 오퍼스 5.6에는 LLM 사전학습 연구 항목이 하나 더 있습니다. 안전장치에 걸린 요청은 대개 이전 모델로 넘어가서 오퍼스 5.6의 생물학 질문은 오퍼스 5가 답합니다. 앤트로픽은 \"We would rather start too strict\"라고 쓰고 오탐을 줄이면서 범위를 좁히겠다고 했습니다. 자세한 평가는 별도 시스템 카드에 실려 있습니다."
+    }
+   ],
+   "ask": "새 모델이 나오면 가장 먼저 어떤 일에 시험해 보시나요?",
+   "sources": [
+    [
+     "앤트로픽 — Claude Opus 5.6 and Sonnet 5.6",
+     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    ]
+   ],
+   "terms": [
+    "앤트로픽",
+    "클로드",
+    "오퍼스",
+    "소네트",
+    "API",
+    "토큰",
+    "빠른 모드",
+    "벤치마크"
+   ],
+   "image": {
+    "page": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "og": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg",
+    "credit": "이미지: Anthropic",
+    "alt": "앤트로픽 클로드 오퍼스 5.6·소넷 5.6 발표 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "12월 21일 발표",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "(열람 요약) Published Dec 21, 2026, Announcements"
+    },
+    {
+     "claim": "API 이름",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "(열람 요약) claude-opus-5-6 and claude-sonnet-5-6"
+    },
+    {
+     "claim": "오퍼스 가격 4·20달러, 5.5와 같음",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "Claude Opus 5.6 is a substantial improvement on Claude Opus 5.5 and is available at the same price."
+    },
+    {
+     "claim": "소넷 가격 2·10달러",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "(열람 요약) Sonnet 5.6: $2 input, $10 output per million tokens, matching its predecessor."
+    },
+    {
+     "claim": "무료 플랜 기본",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "the new default model on our Free plan"
+    },
+    {
+     "claim": "AWS·구글 클라우드·마이크로소프트 파운드리",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "(열람 요약) API available on AWS, Google Cloud, and Microsoft Foundry"
+    },
+    {
+     "claim": "빠른 모드 8·40달러, 2.5배",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "(열람 요약) Fast mode (Opus 5.6 only, on Google Cloud, native Claude Platform coming soon): $8 input, $40 output, up to 2.5x speed."
+    },
+    {
+     "claim": "12/21~1/3 한도 2배",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "(열람 요약) usage limits up to 2x on eligible paid plans, Dec 21 to Jan 3"
+    },
+    {
+     "claim": "FrontierCode 57.6%·52.1%",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "(열람 요약) FrontierCode 2.0 Main: 57.6% vs. 52.1%, both at Xhigh effort"
+    },
+    {
+     "claim": "Terminal-Bench 4.1 73.0%·67.9%",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "(열람 요약) Terminal-Bench 4.1: 73.0% vs. 67.9%"
+    },
+    {
+     "claim": "안전장치 분야",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "(열람 요약) Safeguards cover biology, cybersecurity, cryptography and advanced math, LLM pretraining research (Opus 5.6 only), and harmful images."
+    },
+    {
+     "claim": "이전 모델로 넘김",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "(열람 요약) Flagged requests are usually redirected to an earlier model. Biology requests on Opus 5.6 go to Opus 5"
+    },
+    {
+     "claim": "너무 엄격하게 시작",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "quote": "We would rather start too strict, and narrow the safeguards as we reduce false positives over time"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-micro1-openhands",
+   "cat": "비즈니스·일자리",
+   "date": "2026-12-23",
+   "time": "06:55",
+   "title": "micro1, 오픈핸즈를 1억 달러 넘게 주고 인수",
+   "sub": "오픈소스 AI 에이전트 플랫폼 · 깃허브 별 9만 5천 개 넘음 · 12월 21일 인수 계약",
+   "hook": "AI 평가 회사 micro1이 12월 21일 오픈소스 AI 에이전트 플랫폼 오픈핸즈(OpenHands)를 인수하는 계약을 맺었다고 밝혔습니다. 거래 규모는 인력 유지 보상을 포함해 1억 달러가 넘습니다.",
+   "try": "오픈핸즈를 쓰고 있다면 micro1 발표 글에서 기존 사용자에게 달라지는 점과 새 무료 크레딧 조건을 확인해 보세요.",
+   "who": "오픈소스 코딩 에이전트를 쓰거나 만드는 분",
+   "facts": [
+    [
+     "발표 주체",
+     "micro1"
+    ],
+    [
+     "날짜",
+     "2026년 12월 21일"
+    ],
+    [
+     "무엇",
+     "오픈핸즈(OpenHands) 인수 계약"
+    ],
+    [
+     "규모",
+     "1억 달러 넘음(인력 유지 보상 포함)"
+    ],
+    [
+     "오픈핸즈",
+     "깃허브 별 9만 5천 개 이상, 다운로드 6천만 회 이상(자체 발표 기준)"
+    ],
+    [
+     "원문",
+     "micro1 블로그"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "AI 에이전트 평가 플랫폼을 운영하는 micro1이 12월 21일 블로그에서 오픈핸즈(OpenHands)를 인수하는 계약을 맺었다고 밝혔습니다. 오픈핸즈는 AI 에이전트를 만들고 돌리는 오픈소스 플랫폼입니다. 거래 규모는 핵심 인력 유지 보상을 포함해 1억 달러가 넘고 거래가 마무리됐는지는 글에 나오지 않습니다."
+    },
+    {
+     "ul": [
+      [
+       "1억 달러 넘는 계약",
+       "인력 유지 보상까지 포함한 금액입니다"
+      ],
+      [
+       "팀 약 25명이 합류합니다",
+       "공동 창업자 그레이엄 뉴빅은 연구 부사장을 맡습니다"
+      ],
+      [
+       "기존 사용자 경험은 그대로",
+       "오픈소스 에이전트 개발자에게 무료 크레딧을 줍니다"
+      ]
+     ]
+    },
+    {
+     "h": "깃허브 별 9만 5천 개짜리 프로젝트"
+    },
+    {
+     "p": "micro1은 오픈핸즈가 깃허브 별 9만 5천 개 이상, 다운로드 6천만 회 이상을 기록했다고 소개했습니다(자체 발표 기준). micro1의 코텍스(Cortex)는 에이전트가 실제 업무 흐름에서 얼마나 잘 움직이는지 평가하는 플랫폼입니다. 두 회사는 오픈핸즈와 코텍스를 합쳐 에이전트를 만들고 평가하고 개선하는 기업용 플랫폼 하나로 내놓을 계획입니다."
+    },
+    {
+     "h": "창업자 두 명과 팀원 25명"
+    },
+    {
+     "p": "오픈핸즈 공동 창업자이자 CEO인 로버트 브레넌(Robert Brennan)이 두 제품을 합치는 일을 이끕니다. 공동 창업자이자 수석 과학자이며 카네기멜런대 컴퓨터과학 교수인 그레이엄 뉴빅(Graham Neubig)은 micro1의 연구 부사장으로 옵니다. 이 밖에 팀원 약 25명이 함께 합류합니다."
+    },
+    {
+     "h": "오픈소스 라이선스 이야기는 빠졌습니다"
+    },
+    {
+     "p": "발표 글은 기존 사용자에게 \"nothing will change as it relates to your product experience\"라고 적었습니다. 오픈소스 에이전트로 개발하고 데이터를 기여하는 개발자에게는 무료 제품 크레딧을 준다고 합니다. 오픈핸즈가 앞으로도 같은 라이선스의 오픈소스로 남는지는 글에 따로 나오지 않습니다."
+    }
+   ],
+   "ask": "쓰던 오픈소스 도구가 회사에 인수되면 무엇부터 확인하시나요?",
+   "sources": [
+    [
+     "micro1 블로그 — micro1 acquires OpenHands",
+     "https://www.micro1.ai/blog/micro1-acquires-openhands"
+    ]
+   ],
+   "terms": [
+    "마이크로원(micro1)",
+    "오픈핸즈",
+    "오픈소스",
+    "에이전트",
+    "깃허브",
+    "코딩 에이전트"
+   ],
+   "image": {
+    "page": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+    "og": "https://www.micro1.ai/blog/images/micro1-acquires-openhands/og.jpg",
+    "credit": "이미지: micro1",
+    "alt": "micro1의 오픈핸즈 인수 발표 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "12월 21일 계약",
+     "url": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+     "quote": "(열람 요약) December 21, 2026 ... entered into an agreement to acquire OpenHands"
+    },
+    {
+     "claim": "1억 달러 넘음, 인력 유지 보상 포함",
+     "url": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+     "quote": "(열람 요약) The deal is valued at more than $100 million, including retention packages."
+    },
+    {
+     "claim": "오픈소스 플랫폼",
+     "url": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+     "quote": "an open-source platform for building and running AI agents"
+    },
+    {
+     "claim": "별 9만 5천·다운로드 6천만",
+     "url": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+     "quote": "(열람 요약) 95,000+ GitHub stars and over 60 million downloads"
+    },
+    {
+     "claim": "코텍스",
+     "url": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+     "quote": "(열람 요약) Cortex evaluates how agents perform in real workflows; OpenHands and Cortex will combine into one platform"
+    },
+    {
+     "claim": "브레넌·뉴빅·25명",
+     "url": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+     "quote": "(열람 요약) Robert Brennan, co-founder and CEO, will lead ... Graham Neubig, co-founder, Chief Scientist, and Carnegie Mellon professor, will join micro1 as VP of Research. About 25 other team members are joining."
+    },
+    {
+     "claim": "사용자 경험 그대로",
+     "url": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+     "quote": "nothing will change as it relates to your product experience"
+    },
+    {
+     "claim": "무료 크레딧",
+     "url": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+     "quote": "(열람 요약) free product credits for developers who build with open source agents and contribute data"
+    },
+    {
+     "claim": "라이선스·마무리 여부 미기재",
+     "url": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+     "quote": "(열람 요약) The page doesn't name the open source license or say whether the deal has closed."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-liquid-dflash2",
+   "cat": "연구",
+   "date": "2026-12-23",
+   "time": "06:54",
+   "title": "리퀴드 AI 드래프터, 폰에서 최대 4.5배",
+   "sub": "추측 디코딩 DFlash2 · LFM3-1.7B·LFM3-VL-2B용 · 맥북 M5 맥스와 갤럭시 S26 울트라에서 측정",
+   "hook": "리퀴드 AI(Liquid AI)가 12월 21일 소형 모델 LFM3의 글 생성 속도를 높이는 DFlash2 드래프터 모델을 공개했습니다. 갤럭시 S26 울트라에서 텍스트 생성이 초당 40토큰에서 178토큰으로 빨라졌다고 밝혔습니다(자체 발표 기준).",
+   "try": "허깅페이스에서 리퀴드 AI의 LFM3 DFlash2 드래프터 모델 카드를 열어 지원 기기와 사용 조건을 확인해 보세요.",
+   "who": "휴대폰이나 노트북에서 작은 AI 모델을 돌려 보는 분",
+   "facts": [
+    [
+     "발표 주체",
+     "리퀴드 AI(Liquid AI)"
+    ],
+    [
+     "날짜",
+     "2026년 12월 21일"
+    ],
+    [
+     "무엇",
+     "추측 디코딩 드래프터 DFlash2"
+    ],
+    [
+     "대상 모델",
+     "LFM3-1.7B, LFM3-VL-2B"
+    ],
+    [
+     "속도",
+     "갤럭시 S26 울트라 텍스트 4.5배, M5 맥스 텍스트 3.4배(자체 발표 기준)"
+    ],
+    [
+     "원문",
+     "리퀴드 AI 블로그"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "리퀴드 AI(Liquid AI)가 12월 21일 블로그에서 소형 모델 LFM3-1.7B와 LFM3-VL-2B용 DFlash2 드래프터 모델을 공개했습니다. 작은 드래프터가 다음 글자 후보를 미리 내놓고 본 모델이 한 번에 검사하는 추측 디코딩 방식입니다. 4비트 모델 기준으로 갤럭시 S26 울트라에서 텍스트 생성이 4.5배 빨라졌다고 밝혔습니다(자체 발표 기준)."
+    },
+    {
+     "ul": [
+      [
+       "후보를 나무 모양으로 묶어 검사",
+       "본 모델은 한 번의 계산으로 나무 전체를 확인합니다"
+      ],
+      [
+       "폰에서 초당 178토큰",
+       "기준 속도는 초당 40토큰이었습니다"
+      ],
+      [
+       "M5 맥스에서는 초당 1,353토큰",
+       "기준 400토큰의 3.4배입니다"
+      ]
+     ]
+    },
+    {
+     "h": "드래프터가 후보 나무를 만듭니다"
+    },
+    {
+     "p": "DFlash2의 드래프터는 한 번에 모든 위치의 후보 토큰을 내놓고 작은 선택기가 가능성이 높은 경로를 골라 후보 나무를 만듭니다. 본 모델은 이 나무 전체를 한 번의 순전파로 검증합니다. 글에는 \"The drafter only determines how fast the tokens arrive\"라는 문장이 있어 결과 품질은 본 모델이 정한다는 설명입니다. 나무 크기는 M5 맥스에서 15, 휴대폰에서 34입니다."
+    },
+    {
+     "h": "갤럭시 S26 울트라에서 4.5배"
+    },
+    {
+     "p": "퀄컴 스냅드래곤 8 엘리트 5세대의 NPU를 쓰는 갤럭시 S26 울트라에서 텍스트는 초당 40토큰에서 178토큰, 이미지 입력이 들어간 비전 작업은 51토큰에서 195토큰으로 빨라졌습니다(자체 발표 기준). 맥북 프로의 애플 M5 맥스에서는 텍스트가 초당 1,353토큰, 비전이 1,283토큰이었습니다. 측정에는 temperature 0.1, top-k 50, 반복 페널티 1.1의 권장 설정을 썼습니다."
+    },
+    {
+     "h": "M4 같은 칩에는 DSpark"
+    },
+    {
+     "p": "애플 M4처럼 덜 강력한 칩용으로는 DSpark 드래프터를 따로 내놨습니다. 애플 실리콘에서 돌리는 작은 추론 엔진도 함께 소개했지만 이름은 밝히지 않았습니다. 드래프터 모델은 허깅페이스에서 받을 수 있고 어떤 라이선스가 적용되는지는 글 본문에 적혀 있지 않습니다."
+    }
+   ],
+   "ask": "휴대폰에서 바로 돌아가는 AI 모델이 빨라지면 어디에 쓰고 싶나요?",
+   "sources": [
+    [
+     "리퀴드 AI 블로그 — LFM3 DFlash2",
+     "https://www.liquid.ai/blog/lfm3-dflash2"
+    ]
+   ],
+   "terms": [
+    "리퀴드 AI",
+    "추측 디코딩",
+    "온디바이스 AI",
+    "토큰",
+    "NPU",
+    "양자화",
+    "허깅페이스"
+   ],
+   "image": {
+    "page": "https://www.liquid.ai/blog/lfm3-dflash2",
+    "og": null,
+    "credit": "이미지: Liquid AI",
+    "alt": "리퀴드 AI LFM3 DFlash2 소개 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "12월 21일",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) Dec 21, 2026"
+    },
+    {
+     "claim": "대상 모델",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) DFlash2 draft models for LFM3-1.7B and LFM3-VL-2B"
+    },
+    {
+     "claim": "작동 방식",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) A drafter proposes candidate tokens for all positions in one pass, a small selector builds a draft tree from the most likely paths, and the target model verifies the whole tree in one forward pass."
+    },
+    {
+     "claim": "드래프터는 속도만",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "The drafter only determines how fast the tokens arrive"
+    },
+    {
+     "claim": "폰 텍스트 178, 40, 4.5배",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) Galaxy S26 Ultra, text: 178 tok/s, 4.5x the 40 tok/s baseline"
+    },
+    {
+     "claim": "폰 비전 195, 51",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) Galaxy S26 Ultra, vision: 195 tok/s, 3.8x the 51 tok/s baseline"
+    },
+    {
+     "claim": "M5 맥스 1,353·1,283",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "With the recommended sampling settings, the Apple M5 Max reaches 1,353 tok/s on text and 1,283 tok/s on vision."
+    },
+    {
+     "claim": "400 기준 3.4배",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) That is 3.4x the 400 tok/s baseline."
+    },
+    {
+     "claim": "나무 크기 15·34",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) Tree sizes: 15 on M5 Max, 34 on the phone."
+    },
+    {
+     "claim": "샘플링 설정",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) temperature 0.1, top-k 50, repetition penalty 1.1"
+    },
+    {
+     "claim": "4비트",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) recommended sampling, 4-bit models"
+    },
+    {
+     "claim": "하드웨어",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) Apple M5 Max (MacBook Pro) and Qualcomm Snapdragon 8 Elite Gen 5 (Samsung Galaxy S26 Ultra, NPU)"
+    },
+    {
+     "claim": "DSpark·M4",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) For less powerful chips such as Apple M4, DSpark drafters for LFM3"
+    },
+    {
+     "claim": "엔진 이름·라이선스 미기재",
+     "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+     "quote": "(열람 요약) minimal inference engine for Apple silicon, no name given; license for the draft models not stated"
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "topic": "오픈AI 실험 모델 EIM1 일시 중단",
+   "reason": "오픈AI 공식 원문을 찾지 못하고 AP 보도만 있음"
+  },
+  {
+   "topic": "오픈AI 보이저 파트너 프로그램",
+   "reason": "비즈니스 분류가 micro1 기사와 겹침"
+  },
+  {
+   "topic": "미국 의회 반도체 수출 통제 법안",
+   "reason": "법안 번호·의회 원문을 찾지 못함"
+  },
+  {
+   "topic": "민주당 상원의원들의 엔비디아·허깅페이스 거래 심사 요구",
+   "reason": "서한 원문을 찾지 못함"
+  },
+  {
+   "topic": "메타 뮤즈 네트워크·공유 공간",
+   "reason": "메타 공식 글을 찾지 못하고 블로그 기사만 있음"
+  }
+ ]
+}
