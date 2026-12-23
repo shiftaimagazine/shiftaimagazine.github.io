@@ -1,5 +1,33 @@
 [
  {
+  "id": "2026-12-23-1137-howto",
+  "date": "2026-12-23",
+  "tag": "Copy Prompt",
+  "title": "업무 순서 메모로 매뉴얼 초안",
+  "sub": "신입 설명 한 번으로 끝내기",
+  "parts": [
+   "신입이 올 때마다 같은 업무를 처음부터 말로 설명하시나요?\n\n내가 하는 순서를 대충 적어 붙이고\n아래 프롬프트를 쓰면\n단계별 업무 매뉴얼 초안이 나와요.\n\n빠진 단계는 AI가 먼저 되물어요.\n저장해 두고 팀 폴더에 올려 보세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhRlRBnDhnO",
+  "sources": []
+ },
+ {
+  "id": "2026-12-23-0738-howto",
+  "date": "2026-12-23",
+  "tag": "Copy Prompt",
+  "title": "주소 한 칸을 시·구·동으로",
+  "sub": "명단 주소 칸별로 나누기",
+  "parts": [
+   "주소가 한 칸에 다 들어간 명단, 시·구·동 나누다 한 시간 가셨나요?\n\n주소 열만 복사해 붙이고\n아래 프롬프트를 쓰면\n시·구·동·나머지 주소가 칸별로 나뉜 표가 나와요.\n\n엑셀에 그대로 붙이고 몇 줄만 원본과 맞춰 보세요.\n이름·연락처 열은 빼고 붙이세요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhRJzaOlg36",
+  "sources": []
+ },
+ {
   "id": "2026-12-22-1138-howto",
   "date": "2026-12-22",
   "tag": "Copy Prompt",
