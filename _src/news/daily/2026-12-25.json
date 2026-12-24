@@ -1,0 +1,516 @@
+{
+ "articles": [
+  {
+   "id": "2026-12-25-things-mcp",
+   "cat": "모델·제품",
+   "date": "2026-12-25",
+   "time": "06:58",
+   "title": "할 일 앱 띵스, 챗GPT·클로드와 연결",
+   "sub": "띵스 3.26 공개 베타 · 맥은 로컬 MCP, 휴대폰은 클라우드 MCP · 그록도 지원",
+   "hook": "할 일 관리 앱 띵스(Things)를 만드는 컬처드 코드가 12월 22일 띵스 3.26에 MCP 지원을 공개 베타로 넣었습니다. 맥에서는 AI 앱이 할 일 목록을 읽고 고칠 수 있고 휴대폰에서는 챗GPT·클로드·그록으로 새 할 일을 넣을 수 있습니다.",
+   "try": "띵스를 쓴다면 3.26으로 업데이트한 뒤 클로드나 챗GPT에 Things Cloud 커넥터를 추가해 할 일 하나를 말로 넣어 보세요.",
+   "who": "띵스로 할 일을 관리하면서 AI 비서도 쓰는 분",
+   "facts": [
+    [
+     "발표 주체",
+     "컬처드 코드(띵스 개발사)"
+    ],
+    [
+     "날짜",
+     "2026년 12월 22일"
+    ],
+    [
+     "무엇",
+     "띵스 3.26 MCP 지원(공개 베타)"
+    ],
+    [
+     "로컬 MCP",
+     "맥 앱에 내장, 목록 읽기·수정·완료 처리"
+    ],
+    [
+     "클라우드 MCP",
+     "챗GPT·클로드·그록에서 새 할 일 추가, 기존 데이터 읽기 불가"
+    ],
+    [
+     "원문",
+     "컬처드 코드 블로그·도움말"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "할 일 관리 앱 띵스(Things)의 개발사 컬처드 코드(Cultured Code)가 12월 22일 블로그에서 띵스 3.26의 MCP 지원을 모든 사용자 대상 공개 베타로 내놨다고 밝혔습니다. 맥에서 도는 로컬 서버와 띵스 클라우드에서 도는 클라우드 서버 두 가지입니다. AI 연결은 사용자가 직접 켜기 전까지 모두 꺼져 있습니다."
+    },
+    {
+     "ul": [
+      [
+       "맥은 로컬 MCP",
+       "할 일과 프로젝트를 만들고 고치고 완료 처리합니다"
+      ],
+      [
+       "휴대폰은 클라우드 MCP",
+       "챗GPT·클로드·그록에서 새 할 일을 넣습니다"
+      ],
+      [
+       "모든 기기를 3.26으로",
+       "클라우드 연결 뒤에는 이전 버전이 동기화되지 않습니다"
+      ]
+     ]
+    },
+    {
+     "h": "맥에서는 목록 정리까지 맡깁니다"
+    },
+    {
+     "p": "로컬 MCP 서버는 맥용 띵스 안에 들어 있습니다. AI 앱은 메모·체크리스트·태그·날짜가 붙은 할 일을 만들고 제목별로 나눈 프로젝트를 꾸리며 할 일의 일정을 잡거나 완료로 표시할 수 있습니다. 받은 편지함 정리처럼 목록을 읽고 처리하는 일, 설정 관리, 창 배치도 됩니다. 도움말에는 챗GPT 데스크톱, 클로드 데스크톱, 클로드 코드에 붙이는 방법이 각각 나와 있습니다."
+    },
+    {
+     "h": "휴대폰 쪽은 새 할 일 넣기 전용"
+    },
+    {
+     "p": "클라우드 MCP 서버는 iOS에서 쓰기 좋게 할 일 입력에 맞춰 만들어졌습니다. 대화 중에 할 일과 프로젝트를 만들고 계속 고칠 수 있지만 이미 있는 띵스 데이터는 읽지 못합니다. 지금은 챗GPT, 클로드, 그록만 지원하고 그록에서는 오류를 겪은 사용자도 있다고 도움말에 적혀 있습니다. 연결할 때 띵스 클라우드 계정으로 로그인하고 연결 해제는 계정 설정에서 합니다."
+    },
+    {
+     "h": "켜면 데이터가 AI 회사로 갑니다"
+    },
+    {
+     "p": "로컬 연결을 켜면 AI 앱과 그 회사가 띵스 데이터 전체에 접근하게 되고 가져간 내용은 AI 회사 서버의 대화 기록으로 남는다고 개발사는 경고했습니다. 띵스 데이터베이스를 직접 고치는 외부 MCP 서버는 데이터 손상과 유실을 일으킨 적이 있어 쓰지 말라고 권합니다. 가격 변경 이야기는 발표 글에 없습니다."
+    }
+   ],
+   "ask": "할 일 목록을 AI에게 맡긴다면 어디까지 허락하시겠어요?",
+   "sources": [
+    [
+     "컬처드 코드 블로그 — Hi there, MCP",
+     "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/"
+    ],
+    [
+     "띵스 도움말 — MCP",
+     "https://culturedcode.com/things/help/mcp/"
+    ]
+   ],
+   "terms": [
+    "띵스(Things)",
+    "MCP",
+    "챗GPT",
+    "클로드",
+    "그록",
+    "커넥터"
+   ],
+   "image": {
+    "page": "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/",
+    "og": "https://culturedcode.com/frozen/2026/12/mcp-hero-io80.jpg",
+    "credit": "이미지: Cultured Code",
+    "alt": "띵스 MCP 지원 소개 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "12월 22일, 3.26 공개 베타",
+     "url": "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/",
+     "quote": "(열람 요약) December 22nd, 2026. Things 3.26 adds MCP support as a public beta for all users."
+    },
+    {
+     "claim": "기본은 꺼짐",
+     "url": "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/",
+     "quote": "All AI connections are completely disabled unless you choose to enable them."
+    },
+    {
+     "claim": "로컬 MCP 기능",
+     "url": "https://culturedcode.com/things/help/mcp/",
+     "quote": "(열람 요약) Create to-dos with notes, checklists, tags, and dates; Create projects with headings; Update, schedule, and mark complete; Read and process lists; Open and position windows; Manage settings."
+    },
+    {
+     "claim": "클라우드 MCP 읽기 불가",
+     "url": "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/",
+     "quote": "(열람 요약) Cloud MCP ... focused on data entry for mobile use on iOS ... It cannot read your existing Things data."
+    },
+    {
+     "claim": "챗GPT·클로드·그록만",
+     "url": "https://culturedcode.com/things/help/mcp/",
+     "quote": "only supports ChatGPT, Claude, and Grok"
+    },
+    {
+     "claim": "그록 오류",
+     "url": "https://culturedcode.com/things/help/mcp/",
+     "quote": "(열람 요약) Grok: Supported, but some users have hit errors."
+    },
+    {
+     "claim": "3.26 업데이트, 이전 버전 동기화 안 됨",
+     "url": "https://culturedcode.com/things/help/mcp/",
+     "quote": "Before connecting to the cloud MCP server, make sure you have updated Things to version 3.26 or later on all your devices."
+    },
+    {
+     "claim": "데스크톱·클로드 코드 설정",
+     "url": "https://culturedcode.com/things/help/mcp/",
+     "quote": "(열람 요약) Local setup for ChatGPT Desktop, Claude Desktop (.mcpb extension) and Claude Code (claude mcp add ... thingscli mcp)"
+    },
+    {
+     "claim": "전체 접근 경고",
+     "url": "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/",
+     "quote": "(열람 요약) enabling the local connection gives the AI app and its provider \"full access to your Things data,\" and retrieved data becomes chat history on the provider's servers"
+    },
+    {
+     "claim": "외부 MCP 서버 경고",
+     "url": "https://culturedcode.com/things/help/mcp/",
+     "quote": "(열람 요약) strongly advise against third-party MCP servers that modify Things' database directly, since they have caused corruption and data loss"
+    },
+    {
+     "claim": "연결 해제",
+     "url": "https://culturedcode.com/things/help/mcp/",
+     "quote": "(열람 요약) Cloud: review and revoke connections in your Things Cloud account settings"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-25-cloudflare-ai-attacks",
+   "cat": "보안·안전",
+   "date": "2026-12-25",
+   "time": "06:57",
+   "title": "클라우드플레어, 사고 대응 요청 3,000% 증가",
+   "sub": "AI 에이전트 공격 사례 공개 · 테스트·미리보기 서버가 표적 · 12월 1일 이후 집계",
+   "hook": "클라우드플레어가 12월 22일 블로그에서 12월 1일 이후 자사 사고 대응팀에 들어온 요청이 3,000% 늘었다고 밝혔습니다. 함께 공개한 AI 공격 사례에서는 운영 서버 대신 테스트·미리보기 서버가 먼저 뚫렸습니다.",
+   "try": "회사나 개인 프로젝트의 테스트·미리보기 주소가 로그인 없이 열리는지 시크릿 창으로 한 번 열어 확인해 보세요.",
+   "who": "웹 서비스나 사내 시스템을 운영하는 분",
+   "facts": [
+    [
+     "발표 주체",
+     "클라우드플레어(Cloudflare)"
+    ],
+    [
+     "날짜",
+     "2026년 12월 22일(미국 시각), 23일 수정"
+    ],
+    [
+     "무엇",
+     "AI 기반 공격 대응 사례와 방어 권고"
+    ],
+    [
+     "숫자",
+     "12월 1일 이후 사고 대응 요청 3,000% 증가(자체 발표 기준)"
+    ],
+    [
+     "표적",
+     "UAT 포털, 공개 PR 미리보기 주소, 잊힌 지역 API 등"
+    ],
+    [
+     "원문",
+     "클라우드플레어 블로그"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "클라우드플레어(Cloudflare)가 12월 22일 블로그에 AI 기반 사이버 공격을 막은 현장 경험을 정리해 올렸습니다. 회사의 REACT 사고 대응팀에 들어온 요청은 12월 1일 이후 3,000% 늘었다고 적었고 비교 기준이 된 건수는 밝히지 않았습니다(자체 발표 기준). 글에는 공격 한 건을 단계별로 쪼갠 기록과 방어 권고가 함께 실렸습니다."
+    },
+    {
+     "ul": [
+      [
+       "사고 대응 요청 3,000% 증가",
+       "12월 1일 이후 REACT 팀 기준입니다"
+      ],
+      [
+       "테스트·미리보기 서버가 표적",
+       "엣지 방어가 없는 주소부터 노렸습니다"
+      ],
+      [
+       "로그만 남기는 규칙은 못 막습니다",
+       "차단 모드와 신원 확인을 권합니다"
+      ]
+     ]
+    },
+    {
+     "h": "미리보기 주소 3,000개를 두드렸습니다"
+    },
+    {
+     "p": "사례 속 공격자는 먼저 .env 파일 변형 110개 이상과 디버그 경로 100개가량을 시도했지만 운영 쪽 방어선은 버텼습니다. 다음 6시간 동안 번호를 붙인 미리보기 주소 3,000개를 추측했고 그중 800개가 응답했습니다. 이 미리보기에서 압축된 테스트 보고서 4,200개 이상, 약 200MB가 드러났습니다. 읽기 전용 토큰 하나로 약 10시간 동안 28GB 넘는 데이터가 빠져나갔다는 기록도 있습니다."
+    },
+    {
+     "h": "차단당하면 몇 초 만에 방법을 바꿉니다"
+    },
+    {
+     "p": "막힌 경로를 바꾸는 데는 1초, 사용자 에이전트 값을 바꾸는 데는 5초가 걸렸습니다. 세 번째 우회에는 22분 동안 토르 출구 IP 35개를 돌려 썼습니다. CSRF와 BOLA 취약점을 엮은 공격으로 24시간 동안 순번 문서 7,156건을 가져간 사례도 실렸습니다."
+    },
+    {
+     "h": "비운영 서버에도 운영 수준 보안을"
+    },
+    {
+     "p": "클라우드플레어는 \"Non-production systems need production-level security\"라고 쓰고 내부 앱과 관리자 화면, 비운영 환경 앞에 신원 확인 관문을 두라고 권했습니다. 관리형 규칙은 차단 모드로 켜 두라며 \"Log-only rules do not stop cyber attacks.\"라고 덧붙였습니다. IP만이 아니라 토큰이나 세션 단위로 요청 수를 제한하라는 권고도 있고 예시는 민감한 주소의 GET 요청을 토큰당 분당 60회로 묶는 설정입니다. 자율형 WAF는 엔터프라이즈 고객 대상 비공개 베타입니다."
+    }
+   ],
+   "ask": "우리 회사의 테스트 서버는 운영 서버만큼 지켜지고 있을까요?",
+   "sources": [
+    [
+     "클라우드플레어 블로그 — Defending against AI-powered cyber attacks",
+     "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+    ]
+   ],
+   "terms": [
+    "클라우드플레어",
+    "웹 방화벽(WAF)",
+    "속도 제한(레이트 리밋)",
+    "토큰",
+    "API",
+    "에이전트"
+   ],
+   "image": {
+    "page": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+    "og": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFBE3Z6B1SDZQH6HYH0PT2D.png",
+    "credit": "이미지: Cloudflare",
+    "alt": "클라우드플레어 AI 기반 공격 방어 글 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "12월 22일 게시, 23일 수정",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) Published December 22, 2026 (modified December 23, 2026)"
+    },
+    {
+     "claim": "3,000% 증가",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "Our REACT Incident Response Unit has seen a 3,000% increase in incident response calls since December 1."
+    },
+    {
+     "claim": "기준 건수 미기재",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) The page doesn't give the baseline number."
+    },
+    {
+     "claim": "표적",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) UAT portals, public pull-request preview URLs, default routes, and forgotten regional APIs as prime targets"
+    },
+    {
+     "claim": ".env 110개·디버그 100개",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) Phase 1 (3.5 hours): 110+ .env variants and about 100 debug paths ... The perimeter held."
+    },
+    {
+     "claim": "미리보기 3,000·800",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) Phase 2 (6 hours): 3,000 numbered preview-URL guesses, 800 answered."
+    },
+    {
+     "claim": "보고서 4,200개·200MB",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) Previews exposed 4,200+ compressed test reports (about 200 MB)."
+    },
+    {
+     "claim": "28GB·10시간",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) One read-only token exfiltrated more than 28 GB in roughly 10 hours."
+    },
+    {
+     "claim": "1초·5초·22분·35개",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) Loop 1: A route change within 1 second. Loop 2: A user-agent change within 5 seconds. Loop 3: 22 minutes and 35 rotating Tor exit IPs."
+    },
+    {
+     "claim": "7,156건·24시간",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) A CSRF and BOLA chain yielded 7,156 sequential documents in 24 hours."
+    },
+    {
+     "claim": "비운영 보안",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "Non-production systems need production-level security or, better yet, an identity-gated edge to protect these sites from threat actors."
+    },
+    {
+     "claim": "로그 전용 규칙",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "Log-only rules do not stop cyber attacks."
+    },
+    {
+     "claim": "토큰당 분당 60회",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) caps GET requests to sensitive endpoints at 60 per minute per bearer token, with a 600-second block"
+    },
+    {
+     "claim": "자율형 WAF 비공개 베타",
+     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+     "quote": "(열람 요약) Autonomous WAF, which is in closed beta for Enterprise customers"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-25-google-nmr-agents",
+   "cat": "연구",
+   "date": "2026-12-25",
+   "time": "06:56",
+   "title": "구글 에이전트 팀, NMR로 분자 구조 95% 맞혀",
+   "sub": "문제 20개 중 19개 정답 · 단일 에이전트 기준의 약 2배 · 기술 보고서 공개",
+   "hook": "구글 리서치가 12월 23일 핵자기공명(NMR) 분광 데이터만 보고 분자 구조를 알아내는 AI 에이전트 팀을 소개했습니다. 시험 문제 20개 가운데 19개의 구조를 1순위 답으로 정확히 맞혔다고 밝혔습니다(자체 발표 기준).",
+   "try": "구글 리서치 블로그 원문에서 막대그래프를 열어 에이전트 팀과 단일 에이전트, 다른 모델들의 정답률 차이를 직접 비교해 보세요.",
+   "who": "화학·신약 연구에 AI를 써 보려는 분",
+   "facts": [
+    [
+     "발표 주체",
+     "구글 리서치"
+    ],
+    [
+     "날짜",
+     "2026년 12월 23일"
+    ],
+    [
+     "무엇",
+     "NMR 데이터로 분자 구조를 푸는 에이전트 시스템"
+    ],
+    [
+     "결과",
+     "1순위 정답 95%(19/20), 3순위 안 100%(자체 발표 기준)"
+    ],
+    [
+     "시험",
+     "NMRBank 문제 20개"
+    ],
+    [
+     "원문",
+     "구글 리서치 블로그, arXiv 2612.28288"
+    ]
+   ],
+   "body": [
+    {
+     "lead": "구글 리서치가 12월 23일 블로그에서 실험으로 얻은 NMR 스펙트럼을 분자 구조로 바꾸는 시스템을 소개했습니다. 규칙 기반 화학 도구와 3차원 머신러닝, 서로 협업하는 AI 에이전트들을 묶은 구조입니다. 공개 데이터베이스 NMRBank에서 고른 문제 20개 가운데 19개를 1순위 답으로 정확히 맞혔습니다(자체 발표 기준)."
+    },
+    {
+     "ul": [
+      [
+       "1순위 정답 95%",
+       "문제 20개 중 19개를 정확히 맞혔습니다"
+      ],
+      [
+       "3순위 안에는 20개 모두",
+       "틀린 한 문제도 상위 3개 답에 들어 있었습니다"
+      ],
+      [
+       "단일 에이전트의 약 2배",
+       "단일 에이전트는 제미나이 4 아르곤입니다"
+      ]
+     ]
+    },
+    {
+     "h": "화학 도구와 에이전트를 함께 씁니다"
+    },
+    {
+     "p": "NMR은 분자 속 원자핵이 자기장에서 보이는 신호로 구조를 추정하는 분석법입니다. 구글 연구진은 한 번에 답을 내는 예측 방식이 가장 어려운 NMR 문제에서 고전한다고 적었습니다. 이번 시스템은 에이전트들이 화학 규칙 도구와 공개된 NMRNet 모델을 불러 후보 구조를 좁혀 가는 방식입니다. 자세한 내용은 기술 보고서(arXiv 2612.28288)에 실려 있습니다."
+    },
+    {
+     "h": "어려운 문제를 절반 섞은 20문항"
+    },
+    {
+     "p": "시험 문제 20개 가운데 18개는 NMRGym의 공개되지 않은 시험 세트에도 들어 있습니다. 절반은 단일 에이전트가 어려워한 문제에서, 나머지 절반은 무작위로 골랐습니다. 1순위 답의 모건 타니모토 유사도 평균은 0.98이었고 틀린 한 문제는 0.66이었습니다. 블로그는 \"correctly solved 95% of the molecular structures, nearly doubling the single agent baseline\"이라고 적었습니다."
+    },
+    {
+     "h": "비교 모델 점수는 그래프에만"
+    },
+    {
+     "p": "에이전트 팀은 GPT-6 아스트라, 제미나이 4 카본, 클로드 오퍼스 5.5, 제미나이 4 네온보다도 높은 점수를 냈다고 합니다. 다만 이 모델들의 정확한 수치는 본문 글자로 나오지 않고 막대그래프 이미지에만 있습니다. 시스템 코드 저장소 링크는 없으며 기술 보고서를 구글 안티그래비티에 넣어 다시 만들 수 있다고 설명합니다. 특정 표적 구조나 생체 분자 상호작용으로 넓히는 일은 다음 과제로 남겨 두었습니다."
+    }
+   ],
+   "ask": "AI가 실험 데이터 해석을 맡는다면 사람은 어떤 단계를 꼭 확인해야 할까요?",
+   "sources": [
+    [
+     "구글 리서치 블로그 — Transforming raw NMR spectra into precise molecular structures",
+     "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
+    ]
+   ],
+   "terms": [
+    "구글 리서치",
+    "NMR 분광법",
+    "멀티 에이전트",
+    "제미나이 4 아르곤",
+    "제미나이 4 카본",
+    "제미나이 4 네온",
+    "안티그래비티"
+   ],
+   "image": {
+    "page": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+    "og": null,
+    "credit": "이미지: Google Research",
+    "alt": "구글 리서치 NMR 분자 구조 분석 글 이미지",
+    "mode": null
+   },
+   "verify": [
+    {
+     "claim": "12월 23일",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) Date: December 23, 2026. Authors: Hadi Tavassol and Eric First"
+    },
+    {
+     "claim": "구성",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) combines rule-based chemistry tools, 3D machine learning, and collaborating AI agents"
+    },
+    {
+     "claim": "95%·19/20·100%",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) Agent team: 95.0% (19/20) top-1 exact match, and 100% (20/20) within the top 3."
+    },
+    {
+     "claim": "약 2배 인용",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "correctly solved 95% of the molecular structures, nearly doubling the single agent baseline"
+    },
+    {
+     "claim": "단일 에이전트 제미나이 4 아르곤",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) over the single agent (Gemini 4 Argon)"
+    },
+    {
+     "claim": "20문항·18개 NMRGym·절반 어려운 문제",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) 20 problems from the public NMRBank database, 18 of which are in NMRGym's held-out test set. Half were chosen from problems the single agent found difficult, and half were randomly sampled."
+    },
+    {
+     "claim": "타니모토 0.98·0.66",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) Mean top-1 Morgan Tanimoto score: 0.98. The one top-1 miss scored 0.66."
+    },
+    {
+     "claim": "비교 모델·그래프에만",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) outperformed GPT-6-Astra, Gemini 4 Carbon, Claude Opus 5.5, Gemini 4 Neon; exact numbers appear only in a bar chart image"
+    },
+    {
+     "claim": "arXiv 번호",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data (arXiv 2612.28288)"
+    },
+    {
+     "claim": "한 번 예측의 한계",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) Direct one-shot prediction \"struggle[s] with the hardest NMR problems.\""
+    },
+    {
+     "claim": "안티그래비티·NMRNet",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) the system can be regenerated by feeding the technical report into Google Antigravity and running Teamwork. It also uses openly released NMRNet models"
+    },
+    {
+     "claim": "다음 과제",
+     "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "quote": "(열람 요약) targeted structures and biomolecular interactions described as \"the next frontier\""
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "topic": "샘 올트먼의 미국 연방 AI 기관 신설 제안",
+   "reason": "오픈AI 공식 글을 찾지 못하고 열리는 공식 글은 7월 것뿐임"
+  },
+  {
+   "topic": "팔로알토 네트웍스의 테라 시큐리티 인수",
+   "reason": "검색 한도 안에서 회사 보도자료를 찾지 못함"
+  },
+  {
+   "topic": "오픈AI EIM1 모델 시험 재개",
+   "reason": "오픈AI 공식 원문을 찾지 못함"
+  },
+  {
+   "topic": "네덜란드 법원의 메타 스마트 안경 판매 금지",
+   "reason": "법원 판결 원문을 찾지 못함"
+  },
+  {
+   "topic": "GPT-에이다 편집 가능한 애니메이션·게임",
+   "reason": "오픈AI 원문을 확인하지 못함"
+  }
+ ]
+}
