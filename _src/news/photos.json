@@ -840,5 +840,23 @@
   "credit": "이미지: Liquid AI",
   "alt": "리퀴드 AI LFM3 DFlash2 소개 이미지",
   "auto": true
+ },
+ "2026-12-25-things-mcp": {
+  "src": "img/ph/2026-12-25-things-mcp.webp",
+  "credit": "이미지: Cultured Code",
+  "alt": "띵스 MCP 지원 소개 이미지",
+  "auto": true
+ },
+ "2026-12-25-cloudflare-ai-attacks": {
+  "src": "img/ph/2026-12-25-cloudflare-ai-attacks.webp",
+  "credit": "이미지: Cloudflare",
+  "alt": "클라우드플레어 AI 기반 공격 방어 글 이미지",
+  "auto": true
+ },
+ "2026-12-25-google-nmr-agents": {
+  "src": "img/ph/2026-12-25-google-nmr-agents.webp",
+  "credit": "이미지: Google Research",
+  "alt": "구글 리서치 NMR 분자 구조 분석 글 이미지",
+  "auto": true
  }
 }
