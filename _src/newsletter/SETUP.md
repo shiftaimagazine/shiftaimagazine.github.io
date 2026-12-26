@@ -75,5 +75,5 @@
 
 - `worker/worker.js` 구독 서버 · `worker/wrangler.toml` 설정 · `worker/test.mjs` 시험(`node _src/newsletter/worker/test.mjs`)
 - `send.py` 주간 메일 만들기·예약 · `config.json` 서버 주소·시작일·발송 시각·핫 이슈 수 · `weekly/` 편집부가 고른 기사(선택)
-- 화면: `_src/views/subscribe-box.html`(구독 칸, 모든 페이지 맨 아래. 팝업은 app.js 가 이 양식을 복사) · `_src/views/subscribe.html`(/subscribe/ 페이지) · `app.js` 의 '주간 메일 구독'·'구독 팝업' 부분 · `site.css` 의 `.subbox`·`.subpop`
+- 화면: `_src/views/subscribe-box.html`(구독 칸, 모든 페이지 맨 아래.) · `_src/views/subscribe.html`(/subscribe/ 페이지) · `app.js` 의 '주간 메일 구독' 부분 · `site.css` 의 `.subbox`
 - 워크플로: `.github/workflows/newsletter-worker.yml`(서버 배포) · `.github/workflows/newsletter.yml`(발송)
