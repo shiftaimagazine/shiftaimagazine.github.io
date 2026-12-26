@@ -168,6 +168,13 @@ if __name__ == '__main__':
         if _upd(f"/column/{c['id'][2:]}/"): c['upd'] = _upd(f"/column/{c['id'][2:]}/")
     for t in TUTS:
         if _upd(f"/tutorial/{t['id'][2:]}/"): t['upd'] = _upd(f"/tutorial/{t['id'][2:]}/")
+    # 이어서 볼 튜토리얼 3편(12/26~): news/tut_next.json {"t-<id>": ["t-<id>", ...]}. 없는 글은 같은 분류의 최신 글, 모자라면 전체 최신 글로 채운다.
+    TNX = {k: v for k, v in (J('tut_next.json') if os.path.exists(N + 'tut_next.json') else {}).items() if not k.startswith('_')}
+    _tids = {t['id'] for t in TUTS}
+    for k, v in TNX.items():
+        assert k in _tids and len(v) == 3 and len(set(v)) == 3 and k not in v and set(v) <= _tids, ('tut_next.json: 있는 튜토리얼 3편(자기 자신 빼고)', k, v)
+    for t in TUTS:
+        t['next'] = TNX.get(t['id']) or [x['id'] for x in sorted(TUTS, key=lambda x: x['cat'] != t['cat']) if x['id'] != t['id']][:3]
     TOOLS = J('tools.json')
     for t in TOOLS:
         for k in ('id', 'title', 'desc', 'href', 'tag', 'date', 'thumb'): assert t.get(k), ('도구 항목 없음', t.get('id'), k)
