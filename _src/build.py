@@ -296,17 +296,17 @@ HOME_LD = [{'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + 
             'publisher': {'@id': ORG_ID},
             'potentialAction': {'@type': 'SearchAction', 'target': SITE + '/search/?q={search_term_string}', 'query-input': 'required name=search_term_string'}},
            {'@context': 'https://schema.org', '@type': 'NewsMediaOrganization', '@id': ORG_ID, 'name': 'SHIFT AI MAGAZINE', 'alternateName': BRAND_ALT, 'url': SITE + '/', 'logo': SITE + '/img/brand/logo-800.png', 'email': 'shiftai.magazine@gmail.com',
-            'description': '일하는 사람을 위한 한국어 AI 매거진. 결과부터 보여 주는 튜토리얼과 가입 없이 쓰는 무료 도구를 만들고, 주 3회 AI 소식을 원문부터 확인해 전합니다.', 'inLanguage': 'ko', 'foundingDate': '2026-10',
+            'description': '일하는 사람을 위한 한국어 AI 매거진. 결과부터 보여 주는 튜토리얼과 가입 없이 쓰는 무료 도구를 만들고, 매주 AI 소식을 원문부터 확인해 전합니다.', 'inLanguage': 'ko', 'foundingDate': '2026-10',
             # 12/11 신뢰 정보: 소개 페이지의 각 절(#principles · #sources · #corrections · #funding · #contact · #team)을 가리킨다. 절 id 를 바꾸면 여기도.
             'publishingPrinciples': SITE + '/about/#principles', 'verificationFactCheckingPolicy': SITE + '/about/#sources', 'correctionsPolicy': SITE + '/about/#corrections',
             'ownershipFundingInfo': SITE + '/about/#funding', 'actionableFeedbackPolicy': SITE + '/about/#contact', 'masthead': SITE + '/about/#team',
             'sameAs': [IG, 'https://www.threads.com/@shift_ai_magazine', 'https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw']}]
 HOME_EXTRA = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in HOME_LD)
-page('/', 'home', 'SHIFT AI MAGAZINE(시프트 AI 매거진) — 일하는 사람을 위한 AI 매거진', 'AI 소식은 짧게, 쓰는 법은 끝까지. 회의록·메일·엑셀에 바로 쓰는 튜토리얼과 프롬프트, 설치 없이 쓰는 무료 AI 도구, 주 3회 AI 뉴스를 싣습니다. 챗GPT·클로드·제미나이 소식은 원문부터 확인합니다.', STATIC['home'], OG_SITE, 'website', HOME_EXTRA)
+page('/', 'home', 'SHIFT AI MAGAZINE(시프트 AI 매거진) — 일하는 사람을 위한 AI 매거진', 'AI 소식은 짧게, 쓰는 법은 끝까지. 회의록·메일·엑셀에 바로 쓰는 튜토리얼과 프롬프트, 설치 없이 쓰는 무료 AI 도구, 매주 고른 AI 뉴스를 싣습니다. 챗GPT·클로드·제미나이 소식은 원문부터 확인합니다.', STATIC['home'], OG_SITE, 'website', HOME_EXTRA)
 _NPROMPT = sum(1 for t in T for it in t['items'] if it.get('prompt')) + sum(1 for t in T if (t.get('master') or {}).get('prompt'))
-LISTS = {'news': ('AI 뉴스 — 오늘의 인공지능 소식', '오늘 나온 AI 뉴스와 인공지능 기사. 회사 발표·논문·공식 게시물 같은 원문을 읽고 쓰며, 모든 기사 끝에 원문 링크가 있습니다.'),
+LISTS = {'news': ('AI 뉴스 — 이번 주 인공지능 소식', '매주 금요일에 고른 AI 뉴스와 인공지능 기사. 회사 발표·논문·공식 게시물 같은 원문을 읽고 쓰며, 모든 기사 끝에 원문 링크가 있습니다.'),
          'tutorial': ('튜토리얼 — 따라만 하면 되는 챗GPT·AI 활용법', '따라만 하면 되는 순서에 챗GPT·클로드·제미나이에 복사해서 쓰는 프롬프트를 붙였습니다. 메일 답장·회의록 정리·엑셀 수식부터 n8n 업무 자동화·클로드 코드 설정까지, 공식 문서로 확인한 것만 씁니다.'),
-         'daily': ('AI 데일리 뉴스 — 날마다 정리하는 AI 이슈', '그날 나온 AI 뉴스를 한 장에 모았습니다. 제목 한 줄과 요점 세 줄, 소식 목록과 숫자를 한 번에 봅니다.'),
+         'daily': ('데일리 이슈 — 한 장으로 보는 AI 뉴스', '그 주에 고른 AI 뉴스를 한 장에 모았습니다. 제목 한 줄과 요점 세 줄, 소식 목록과 숫자를 한 번에 봅니다.'),
          'dict': ('AI 사전 — AI 용어 뜻 쉽게 풀이', f'AI 용어 {len(TERMS)}개의 뜻을 쉬운 말로 풀었습니다. 에이전트·RAG·MCP·토큰 같은 AI 용어부터 API·GPU 같은 IT 용어, 클로드·챗GPT·제미나이 같은 제품 이름까지 관련 기사와 함께 봅니다.'),
          'tools': (f"무료 AI 도구 {len(D.get('TOOLS', []))}가지 — 설치·가입 없이 브라우저에서 바로", 'JPG PDF 변환, PDF JPG 변환, 한글 HWP·워드·PPT 텍스트 변환, 표로 차트 만들기, 프롬프트 저장·점검, AI 답변 서식 정리, 사진 위치정보 지우기, 이미지 압축·인스타 사이즈 자르기, PDF 합치기·나누기, 엑셀 마크다운 표 변환, 프롬프트 비교, 유료 프로그램 무료 대체 찾기, 글자 수·토큰 세기, HEIC JPG 변환, 이미지 텍스트 추출(OCR), AI 티 검사기, 프롬프트 생성기, 개인정보 마스킹, AI API 요금 계산기, 실시간 번역 자막을 설치·가입 없이 무료로 씁니다. 넣은 사진과 글은 내 브라우저 안에서만 처리합니다.'),
          'prompts': (f"복붙 프롬프트 모음 {_NPROMPT}개 — 챗GPT·클로드·제미나이에 바로 쓰는 업무 프롬프트", f"메일 답장, 회의록 정리, 긴 자료 요약, 이력서·자기소개서 검토, 엑셀 수식, 공부까지 바로 복사해 쓰는 프롬프트 {_NPROMPT}개를 주제별로 모았습니다. 챗GPT·클로드·제미나이에 그대로 붙여 넣으면 됩니다."),
@@ -1116,7 +1116,7 @@ INDEXNOW_KEY = 'd86c2cf3f63249de49f140eff101c95d'
 open(OUT + INDEXNOW_KEY + '.txt', 'w').write(INDEXNOW_KEY)
 # llms.txt: AI 검색(챗GPT·퍼플렉시티 등)이 사이트를 읽기 쉽게 정리한 안내
 _ll = [f'# SHIFT AI (시프트 AI)', '', f'> {LISTS["about"][1]} 모든 기사는 회사 발표·논문·공식 문서 같은 원문을 출처로 씁니다. 한국어 사이트입니다.', '',
-       '## 섹션', f'- [AI 뉴스]({SITE}/news/): 오늘의 인공지능 소식', f'- [데일리 이슈]({SITE}/daily/): 날마다 정리하는 AI 뉴스', f'- [튜토리얼]({SITE}/tutorial/): 단계별 AI 실전 가이드',
+       '## 섹션', f'- [AI 뉴스]({SITE}/news/): 이번 주 인공지능 소식', f'- [데일리 이슈]({SITE}/daily/): 그 주의 AI 뉴스를 한 장에 정리', f'- [튜토리얼]({SITE}/tutorial/): 단계별 AI 실전 가이드',
        f'- [AI 사전]({SITE}/dict/): AI 용어 {len(TERMS)}개 뜻', f'- [무료 도구]({SITE}/tools/): 설치 없이 쓰는 AI 도구', f'- [복붙 프롬프트 모음]({SITE}/prompts/): 튜토리얼 프롬프트를 주제별로', f'- [AI 서비스 비교]({SITE}/vs/): 챗GPT·클로드·제미나이·그록 요금과 무료 범위', f'- [소개]({SITE}/about/): 편집 원칙과 출처 규칙', f'- [RSS]({SITE}/feed.xml)', '',
        f'- [AI 길잡이]({SITE}/guide/): 회의록·PDF·메일·엑셀 등 일 단위 AI 활용법', '',
        '## AI 길잡이'] + [f"- [{g['h1']}]({SITE}/guide/{g['id']}/): {g['deck']}" for g in GUIDES] + ['',
