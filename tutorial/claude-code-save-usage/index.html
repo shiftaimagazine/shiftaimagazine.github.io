@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="클로드 코드 사용량 줄이기, 한도가 금방 바닥날 때 기본 기능으로 오래 쓰는 7단계 · SHIFT AI 튜토리얼">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<script src="/assets/theme.js?v=044cdaf0"></script>
+<script src="/assets/theme.js?v=b9728da8"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
 <meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=044cdaf0">
+<link rel="stylesheet" href="/assets/site.css?v=b9728da8">
 </head>
 <body data-route="t-claude-code-save-usage" id="top" class="has-sub" data-pre="1">
 <a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 7개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
@@ -242,6 +242,10 @@ paths:
       </div></section></div>
     <div class="bonus"><b>보너스&nbsp;· 긴 세션에서 사용량이 늘어나는 경우&nbsp;점검</b><ol><li>구독 요금제 안에서는 메인 대화의 캐시가 1시간, API 키⁠·사용 크레딧⁠·클라우드 제공업체에서는 5분 유지됩니다. 그보다 오래 쉬고 보낸 첫 메시지는 대화 전체를 다시 처리합니다</li><li>오래 비울 대화는 떠나기 전에 /compact로 줄여 둡니다. 캐시가 식은 뒤의 /compact는 대화 전체를 캐시 없이 읽어 더 비쌉니다</li><li>/loop 같은 세션 예약 작업은 쉬는 동안에도 간격마다 대화 전체를 보내므로, 필요 없어지면 멈춥니다</li><li>에이전트 팀(agent teams)⁠은 팀원마다 컨텍스트를 따로 써서, 팀원이 계획 모드로 일하면 보통 세션보다 토큰을 약 7배&nbsp;씁니다</li></ol></div>
     <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>명령과 설정은 2026년 10월 27일 공식 문서에서 확인했고 직접 실행해 보지는 않았습니다. 화면이나 이름이 다르면 claude -⁠-⁠version으로 버전을 확인하고 공식 문서를 다시&nbsp;봅니다.</li><li>/usage의 금액과 사용처 비율은 지금 컴퓨터의 기록으로 계산한 추정치입니다. 정확한 청구와 한도는 claude.ai 요금제 설정이나 Claude Console 사용량 페이지에서 확인합니다.</li><li>경로 지정 규칙과 하위 폴더의 CLAUDE.md는 압축하면 요약에 묻혔다가 필요할 때 다시 읽힙니다. 꼭 지킬 규칙은 프로젝트 루트의 CLAUDE.md에 둡니다. effort를 낮추면 복잡한 작업의 결과가 나빠질 수 있습니다.</li><li>Read 거부 규칙은 grep -r처럼 파일 이름을 적지 않는 명령이나 스크립트가 직접 여는 파일까지 막지는 못합니다. 운영체제 수준에서 막으려면 샌드박스를&nbsp;켭니다.</li></ul></div>
+    <nav class="next" aria-label="이어서 볼 튜토리얼"><div class="lbl">이어서 볼 튜토리얼</div><div class="list"><a class="post" data-ev="next:/tutorial/claude-code-skills-mcp/" href="/tutorial/claude-code-skills-mcp/"><img class="thumb" src="img/cover/t-claude-code-skills-mcp.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">스킬⁠·MCP&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">클로드 코드 MCP⁠⁠·스킬&nbsp;설치법,</span> <span class="tph">붙이기부터 떼기까지&nbsp;8단계</span></span></h3><p>스킬은 Claude에게 일하는 방법을 알려 주는 SKILL.md 폴더입니다. MCP 서버는 Claude Code를 바깥 도구와 이어 주는 프로그램입니다. 앤트로픽 공식 스킬 저장소와 Playwright MCP를 예로 설치부터 삭제까지 공식 문서의 명령으로 따라갑니다.</p><div class="meta"><span>2026.10.27</span><span class="dot"></span><span>STEP 8개</span><span class="dot"></span><span>읽는 데&nbsp;18분</span></div></div></a><a class="post" data-ev="next:/tutorial/free-vs-paid/" href="/tutorial/free-vs-paid/"><img class="thumb" src="img/cover/t-free-vs-paid.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">비용 절약&nbsp;·&nbsp;입문</span><h3><span class="tphw"><span class="tph">챗GPT 무료⁠⁠·유료&nbsp;차이,</span> <span class="tph">클로드⁠⁠·제미나이까지 언제 유료로 바꿀지 6단계로&nbsp;고르기</span></span></h3><p>무료로 한 주 써 보면서 막힌 순간을 적고 그 기능을 여는 가장 싼 요금제 하나만 고릅니다. 이미 여러 개를 구독 중이라면 겹치는 것을 정리하는 단계까지 다룹니다.</p><div class="meta"><span>2026.11.05</span><span class="dot"></span><span>STEP 6개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;4분</span></div></div></a><a class="post" data-ev="next:/tutorial/skills-developer/" href="/tutorial/skills-developer/"><img class="thumb" src="img/cover/t-skills-developer.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">스킬⁠·MCP&nbsp;· 중급</span><h3><span class="tphw"><span class="tph">개발자가 깔아 두면 좋은 AI 스킬&nbsp;7개,</span> <span class="tph">계획⁠⁠·테스트⁠⁠·디버깅⁠⁠·보안 점검까지</span></span></h3><p>계획 세우기, 테스트 먼저 짜기, 체계적인 디버깅, 끝내기 전 확인까지 코딩 에이전트의 습관을 잡는 스킬을 골랐습니다. 별 30만 개의 superpowers와 앤트로픽⁠·버셀⁠·트레일 오브 비츠 공식 스킬이 중심입니다.</p><div class="meta"><span>2026.11.05</span><span class="dot"></span><span>STEP 8개</span><span class="dot"></span><span>읽는 데&nbsp;12분</span></div></div></a></div></nav>
     <div class="src"><b>공식 자료</b><a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">클로드 코드 문서&nbsp;· Manage costs effectively&nbsp;· https://code.claude.com/docs⁠/⁠en/costs</a><a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">클로드 코드 문서&nbsp;· Commands&nbsp;· https://code.claude.com/docs⁠/⁠en/commands</a><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">클로드 코드 문서&nbsp;· How Claude remembers your project&nbsp;· https://code.claude.com/docs⁠/⁠en/memory</a><a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener">클로드 코드 문서&nbsp;· Model configuration&nbsp;· https://code.claude.com/docs⁠/⁠en/model-config</a><a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">클로드 코드 문서&nbsp;· Explore the context window&nbsp;· https://code.claude.com/docs⁠/⁠en/context-window</a><a href="https://code.claude.com/docs/en/prompt-caching" target="_blank" rel="noopener">클로드 코드 문서&nbsp;· How Claude Code uses prompt caching&nbsp;· https://code.claude.com/docs⁠/⁠en/prompt-caching</a><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">클로드 코드 문서&nbsp;· Configure permissions&nbsp;· https://code.claude.com/docs⁠/⁠en/permissions</a><a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">클로드 코드 문서&nbsp;· Settings files and precedence&nbsp;· https://code.claude.com/docs⁠/⁠en/settings</a><a href="https://code.claude.com/docs/en/interactive-mode" target="_blank" rel="noopener">클로드 코드 문서&nbsp;· Interactive mode&nbsp;(/btw)&nbsp;· https://code.claude.com/docs⁠/⁠en/interactive-mode</a><a href="https://code.claude.com/docs/en/statusline" target="_blank" rel="noopener">클로드 코드 문서&nbsp;· Customize your status line&nbsp;· https://code.claude.com/docs⁠/⁠en/statusline</a></div>
     
     
@@ -254,8 +258,6 @@ paths:
     <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
   </div>
 </section>
-    <div class="next"><div class="lbl">다음 튜토리얼</div><div class="list"><a class="post" href="/tutorial/meeting-interpreter/"><img class="thumb" src="img/cover/t-meeting-interpreter.webp" alt="" loading="lazy">
-  <div class="b"><span class="cat">업무&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">영어 회의 실시간 번역&nbsp;자막,</span> <span class="tph">설치 없이 크롬에서 무료로 보는&nbsp;8단계</span></span></h3><p>Zoom 회의나 유튜브, 해외 강의에서 들리는 말을 바로 한국어 자막으로 바꿔 줍니다. 설치나 가입이 필요 없고 무료입니다. 크롬 탭 하나만 열어 두면 영어⁠·중국어⁠·일본어⁠·프랑스어를 알아듣습니다.</p><div class="meta"><span>2026.10.27</span><span class="dot"></span><span>STEP 8개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;5분</span></div></div></a></div></div>
   </article></main>
 <section class="subbox" aria-label="주간 메일 구독">
   <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 두세 줄 요약과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
@@ -286,8 +288,8 @@ paths:
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/data-lite.js?v=044cdaf0" defer=""></script>
-<script src="/assets/app.js?v=044cdaf0" defer=""></script>
+<script src="/assets/data-lite.js?v=b9728da8" defer=""></script>
+<script src="/assets/app.js?v=b9728da8" defer=""></script>
 
 
 </body></html>
