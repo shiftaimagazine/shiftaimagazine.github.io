@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://shiftai.goatcounter.com; connect-src 'self' https://shiftai.goatcounter.com https://shift-newsletter.shiftaimagazine.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>공무원이 깔아 두면 좋은 AI 스킬 5개, 공문 기안문·보도자료·신구조문대비표까지 · SHIFT AI 튜토리얼</title>
+<meta name="description" content="표준 기안문, 보도자료, 계획서, 받은 한글 양식 채우기, 신구조문대비표, 국가 통계 찾기에 쓰는 스킬을 골랐습니다. 결과물이 한글(HWPX) 파일로 나오고 모두 한국 개발자가 만들어 무료로 공개했습니다.">
+<link rel="canonical" href="https://shiftaimagazine.com/tutorial/skills-officer/">
+<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="공무원이 깔아 두면 좋은 AI 스킬 5개, 공문 기안문·보도자료·신구조문대비표까지 · SHIFT AI 튜토리얼">
+<meta property="og:description" content="표준 기안문, 보도자료, 계획서, 받은 한글 양식 채우기, 신구조문대비표, 국가 통계 찾기에 쓰는 스킬을 골랐습니다. 결과물이 한글(HWPX) 파일로 나오고 모두 한국 개발자가 만들어 무료로 공개했습니다.">
+<meta property="og:url" content="https://shiftaimagazine.com/tutorial/skills-officer/">
+<meta property="og:image" content="https://shiftaimagazine.com/og/t-skills-officer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="공무원이 깔아 두면 좋은 AI 스킬 5개, 공문 기안문·보도자료·신구조문대비표까지 · SHIFT AI 튜토리얼">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/theme.js?v=64eea21d"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
+<meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "공무원이 깔아 두면 좋은 AI 스킬 5개, 공문 기안문·보도자료·신구조문대비표까지", "description": "표준 기안문, 보도자료, 계획서, 받은 한글 양식 채우기, 신구조문대비표, 국가 통계 찾기에 쓰는 스킬을 골랐습니다. 결과물이 한글(HWPX) 파일로 나오고 모두 한국 개발자가 만들어 무료로 공개했습니다.", "image": ["https://shiftaimagazine.com/og/t-skills-officer.jpg"], "datePublished": "2026-12-26T09:00:00+09:00", "dateModified": "2026-12-26T09:00:00+09:00", "author": {"@type": "Organization", "name": "SHIFT AI 편집부", "url": "https://shiftaimagazine.com/about/"}, "publisher": {"@type": "NewsMediaOrganization", "@id": "https://shiftaimagazine.com/#org", "name": "SHIFT AI MAGAZINE", "url": "https://shiftaimagazine.com/", "logo": {"@type": "ImageObject", "url": "https://shiftaimagazine.com/img/brand/logo-800.png"}}, "isAccessibleForFree": true, "mainEntityOfPage": "https://shiftaimagazine.com/tutorial/skills-officer/", "articleSection": "튜토리얼 · 스킬·MCP", "keywords": "Claude Code, Claude", "inLanguage": "ko", "proficiencyLevel": "입문", "citation": ["https://github.com/jkf87/hwpx-skill", "https://github.com/yoorrard/hangeul-gosu", "https://github.com/DoHyun468/claw-hwp", "https://github.com/NomaDamas/k-skill", "https://news.mtn.co.kr/news-detail/2026042407250110165", "https://byline.network/2026/11/24-652/", "https://support.claude.com/en/articles/12512180-using-skills-in-claude"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SHIFT AI", "item": "https://shiftaimagazine.com/"}, {"@type": "ListItem", "position": 2, "name": "튜토리얼", "item": "https://shiftaimagazine.com/tutorial/"}, {"@type": "ListItem", "position": 3, "name": "공무원이 깔아 두면 좋은 AI 스킬 5개, 공문 기안문·보도자료·신구조문대비표까지", "item": "https://shiftaimagazine.com/tutorial/skills-officer/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "공무원이 깔아 두면 좋은 AI 스킬 5개, 공문 기안문·보도자료·신구조문대비표까지: 무엇이 필요하고 얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "필요한 것: 클로드 코드(프로 이상) 또는 claude.ai(무료도 가능), 공개해도 되는 문서와 한글 양식. 걸리는 시간: 20분."}}, {"@type": "Question", "name": "공무원이 깔아 두면 좋은 AI 스킬 5개, 공문 기안문·보도자료·신구조문대비표까지: 왜 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "공공기관 문서는 내용보다 형식을 맞추는 데 시간이 더 들 때가 많습니다. 날짜 표기, 붙임 표시, 개조식 기호, 결재란 같은 규칙을 스킬이 알고 있으면 메모만 넘겨도 형식이 잡힌 한글 파일에서 고치기 시작할 수 있습니다."}}, {"@type": "Question", "name": "공무원이 깔아 두면 좋은 AI 스킬 5개, 공문 기안문·보도자료·신구조문대비표까지: 가장 빨리 하는 방법은?", "acceptedAnswer": {"@type": "Answer", "text": "터미널에서 npx skills add jkf87/hwpx-skill로 공문 스킬부터 설치합니다. 공개해도 되는 메모 한 장으로 '기안문 만들어 줘'를 먼저 해 봅니다. 법령과 통계까지 맡기려면 k-skill을 더합니다."}}, {"@type": "Question", "name": "공무원이 깔아 두면 좋은 AI 스킬 5개, 공문 기안문·보도자료·신구조문대비표까지: AI로 할 수 없는 것은?", "acceptedAnswer": {"@type": "Answer", "text": "별 수와 마지막 커밋은 2026년 12월 26일 기준입니다. 스킬 이름과 설치 명령은 저장소 쪽에서 자주 바뀌니 설치 전에 README를 한 번 더 확인하세요. 편집부는 각 스킬의 SKILL.md와 README를 읽고 골랐고 모든 스킬을 실제 업무 자료로 돌려 보지는 않았습니다. 기관마다 외부 AI를 쓸 수 있는 범위가 다릅니다. 소속 기관의 AI 사용 지침을 먼저 확인하고 비공개 문서, 민원인 정보, 결재 전 내부 자료는 올리지 마세요. 처음에는 이미 공개된 문서로 연습하는 편이 안전합니다. k-skill의 법령·통계 조회는 개발자가 운영하는 중간 서버를 거칩니다. 검색어에 사건 내용이나 이름을 넣지 마세요. 명령 사용량 통계도 모으는데 KSKILL_ANALYTICS_DISABLED=1 설정으로 끌 수 있습니다. 신구조문대비표와 기안문은 초안입니다. 법령 문구는 국가법령정보센터 원문과, 서식은 한글에서 직접 연 화면과 대조한 뒤 결재를 올리세요."}}]}</script>
+<script defer="" src="/assets/stats.js"></script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SHIFT AI" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=64eea21d">
+</head>
+<body data-route="t-skills-officer" id="top" class="has-sub" data-pre="1">
+<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 7개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+<header class="bleed">
+  <div class="topbar">
+    <a class="logo" href="/" data-nav="home" aria-current="false"><img class="lg-day" src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"><img class="lg-night" src="img/logo-wide-dark.webp" alt="" width="1200" height="256"></a>
+    <nav class="main" aria-label="목차">
+      <a href="/tutorial/" data-grp="learn" aria-controls="sub-learn" aria-expanded="true" aria-current="true">따라 하기</a>
+      <a href="/tools/" data-grp="tools" aria-controls="sub-tools" aria-expanded="false" aria-current="false">무료 도구</a>
+      <a href="/news/" data-grp="news" aria-controls="sub-news" aria-expanded="false" aria-current="false">AI 소식</a>
+      <a href="/about/" data-grp="about" aria-controls="sub-about" aria-expanded="false" aria-current="false">소개</a>
+    </nav>
+    <div class="tools">
+      <div class="sw" role="group" aria-label="SHIFT 매거진 바꾸기"><span aria-current="true">AI</span><a href="https://play.shiftaimagazine.com/?from=ai-header" title="SHIFT PLAY · 게임 뉴스·칼럼 매거진" data-ev="switch:play">PLAY</a></div>
+      <button class="sicon theme" type="button" id="themeBtn" aria-label="다크 모드" aria-pressed="false" title="낮·밤 화면 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></button>
+      <a class="sicon" href="/search/" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+      <details class="fol" id="fol">
+        <summary class="btn pill" aria-label="SHIFT 팔로우: 인스타그램·유튜브·스레드 고르기" aria-haspopup="true" aria-expanded="false">팔로우</summary>
+        <div class="folm" role="menu" aria-label="SHIFT 팔로우">
+          <a role="menuitem" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-ev="follow:ig"><i class="fi fi-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg></i><span><b>인스타그램</b><small>30초 영상으로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-ev="follow:yt"><i class="fi fi-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"></path></svg></i><span><b>유튜브</b><small>쇼츠로 보는 AI&nbsp;소식</small></span></a>
+          <a role="menuitem" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-ev="follow:th"><i class="fi fi-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"></circle><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.6 7.1"></path></svg></i><span><b>스레드</b><small>그날 나온 소식을 가장&nbsp;먼저</small></span></a>
+          <a role="menuitem" href="/subscribe/" data-ev="follow:mail"><i class="fi fi-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></i><span><b>주간 메일</b><small>월요일 아침, 지난주 AI 소식&nbsp;한&nbsp;통</small></span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <nav class="sub" id="sub-news" data-grp="news" aria-label="AI 소식 메뉴" hidden=""><div class="sub-in">
+      <a href="/daily/" data-sub="daily">데일리 이슈</a>
+      <a href="/news/" data-sub="news">AI 뉴스</a>
+      <a href="/news/?cat=%EC%B9%BC%EB%9F%BC" data-sub="column">칼럼</a>
+    </div></nav>
+    <nav class="sub" id="sub-learn" data-grp="learn" aria-label="따라 하기 메뉴"><div class="sub-in">
+      <a href="/tutorial/" data-sub="tutorial" aria-current="page">튜토리얼</a>
+      <a href="/guide/start/" data-sub="guide-start">AI 처음이라면</a>
+      <a href="/guide/" data-sub="guide">하고 싶은 일로&nbsp;찾기</a>
+      <a href="/prompts/" data-sub="prompts">복붙 프롬프트</a>
+      <a href="/tips/" data-sub="tips">실용 팁</a>
+      <a href="/vs/" data-sub="vs">AI 서비스&nbsp;비교</a>
+      <a href="/dict/" data-sub="dict">AI 사전</a>
+    </div></nav>
+    <nav class="sub" id="sub-tools" data-grp="tools" aria-label="무료 도구 메뉴" hidden=""><div class="sub-in">
+      <a href="/tools/" data-sub="tools">전체 도구</a>
+      <a href="/tools/?cat=AI%20%ED%99%9C%EC%9A%A9" data-sub="tc:AI 활용">AI 활용</a>
+      <a href="/tools/?cat=%ED%8C%8C%EC%9D%BC%20%EB%B3%80%ED%99%98" data-sub="tc:파일 변환">파일 변환</a>
+      <a href="/tools/?cat=PDF%C2%B7%EB%AC%B8%EC%84%9C" data-sub="tc:PDF·문서">PDF⁠·문서</a>
+      <a href="/tools/?cat=%EC%82%AC%EC%A7%84%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80" data-sub="tc:사진·이미지">사진⁠·이미지</a>
+      <a href="/tools/?cat=%EA%B8%80%EC%93%B0%EA%B8%B0" data-sub="tc:글쓰기">글쓰기</a>
+      <a href="/tools/?cat=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4" data-sub="tc:개인정보">개인정보</a>
+      <a href="/tools/?cat=%EB%B9%84%EC%9A%A9%20%EC%A0%88%EC%95%BD" data-sub="tc:비용 절약">비용 절약</a>
+      <a href="/tools/?cat=%EB%B2%88%EC%97%AD%C2%B7%ED%9A%8C%EC%9D%98" data-sub="tc:번역·회의">번역⁠·회의</a>
+    </div></nav>
+    <nav class="sub" id="sub-about" data-grp="about" aria-label="소개 메뉴" hidden=""><div class="sub-in">
+      <a href="/about/" data-sub="about">SHIFT 소개</a>
+      <a href="/privacy/" data-sub="privacy">개인정보처리방침</a>
+      <a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener" data-sub="x-ig">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener" data-sub="x-yt">유튜브</a>
+      <a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener" data-sub="x-th">스레드</a>
+    </div></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="v-article"><article class="article narrow tut-page">
+    <a class="back" href="/tutorial/">← 튜토리얼</a>
+    <span class="cat">튜토리얼&nbsp;· 스킬⁠·MCP&nbsp;·&nbsp;입문</span>
+    <h1><span class="tphw"><span class="tph">공무원이 깔아 두면 좋은 AI 스킬&nbsp;5개,</span> <span class="tph">공문 기안문⁠⁠·보도자료⁠⁠·신구조문대비표까지</span></span></h1><p class="deck">표준 기안문, 보도자료, 계획서, 받은 한글 양식 채우기, 신구조문대비표, 국가 통계 찾기에 쓰는 스킬을 골랐습니다. 결과물이 한글⁠(HWPX) 파일로 나오고 모두 한국 개발자가 만들어 무료로 공개했습니다.</p>
+    <div class="meta"><span>SHIFT 편집부</span><span class="dot"></span><span>2026.12.26</span><span class="dot"></span><span>읽는 데&nbsp;11분</span><span class="dot"></span><span>STEP 7개</span></div>
+    <div class="ttags"><a href="/tutorial/?tool=Claude%20Code">Claude Code</a><a href="/tutorial/?tool=Claude">Claude</a></div>
+    <figure class="lead-fig"><img src="img/ph/t-skills-officer.webp" alt="" fetchpriority="high"><figcaption>공문 기안문과 신구조문대비표 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면&nbsp;아님)</figcaption></figure>
+    
+    <div class="tinside"><div class="th"><b>이 글에&nbsp;담긴&nbsp;것</b><span>STEP 7개&nbsp;· 따라 하는 데&nbsp;20분</span></div>
+      <ol><li><a href="#s1"><span>STEP 1</span>설치 전에 알아&nbsp;둘&nbsp;것</a></li><li><a href="#s2"><span>STEP 2</span>공문 기안문&nbsp;· hwpx</a></li><li><a href="#s3"><span>STEP 3</span>보도자료&nbsp;· hwpx</a></li><li><a href="#s4"><span>STEP 4</span>계획서⁠·보고서&nbsp;· 한글&nbsp;고수</a></li><li><a href="#s5"><span>STEP 5</span>받은 양식 채우기&nbsp;· claw-hwp</a></li><li><a href="#s6"><span>STEP 6</span>신구조문대비표&nbsp;· korean-law-search</a></li><li><a href="#s7"><span>STEP 7</span>국가 통계 찾기&nbsp;· kosis-stats</a></li></ol></div>
+    <div class="quick"><b>바쁘면 이것만</b><ol><li>터미널에서 npx skills add jkf87/hwpx-skill로 공문 스킬부터 설치합니다.</li><li>공개해도 되는 메모 한 장으로 '기안문 만들어 줘'를 먼저 해&nbsp;봅니다.</li><li>법령과 통계까지 맡기려면 k-skill을 더합니다.</li></ol><div class="ql"><a href="https://github.com/jkf87/hwpx-skill" target="_blank" rel="noopener">GitHub&nbsp;· jkf87/hwpx-skill ↗</a><a href="https://github.com/NomaDamas/k-skill" target="_blank" rel="noopener">GitHub&nbsp;· NomaDamas⁠/⁠k-skill ↗</a></div></div>
+    
+    <div class="prep"><div><b>필요한 것</b>클로드 코드(프로 이상) 또는 claude.ai(무료도 가능), 공개해도 되는 문서와 한글&nbsp;양식</div><div><b>걸리는 시간</b>20분</div><div><b>왜 필요한가요</b>공공기관 문서는 내용보다 형식을 맞추는 데 시간이 더 들 때가 많습니다. 날짜 표기, 붙임 표시, 개조식 기호, 결재란 같은 규칙을 스킬이 알고 있으면 메모만 넘겨도 형식이 잡힌 한글 파일에서 고치기 시작할 수 있습니다.</div></div>
+    <div class="intro">정부는 올해 4월, 공무원이 쓰는 온메일과 공직자통합메일에서 10월부터 hwp 첨부를 제한하겠다고 밝혔습니다. 한컴도 11월에 공공기관용 한글의 기본 저장 형식을 HWPX로 바꾸는 업데이트를 내보냈습니다. HWPX는 안이 글자로 된 XML 묶음이라 AI가 읽고 쓰기 쉽습니다. 덕분에 한컴오피스 없이도 한글 문서를 만드는 스킬이 여럿 나왔습니다. 이 글에서는 표준 기안문과 보도자료를 만드는 hwpx, 계획서를 디자인까지 해 주는 한글 고수, 받은 양식을 채우는 claw-hwp를 고르고 법령과 통계는 k-skill에서 두 개를 더했습니다.</div>
+    <div class="items"><section class="ti" id="s1"><div class="tb">
+        <h2><span class="sn">STEP 1</span>설치 전에 알아&nbsp;둘&nbsp;것<small>5분</small></h2>
+        <p class="d">스킬은 SKILL.md 설명서와 보조 파일이 든 폴더이고 필요한 순간에만 AI가 꺼내 읽습니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-officer-s1.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-officer-s1.webp" alt="설치 전에 알아 둘 것: 한눈에 비교 그림" loading="lazy"></a><figcaption>SHIFT가 만든 정리&nbsp;그림</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">클로드 코드에서는 저장소를 플러그인 마켓플레이스로 등록한 뒤 필요한 플러그인만 설치합니다. claude.ai에서는 무료를 포함한 모든 요금제에서 사이드바의 Plugins(claude.ai/plugins) → Add → Upload plugin으로 스킬 폴더 ZIP을 올립니다. 사이드바에 Customize가 보이는 화면이라면 Customize → Skills → +에서 올립니다. 이때 설정 → Capabilities의 코드 실행과 파일 만들기(새 화면에서는 Create and edit files)⁠가 켜져 있어야 합니다. 앤트로픽 도움말은 믿을 수 있는 곳의 스킬만 설치하고 그렇지 않은 스킬은 안에 든 스크립트와 외부 접속 지시를 먼저 읽어 보라고 안내합니다.</div></details>
+        <p class="tp">여기서 고른 스킬은 모두 한국어로 쓰여 있거나 한국 업무를 기준으로 만들었습니다. 잘 안 불리면 '○○ 스킬을 써서'라고 이름을 적어 줍니다. 설치와 삭제 방법은 '클로드 코드 MCP⁠·스킬 설치법, 붙이기부터 떼기까지 8단계'에 자세히 정리했습니다.</p>
+        
+        
+        
+        <div class="tbl"><table class="dtable"><thead><tr><th>어디서&nbsp;쓰나</th><th>설치&nbsp;방법</th><th>조건</th></tr></thead><tbody><tr><td>클로드&nbsp;코드</td><td>/plugin marketplace add 저장소 → /plugin install 플러그인@마켓플레이스</td><td>클로드 프로 이상 또는 Console&nbsp;계정</td></tr><tr><td>claude.ai⁠(웹⁠·⁠앱)</td><td>사이드바 Plugins → Add → Upload plugin에 스킬 폴더&nbsp;ZIP</td><td>무료부터 모든 요금제, 코드 실행&nbsp;켜기</td></tr><tr><td>코덱스⁠·커서 등 다른 에이전트</td><td>npx skills add 저장소 (-a 로 대상 에이전트&nbsp;지정)</td><td>Node.js&nbsp;22.20&nbsp;이상</td></tr></tbody></table></div>
+        
+        
+      </div></section><section class="ti" id="s2"><div class="tb">
+        <h2><span class="sn">STEP 2</span>공문 기안문&nbsp;· hwpx<small>3분</small></h2>
+        <p class="d">행정안전부 표준 기안문(별지 제1호서식) 모양의 한글 파일을 만들고 표기법을 검사합니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-officer-s2.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-officer-s2.webp" alt="공문 기안문 · hwpx: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">기관명, 수신, 제목, 본문, 붙임, 발신명의를 주면 두문⁠·본문⁠·결문을 갖춘 파일이 나옵니다. 날짜와 시간, 금액, 붙임, 물결표, 외국어 병기처럼 자주 틀리는 표기는 2025년 행정업무운영 편람을 정리한 규칙으로 따로 검사합니다. 모르는 기관명이나 문서번호는 추측하지 않게 되어 있습니다. 마켓플레이스가 없는 저장소라 터미널에서 npx로 설치하고 파이썬&nbsp;3.9 이상이 필요합니다. 저장소는 jkf87/hwpx-skill이고 별 약 350, 라이선스 MIT, 마지막 커밋은 12월 9일입니다.</div></details>
+        
+        
+        <div class="code"><div class="cl"><span>터미널(윈도우⁠·맥 같음)</span><button class="copy" data-copy="npx skills add jkf87/hwpx-skill">복사</button></div><pre>npx skills add jkf87/hwpx-skill</pre><p class="ok"><b>확인</b>문서 기준: 대상 에이전트로 Claude Code를 고르면 스킬 폴더에 들어갑니다. 클로드 코드를 다시 시작하고 '한글 공문 만들어 줘'라고 하면 쓰입니다</p></div>
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">hwpx 스킬로 기안문을 만들어 줘. 기관명은 [○○시청], 수신은 [각 동 주민센터], 제목은 [겨울철 한파 쉼터 점검 협조 요청]⁠이야. 본문은 아래 메모로 쓰고, 다 만들면 표기법 검사 결과도 알려 줘. 메모: [붙여&nbsp;넣기]</div><button class="copy dark" data-copy="hwpx 스킬로 기안문을 만들어 줘. 기관명은 [○○시청], 수신은 [각 동 주민센터], 제목은 [겨울철 한파 쉼터 점검 협조 요청]이야. 본문은 아래 메모로 쓰고, 다 만들면 표기법 검사 결과도 알려 줘. 메모: [붙여 넣기]">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s3"><div class="tb">
+        <h2><span class="sn">STEP 3</span>보도자료&nbsp;· hwpx<small>3분</small></h2>
+        <p class="d">정부 보도자료 양식을 그대로 복제하고 글자만 바꿔 넣습니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-officer-s3.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-officer-s3.webp" alt="보도자료 · hwpx: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">표와 로고 자리, 글꼴은 원본 양식 그대로 두고 보도시점, 제목, 부제, 본문, 담당자만 채웁니다. 본문은 □, ㅇ, * 기호 순서로 정리합니다. 앞 단계에서 설치한 스킬에 함께 들어 있어 따로 설치할 것은 없습니다. 저장소는 jkf87/hwpx-skill이고 별 약 350, 라이선스 MIT, 마지막 커밋은 12월 9일입니다.</div></details>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">hwpx 스킬로 정부 표준 보도자료를 만들어 줘. 제목은 [한파 쉼터 24곳 밤 9시까지 연다], 보도시점은 [12월 29일 조간]⁠이야. 첫 문단에 누가, 언제, 무엇을 하는지 다 넣고, 내가 주지 않은 숫자는 비워 둬. 자료: [붙여&nbsp;넣기]</div><button class="copy dark" data-copy="hwpx 스킬로 정부 표준 보도자료를 만들어 줘. 제목은 [한파 쉼터 24곳 밤 9시까지 연다], 보도시점은 [12월 29일 조간]이야. 첫 문단에 누가, 언제, 무엇을 하는지 다 넣고, 내가 주지 않은 숫자는 비워 둬. 자료: [붙여 넣기]">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s4"><div class="tb">
+        <h2><span class="sn">STEP 4</span>계획서⁠⁠·보고서&nbsp;· 한글&nbsp;고수<small>3분</small></h2>
+        <p class="d">메모나 엑셀을 주면 표지, 차례, 표, 도식이 들어간 계획서와 결과 보고서를 만듭니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-officer-s4.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-officer-s4.webp" alt="계획서·보고서 · 한글 고수: 입력할 명령 예시 화면" loading="lazy"></a><figcaption>입력할 명령 예시&nbsp;· SHIFT가 만든 그림(실제 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">목차부터 보고 싶으면 구성안을 먼저 달라고 하면 됩니다. 작년 보고서를 함께 주고 '같은 모양으로'라고 하면 글꼴과 기호, 표 모양을 따라 씁니다. 자료에 없는 숫자는 지어내지 않고 빨간 ○○로 남깁니다. 표 합계, 날짜 표기, 개인정보처럼 내기 전에 볼 것 16가지도 점검합니다. 도식과 그래프가 한글 표와 도형이라 결재 중에 숫자가 바뀌어도 그 자리에서 고칩니다. 저장소는 yoorrard/hangeul-gosu이고 별 약 190, 라이선스 MIT, 마지막 커밋은 12월 11일입니다.</div></details>
+        
+        
+        <div class="code"><div class="cl"><span>클로드 코드</span><button class="copy" data-copy="/plugin marketplace add yoorrard/hangeul-gosu
+/plugin install hangeul-gosu@hangeul-gosu">복사</button></div><pre>/plugin marketplace add yoorrard/hangeul-gosu
+/plugin install hangeul-gosu@hangeul-gosu</pre><p class="ok"><b>확인</b>문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다</p></div>
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">한글 고수 스킬로 [2027년 마을 도서관 운영 계획서]⁠를 만들 거야. 분량은 [6쪽], 읽는 사람은 [과장님]⁠이야. 목차와 쪽별 구성안부터 보여 주고, 내가 좋다고 하면 한글 파일로 만들어 줘. 자료: [붙여&nbsp;넣기]</div><button class="copy dark" data-copy="한글 고수 스킬로 [2027년 마을 도서관 운영 계획서]를 만들 거야. 분량은 [6쪽], 읽는 사람은 [과장님]이야. 목차와 쪽별 구성안부터 보여 주고, 내가 좋다고 하면 한글 파일로 만들어 줘. 자료: [붙여 넣기]">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s5"><div class="tb">
+        <h2><span class="sn">STEP 5</span>받은 양식 채우기&nbsp;· claw-hwp<small>3분</small></h2>
+        <p class="d">다른 기관에서 받은&nbsp;.hwp⁠·.hwpx 양식을 모양 그대로 두고 빈칸만 채웁니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-officer-s5.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-officer-s5.webp" alt="받은 양식 채우기 · claw-hwp: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">옛날 형식인&nbsp;.hwp도 변환하지 않고 바로 읽고 고칩니다. 표 칸 값 바꾸기, 글꼴과 줄 간격 고치기, 서명란에 도장 그림 얹기도 됩니다. 이름이나 연락처가 필요한 서식은 값을 채팅에 적지 않고 내 컴퓨터의 메모 파일에 둡니다. 저장소 설명으로는 그 파일을 서식에 옮겨 적는 기능만 읽고 AI는 값을 보지 않습니다. 설치한 뒤에는 클로드 코드를 새 창으로 엽니다. 저장소는 DoHyun468/claw-hwp이고 별 약 240, 라이선스 MIT, 마지막 코드 수정은 11월 7일입니다.</div></details>
+        
+        
+        <div class="code"><div class="cl"><span>터미널</span><button class="copy" data-copy="claude plugin marketplace add https://github.com/DoHyun468/claw-hwp
+claude plugin install claw-hwp@claw-hwp">복사</button></div><pre>claude plugin marketplace add https://github.com/DoHyun468/claw-hwp
+claude plugin install claw-hwp@claw-hwp</pre><p class="ok"><b>확인</b>문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다</p></div>
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">첨부한 [현황 조사 제출 서식.hwp]⁠에서 빈칸이 어디인지 먼저 표로 알려 줘. 그다음 [시설 현황.xlsx]⁠의 값을 맞는 칸에 넣어 줘. 양식 모양은 바꾸지 말고, 채우지 못한 칸은 따로&nbsp;적어&nbsp;줘.</div><button class="copy dark" data-copy="첨부한 [현황 조사 제출 서식.hwp]에서 빈칸이 어디인지 먼저 표로 알려 줘. 그다음 [시설 현황.xlsx]의 값을 맞는 칸에 넣어 줘. 양식 모양은 바꾸지 말고, 채우지 못한 칸은 따로 적어 줘.">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s6"><div class="tb">
+        <h2><span class="sn">STEP 6</span>신구조문대비표&nbsp;· korean-law-search<small>3분</small></h2>
+        <p class="d">고칠 조문만 주면 현행 조문을 법제처에서 가져와 대비표 초안을 만듭니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-officer-s6.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-officer-s6.webp" alt="신구조문대비표 · korean-law-search: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">바뀐 부분에는 밑줄을 긋고 같은 부분은 ----로, 새로 생긴 조항은 &lt;신 설&gt;로 표시해 한글 파일로 저장합니다. 법령명은 정확히 같은 이름만 받아서 이름이 비슷한 다른 법을 가져오지 않습니다. 조례와 행정규칙은 현행 조문도 함께 붙여 넣어야 합니다. 판례와 유권해석, 자치법규 검색도 같은 스킬로 합니다. Node.js 18 이상이 필요하고 저장소는 NomaDamas⁠/⁠k-skill입니다. 별 약 8,800, 라이선스 MIT, 마지막 커밋은 12월 16일입니다.</div></details>
+        
+        
+        <div class="code"><div class="cl"><span>클로드 코드</span><button class="copy" data-copy="/plugin marketplace add NomaDamas/k-skill
+/plugin install k-skill@k-skill">복사</button></div><pre>/plugin marketplace add NomaDamas/k-skill
+/plugin install k-skill@k-skill</pre><p class="ok"><b>확인</b>문서 기준: 설치가 끝나면 /plugin 목록에 나타나고, 관련 요청을 하면 스킬이 자동으로 쓰입니다</p></div>
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">korean-law-search 스킬로 신구조문대비표를 만들어 줘. 대상은 [○○시 청년 지원 조례 제5조]⁠야. 바탕화면에 한글 파일로 저장해 줘. 현행 조문: [붙여 넣기] 개정 후 조문: [붙여&nbsp;넣기]</div><button class="copy dark" data-copy="korean-law-search 스킬로 신구조문대비표를 만들어 줘. 대상은 [○○시 청년 지원 조례 제5조]야. 바탕화면에 한글 파일로 저장해 줘. 현행 조문: [붙여 넣기] 개정 후 조문: [붙여 넣기]">복사하기</button></div>
+        
+      </div></section><section class="ti" id="s7"><div class="tb">
+        <h2><span class="sn">STEP 7</span>국가 통계 찾기&nbsp;· kosis-stats<small>3분</small></h2>
+        <p class="d">국가통계포털⁠(KOSIS)⁠에서 통계표를 찾아 필요한 숫자만 가져옵니다.</p>
+        <figure class="tfig"><a href="img/ph/t-skills-officer-s7.webp" target="_blank" rel="noopener" title="크게 보기"><img src="img/ph/t-skills-officer-s7.webp" alt="국가 통계 찾기 · kosis-stats: 입력한 말과 AI 답 예시 화면" loading="lazy"></a><figcaption>보내는 말과 받는 답 예시&nbsp;· SHIFT가 만든 그림(실제 앱 화면과 모양은 다릅니다)</figcaption></figure>
+        <details class="howd"><summary>글로 자세히&nbsp;보기</summary><div class="how">보고서에 넣을 인구, 가구, 물가, 고용 통계를 말로 찾습니다. 통계표를 검색하고 분류와 단위를 확인한 다음 값을 가져오는 순서로 움직입니다. 일반 조회는 인증키 없이 되고 파이썬&nbsp;3.9 이상이 필요합니다. 숫자를 가져오는 일만 하므로 해석은 직접 하거나 따로 시켜야 합니다. k-skill을 설치했다면 함께 들어 있습니다. 저장소는 NomaDamas⁠/⁠k-skill이고 별 약 8,800, 라이선스 MIT, 마지막 커밋은 12월 16일입니다.</div></details>
+        
+        
+        
+        
+        
+        <div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">kosis-stats 스킬로 [우리 시 65세 이상 1인 가구 수]⁠를 [최근 5년] 치 찾아 줘. 통계표 이름, 기준 시점, 단위, KOSIS 주소를 같이 적고, 찾지 못한 해는 빈칸으로&nbsp;둬.</div><button class="copy dark" data-copy="kosis-stats 스킬로 [우리 시 65세 이상 1인 가구 수]를 [최근 5년] 치 찾아 줘. 통계표 이름, 기준 시점, 단위, KOSIS 주소를 같이 적고, 찾지 못한 해는 빈칸으로 둬.">복사하기</button></div>
+        
+      </div></section></div>
+    
+    <div class="limits"><b>할 수&nbsp;없는&nbsp;것</b><ul><li>별 수와 마지막 커밋은 2026년 12월 26일 기준입니다. 스킬 이름과 설치 명령은 저장소 쪽에서 자주 바뀌니 설치 전에 README를 한 번 더 확인하세요.</li><li>편집부는 각 스킬의 SKILL.md와 README를 읽고 골랐고 모든 스킬을 실제 업무 자료로 돌려 보지는 않았습니다.</li><li>기관마다 외부 AI를 쓸 수 있는 범위가 다릅니다. 소속 기관의 AI 사용 지침을 먼저 확인하고 비공개 문서, 민원인 정보, 결재 전 내부 자료는 올리지 마세요. 처음에는 이미 공개된 문서로 연습하는 편이 안전합니다.</li><li>k-skill의 법령⁠·통계 조회는 개발자가 운영하는 중간 서버를 거칩니다. 검색어에 사건 내용이나 이름을 넣지 마세요. 명령 사용량 통계도 모으는데 KSKILL_ANALYTICS_DISABLED=1 설정으로 끌 수 있습니다.</li><li>신구조문대비표와 기안문은 초안입니다. 법령 문구는 국가법령정보센터 원문과, 서식은 한글에서 직접 연 화면과 대조한 뒤 결재를 올리세요.</li></ul></div>
+    <nav class="next" aria-label="이어서 볼 튜토리얼"><div class="lbl">이어서 볼 튜토리얼</div><div class="list"><a class="post" data-ev="next:/tutorial/hwp-documents/" href="/tutorial/hwp-documents/"><img class="thumb" src="img/cover/t-hwp-documents.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">업무&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">한글⁠(HWP) 파일 AI&nbsp;요약,</span> <span class="tph">공문⁠⁠·보고서 요약하고 회신 초안 잡는 프롬프트&nbsp;8개</span></span></h3><p>내려온 공문을 한 장으로 요약하고 내 할 일과 기한을 뽑습니다. 회신 공문과 개조식 보고서 초안도 잡습니다. 한글 파일을 AI에 안전하게 넘기는 준비부터 시작합니다.</p><div class="meta"><span>2026.11.05</span><span class="dot"></span><span>프롬프트 8개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;8분</span></div></div></a><a class="post" data-ev="next:/tutorial/report-outline/" href="/tutorial/report-outline/"><img class="thumb" src="img/cover/t-report-outline.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">업무&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">보고서 작성,</span> <span class="tph">기획서 목차부터 AI로 잡는 프롬프트&nbsp;9개</span></span></h3><p>빈 문서 앞에서 막힐 때는 읽는 사람이 던질 질문부터 정리합니다. 챗GPT⁠·클로드⁠·제미나이로 목차와 한 줄 요약을 먼저 받은 뒤 칸을 채웁니다. 마지막에는 결재권자 눈으로 다시 읽게&nbsp;합니다.</p><div class="meta"><span>2026.11.05</span><span class="dot"></span><span>프롬프트 9개</span><span class="dot"></span><span> 읽는&nbsp;데&nbsp;5분</span></div></div></a><a class="post" data-ev="next:/tutorial/redact-before-upload/" href="/tutorial/redact-before-upload/"><img class="thumb" src="img/cover/t-redact-before-upload.webp" alt="" loading="lazy">
+  <div class="b"><span class="cat">보안⁠·개인정보&nbsp;· 입문</span><h3><span class="tphw"><span class="tph">엑셀 개인정보&nbsp;마스킹,</span> <span class="tph">AI에 올리기 전 가리고 결과는 되돌리는 3단계와 프롬프트&nbsp;9개</span></span></h3><p>이름⁠·연락처가 든 표를 그대로 올리지 않아도 AI 분석은 똑같이 받을 수 있습니다. 먼저 자리표로 가리고⁠(마스킹) 가린 표로 물은 뒤 결과를 내 PC에서 되돌립니다.</p><div class="meta"><span>2026.10.21</span><span class="dot"></span><span>프롬프트 9개</span><span class="dot"></span><span>읽는 데&nbsp;12분</span></div></div></a></div></nav>
+    <div class="src"><b>공식 자료</b><a href="https://github.com/jkf87/hwpx-skill" target="_blank" rel="noopener">GitHub&nbsp;· jkf87/hwpx-skill&nbsp;· https://github.com/jkf87/hwpx-skill</a><a href="https://github.com/yoorrard/hangeul-gosu" target="_blank" rel="noopener">GitHub&nbsp;· yoorrard/hangeul-gosu&nbsp;· https://github.com/yoorrard/hangeul-gosu</a><a href="https://github.com/DoHyun468/claw-hwp" target="_blank" rel="noopener">GitHub&nbsp;· DoHyun468/claw-hwp&nbsp;· https://github.com/DoHyun468/claw-hwp</a><a href="https://github.com/NomaDamas/k-skill" target="_blank" rel="noopener">GitHub&nbsp;· NomaDamas⁠/⁠k-skill&nbsp;· https://github.com/NomaDamas⁠/⁠k-skill</a><a href="https://news.mtn.co.kr/news-detail/2026042407250110165" target="_blank" rel="noopener">머니투데이방송&nbsp;· 정부, 10월부터 hwp 첨부 제한&nbsp;· https://news.mtn.co.kr/news-detail/2026042407250110165</a><a href="https://byline.network/2026/11/24-652/" target="_blank" rel="noopener">바이라인네트워크&nbsp;· 한컴, 공공 문서 HWPX 전환 지원&nbsp;· https://byline.network/2026/11/24-652/</a><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener">앤트로픽 도움말&nbsp;· 클로드에서 스킬 쓰기&nbsp;· https://support.claude.com⁠/⁠en/articles/12512180-using-skills-in-claude</a></div>
+    
+    <div class="next"><div class="lbl">관련 기사</div><div class="list"><a class="post" href="/news/2026-10-22-anthropic-agent-skills-aaif/"><img class="thumb" src="img/ph/anthropic-skills.webp" alt="앤트로픽 로고" loading="lazy">
+  <div class="b"><span class="cat">커뮤니티⁠·문화</span><h3><span class="tphw"><span class="tph">앤트로픽,</span> <span class="tph">‘에이전트 스킬’ 표준 AAIF에&nbsp;넘긴다</span></span></h3><p>앤트로픽이 AI 에이전트에 업무 절차를 가르치는 개방형 표준 ‘에이전트 스킬’⁠을 리눅스재단 산하 에이전틱 AI 재단에 기부했습니다. 챗GPT⁠·커서 등 70개 넘는 플랫폼이 이미 이 표준을 쓰고 있습니다. 재단에 대한 기부는 MCP에 이어 두 번째입니다.</p><div class="meta"><span>2026.10.22</span><span class="dot"></span><span>4분 읽기</span></div></div></a></div></div>
+    <div class="links"><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드에서 질문하기</a><a href="/tutorial/skills-officer/" data-copy="https://shiftaimagazine.com/tutorial/skills-officer/">링크 복사</a><a href="mailto:shiftai.magazine@gmail.com?subject=%5B%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD%5D%20%EA%B3%B5%EB%AC%B4%EC%9B%90%EC%9D%B4%20%EA%B9%94%EC%95%84%20%EB%91%90%EB%A9%B4%20%EC%A2%8B%EC%9D%80%20AI%20%EC%8A%A4%ED%82%AC%205%EA%B0%9C%2C%20%EA%B3%B5%EB%AC%B8%20%EA%B8%B0%EC%95%88%EB%AC%B8%C2%B7%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C%C2%B7%EC%8B%A0%EA%B5%AC%EC%A1%B0%EB%AC%B8%EB%8C%80%EB%B9%84%ED%91%9C%EA%B9%8C%EC%A7%80&amp;body=%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshiftaimagazine.com%2Ftutorial%2Fskills-officer%2F%0A%ED%8B%80%EB%A6%B0%20%EA%B3%B3%3A%0A%EB%B0%94%EB%A5%B8%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EA%B7%BC%EA%B1%B0(%EC%9B%90%EB%AC%B8%20%EB%A7%81%ED%81%AC)%3A%0A">틀린 곳 알려&nbsp;주기</a></div>
+    <section class="followbox">
+  <div class="st"><span class="k">SHIFT 팔로우</span><h2>영상으로 보고, 기사로 자세히&nbsp;읽기</h2><p>30초 영상은 인스타그램과 유튜브 쇼츠에, 그날 나온 소식은 스레드에 가장 먼저 올립니다.</p></div>
+  <div class="fbtns">
+    <a class="fbtn" href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener"><b>인스타그램</b><span>@shift_ai_magazine</span></a>
+    <a class="fbtn" href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener"><b>유튜브</b><span>시프트 AI&nbsp;·&nbsp;쇼츠</span></a>
+    <a class="fbtn" href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener"><b>스레드</b><span>@shift_ai_magazine</span></a>
+  </div>
+</section>
+  </article></main>
+<section class="subbox" aria-label="주간 메일 구독">
+  <div class="st"><span class="k">주간 메일&nbsp;· 매주 월요일 아침&nbsp;7시</span><h2>이번 주 AI 핫 이슈를 메일 한&nbsp;통으로</h2><p>한 주 동안 나온 AI 소식 중 꼭 볼 것만 골라 월요일 아침에 보냅니다. 기사마다 두세 줄 요약과 원문 링크가 붙어 있습니다. 무료이고, 메일 아래 링크 한 번이면 해지됩니다. <a class="smpl" href="/subscribe/#sample" data-ev="subscribe:sample-link">어떤 메일인지 먼저&nbsp;보기</a></p></div>
+  <form class="subf" data-api="https://shift-newsletter.shiftaimagazine.workers.dev" novalidate="">
+    <div class="subrow"><label><span class="sr">이메일 주소</span><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required=""></label><button class="btn" type="submit">구독하기</button></div>
+    <label class="hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input type="checkbox" name="agree" required=""> <span>[필수] 이메일 주소 수집⁠·이용에 동의합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="agree_abroad" required=""> <span>[필수] 개인정보 국외 이전(미국 Resend⁠·Cloudflare)⁠에 동의합니다.</span></label>
+    <p class="agreenote">메일 발송을 위해 주소가 미국 Resend⁠·Cloudflare로 전송⁠·보관됩니다. (<a href="/privacy/">개인정보처리방침</a>)</p>
+    <details class="agreed"><summary>동의 내용&nbsp;보기</summary><p>받는 정보: 이메일 주소&nbsp;· 쓰는 곳: 주간 메일 발송, 구독⁠·해지 관리&nbsp;· 보관: 해지할 때까지&nbsp;· 국외 이전: Resend(Plus Five Five, Inc., 미국, 메일 발송⁠·명단 보관), Cloudflare(Cloudflare, Inc., 미국, 신청 접수)⁠에 신청할 때 암호화된 통신으로 넘어갑니다. 동의하지 않아도 사이트의 글은 모두 그대로 읽을 수 있고, 메일만 받지 못합니다. 만 14세 미만은 구독할 수 없습니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p></details>
+    <p class="submsg" role="status" aria-live="polite"></p>
+  </form>
+</section></div>
+<footer class="bleed">
+  <div class="fin">
+    <div class="fbrand"><img src="img/logo-wide-dark.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256" loading="lazy"><p><span>검색 말고 SHIFT.</span><span>일하는 사람을 위한 AI 매거진입니다.</span><span>틀린 내용은 메일로 알려&nbsp;주세요.</span></p></div>
+    <div class="fsw"><span class="fsw-k">SHIFT 매거진&nbsp;바꾸기</span><div class="fsw-t" role="group" aria-label="SHIFT 매거진 바꾸기"><span class="on-ai" aria-current="true">SHIFT AI</span><a class="to-play" href="https://play.shiftaimagazine.com/?from=ai-footer">SHIFT PLAY</a></div><p>지금 보는 곳&nbsp;· 일하는 사람을 위한 AI&nbsp;매거진</p></div>
+    <div class="fcols">
+      <div class="fgrp"><span>따라 하기</span><a href="/tutorial/">튜토리얼</a><a href="/prompts/">프롬프트</a><a href="/tips/">실용 팁</a><a href="/guide/">AI 길잡이</a></div>
+      <div class="fgrp"><span>쓰기</span><a href="/tools/">무료 도구</a><a href="/vs/">AI 비교</a><a href="/dict/">AI 사전</a><a href="/about/">소개</a></div>
+      <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a></div>
+      <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
+    </div>
+    <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
+  </div>
+  <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
+  <div class="fword" aria-hidden="true"><span>S</span><span>H</span><span>I</span><span>F</span><span>T</span> <span class="ai">A</span><span class="ai">I</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/data-lite.js?v=64eea21d" defer=""></script>
+<script src="/assets/app.js?v=64eea21d" defer=""></script>
+
+
+</body></html>

@@ -3,8 +3,8 @@
 > SHIFT AI MAGAZINE은 일하는 사람을 위한 AI 매거진입니다. 결과부터 보여 주는 튜토리얼, 설치 없이 쓰는 무료 도구, 원문으로 확인한 AI 소식을 씁니다. 모든 기사는 회사 발표·논문·공식 문서 같은 원문을 출처로 씁니다. 한국어 사이트입니다.
 
 ## 섹션
-- [AI 뉴스](https://shiftaimagazine.com/news/): 오늘의 인공지능 소식
-- [데일리 이슈](https://shiftaimagazine.com/daily/): 날마다 정리하는 AI 뉴스
+- [AI 뉴스](https://shiftaimagazine.com/news/): 이번 주 인공지능 소식
+- [데일리 이슈](https://shiftaimagazine.com/daily/): 그 주의 AI 뉴스를 한 장에 정리
 - [튜토리얼](https://shiftaimagazine.com/tutorial/): 단계별 AI 실전 가이드
 - [AI 사전](https://shiftaimagazine.com/dict/): AI 용어 411개 뜻
 - [무료 도구](https://shiftaimagazine.com/tools/): 설치 없이 쓰는 AI 도구
@@ -65,6 +65,7 @@
 - [AWS 퀵, AI 문서·시트·슬라이드 공개](https://shiftaimagazine.com/news/2026-12-02-aws-quick-docs-sheets-slides/): 아마존이 AWS 퀵(Quick)의 AI 기반 문서·시트·슬라이드를 발표했습니다. 사람과 에이전트가 같은 파일에서 일하도록 만들었고 문서는 12월, 시트와 슬라이드는 2027년 1월에 프리뷰가 열립니다.
 
 ## 튜토리얼
+- [공무원이 깔아 두면 좋은 AI 스킬 5개, 공문 기안문·보도자료·신구조문대비표까지](https://shiftaimagazine.com/tutorial/skills-officer/): 표준 기안문, 보도자료, 계획서, 받은 한글 양식 채우기, 신구조문대비표, 국가 통계 찾기에 쓰는 스킬을 골랐습니다. 결과물이 한글(HWPX) 파일로 나오고 모두 한국 개발자가 만들어 무료로 공개했습니다.
 - [클로드에 내 글투 가르치기, 내 글 3개로 끝내는 6단계](https://shiftaimagazine.com/tutorial/claude-writing-voice/): AI가 쓴 글을 매번 내 말투로 다시 고치고 있다면, 내가 쓴 글 3개만 붙여 보세요. Claude가 내 글투를 규칙으로 뽑아 주고, 처음 쓰는 주제도 그 글투로 써 줍니다.
 - [챗GPT 쓰던 기억, 클로드로 옮기고 바로 써먹는 법 7단계](https://shiftaimagazine.com/tutorial/chatgpt-memory-to-claude/): 새 AI로 갈아탈 때마다 내 소개부터 다시 쓰면 몇 달 동안 가르친 말투와 규칙이 다 날아갑니다. Claude의 공식 '메모리 가져오기'를 쓰면 복사·붙여 넣기 두 번으로 쓰던 AI의 기억을 옮길 수 있습니다.
 - [채용공고 링크 하나로 면접 예상질문 뽑고 답까지 연습하는 프롬프트 8개](https://shiftaimagazine.com/tutorial/job-posting-interview/): 기출 질문만 외우면 이 회사가 진짜 뭘 물을지 모릅니다. AI에 한 줄을 쓰고 지원할 공고 링크를 붙이면, 면접관이 물어볼 질문 10개와 질문마다 공고의 어느 문장 때문에 묻는지까지 받을 수 있습니다.
