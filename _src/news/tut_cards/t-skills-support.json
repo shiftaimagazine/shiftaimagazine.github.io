@@ -3,10 +3,30 @@
  "app": "클로드 코드 · claude.ai",
  "cards": {
   "1": {
-   "t": "table",
-   "do": "내가 쓰는 곳부터 고르기",
-   "title": "어디서 쓸지 한눈에 고르기",
-   "note": "믿을 수 있는 곳의 스킬만 설치하세요."
+   "t": "menu",
+   "do": "claude.ai에서 스킬 올리는 순서",
+   "title": "claude.ai · 사이드바",
+   "path": [
+    "Plugins",
+    "Add",
+    "Upload plugin"
+   ],
+   "rows": [
+    {
+     "label": "코드 실행과 파일 만들기",
+     "state": "on",
+     "hl": false,
+     "hint": "설정 → Capabilities에서 먼저 켜 두기"
+    },
+    {
+     "label": "스킬 폴더 ZIP",
+     "state": "btn",
+     "hl": false,
+     "btn": "올리기",
+     "hint": "내려받은 스킬 폴더를 압축한 파일"
+    }
+   ],
+   "note": "클로드 코드에서 쓴다면 아래 표의 **/plugin** 명령으로 설치하세요."
   },
   "2": {
    "t": "term",
