@@ -1,0 +1,85 @@
+SHIFT AI 구글 검색 성과  2026-11-27 ~ 2026-12-24 (28일) · 비교: 2026-10-30 ~ 2026-11-26 · 속성 sc-domain:shiftaimagazine.com
+== 전체: 클릭 336 (전 153, +120%) · 노출 26,386 (전 11,877, +122%) · 클릭률 1.3% · 평균 순위 12.2
+
+== 검색어 상위 30 (노출순: 노출 · 클릭 · 클릭률 · 평균 순위)
+     497 ·    2 ·  0.4% ·   9.3  디렙투스
+     354 ·    1 ·  0.3% ·   8.2  그록
+     230 ·    2 ·  0.9% ·   6.3  크레딧
+     222 ·    0 ·  0.0% ·  10.2  alignment
+     192 ·    1 ·  0.5% ·   8.8  스크립트
+     171 ·    1 ·  0.6% ·   9.8  클로드
+     110 ·    2 ·  1.8% ·   3.9  리더보드 뜻
+      96 ·    2 ·  2.1% ·   8.2  팰월드 1.1
+      91 ·    1 ·  1.1% ·   9.5  script
+      87 ·    1 ·  1.1% ·  11.5  제미나이 에이전트
+      78 ·    1 ·  1.3% ·   9.0  제미나이 테스크
+      64 ·    0 ·  0.0% ·   9.7  app 뜻
+      58 ·    0 ·  0.0% ·   9.8  alignment 뜻
+      37 ·    1 ·  2.7% ·   5.6  held out
+      36 ·    2 ·  5.6% ·   6.6  gemini mini
+      32 ·    4 · 12.5% ·   6.2  클로드 3d 애니메이션
+      31 ·    1 ·  3.2% ·   7.1  붉은사막 가구 배치
+      30 ·    1 ·  3.3% ·   8.2  문샷 ai
+      30 ·    1 ·  3.3% ·   7.1  붉은사막 시설등급
+      29 ·    0 ·  0.0% ·   8.8  app뜻
+      28 ·    1 ·  3.6% ·   4.2  ai 매거진
+      25 ·    1 ·  4.0% ·   9.6  팰월드 1.1 업데이트
+      24 ·    1 ·  4.2% ·   6.3  polyhaven
+      23 ·    0 ·  0.0% ·  12.1  algorithm
+      17 ·    2 · 11.8% ·   1.9  시프트 ai
+      17 ·    0 ·  0.0% ·  21.4  ai모드
+      17 ·    0 ·  0.0% ·   8.5  amazon bedrock
+      13 ·    0 ·  0.0% ·   5.6  ai-2
+      12 ·    2 · 16.7% ·   7.9  이력서 검토 프롬프트
+      11 ·    0 ·  0.0% ·   9.4  android
+
+== 기회 검색어 (노출 20회 이상, 순위 5~20위, 클릭률 3% 미만 → 제목·설명·내용을 보강하면 클릭이 늘 수 있는 것)
+     497 ·   9.3위  디렙투스
+     354 ·   8.2위  그록
+     230 ·   6.3위  크레딧
+     222 ·  10.2위  alignment
+     192 ·   8.8위  스크립트
+     171 ·   9.8위  클로드
+      96 ·   8.2위  팰월드 1.1
+      91 ·   9.5위  script
+      87 ·  11.5위  제미나이 에이전트
+      78 ·   9.0위  제미나이 테스크
+      64 ·   9.7위  app 뜻
+      58 ·   9.8위  alignment 뜻
+      37 ·   5.6위  held out
+      29 ·   8.8위  app뜻
+      23 ·  12.1위  algorithm
+
+== 페이지 상위 30 (노출순: 노출 · 클릭 · 지난 28일 대비 노출)
+     357 ·   68 ·  +476%  /tutorial/skills-researcher/
+     355 ·   16 ·     새로  https://play.shiftaimagazine.com/news/crimson-desert-patch-2-06/
+     321 ·   38 ·  +212%  /tutorial/claude-animation-styles/
+     314 ·    5 ·  +554%  /column/korean-ai-models/
+     249 ·    6 ·     새로  https://play.shiftaimagazine.com/news/palworld-side-by-side-december-15/
+     182 ·    3 ·     새로  /dict/gemini-agent/
+     174 ·    8 ·  +278%  /tutorial/resume-review/
+     165 ·    4 ·     새로  /dict/gemini-minis/
+     125 ·   15 ·    +6%  /
+     113 ·    4 ·     새로  https://play.shiftaimagazine.com/news/seven-knights-rebirth-taeo-december-24/
+     108 ·    3 ·     새로  /tutorial/remotion-motion-video/
+      95 ·    4 ·     새로  /tutorial/hwp-documents/
+      89 ·    4 ·     새로  /tutorial/final-exam-quiz/
+      88 ·    2 ·     새로  https://play.shiftaimagazine.com/news/delta-force-metal-gear-solid-delta-collab/
+      79 ·    8 ·     새로  /tools/ai-tell/
+      70 ·    7 ·   +27%  /tutorial/skills-developer/
+      70 ·    3 ·  +312%  https://play.shiftaimagazine.com/deals/
+      69 ·    7 ·  +138%  /tutorial/skills-pm/
+      68 ·    3 ·     새로  /tutorial/pdf-to-markdown/
+      60 ·    4 ·  +140%  /tutorial/ai-tutor/
+      51 ·    3 ·   +24%  /tutorial/skills-creator/
+      46 ·    5 ·  +156%  /tutorial/skills-designer/
+      44 ·    4 ·   +76%  /tutorial/skills-data/
+      44 ·    2 ·     새로  https://play.shiftaimagazine.com/news/lostark-winter-showcase-december-19/
+      42 ·    2 ·     새로  https://play.shiftaimagazine.com/news/dispatch-season-2-confirmed/
+      32 ·    3 ·  +700%  /tutorial/premortem/
+      29 ·    3 ·  +123%  /tutorial/redact-before-upload/
+      25 ·    2 ·     새로  https://play.shiftaimagazine.com/news/eminence-in-shadow-phantom-echoes-may-13/
+      23 ·    3 ·     새로  https://play.shiftaimagazine.com/arcade/halfcut/
+      13 ·    2 ·  +160%  https://play.shiftaimagazine.com/arcade/parry/
+
+== 기기: desktop 클릭 264/노출 17,203 · mobile 클릭 65/노출 8,638 · tablet 클릭 7/노출 545
