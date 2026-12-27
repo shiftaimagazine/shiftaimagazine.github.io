@@ -1559,7 +1559,7 @@ footer .fbrand img{height:44px;width:auto}
 .h2-t .ln.l2>span{animation-delay:.15s}
 .h2-sub{margin:0;font-size:19px;line-height:1.65;color:var(--sub)}
 .nw{display:inline-block;white-space:nowrap}
-.h2-f1{animation:h2Fade .8s ease .5s both}.h2-f2{animation:h2Fade .8s ease .7s both}.h2-f3{animation:h2Fade .8s ease .9s both}.h2-f4{animation:h2Fade .8s ease 1.05s both}.h2-f5{animation:h2Up .9s cubic-bezier(.2,.8,.2,1) .15s both}@keyframes h2Up{from{transform:translateY(18px)}to{transform:none}}  /* 11/12 속도: 띠는 투명도로 숨기지 않고 살짝 올라오기만 — 투명도 페이드(1.3초 뒤 시작)가 끝날 때까지 첫 화면에서 가장 큰 그림(LCP)이 안 잡혀 모바일 LCP 7초대였음 */
+.h2-f1{animation:h2Fade .35s ease both}.h2-f2{animation:h2Fade .35s ease .05s both}.h2-f3{animation:h2Fade .35s ease .1s both}.h2-f4{animation:h2Fade .35s ease .15s both}.h2-f5{animation:h2Up .9s cubic-bezier(.2,.8,.2,1) .15s both}@keyframes h2Up{from{transform:translateY(18px)}to{transform:none}}  /* 11/12 속도: 띠는 투명도로 숨기지 않고 살짝 올라오기만 — 투명도 페이드(1.3초 뒤 시작)가 끝날 때까지 첫 화면에서 가장 큰 그림(LCP)이 안 잡혀 모바일 LCP 7초대였음 */
 .hs2{position:relative;display:flex;align-items:center;width:100%;max-width:600px;height:62px;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);text-align:left}
 .hs2 input{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border:0;border-radius:999px;background:transparent;padding:0 120px 0 24px;font:inherit;font-size:17px;color:var(--ink);outline:none}
 .hs2:focus-within{box-shadow:0 0 0 4px rgba(162,59,44,.16)}
@@ -2541,3 +2541,62 @@ div.pmlist canvas{width:100%;height:100%;display:block}
 .pmord .pobtn{display:flex;gap:3px}
 .pmord .pobtn button{border:1px solid var(--line);background:var(--bg);border-radius:6px;width:26px;height:26px;cursor:pointer;color:var(--ink);font-size:12px;padding:0}
 .pmord .pobtn button:disabled{opacity:.35;cursor:default}
+/* ---- 12/28 휴대폰 화면 정비: 머리말 한 줄 + 메뉴 한 줄(약 250px → 150px), 무료 도구가 첫 화면에 보이게 ---- */
+.ftheme{display:none}
+@media (min-width:0px) and (max-width:520px){
+  .topbar{flex-wrap:nowrap;gap:6px;padding-top:8px;position:relative;margin-bottom:46px}
+  header .topbar .logo img{height:25px}
+  .topbar .tools{gap:6px;flex:none}
+  .topbar .theme{display:none}
+  header .topbar .sicon{width:38px;height:38px}
+  header .topbar .fol .btn.pill{padding:9px 13px;font-size:14px;min-height:38px}
+  header .topbar .fol>summary::after{display:none}
+  header .topbar .sw{padding:2px}header .topbar .sw a,header .topbar .sw span{padding:6px 8px;font-size:12px}
+  header .topbar nav.main{position:absolute;left:0;right:0;top:100%;width:auto;margin:2px 0 0 -10px;gap:0;justify-content:space-between;padding-bottom:0}
+  header .topbar nav.main a[data-grp]{padding:9px 7px;font-size:15px;gap:4px}
+  .ftheme{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+}
+@media (max-width:349px){.topbar .sw{display:none}}
+.cvset{margin-top:26px}
+@media (max-width:640px){
+  .tool.article{padding-top:16px}
+  .tool.article .back{margin-bottom:8px}
+  .tool.article>.cat{display:none}
+  .tool .dk2,.tool .tb2,.ttabs button small i{display:none}
+  .tool .tbadges{margin:10px 0 0}
+  .tool .tbadges>span{padding:3px 9px;border-radius:999px}
+  .tool .ttabs{margin:12px 0 0}
+  .tool .ttabs button{padding:8px}
+  .tool .tpane>.tstep:first-child{margin-top:16px}
+}
+/* 목록 썸네일(휴대폰): 정사각으로 자르면 그림 속 글자가 반쪽이 나서 16:9 그대로 보여 준다 */
+@media (max-width:760px){
+  main .list .post{grid-template-columns:minmax(0,1fr) 116px}
+  main .list .post .thumb{width:116px;height:auto;aspect-ratio:16/9}
+  main .list .post .thumb[src*="img/tools/"]{object-position:center}
+}
+/* 긴 목록 나눠 보기(app.js pageList) */
+.mx-h{display:none!important}
+.mx-more{display:block;width:100%;margin:22px 0 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+.mx-more:hover{background:var(--bg2)}
+.mx-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 휴대폰: 고르기 버튼 줄은 옆으로 밀어 보는 한 줄로(튜토리얼 목록은 버튼 22개가 화면 하나를 다 차지했음) */
+@media (max-width:640px){
+  main .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -18px 4px;padding:2px 18px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+  main .filters::-webkit-scrollbar{display:none}
+  main .filters button,main .filters .flbl{flex:none}
+  main .ph{padding-block:20px 2px}
+  .tips .tiptoc ol li:nth-child(n+11){display:none}
+  .tstart .st-list a:nth-child(n+4){display:none}
+}
+/* 글 속 표(12/28): 휴대폰에서 오른쪽 칸이 잘리지 않게 줄마다 카드로 쌓는다 */
+@media (max-width:640px){
+  .tbl:has(>.dtable.stk){overflow:visible}
+  .dtable.stk,.dtable.stk tbody,.dtable.stk tr,.dtable.stk td{display:block;width:auto;min-width:0}
+  .dtable.stk thead{display:none}
+  .dtable.stk tr{padding:14px 0;border-bottom:1px solid var(--line)}
+  .dtable.stk tr:first-child{border-top:1px solid var(--line)}
+  .dtable.stk td{padding:0;border:0;font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+  .dtable.stk td:first-child{font-size:16px}
+  .dtable.stk td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-top:8px}
+}

@@ -162,6 +162,21 @@ function renderHome(){
   $("#reelwelcome").innerHTML = `<b>릴스 보고 오셨군요. 반갑습니다, SHIFT 편집부입니다.</b><p>영상에 나온 도구와 따라 하는 방법은 아래에서 바로 볼 수 있습니다.</p><div class="acts">${rl.map(x=>`<a href="${x.href}">${tp(x.t)}</a>`).join("")}<a href="/tools/">무료 도구 전체</a></div>`;
 }
 
+// 글 속 표: 휴대폰에서는 줄마다 카드로 쌓이게(.stk) 칸마다 머리말을 data-l 로 달아 둔다
+function dataTable(t){
+  return `<div class="tbl"><table class="dtable${t.head.length>1?" stk":""}"><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(t.head[i]||"")}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+// 긴 목록 나눠 보기(12/28~): 처음엔 n개만 보이고 '더 보기'로 n개씩 편다. 글은 모두 페이지 안에 그대로 있어 검색엔진은 전부 읽는다
+// (미리 그리기 때는 가리지 않음). 주소 끝 #항목 으로 들어오거나 목차를 누르면 그 항목까지 편다. 다시 그리면 처음부터.
+function pageList(items, n, unit){
+  items = [...items]; const prev = items[0] && items[0].parentElement.querySelector(":scope > .mx-more"); if(prev) prev.remove();
+  if(window.__PRE || items.length <= n + 5) return;
+  let shown = n; const b = document.createElement("button"); b.type = "button"; b.className = "mx-more"; items[items.length-1].after(b);
+  const draw = ()=>{ items.forEach((x,i)=>x.classList.toggle("mx-h", i >= shown)); const left = items.length - shown; if(left <= 0) b.remove(); else b.textContent = `더 보기 (남은 ${left}${unit})`; };
+  const reveal = ()=>{ let h = ""; try{ h = decodeURIComponent(location.hash.slice(1)); }catch(_){} if(!h) return; const i = items.findIndex(x=>x.id===h); if(i >= shown){ shown = Math.ceil((i+1)/n)*n; draw(); items[i].scrollIntoView(); } };
+  b.addEventListener("click", ()=>{ const at = shown; shown += n; draw(); const f = items[at] && (items[at].matches("a[href]") ? items[at] : items[at].querySelector("a[href],button")); if(f) f.focus({preventScroll:true}); });
+  window.addEventListener("hashchange", reveal); draw(); reveal();
+}
 // AI 뉴스 목록 = 기사 + 칼럼(분류 "칼럼")
 const COL = "칼럼";
 const FEED = [...ARTICLES.map(a=>({k:"a", key:a.date+" "+(a.time||"00:00"), o:a, cat:a.cat})), ...COLUMNS.map(c=>({k:"c", key:c.date+" 23:59", o:c, cat:COL}))].sort((x,y)=>y.key.localeCompare(x.key));
@@ -173,6 +188,7 @@ function renderNews(){
   const q = "";
   const list = FEED.filter(x=>(catFilter==="all"||x.cat===catFilter) && (!q || (x.o.title+(x.o.hook||x.o.deck||"")+(x.o.sub||"")+x.cat).toLowerCase().includes(q)));
   $("#newsList").innerHTML = list.length ? list.map(x=>x.k==="c"?colHTML(x.o):postHTML(x.o)).join("") : `<div class="empty">해당하는 기사가 없습니다.</div>`;
+  pageList($("#newsList").children, 30, "편");
 }
 $("#catFilters") && $("#catFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-c]"); if(!b) return; catFilter=b.dataset.c; renderNews();
   try{ history.replaceState(null,"", catFilter==="all" ? "/news/" : "/news/?cat="+encodeURIComponent(catFilter)); }catch(_){} });
@@ -192,6 +208,7 @@ function renderDict(){
   const list = TERMS_SORTED.filter(t=>(dictFilter==="all"||t.i===dictFilter) && (grpFilter==="all"||t.g===grpFilter) && (!q || norm(t.t+" "+t.en+" "+t.d).includes(q)));
   $("#terms").innerHTML = list.map(t=>`<div class="term"><dt><a href="${TP(t)}">${esc(t.t)}</a><small>${esc(t.en)}</small>${t.g?`<span class="tg">${esc(t.g)}</span>`:""}</dt><dd>${esc(t.d)}${t.rel&&byId[t.rel]?`<br><a href="${P("a-"+t.rel)}">관련 기사: ${esc(byId[t.rel].title)}</a>`:""}</dd></div>`).join("");
   $("#dictEmpty").hidden = list.length>0;
+  pageList($("#terms").children, 40, "개");
 }
 $("#idx") && $("#idx").addEventListener("click",e=>{const b=e.target.closest("button[data-i]"); if(!b||b.disabled) return; dictFilter=b.dataset.i; renderDict();});
 $("#grp") && $("#grp").addEventListener("click",e=>{const b=e.target.closest("button[data-g]"); if(!b) return; grpFilter=b.dataset.g; dictFilter="all"; renderDict();});
@@ -210,7 +227,7 @@ function renderTutList(){
   if($("#tutTools")) $("#tutTools").innerHTML = `<span class="flbl">도구</span><button aria-pressed="${tutTool==="all"}" data-tt="all">전체</button>`
     +TUT_TOOLS.map(([k,n])=>`<button aria-pressed="${tutTool===k}" data-tt="${esc(k)}">${esc(k)} ${n}</button>`).join("");
   if($("#tutFilters")) $("#tutFilters").innerHTML = `<span class="flbl">주제</span><button aria-pressed="${tutFilter==="all"}" data-tc="all">전체</button>`
-    +`<button class="tooltag" aria-pressed="${tutFilter===TOOL_TAG}" data-tc="${TOOL_TAG}">${TOOL_TAG} ${TOOLS.length}</button>`
+    +(tutFilter===TOOL_TAG?`<button class="tooltag" aria-pressed="true" data-tc="${TOOL_TAG}">${TOOL_TAG} ${TOOLS.length}</button>`:"")   // 12/28 튜토리얼 주제가 아니라서 줄에서는 뺌(옛 주소 ?cat=무료 도구 로 들어오면 보임)
     +TUT_CATS.filter(c=>TUTORIALS.some(t=>t.cat===c)).map(c=>`<button aria-pressed="${tutFilter===c}" data-tc="${esc(c)}">${esc(c)} ${TUTORIALS.filter(t=>t.cat===c).length}</button>`).join("");
   if($("#tutQ") && $("#tutQ").value!==tutQ) $("#tutQ").value = tutQ;
   let html, n;
@@ -219,6 +236,7 @@ function renderTutList(){
   if($("#tutStart")){ $("#tutStart").hidden = tutFilter!=="all"||tutTool!=="all"||!!tutQ; if(!$("#tutStartL").innerHTML) $("#tutStartL").innerHTML = startHTML(); }
   $("#tutGrid").innerHTML = n ? html : `<div class="empty">조건에 맞는 글이 없습니다. 검색어나 버튼을 바꿔 보세요.</div>`;
   if($("#tutCount")) $("#tutCount").textContent = `${n}편`;
+  pageList($("#tutGrid").children, 24, "편");
 }
 function tutURL(){ const q=new URLSearchParams(); if(tutFilter!=="all") q.set("cat",tutFilter); if(tutTool!=="all") q.set("tool",tutTool); if(tutQ) q.set("q",tutQ);
   try{ history.replaceState(null,"", "/tutorial/"+(q.toString()?"?"+q:"")); }catch(_){} }
@@ -232,7 +250,7 @@ function renderLists(){
   if($("#resGrid")) $("#resGrid").innerHTML = RESOURCES.map(r=>`<div class="res"><a class="cv" href="${r.pdf}" target="_blank" rel="noopener" aria-label="${esc(r.title)} PDF 열기(새 창)"><img src="${r.cover}" alt="" loading="lazy"></a>
     <div class="b"><span class="cat">PDF 정리본 · ${r.pages}쪽</span><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><div class="meta"><span>${fmtDate(r.date)}</span></div>
     <div class="acts"><a class="btn" href="${r.pdf}" target="_blank" rel="noopener">PDF 열기</a>${r.tut?`<a class="ghost" href="${P(r.tut)}">웹에서 읽기</a>`:""}</div></div></div>`).join("");
-  if($("#dailyList")) $("#dailyList").innerHTML = dailySorted.map(drowHTML).join("");
+  if($("#dailyList")){ $("#dailyList").innerHTML = dailySorted.map(drowHTML).join(""); pageList($("#dailyList").children, 14, "일"); }
   if($("#dailyPreview")) $("#dailyPreview").innerHTML = dailySorted.slice(0,3).map(drowHTML).join("");
 }
 
@@ -291,6 +309,7 @@ function renderPrompts(){
     <div class="pr${x.p.length>420?" clip":""}"><div class="pt">${esc(x.p)}</div><div class="pra"><button class="copy dark" data-copy="${esc(x.p)}">복사하기</button><button class="copy dark" type="button" data-pbox="${x.id}">내 함에 담기</button>${x.p.length>420?`<button class="copy dark prmore" type="button">전체 보기</button>`:""}</div></div>
     <a class="prsrc" href="${P(x.t.id)}">이 프롬프트가 나온 글: ${esc(x.t.title)}</a></article>`).join("")
     : `<div class="empty">조건에 맞는 프롬프트가 없습니다. 검색어나 주제를 바꿔 보세요.</div>`;
+  pageList($("#prList").children, 20, "개");
 }
 function prURL(){ const q=new URLSearchParams(); if(prCat!=="all") q.set("cat",prCat); if(prQ) q.set("q",prQ); try{ history.replaceState(null,"","/prompts/"+(q.toString()?"?"+q:"")); }catch(_){} }
 $("#prCats") && $("#prCats").addEventListener("click",e=>{const b=e.target.closest("button[data-pc]"); if(!b) return; prCat=b.dataset.pc; renderPrompts(); prURL(); });
@@ -416,7 +435,7 @@ function bodyHTML(body){
     if(x.steps) return vizSteps(x.steps);
     if(x.link) return `<a class="linkbox" href="${esc(x.link.u)}"><span class="lk">${esc(x.link.k||"함께 보기")}</span><b>${esc(x.link.t)}</b>${x.link.d?`<span class="ld">${esc(x.link.d)}</span>`:""}</a>`;
     if(x.pred) return `<div class="pred"><div class="ph2">편집장의 전망</div><ol>${x.pred.map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>`;
-    if(x.table) return `<div class="tbl"><table class="dtable"><thead><tr>${x.table.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${x.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${x.table.note?`<div class="note">${esc(x.table.note)}</div>`:""}`;
+    if(x.table) return `${dataTable(x.table)}${x.table.note?`<div class="note">${esc(x.table.note)}</div>`:""}`;
     if(x.img) return fig(x.img,"inline-fig");
     return "";
   }).join("");
@@ -518,7 +537,7 @@ function renderTutorial(t){
         ${(it.term||[]).map(([w,x])=>`<div class="term2"><b>용어 · ${esc(w)}</b>${esc(x)}</div>`).join("")}
         ${(it.code||[]).map(code).join("")}
         ${it.bad||it.good?`<div class="vs">${it.bad?`<div class="no"><b>이렇게 말고</b>${esc(it.bad.replace(/^❌\s*/,""))}</div>`:""}${it.good?`<div class="yes"><b>이렇게</b>${esc(it.good.replace(/^✅\s*/,""))}</div>`:""}</div>`:""}
-        ${it.table?`<div class="tbl"><table class="dtable"><thead><tr>${it.table.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${it.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
+        ${it.table?`${dataTable(it.table)}`:""}
         ${it.prompt?`<div class="pr"><b>복사해서 쓰는 프롬프트</b><div class="pt">${esc(it.prompt)}</div><button class="copy dark" data-copy="${esc(it.prompt)}">복사하기</button></div>`:""}
         ${it.example?`${it.img?`<details class="howd"><summary>예시를 글로 보기</summary>`:""}<div class="ex"><div><b>넣는 것 (예시)</b><pre>${esc(it.example.in)}</pre></div><div><b>나오는 것 (예시)</b><pre>${esc(it.example.out)}</pre></div></div>${it.img?"</details>":""}`:""}
       </div></section>`).join("");
@@ -716,7 +735,7 @@ const sysDark = ()=>!!(window.matchMedia && matchMedia("(prefers-color-scheme: d
 const isDark = ()=>{ const t=document.documentElement.getAttribute("data-theme"); return t ? t==="dark" : sysDark(); };
 function themeSync(){ const b=$("#themeBtn"), d=isDark(); if(b) b.setAttribute("aria-pressed", String(d));
   const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content", d?"#141518":"#FFFFFF"); }
-document.addEventListener("click",e=>{ if(!e.target.closest("#themeBtn")) return;
+document.addEventListener("click",e=>{ if(!e.target.closest("#themeBtn,[data-theme-btn]")) return;
   const next = isDark() ? "light" : "dark", h=document.documentElement;
   if(!RM){ h.classList.add("theme-anim"); setTimeout(()=>h.classList.remove("theme-anim"),400); }
   h.setAttribute("data-theme", next); try{ localStorage.setItem("shift-theme", next); }catch(_){}
@@ -742,6 +761,8 @@ function init(){
   document.querySelectorAll("[data-nav]").forEach(a=>a.setAttribute("aria-current", a.dataset.nav===NAV(r) ? "true":"false"));
   themeSync();
   // (11/6~) 홈 검색창 안내는 .hs2-hint 가 맡는다. placeholder 는 빈칸(" ")으로 두어야 안내가 겹치지 않는다
+  if(PRE) [["#newsList",30,"편"],["#terms",40,"개"],["#prList",20,"개"],["#tutGrid",24,"편"],["#dailyList",14,"일"]].forEach(([q,n,u])=>{ const x=$(q); if(x && !x.querySelector(":scope > .mx-more")) pageList(x.children, n, u); });
+  if(PRE && $(".tips > .tip")) pageList(document.querySelectorAll(".tips > .tip"), 15, "개");
   if(PRE) motion();  // 미리 그리는 중(PRE 아님)에는 숨김·0 이 HTML에 박히지 않게 돌리지 않는다
 }
 init();

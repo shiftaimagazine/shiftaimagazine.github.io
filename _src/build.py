@@ -27,7 +27,7 @@ NL_API = (NL.get('api') or '').rstrip('/')
 assert not NL_API or re.fullmatch(r'https://[a-z0-9.-]+(/[A-Za-z0-9._/-]*)?', NL_API), ('newsletter api 주소 형식', NL_API)
 NL_LIVE = bool(NL_API) and datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date() >= datetime.date.fromisoformat(NL['start'])
 SUBBOX = view('subscribe-box').strip().replace('{API}', html.escape(NL_API, quote=True)) if NL_LIVE else ''
-# 알림 띠(머리말 위, 11/3~): 최근 14일 안에 나온 무료 도구를 알린다. 없으면 띠를 뺀다.
+# 알림 띠(머리말 위, 11/3~): 최근 7일(12/28 전에는 14일) 안에 나온 무료 도구를 알린다. 없으면 띠를 뺀다.
 def _josa(w, a, b):  # 받침 있으면 a(과·이), 없으면 b(와·가)
     c = w.strip()[-1:]
     return w + (a if c and '가' <= c <= '힣' and (ord(c) - 0xAC00) % 28 else b)
@@ -35,7 +35,7 @@ def _annc():
     tl = json.load(open(SRC + 'news/tools.json')); tl.sort(key=lambda t: t['date'], reverse=True)
     if not tl: return ''
     d0 = tl[0]['date']; now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
-    if (now - datetime.date.fromisoformat(d0)).days > 14: return ''
+    if (now - datetime.date.fromisoformat(d0)).days > 7: return ''
     new = [t for t in tl if t['date'] == d0]; nm = [re.sub(r'\s*\(.*?\)\s*$', '', t['title']) for t in new]
     if len(new) == 1: msg, href = f'새 무료 도구 {_josa(nm[0], "이", "가")} 나왔습니다', new[0]['href']
     elif len(new) == 2: msg, href = f'새 무료 도구 2개, {_josa(nm[0], "과", "와")} {_josa(nm[1], "이", "가")} 나왔습니다', '/tools/'
@@ -334,20 +334,22 @@ ART = '<main id="v-article"></main>'
 #  '보냈다'고 적지 않는다(기사가 적어 건너뛴 주, 편집부가 고른 주가 있을 수 있음). 같은 내용을 메일 모양 그대로 /subscribe/sample/ 에도 둔다(검색 제외).
 def _mail_sample():
     import importlib.util
-    sp = importlib.util.spec_from_file_location('nl_send', SRC + 'newsletter/send.py'); S = importlib.util.module_from_spec(sp); sp.loader.exec_module(S)
+    sp = importlib.util.spec_from_file_location('nl_mail', SRC + 'newsletter/mail.py'); S = importlib.util.module_from_spec(sp); sp.loader.exec_module(S)
+    TL = D.get('TOOLS', [])
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     send = today - datetime.timedelta(days=today.weekday())
     for _ in range(4):
-        mon, week, hot, rest, tuts, _n, _s = S.pick(send, A, DY, T)
-        if hot and len(week) >= int(NL.get('min_articles', 4)): break
+        P_ = S.pick(send, A, DY, T, TL)
+        if P_['hot'] and len(P_['week']) >= int(NL.get('min_articles', 4)): break
         send -= datetime.timedelta(days=7)
     else: return ''
-    subject, body, text, week, hot = S.build_mail(send, A, DY, T)
-    lab = S.week_label(mon); intro = text.split('\n')[3]
+    M = S.build_mail(send, A, DY, T, TL)
+    subject, body, text, hot, rest, tools, tuts = (M[k] for k in ('subject', 'html', 'text', 'hot', 'rest', 'tools', 'tuts'))
+    lab = S.week_label(P_['mon']); intro = text.split('\n')[3]
     def li(i, x):
         return (f'<li><span class="msk">{i:02d} · {esc(x["cat"])}</span>'
                 f'<a href="/news/{x["id"]}/">{esc(x["title"])}</a><p>{esc(x["hook"])}</p></li>')
-    more = ' · '.join(([f"‘한 줄로 보는 다른 소식’ {len(rest)}개"] if rest else []) + ([f"‘이번 주 따라 해 볼 것’ {len(tuts)}개"] if tuts else []))
+    more = ' · '.join(f'‘{n}’ {len(x)}개' for n, x in (('SHIFT AI 무료 도구', tools), ('따라 해 볼 튜토리얼', tuts), ('한 줄로 보는 다른 소식', rest)) if x)
     box = (f'<section class="mailsample" id="sample" aria-label="주간 메일 견본">\n  <div class="sec"><h2>이런 메일이 갑니다</h2></div>\n'
            f'  <p class="msnote">{lab} 기사로 만든 견본입니다. 실제 메일도 같은 틀로 갑니다.</p>\n'
            f'  <div class="msframe"><div class="mshead"><span>제목</span>{esc(subject)}</div>\n  <p class="msintro">{esc(intro)}</p>\n'
@@ -357,7 +359,7 @@ def _mail_sample():
     full = re.sub(r'\?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=weekly-[0-9-]+', '', body).replace('{{{RESEND_UNSUBSCRIBE_URL}}}', '#')
     assert 'utm_' not in full and 'RESEND_' not in full, '메일 견본 정리 실패'
     full = full.replace('<head><meta charset="utf-8">', f'<head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}/subscribe/">', 1)
-    full = re.sub(r'<title>.*?</title>', '<title>주간 메일 견본 · SHIFT AI</title>', full, count=1)
+    full = re.sub(r'<title>.*?</title>', '', full, count=1).replace('</head>', '<title>주간 메일 견본 · SHIFT AI</title></head>', 1)
     full = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + f'<div style="background:#111214;color:#fff;font-size:14px;line-height:1.6;padding:10px 16px;text-align:center">견본 · {lab} 기사로 만든 메일 모습입니다. <a href="/subscribe/" style="color:#fff;font-weight:700">구독 페이지로 돌아가기</a></div>', full, count=1)
     os.makedirs(OUT + 'subscribe/sample', exist_ok=True); open(OUT + 'subscribe/sample/index.html', 'w').write(full)
     return box
@@ -797,7 +799,7 @@ def tool_tabs(v, t):
            f'<button class="copy dark" type="button" data-copy="{esc(ai["prompt"])}">복사하기</button></div></section>\n') if ai else ''
     nx = [o for r in t.get('rel', []) for o in TOOLS if o['href'] == r]
     nxb = ('    <nav class="tgnext" aria-label="이어서 쓰면 좋은 도구"><b>이어서 쓰면 좋은 도구</b>' + ''.join(f'<a href="{o["href"]}#guide">{esc(o["title"])}</a>' for o in nx) + '</nav>\n') if nx else ''
-    small = f'사진으로 {n}단계' + (f' · {esc(g["time"])}' if g.get('time') else '')
+    small = f'사진으로 {n}단계' + (f'<i> · {esc(g["time"])}</i>' if g.get('time') else '')   # <i> 는 휴대폰에서 숨김(12/28)
     metab = ('<p class="tgmeta">' + meta + '</p>') if meta else ''
     tabs = ('  <div class="ttabs" role="tablist" aria-label="사용법과 도구">'
             f'<button type="button" role="tab" id="ttGuide" data-tp="guide" aria-controls="tpGuide">사용법 <small>{small}</small></button>'
@@ -808,12 +810,19 @@ def tool_tabs(v, t):
              '    <div class="tgend"><button type="button" class="btn" data-tp="tool">도구 쓰러 가기 →</button><span>도구 화면과 사용법은 위 탭으로 언제든 오갈 수 있습니다.</span></div>\n'
              '  </section>\n')
     a = m.start() + 1
-    return v[:a] + tabs + guide + '  <div class="tpane" id="tpTool" role="tabpanel" aria-labelledby="ttTool">\n' + v[a:e] + '\n  </div>' + v[e:]
+    # 12/28 휴대폰에서 도구가 첫 화면에 보이게: 설명은 첫 문장, 안내 딱지는 앞부분만 보이고(.dk2 · .tb2 는 휴대폰에서 숨김 — 같은 내용이 '사용법' 탭과 자주 묻는 질문에 있음),
+    #  다른 파일 변환 바로가기(.cvset)는 도구 아래로 옮긴다.
+    hd = v[:a]
+    hd = re.sub(r'(<p class="deck">)(.*?다\.)\s+(.+?)(</p>)', r'\1\2<span class="dk2"> \3</span>\4', hd, count=1, flags=re.S)
+    hd = re.sub(r'(<div class="tbadges">.*<span>)([^<]*?)( · [^<]*)(</span></div>)', r'\1\2<span class="tb2">\3</span>\4', hd, count=1)
+    cv = re.search(r'\s*<nav class="cvset".*?</nav>', hd, flags=re.S); cvn = ''
+    if cv: cvn = '\n  ' + cv.group(0).strip(); hd = hd[:cv.start()] + hd[cv.end():]
+    return hd + tabs + guide + '  <div class="tpane" id="tpTool" role="tabpanel" aria-labelledby="ttTool">\n' + v[a:e] + '\n  </div>' + cvn + v[e:]
 # 파일 변환표(11/5~): news/convert.json → 변환 도구 페이지 위쪽 바로가기(<!--CVNAV-->)·아래 변환표(<!--CVTABLE-->)와 /tools/convert/.
 CV = json.load(open(SRC + 'news/convert.json'))
 _CVH = {c['href'] for c in CV['cells'] if c.get('href')}
 def cv_nav(cur):
-    return ('<nav class="cvset" aria-label="파일 변환"><span>파일 변환</span>'
+    return ('<nav class="cvset" aria-label="파일 변환"><span>다른 파일 변환</span>'
             + ''.join(f'<a href="{h}#use"{" aria-current=\"page\"" if h == cur else ""}>{esc(n)}</a>' for h, n in CV['nav'])
             + '<a class="cvall" href="/tools/convert/">전체 변환표 →</a></nav>')
 def cv_table(cur=None, h2='다른 파일로 바꾸기'):

@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="매일 아침 AI 소식 요약 메일 자동화: n8n 첫 워크플로 7단계 · SHIFT AI 튜토리얼">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<script src="/assets/theme.js?v=64eea21d"></script>
+<script src="/assets/theme.js?v=62887d33"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
 <meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
@@ -36,10 +36,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=64eea21d">
+<link rel="stylesheet" href="/assets/site.css?v=62887d33">
 </head>
 <body data-route="t-n8n-first-automation" id="top" class="has-sub" data-pre="1">
-<a class="annc bleed" href="/tools/" data-ev="annc:/tools/"><span class="nb">NEW</span><span>새 무료 도구 7개가 나왔습니다</span><span class="go">써 보기 <span class="ar">→</span></span></a>
+
 <header class="bleed">
   <div class="topbar">
     <a class="logo" href="/" data-nav="home" aria-current="false"><img class="lg-day" src="img/logo-wide.webp" alt="SHIFT AI MAGAZINE" width="1200" height="256"><img class="lg-night" src="img/logo-wide-dark.webp" alt="" width="1200" height="256"></a>
@@ -136,7 +136,7 @@
         
         <div class="code"><div class="cl"><span>터미널(내 PC)</span><button class="copy" data-copy="npx n8n">복사</button></div><pre>npx n8n</pre><p class="ok"><b>확인</b>처음 실행하면 n8n 패키지를 설치할지 묻는데 y를 누르면 되고, 내려받는 데 몇 분이 걸립니다. 준비가 끝나면 'Editor is now accessible via: http://localhost:5678'이 보이고, 이 주소를 브라우저로 열면 관리자 계정 화면이 나옵니다. Node.js가 24보다 낮으면 'Your Node.js version ... is currently not supported by n8n.' 오류가 나고 실행되지 않습니다</p></div>
         
-        <div class="tbl"><table class="dtable"><thead><tr><th></th><th>n8n&nbsp;클라우드</th><th>내&nbsp;PC⁠(셀프&nbsp;호스팅)</th></tr></thead><tbody><tr><td>시작</td><td>가입하면&nbsp;바로&nbsp;사용</td><td>npx n8n 또는 Docker로&nbsp;설치</td></tr><tr><td>비용</td><td>14일 무료 체험 뒤 유료(스타터 월 20유로, 연간 결제&nbsp;기준)</td><td>커뮤니티&nbsp;에디션&nbsp;무료</td></tr><tr><td>AI&nbsp;모델</td><td>Gateway credits로 내 키 없이 사용 가능(가입 때 주는 소량은 무료, 그 뒤에는 유료&nbsp;충전)</td><td>내&nbsp;API&nbsp;키&nbsp;필요</td></tr><tr><td>예약&nbsp;실행</td><td>n8n이 운영하는 서버에서&nbsp;실행</td><td>PC와 n8n이 켜져 있을 때만&nbsp;실행</td></tr></tbody></table></div>
+        <div class="tbl"><table class="dtable stk"><thead><tr><th></th><th>n8n&nbsp;클라우드</th><th>내&nbsp;PC⁠(셀프&nbsp;호스팅)</th></tr></thead><tbody><tr><td data-l="">시작</td><td data-l="n8n 클라우드">가입하면&nbsp;바로&nbsp;사용</td><td data-l="내 PC(셀프 호스팅)">npx n8n 또는 Docker로&nbsp;설치</td></tr><tr><td data-l="">비용</td><td data-l="n8n 클라우드">14일 무료 체험 뒤 유료(스타터 월 20유로, 연간 결제&nbsp;기준)</td><td data-l="내 PC(셀프 호스팅)">커뮤니티&nbsp;에디션&nbsp;무료</td></tr><tr><td data-l="">AI&nbsp;모델</td><td data-l="n8n 클라우드">Gateway credits로 내 키 없이 사용 가능(가입 때 주는 소량은 무료, 그 뒤에는 유료&nbsp;충전)</td><td data-l="내 PC(셀프 호스팅)">내&nbsp;API&nbsp;키&nbsp;필요</td></tr><tr><td data-l="">예약&nbsp;실행</td><td data-l="n8n 클라우드">n8n이 운영하는 서버에서&nbsp;실행</td><td data-l="내 PC(셀프 호스팅)">PC와 n8n이 켜져 있을 때만&nbsp;실행</td></tr></tbody></table></div>
         
         
       </div></section><section class="ti" id="s2"><div class="tb">
@@ -208,7 +208,7 @@
         
         
         
-        <div class="tbl"><table class="dtable"><thead><tr><th>SMTP&nbsp;칸</th><th>Gmail로&nbsp;보낼&nbsp;때&nbsp;넣는&nbsp;값</th></tr></thead><tbody><tr><td>User</td><td>내&nbsp;Gmail&nbsp;주소</td></tr><tr><td>Password</td><td>Google 계정에서 만든 앱 비밀번호(평소 로그인 비밀번호가 아닙니다)</td></tr><tr><td>Host</td><td>smtp.gmail.com</td></tr><tr><td>Port</td><td>465⁠(기본값&nbsp;그대로&nbsp;둡니다)</td></tr><tr><td>SSL/TLS</td><td>켜기(포트를 587로 바꿨다면&nbsp;끕니다)</td></tr></tbody></table></div>
+        <div class="tbl"><table class="dtable stk"><thead><tr><th>SMTP&nbsp;칸</th><th>Gmail로&nbsp;보낼&nbsp;때&nbsp;넣는&nbsp;값</th></tr></thead><tbody><tr><td data-l="SMTP 칸">User</td><td data-l="Gmail로 보낼 때 넣는 값">내&nbsp;Gmail&nbsp;주소</td></tr><tr><td data-l="SMTP 칸">Password</td><td data-l="Gmail로 보낼 때 넣는 값">Google 계정에서 만든 앱 비밀번호(평소 로그인 비밀번호가 아닙니다)</td></tr><tr><td data-l="SMTP 칸">Host</td><td data-l="Gmail로 보낼 때 넣는 값">smtp.gmail.com</td></tr><tr><td data-l="SMTP 칸">Port</td><td data-l="Gmail로 보낼 때 넣는 값">465⁠(기본값&nbsp;그대로&nbsp;둡니다)</td></tr><tr><td data-l="SMTP 칸">SSL/TLS</td><td data-l="Gmail로 보낼 때 넣는 값">켜기(포트를 587로 바꿨다면&nbsp;끕니다)</td></tr></tbody></table></div>
         
         
       </div></section><section class="ti" id="s7"><div class="tb">
@@ -265,6 +265,7 @@
       <div class="fgrp"><span>읽기</span><a href="/daily/">데일리 이슈</a><a href="/news/">AI 뉴스</a><a href="/news/?cat=칼럼">칼럼</a></div>
       <div class="fgrp"><span>팔로우</span><a href="/subscribe/">주간 메일</a><a href="https://www.instagram.com/shift_ai_magazine/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@shift_ai_magazine" target="_blank" rel="noopener">스레드</a><a href="https://www.youtube.com/channel/UCWzwTQoe0q2IdwZV6BuopVw" target="_blank" rel="noopener">유튜브</a></div>
     </div>
+    <button class="ftheme" type="button" data-theme-btn="">낮⁠·밤 화면&nbsp;바꾸기</button>
     <a class="ftop" href="#top"> 맨&nbsp;위로&nbsp;↑</a>
   </div>
   <p class="flegal">© 2026 SHIFT AI MAGAZINE<i>·</i><span>shiftai.magazine@gmail.com</span><i>·</i><a href="/privacy/">개인정보처리방침</a><i>·</i><a href="/feed.xml">RSS</a></p>
@@ -272,8 +273,8 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/data-lite.js?v=64eea21d" defer=""></script>
-<script src="/assets/app.js?v=64eea21d" defer=""></script>
+<script src="/assets/data-lite.js?v=62887d33" defer=""></script>
+<script src="/assets/app.js?v=62887d33" defer=""></script>
 
 
 </body></html>

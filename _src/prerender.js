@@ -15,6 +15,7 @@ server.listen(0, '127.0.0.1', async () => {
   const port = server.address().port, base = `http://127.0.0.1:${port}`;
   const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}); const ctx = await b.newContext();
   await ctx.route(/.*/, r => r.request().url().startsWith(base) ? r.continue() : r.abort());
+  await ctx.addInitScript(() => { window.__PRE = 1; });   // 긴 목록을 가리지 않고 전부 저장(app.js pageList)
   const pg = await ctx.newPage(); const errs = [];
   pg.on('pageerror', e => errs.push(e.message));
   // 가벼운 데이터(assets/data-lite.js, 11/3~): 다 그려 둔 페이지는 기사 본문·튜토리얼 단계가 필요 없다.
