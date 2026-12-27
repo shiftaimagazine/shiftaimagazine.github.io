@@ -754,6 +754,13 @@ function init(){
     // 화면 맨 위 그림은 바로 받는다(가장 큰 그림이 늦게 뜨지 않게): 첫 그림의 지연 로딩을 끔
     const lcp = document.querySelector("main img[loading=lazy]"); if(lcp){ lcp.removeAttribute("loading"); lcp.setAttribute("fetchpriority","high"); }
   } else if(q0 || dq0 || catFilter!=="all"){ renderNews(); renderDict(); renderTutList(); }
+  // 글·소개·비교 페이지에 손으로 적은 표도 휴대폰에서 카드로 쌓이게(미리 그릴 때 한 번 달아 두면 HTML 에 남는다)
+  if(!PRE) document.querySelectorAll("main .tbl > .dtable:not(.mx):not(.stk)").forEach(t=>{
+    if(t.closest(".policy") || (t.tHead && t.tHead.rows[0].cells.length<2)) return;
+    const hs = t.tHead ? [...t.tHead.rows[0].cells].map(c=>c.textContent.trim()) : [];
+    [...t.tBodies].forEach(b=>[...b.rows].forEach(r=>[...r.cells].forEach((c,k)=>{ if(hs[k]) c.setAttribute("data-l", hs[k]); })));
+    t.classList.add("stk");
+  });
   if(PRE && (ROUTE==="prompts"||ROUTE==="tools") && location.search){ renderPrompts(); renderTools(); }
   if($("#sResults")) renderSearch();
   const from = new URLSearchParams(location.search).get("from");

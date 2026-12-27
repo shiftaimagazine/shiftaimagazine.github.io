@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="RAG와 파인튜닝 차이 — 자료를 찾아 읽히기, 모델을 더 가르치기 · SHIFT AI 사전">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<script src="/assets/theme.js?v=62887d33"></script>
+<script src="/assets/theme.js?v=7565b37c"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="HKri8m_oKks2hV5uI2imA7hGyiP-rDTyKO82EglrItw">
 <meta name="naver-site-verification" content="230a13b387152da342e80d780e67c3418eb4a147">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=62887d33">
+<link rel="stylesheet" href="/assets/site.css?v=7565b37c">
 </head>
 <body data-route="diff-rag-vs-fine-tuning" id="top" class="has-sub" data-pre="1">
 
@@ -105,7 +105,7 @@
   <span class="cat">AI 사전&nbsp;· 헷갈리는&nbsp;말</span>
   <h1>RAG와 파인튜닝, 무엇이 다른가요</h1>
   <p class="deck">RAG는 답할 때마다 자료를 찾아 읽게 하는 방식이고 파인튜닝은 모델 자체를 추가로 학습시키는 방식입니다.</p>
-  <div class="tbl"><table class="dtable tdifft"><thead><tr><th></th><th>RAG</th><th>파인튜닝</th></tr></thead><tbody><tr><td>바뀌는&nbsp;것</td><td>모델은 그대로이고 답할 때 읽는 자료가&nbsp;달라짐</td><td>모델 안의 숫자⁠(가중치)⁠가 바뀜</td></tr><tr><td>새&nbsp;정보&nbsp;반영</td><td>자료를&nbsp;바꾸면&nbsp;바로&nbsp;반영</td><td>다시&nbsp;학습시켜야&nbsp;반영</td></tr><tr><td>근거&nbsp;확인</td><td>어느 문서를 읽고 답했는지 보여 줄&nbsp;수&nbsp;있음</td><td>어디서 배운 내용인지 짚기&nbsp;어려움</td></tr><tr><td>&nbsp;잘&nbsp;맞는&nbsp;일</td><td>사내 규정⁠·매뉴얼⁠·최신 자료에서&nbsp;답&nbsp;찾기</td><td>정해진 말투나 형식, 좁은 분야의 판단&nbsp;익히기</td></tr><tr><td>준비물</td><td>찾아&nbsp;읽힐&nbsp;문서와&nbsp;검색&nbsp;장치</td><td>학습용 예시 데이터와 학습&nbsp;비용</td></tr></tbody></table></div>
+  <div class="tbl"><table class="dtable tdifft stk"><thead><tr><th></th><th>RAG</th><th>파인튜닝</th></tr></thead><tbody><tr><td>바뀌는&nbsp;것</td><td data-l="RAG">모델은 그대로이고 답할 때 읽는 자료가&nbsp;달라짐</td><td data-l="파인튜닝">모델 안의 숫자⁠(가중치)⁠가 바뀜</td></tr><tr><td>새&nbsp;정보&nbsp;반영</td><td data-l="RAG">자료를&nbsp;바꾸면&nbsp;바로&nbsp;반영</td><td data-l="파인튜닝">다시&nbsp;학습시켜야&nbsp;반영</td></tr><tr><td>근거&nbsp;확인</td><td data-l="RAG">어느 문서를 읽고 답했는지 보여 줄&nbsp;수&nbsp;있음</td><td data-l="파인튜닝">어디서 배운 내용인지 짚기&nbsp;어려움</td></tr><tr><td>&nbsp;잘&nbsp;맞는&nbsp;일</td><td data-l="RAG">사내 규정⁠·매뉴얼⁠·최신 자료에서&nbsp;답&nbsp;찾기</td><td data-l="파인튜닝">정해진 말투나 형식, 좁은 분야의 판단&nbsp;익히기</td></tr><tr><td>준비물</td><td data-l="RAG">찾아&nbsp;읽힐&nbsp;문서와&nbsp;검색&nbsp;장치</td><td data-l="파인튜닝">학습용 예시 데이터와 학습&nbsp;비용</td></tr></tbody></table></div>
   <p class="tdiffb">시험에 견주면 RAG는 책을 펴 놓고 보는 오픈북 시험이고 파인튜닝은 시험 전에 과목을 더 공부해 두는 일입니다. 둘은 함께 쓸 수 있어서 파인튜닝한 모델에 RAG를 붙이기도&nbsp;합니다.</p>
   <p class="tdiffb">개발 없이 비슷한 방식을 써 보려면 자료를 올려 두고 그 안에서만 답하게 하는 서비스를 쓰면 됩니다. 제미나이 노트북(옛 NotebookLM)⁠으로 자료 여러 개를 묶어 근거 있는 답을 받는 순서는 아래 튜토리얼에 정리했습니다.</p>
   <div class="sec"><h2> 한&nbsp;줄&nbsp;뜻</h2></div>
@@ -157,8 +157,8 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/data-lite.js?v=62887d33" defer=""></script>
-<script src="/assets/app.js?v=62887d33" defer=""></script>
+<script src="/assets/data-lite.js?v=7565b37c" defer=""></script>
+<script src="/assets/app.js?v=7565b37c" defer=""></script>
 
 
 </body></html>

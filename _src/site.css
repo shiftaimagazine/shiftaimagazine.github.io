@@ -2600,3 +2600,12 @@ div.pmlist canvas{width:100%;height:100%;display:block}
   .dtable.stk td:first-child{font-size:16px}
   .dtable.stk td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-top:8px}
 }
+@media (max-width:640px){
+  .dtable.stk td:not([data-l])::before{display:none!important}
+  .dtable.stk td:not(:first-child):not([data-l]){padding-top:2px}
+}
+@media (max-width:400px){.dtable.mx td,.dtable.mx th{padding-right:4px}.dtable.mx thead th{font-size:11.5px}.dtable.mx tbody th[scope=row]{white-space:normal;font-size:13px;word-break:keep-all}}
+@media (min-width:641px){.dtable td:not(:first-child){overflow-wrap:anywhere}}
+.dtable.stk td[data-l="내용"]::before,.dtable.stk td[data-l="무엇"]::before{display:none!important}
+@media (max-width:400px){.ph .nw{white-space:normal}.dtable.mx td{font-size:15px}.dtable.mx thead th{font-size:11px;letter-spacing:-.03em}.dtable.mx tbody th[scope=row]{max-width:84px}}
+#prList [id],.tips>.tip,#terms [id],#tutGrid [id]{scroll-margin-top:120px}
