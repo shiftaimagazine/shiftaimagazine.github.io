@@ -283,7 +283,7 @@ function renderTools(){
   if($("#tlQ").value.trim()!==tlQ) $("#tlQ").value = tlQ;
   const words = tlQ.split(/[\s,]+/).map(n).filter(Boolean);
   const hay = t=>n([t.title,t.desc,t.tag,(t.cats||[]).join(" "),t.kw].join(" "));
-  const score = t=>words.reduce((a,w)=>a+(n(t.title).includes(w)?3:0)+(n(t.tag+t.kw).includes(w)?2:0),0);
+  const score = t=>words.reduce((a,w)=>a+(n(t.title).includes(w)?3:0)+(n(t.tag+t.kw).includes(w)?2:0),0) + (words.length>1 && hay(t).includes(words.join("")) ? 5 : 0);   // 이어진 말("사진 용량")이 그대로 있으면 먼저
   let list = TOOLS.filter(t=>(tlCat==="all"||(t.cats||[]).includes(tlCat)) && words.every(w=>hay(t).includes(w)));
   if(words.length) list = list.map((t,i)=>[t,score(t),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0]);
   $("#tlCount").textContent = `${list.length}개`;
