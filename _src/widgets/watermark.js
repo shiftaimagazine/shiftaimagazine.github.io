@@ -60,7 +60,7 @@ async function stampPdf(doc, L, o){
   const font = o.kind==="text" ? await K.font(doc, "Bold") : null;
   // 글꼴에 없는 글자(이모지 등)는 PDF 에 빈 네모로 찍힌다. 미리 보기에는 보여서 모르고 넘어가던 것을 만들기 전에 알린다(12/29)
   const fk = font && font.embedder && font.embedder.font, miss = fk ? [...new Set(o.text)].filter(c=>!/\s/.test(c) && !fk.hasGlyphForCodePoint(c.codePointAt(0))) : [];
-  if(miss.length) throw new Error(`PDF에 넣을 수 없는 글자가 있습니다: ${miss.join(" ")} — 이 글자를 빼거나 '지우기 어렵게'를 켜 주세요.`);
+  if(miss.length) throw new Error(`PDF에 넣을 수 없는 글자가 있습니다(${miss.join(" ")}). 이 글자를 빼거나 '지우기 어렵게'를 켜 주세요.`);
   const img = o.kind==="logo" ? (logo.png ? await doc.embedPng(logo.bytes) : await doc.embedJpg(logo.bytes)) : null;
   const color = K.hex(o.color), n = doc.getPageCount();
   for(let i=0;i<n;i++){
@@ -213,7 +213,7 @@ document.querySelectorAll(".wmchips button").forEach(b=>b.addEventListener("clic
 }));
 function posChanged(){ const p = $("wmPos").value; $("wmAngle").disabled = !(p==="center"||p==="tile"); $("wmSize").value = SIZE0[p]; $("wmSizeV").textContent = SIZE0[p] + "%"; preview(); }
 $("wmPos").addEventListener("change", posChanged);
-["wmText","wmAngle","wmColor","wmFlat"].forEach(id=>{ $(id).addEventListener("input", preview); $(id).addEventListener("change", preview); });
+["wmText","wmAngle","wmColor","wmFlat"].forEach(id=>{ $(id).addEventListener("input", preview); if(id!=="wmText") $(id).addEventListener("change", preview); });   // 글자 칸의 change 는 받기 버튼을 누르는 순간 와서 안내 문구를 지웠음
 $("wmSize").addEventListener("input", ()=>{ $("wmSizeV").textContent = $("wmSize").value + "%"; preview(); });
 $("wmAlpha").addEventListener("input", ()=>{ $("wmAlphaV").textContent = $("wmAlpha").value + "%"; preview(); });
 $("wmGo").addEventListener("click", go);

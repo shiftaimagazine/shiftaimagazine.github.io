@@ -2618,3 +2618,5 @@ div.pmlist canvas{width:100%;height:100%;display:block}
   .fafind{flex-wrap:wrap}.fafind input{flex-basis:100%}
   .trow input[type=text],.trow input[type=number],.trow input[type=password],.trow select{min-width:0}
 }
+/* 12/29 #주소로 찾아온 자리가 위에 붙어 있는 머리말에 가리지 않게(모든 페이지 바닥의 '어떤 메일인지 먼저 보기' → /subscribe/#sample 등). :where 라서 따로 정해 둔 값이 먼저다 */
+:where(main [id]){scroll-margin-top:132px}
