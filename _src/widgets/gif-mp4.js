@@ -279,7 +279,7 @@ function draw(){
   $("gmZip").hidden = n < 2; $("gmZip").disabled = busy; $("gmZip").textContent = `${n}개 모두 ZIP으로 내려받기`;
   $("gmClear").hidden = !files.length;
   const big = files.filter(f=>f.out).reduce((a,f)=>[a[0]+f.size, a[1]+f.out.blob.size], [0,0]);
-  $("gmStatus").textContent = !files.length ? "GIF를 넣으면 바로 MP4로 바꿉니다." : busy ? "MP4로 바꾸는 중…" : n ? `${n}개를 MP4로 바꿨습니다 · 모두 ${mb(big[0])} → ${mb(big[1])}` : "";
+  $("gmStatus").textContent = !files.length ? "GIF를 넣으면 바로 MP4로 바꿉니다." : busy ? "MP4로 바꾸는 중…" : n ? `${n}개를 MP4로 바꿨습니다 · 모두 ${mb(big[0])} → ${mb(big[1])}` : files.every(f=>f.err) ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : "";
 }
 function add(list){
   let bad = 0;

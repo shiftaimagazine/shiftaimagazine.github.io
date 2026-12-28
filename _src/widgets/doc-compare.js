@@ -46,6 +46,8 @@ async function pdfText(buf){
   return out.join("\n");
 }
 function textOf(buf){
+  const b = new Uint8Array(buf, 0, Math.min(2, buf.byteLength)), u16 = b[0]===0xFF && b[1]===0xFE ? "utf-16le" : b[0]===0xFE && b[1]===0xFF ? "utf-16be" : "";
+  if(u16) return new TextDecoder(u16).decode(buf);   // 엑셀 '유니코드 텍스트'·메모장 'UTF-16' 저장본(12/29)
   try{ return new TextDecoder("utf-8", {fatal:true}).decode(buf).replace(/^﻿/,""); }
   catch(e){ return new TextDecoder("euc-kr").decode(buf); }
 }

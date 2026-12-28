@@ -27,6 +27,8 @@ function show(v){
 }
 // ---------- 읽기: CSV ----------
 function decode(buf){
+  const b = new Uint8Array(buf, 0, Math.min(2, buf.byteLength)), u16 = b[0]===0xFF && b[1]===0xFE ? "utf-16le" : b[0]===0xFE && b[1]===0xFF ? "utf-16be" : "";
+  if(u16) return new TextDecoder(u16).decode(buf);   // 엑셀 '유니코드 텍스트'·메모장 'UTF-16' 저장본(12/29)
   try{ return new TextDecoder("utf-8", {fatal:true}).decode(buf); }catch(e){ return new TextDecoder("euc-kr").decode(buf); }
 }
 function parseDelim(s, tsv){
@@ -177,9 +179,10 @@ async function readAny(f){
   if(u[0]===0xD0 && u[1]===0xCF) throw new Error("옛 엑셀(.xls)이거나 암호가 걸린 파일입니다. 엑셀에서 .xlsx로 저장해 넣어 주세요.");
   if(u[0]===0x50 && u[1]===0x4B) return {kind:"xlsx", sheets: await readXlsx(buf)};
   const text = decode(buf);
-  if(ext==="json" || ext==="jsonl" || /^\s*[[{]/.test(text.slice(0, 200).replace(/^﻿/, ""))) return {kind:"json", sheets:[{name: base, rows: fromJson(text)}]};
+  if(ext==="json" || ext==="jsonl" || !["csv","tsv"].includes(ext) && /^\s*[[{]/.test(text.slice(0, 200).replace(/^﻿/, ""))) return {kind:"json", sheets:[{name: base, rows: fromJson(text)}]};
   if(["csv","tsv","txt"].includes(ext) || !ext) return {kind:"csv", sheets:[{name: base, rows: parseDelim(text, ext==="tsv").map(trimRow)}]};
   if(ext==="xls") throw new Error("옛 엑셀(.xls)은 읽지 못합니다. 엑셀에서 .xlsx로 저장해 넣어 주세요.");
+  if(/^xls[xm]$/.test(ext)) throw new Error("엑셀 파일을 열지 못했습니다. 손상됐거나 이름만 .xlsx인 파일입니다.");
   throw new Error(".xlsx·.csv·.tsv·.json 파일만 넣을 수 있습니다.");
 }
 
@@ -281,7 +284,7 @@ function draw(){
   const n = files.reduce((s,f)=>s + f.outs.filter(o=>o.blob).length, 0);
   $("ecZip").hidden = n<2; $("ecZip").disabled = busy; $("ecZip").textContent = `${n}개 모두 ZIP으로 내려받기`;
   $("ecClear").hidden = !files.length;
-  $("ecStatus").textContent = !files.length ? "파일을 넣으면 바로 바꿉니다." : busy ? "바꾸는 중…" : `${n}개를 ${LBL[target()]} 파일로 바꿨습니다.`;
+  $("ecStatus").textContent = !files.length ? "파일을 넣으면 바로 바꿉니다." : busy ? "바꾸는 중…" : !n ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : `${n}개를 ${LBL[target()]} 파일로 바꿨습니다.`;
   const t = target(), anyX = files.some(f=>f.sheets && f.sheets.length>1);
   $("ecCsvOpt").hidden = t!=="csv"; $("ecJsonOpt").hidden = t!=="json"; $("ecXOpt").hidden = t!=="xlsx";
   $("ecSheetOpt").hidden = t==="xlsx" || !anyX;

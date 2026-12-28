@@ -31,7 +31,7 @@ async function convert(it, file){
     it.blob = blob; it.url = URL.createObjectURL(blob);
     it.out = (it.name.replace(/\.(heic|heif)$/i,"") || "photo") + (t==="image/png" ? ".png" : ".jpg");
   }catch(e){ it.err = "바꾸지 못했습니다. HEIC 파일이 맞는지, 손상되지 않았는지 확인하세요."; }
-  finally{ done++; busy--; draw(); if(!busy) $("hStatus").textContent = `${items.filter(x=>x.blob).length}장을 바꿨습니다.`; }
+  finally{ done++; busy--; draw(); if(!busy) { const n = items.filter(x=>x.blob).length, bad = items.length - n; $("hStatus").textContent = !n ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : `${n}장을 바꿨습니다.${bad ? ` ${bad}장은 바꾸지 못했습니다.` : ""}`; } }
 }
 function add(list){
   let skipped = 0;

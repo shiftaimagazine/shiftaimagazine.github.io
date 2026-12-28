@@ -146,7 +146,7 @@ async function go(){
     $("pmOut").innerHTML = res.slice(0,60).map(o=>`<div class="hitem"><div class="hthumb pmico">PDF</div><div><b>${esc(o.name)}</b><span>${o.n}쪽 · ${kb(o.blob.size)}</span></div><a class="ghost" href="${o.url}" download="${esc(o.name)}">내려받기</a></div>`).join("")
       + (res.length>60 ? `<p class="hint">… 외 ${res.length-60}개 (ZIP에 모두 들어 있습니다)</p>` : "");
     if(res.length===1){ const a = document.createElement("a"); a.href = res[0].url; a.download = res[0].name; a.click(); $("pmHint").textContent = `${res[0].n}쪽짜리 PDF를 만들었습니다. 내려받기가 시작되지 않으면 위 버튼을 누르세요.`; }
-    else { await script(ZIP, ()=>!!window.JSZip); const z = new JSZip(); res.forEach(o=>z.file(o.name, o.blob));
+    else { await script(ZIP, ()=>!!window.JSZip); const z = new JSZip(); const used = {}; res.forEach(r=>{ let n = r.name, k = 2; while(used[n]) n = r.name.replace(/(\.\w+)$/, `-${k++}$1`); used[n] = 1; z.file(n, r.blob); });
       const b = await z.generateAsync({type:"blob"}), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = ($("pmName").value.trim()||"나눈파일")+".zip"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
       $("pmHint").textContent = `${res.length}개 파일로 나눠 ZIP으로 내려받았습니다. 하나씩 받으려면 위 목록을 쓰세요.`; }
   }catch(e){ $("pmHint").textContent = e.message || "만들지 못했습니다."; }

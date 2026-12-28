@@ -193,7 +193,7 @@ async function go(){
     $("ieOut").innerHTML = outs.map(r=>`<div class="hitem"><img class="hthumb" src="${r.url}" alt=""><div><b>${esc(r.name)}</b><span>${r.w}×${r.h} · ${kb(r.blob.size)}</span></div><a class="ghost" href="${r.url}" download="${esc(r.name)}">내려받기</a></div>`).join("");
     const dl = (b, n)=>{ const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 8000); };
     if(outs.length===1){ dl(outs[0].blob, outs[0].name); $("ieHint").textContent = "바꾼 사진을 내려받았습니다. 내려받기가 시작되지 않으면 위 버튼을 누르세요."; }
-    else { await script(ZIP, ()=>!!window.JSZip); const z = new JSZip(); outs.forEach(r=>z.file(r.name, r.blob)); dl(await z.generateAsync({type:"blob"}), "편집한-사진.zip");
+    else { await script(ZIP, ()=>!!window.JSZip); const z = new JSZip(); const used = {}; outs.forEach(r=>{ let n = r.name, k = 2; while(used[n]) n = r.name.replace(/(\.\w+)$/, `-${k++}$1`); used[n] = 1; z.file(n, r.blob); }); dl(await z.generateAsync({type:"blob"}), "편집한-사진.zip");
       $("ieHint").textContent = `사진 ${outs.length}장을 ZIP으로 내려받았습니다. 하나씩 받으려면 위 목록을 쓰세요.`; }
   }catch(e){ $("ieHint").textContent = e.message || "만들지 못했습니다."; }
   busy = false; $("ieBar").hidden = true; $("ieBar").firstElementChild.style.width = "0"; const m = $("ieHint").textContent; refresh(); $("ieHint").textContent = m;

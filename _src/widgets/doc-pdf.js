@@ -132,7 +132,7 @@ function draw(){
   const n = files.filter(f=>f.out).length;
   $("dpZip").hidden = n<2; $("dpZip").disabled = busy; $("dpZip").textContent = `${n}개 모두 ZIP으로 내려받기`;
   $("dpClear").hidden = !files.length;
-  $("dpStatus").textContent = !files.length ? "파일을 넣으면 바로 PDF로 바꿉니다." : busy ? "PDF로 바꾸는 중…" : `${n}개를 PDF로 바꿨습니다.`;
+  $("dpStatus").textContent = !files.length ? "파일을 넣으면 바로 PDF로 바꿉니다." : busy ? "PDF로 바꾸는 중…" : !n ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : `${n}개를 PDF로 바꿨습니다.${files.length>n ? ` ${files.length-n}개는 바꾸지 못했습니다.` : ""}`;
 }
 function add(list){
   let bad = 0;

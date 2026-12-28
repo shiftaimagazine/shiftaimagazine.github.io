@@ -110,7 +110,7 @@ async function runAll(){
   if(my!==gen) return;
   busy = false; $("icBar").hidden = true;
   const ok = items.filter(x=>x.blob), a = items.reduce((s,x)=>s+(x.blob?x.size:0),0), b = ok.reduce((s,x)=>s+x.blob.size,0);
-  $("icStatus").textContent = items.length ? `${ok.length}장을 ${fmt().toUpperCase()}로 바꿨습니다${ok.length ? ` · 원본 ${kb(a)} → ${kb(b)}` : ""}.` : "그림을 넣으면 바로 바꿉니다.";
+  $("icStatus").textContent = items.length && !ok.length ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : items.length ? `${ok.length}장을 ${fmt().toUpperCase()}로 바꿨습니다${ok.length ? ` · 원본 ${kb(a)} → ${kb(b)}` : ""}.${items.length>ok.length ? ` ${items.length-ok.length}장은 바꾸지 못했습니다.` : ""}` : "그림을 넣으면 바로 바꿉니다.";
   draw();
 }
 let rt; const rerun = ()=>{ clearTimeout(rt); rt = setTimeout(runAll, 120); };

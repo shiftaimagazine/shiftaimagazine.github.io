@@ -288,7 +288,7 @@ function draw(){
   const n = files.filter(f=>f.out).length;
   $("poZip").hidden = n<2; $("poZip").disabled = busy; $("poZip").textContent = `${n}개 모두 ZIP으로 내려받기`;
   $("poClear").hidden = !files.length;
-  $("poStatus").textContent = !files.length ? "PDF를 넣으면 바로 바꿉니다." : busy ? "바꾸는 중…" : `${n}개를 바꿨습니다.`;
+  $("poStatus").textContent = !files.length ? "PDF를 넣으면 바로 바꿉니다." : busy ? "바꾸는 중…" : !n ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : `${n}개를 바꿨습니다.${files.length>n ? ` ${files.length-n}개는 바꾸지 못했습니다.` : ""}`;
   $("poDocOpt").hidden = to!=="docx"; $("poXlsOpt").hidden = to!=="xlsx";
   $("poPagesRow").hidden = to!=="docx" || val("poMode")==="img";
   $("poTip").textContent = {docx: val("poMode")==="img" ? "쪽마다 그림 한 장으로 넣어 모양은 PDF와 같고, 글자는 고칠 수 없습니다. 서명·도장이 든 서류를 워드에 붙일 때 좋습니다." : "글자를 고칠 수 있는 워드 문서로 바꿉니다. 제목·문단·표를 다시 짓고, 그림과 글상자 위치는 옮기지 않습니다.",
