@@ -574,7 +574,7 @@ async function go(){
       const m = []; if(r.miss.chart) m.push(`차트 ${r.miss.chart}개`); if(r.miss.img) m.push(`EMF·WMF 등 그림 ${r.miss.img}개`); if(r.miss.other) m.push(`기타 개체 ${r.miss.other}개`);
       if(m.length) notes.push(`${f.name}: ${m.join(", ")}는 옮기지 못해 자리만 표시했습니다.`);
       if(r.pages < r.slides) notes.push(`${f.name}: 숨긴 슬라이드 ${r.slides - r.pages}장은 넣지 않았습니다.`);
-    }catch(e){ notes.push(`${f.name}: ${e.message || "바꾸지 못했습니다."}`); }
+    }catch(e){ notes.push(`${f.name}: ${toolErr(e, "바꾸지 못했습니다.")}`); }
   }
   $("ppOut").innerHTML = outs.map(o=>`<div class="hitem"><div class="hthumb dpic">PDF</div><div><b>${K.esc(o.name)}</b><span>${o.pages}쪽 · ${K.kb(o.blob.size)}</span></div><a class="ghost" href="${o.url}" download="${K.esc(o.name)}">내려받기</a></div>`).join("");
   if(outs.length===1) K.save(outs[0].blob, outs[0].name);

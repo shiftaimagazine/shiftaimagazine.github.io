@@ -252,7 +252,7 @@ async function runAll(){
   for(const f of files){
     if(my!==gen) return;
     try{ if(!f.sheets && !f.err){ const r = await readAny(f.file); f.kind = r.kind; f.sheets = r.sheets; } }
-    catch(e){ f.err = e.message || "파일을 읽지 못했습니다."; }
+    catch(e){ f.err = toolErr(e, "파일을 읽지 못했습니다."); }
     try{ await build(f); }catch(e){ f.err = "바꾸지 못했습니다. 파일이 너무 크거나 손상되었을 수 있습니다."; }
     f.outs.forEach(o=>{ if(o.blob && !o.url) o.url = URL.createObjectURL(o.blob); });
     draw();

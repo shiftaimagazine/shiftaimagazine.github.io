@@ -73,7 +73,7 @@ async function load(side, f){
     if(r.pdf){ const s = document.querySelector('input[name=dcAlign][value=sent]'), c = document.querySelector('input[name=dcUnit][value=char]');
       if(!s.checked || !c.checked){ s.checked = c.checked = true; toast("PDF가 있어 '문장'으로 맞추고 '글자'로 표시합니다"); } }
     run();
-  }catch(e){ lab.textContent = ""; toast(e.message || "파일을 읽지 못했습니다"); $("dcStatus").textContent = (side==="A"?"원본":"수정본") + ": " + (e.message || "파일을 읽지 못했습니다"); }
+  }catch(e){ lab.textContent = ""; toast(toolErr(e, "파일을 읽지 못했습니다")); $("dcStatus").textContent = (side==="A"?"원본":"수정본") + ": " + (toolErr(e, "파일을 읽지 못했습니다")); }
 }
 
 // ---------- 비교 ----------

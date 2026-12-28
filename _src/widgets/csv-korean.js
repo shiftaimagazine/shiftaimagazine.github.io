@@ -115,8 +115,10 @@ async function add(fs){
   fs = [...fs].filter(f=>/\.(csv|tsv|txt)$/i.test(f.name) || /csv|text\/plain/.test(f.type));
   if(!fs.length){ toast("CSV·TSV·TXT 파일만 넣을 수 있습니다"); return; }
   if(files.length + fs.length > MAX){ toast(`한 번에 ${MAX}개까지 넣을 수 있습니다`); fs = fs.slice(0, MAX - files.length); }
-  for(const f of fs){ if(f.size > MAXB){ toast(`${f.name}: 50MB보다 큰 파일은 넣을 수 없습니다`); continue; }
+  for(const f of fs){ if(!f.size){ toast(`${f.name}: 내용이 없는 빈 파일입니다`); continue; }
+    if(f.size > MAXB){ toast(`${f.name}: 50MB보다 큰 파일은 넣을 수 없습니다`); continue; }
     const bytes = new Uint8Array(await f.arrayBuffer()); files.push({name:f.name, bytes, auto:sniff(bytes)}); }
+  if(!files.length) return;
   cur = files.length - 1; $("ckForce").value = "auto";
   $("ckStatus").textContent = `${files.length}개 파일의 글자 방식을 알아냈습니다. 미리 보기에서 한글이 제대로 보이는지 확인하세요.`;
   refresh();

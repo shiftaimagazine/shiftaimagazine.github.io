@@ -149,7 +149,7 @@ async function go(){
     else { await script(ZIP, ()=>!!window.JSZip); const z = new JSZip(); const used = {}; res.forEach(r=>{ let n = r.name, k = 2; while(used[n]) n = r.name.replace(/(\.\w+)$/, `-${k++}$1`); used[n] = 1; z.file(n, r.blob); });
       const b = await z.generateAsync({type:"blob"}), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = ($("pmName").value.trim()||"나눈파일")+".zip"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
       $("pmHint").textContent = `${res.length}개 파일로 나눠 ZIP으로 내려받았습니다. 하나씩 받으려면 위 목록을 쓰세요.`; }
-  }catch(e){ $("pmHint").textContent = e.message || "만들지 못했습니다."; }
+  }catch(e){ $("pmHint").textContent = toolErr(e, "만들지 못했습니다."); }
   finally{ const msg = $("pmHint").textContent; busy = false; bar(null); draw(); $("pmHint").textContent = msg; }   // draw()가 안내 칸을 비우므로 결과·오류 문구를 되살린다
 }
 

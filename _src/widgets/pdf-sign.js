@@ -304,7 +304,7 @@ $("psGo").addEventListener("click", async ()=>{
     const a = document.createElement("a"), name = ($("psOutName").value.trim() || pdfName + "-서명").replace(/[\\/:*?"<>|]/g,"_").replace(/\.pdf$/i,"") + ".pdf";
     a.href = URL.createObjectURL(new Blob([out], {type:"application/pdf"})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
     toast("서명한 PDF를 내려받았습니다");
-  }catch(e){ toast(/encrypt/i.test(String(e)) ? "암호가 걸린 PDF라 저장하지 못했습니다" : "PDF를 만들지 못했습니다: " + (e.message||e)); }
+  }catch(e){ toast(/encrypt/i.test(String(e)) ? "암호가 걸린 PDF라 저장하지 못했습니다" : toolErr(e, "PDF를 만들지 못했습니다")); }
   busy = false; btn.textContent = t; hint();
 });
 $("psOutName").addEventListener("input", ()=>{ $("psOutName").dataset.touched = "1"; });

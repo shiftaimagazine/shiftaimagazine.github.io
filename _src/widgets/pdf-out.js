@@ -267,7 +267,7 @@ async function runAll(){
     if(f.out || f.err) continue;
     f.prog = "";
     try{ const r = await convert(f, (a,b)=>{ if(my===gen){ f.prog = `${a}/${b}쪽`; drawSoon(); } }); if(my!==gen) return; r.url = URL.createObjectURL(r.blob); f.out = r; }
-    catch(e){ if(my!==gen) return; f.err = e.message || "바꾸지 못했습니다."; }
+    catch(e){ if(my!==gen) return; f.err = toolErr(e, "바꾸지 못했습니다."); }
     draw();
   }
   if(my!==gen) return;
@@ -337,7 +337,7 @@ $("poSample").addEventListener("click", async ()=>{
     const B = await dm.fromMd("# 12월 지점별 매출 보고\n\n12월 첫 주 매출을 지점과 품목별로 정리했습니다. 홍대점 아메리카노 판매가 가장 많았고, 두 지점 모두 라테 판매가 전주보다 늘었습니다.\n\n## 지점별 매출\n\n| 날짜 | 지점 | 품목 | 수량 | 매출 |\n|---|---|---|---:|---:|\n| 12/1 | 강남점 | 아메리카노 | 128 | 576,000 |\n| 12/1 | 강남점 | 라테 | 86 | 430,000 |\n| 12/1 | 홍대점 | 아메리카노 | 142 | 639,000 |\n| 12/1 | 홍대점 | 라테 | 95 | 475,000 |\n| 12/2 | 강남점 | 아메리카노 | 131 | 589,500 |\n| 12/2 | 홍대점 | 라테 | 99 | 495,000 |\n\n## 다음 주 할 일\n\n- 겨울 한정 메뉴 가격 정하기\n- 홍대점 오후 인력 한 명 더 배치\n", {});
     const r = await window.SHIFT_PDFW.make(B, {title:"12월 매출 보고"});
     add([new File([r.bytes], "12월-매출보고-견본.pdf", {type:"application/pdf"})]);
-  }catch(e){ toast(e.message || "견본을 만들지 못했습니다"); }
+  }catch(e){ toast(toolErr(e, "견본을 만들지 못했습니다")); }
   finally{ $("poSample").disabled = false; }
 });
 if(location.hash.startsWith("#bot")) window.__po = {files:()=>files.map(f=>({name:f.name, err:f.err, out: f.out && {name:f.out.name, pages:f.out.pages, size:f.out.blob.size, note:f.out.note, what:f.out.what}})), busy:()=>busy, blob:i=>files[i].out.blob};

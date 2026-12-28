@@ -234,7 +234,7 @@ async function add(list){
     try{ if($("pmAuto").checked) p.boxes.push(...await findFaces(p)); }catch(e){ console.warn(e); toast("얼굴 찾기 데이터를 받지 못했습니다. 손으로 칸을 그려 가리세요"); }
     p.state = ""; if(photos[cur]===p) paint(); else thumbs();
   }
-  $("pmHint").textContent = !$("pmAuto").checked ? "가릴 곳을 사진 위에서 끌어 칸을 그리세요. 칸은 끌어서 옮기고 오른쪽 아래 모서리로 크기를 바꿉니다." : photos.some(p=>p.boxes.some(b=>b.auto)) ? "찾은 칸이 맞는지 확인하세요. 빠진 얼굴·번호판은 사진 위를 끌어 칸을 그리고, 잘못 찾은 칸은 ×로 지웁니다." : "찾은 얼굴이 없습니다. 가릴 곳을 사진 위에서 끌어 칸을 그리세요.";
+  $("pmHint").textContent = !$("pmAuto").checked ? "가릴 곳을 사진 위에서 끌어 칸을 그리세요. 칸은 끌어서 옮기고 오른쪽 아래 모서리로 크기를 바꿉니다." : photos.some(p=>p.boxes.some(b=>b.auto)) ? "찾은 칸이 맞는지 확인하세요. 빠진 얼굴·번호판은 사진 위를 끌어 칸을 그리고, 잘못 찾은 칸은 ×로 지웁니다." : photos.length ? "찾은 얼굴이 없습니다. 가릴 곳을 사진 위에서 끌어 칸을 그리세요." : "";
 }
 function outType(p){ const t = $("pmFmt").value; if(t!=="same") return t; return /png/.test(p.type) ? "image/png" : /webp/.test(p.type) ? "image/webp" : "image/jpeg"; }
 async function blobOf(p){ const c = render(p, 1), t = outType(p); return new Promise(ok=>c.toBlob(ok, t, 0.92)); }

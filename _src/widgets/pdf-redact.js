@@ -199,7 +199,7 @@ async function ocrScanned(){
       P.ocr = ocr; P.text = text; P.map = map; detect(P); drawBoxes(P);
     }
     $("rdOcrMsg").textContent = "";
-  }catch(e){ $("rdOcrMsg").textContent = "글자를 읽지 못했습니다: " + (e && e.message || e); }
+  }catch(e){ $("rdOcrMsg").textContent = "글자를 읽지 못했습니다. " + toolErr(e, "잠시 뒤 다시 해 보세요."); }
   busy = false; btn.disabled = false; summary();
 }
 // ---------- 저장 ----------
@@ -234,7 +234,7 @@ async function go(){
     $("rdBar").firstElementChild.style.width = "100%";
     $("rdHint").innerHTML = left.length ? `<b>주의:</b> 결과 PDF에 가린 글자 ${left.length}개가 아직 글자로 남아 있습니다(${left.map(K.esc).join(", ")}). 그 쪽의 칸을 확인해 주세요.`
       : `${flat}쪽을 그림으로 바꿔 가린 PDF를 내려받았습니다(${K.kb(data.length)}). 결과 PDF에서 가린 글자 ${vals.length}개를 다시 찾아봤고, 남아 있지 않습니다.`;
-  }catch(e){ $("rdHint").innerHTML = e.locked ? K.LOCKED : K.esc(e.message || "만들지 못했습니다."); }
+  }catch(e){ $("rdHint").innerHTML = e.locked ? K.LOCKED : K.esc(toolErr(e, "만들지 못했습니다.")); }
   busy = false; setTimeout(()=>{ $("rdBar").hidden = true; $("rdBar").firstElementChild.style.width = "0"; }, 600); summary();
 }
 // ---------- 이벤트 ----------

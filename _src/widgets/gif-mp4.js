@@ -251,7 +251,7 @@ async function runAll(){
       if(my!==gen || (e && e.message==="stop")) return;
       f.err = e && e.message==="support" ? "이 브라우저는 MP4 만들기를 지원하지 않습니다. 크롬·엣지·사파리 최신판에서 열어 주세요."
         : e && e.message==="encode" ? "MP4로 압축하지 못했습니다. 크롬·엣지 최신판에서 다시 해 보세요."
-        : (e && e.message) || "바꾸지 못했습니다.";
+        : toolErr(e, "바꾸지 못했습니다.");
     }
     draw();
   }
@@ -332,7 +332,7 @@ $("gmSample").addEventListener("click", async ()=>{
     }
     g.finish();
     add([new File([g.bytes()], "노을공-견본.gif", {type:"image/gif"})]);
-  }catch(e){ toast(e.message || "견본을 만들지 못했습니다"); }
+  }catch(e){ toast(toolErr(e, "견본을 만들지 못했습니다")); }
 });
 if(typeof VideoEncoder==="undefined") $("gmHint").textContent = "이 브라우저는 빠른 영상 압축(WebCodecs)을 지원하지 않아 움짤 길이만큼 실시간으로 녹화해 만듭니다. 크롬·엣지·사파리 최신판이면 훨씬 빠릅니다.";
 if(location.hash.startsWith("#bot")) window.__gm = {files:()=>files.map(f=>({name:f.name, size:f.size, err:f.err, out: f.out && {name:f.out.name, size:f.out.blob.size, ms:f.out.ms, w:f.out.w, h:f.out.h, frames:f.out.frames, rec:!!f.out.rec}})), busy:()=>busy, blob:i=>files[i].out.blob, parse:u8=>parseGif(u8)};

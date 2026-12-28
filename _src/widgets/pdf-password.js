@@ -56,7 +56,7 @@ async function open(fs){
     const want = state.enc ? "unlock" : "lock";
     if(job()!==want){ document.querySelector(`input[name=pwJob][value=${want}]`).checked = true; toast(state.enc ? "암호가 걸린 PDF라 '암호 풀기'로 바꿨습니다" : "암호가 없는 PDF라 '암호 걸기'로 바꿨습니다"); }
     if(!$("pwName").dataset.touched) $("pwName").value = nm;
-  }catch(e){ say(e.message || "PDF를 읽지 못했습니다."); }
+  }catch(e){ say(toolErr(e, "PDF를 읽지 못했습니다.")); }
   draw();
 }
 function draw(){
@@ -108,7 +108,7 @@ async function go(){
       hint(`암호 없는 사본을 내려받았습니다(${kb(out.length)}). 원래 파일은 그대로입니다.`);
     }
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([out], {type:"application/pdf"})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 8000);
-  }catch(e){ hint(e.message || "만들지 못했습니다.", true); busy = false; draw(); hint(e.message || "만들지 못했습니다.", true); return; }
+  }catch(e){ hint(toolErr(e, "만들지 못했습니다."), true); busy = false; draw(); hint(toolErr(e, "만들지 못했습니다."), true); return; }
   busy = false; const msg = $("pwHint").textContent; draw(); hint(msg);
 }
 

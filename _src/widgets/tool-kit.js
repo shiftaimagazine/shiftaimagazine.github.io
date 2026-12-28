@@ -3,6 +3,8 @@
 //  2) 화면 아무 데나 파일 놓기 — 칸 밖에 놓으면 브라우저가 그 파일을 열며 하던 일이 사라지던 것을 막고, 첫 파일 칸에 넣는다.
 //  3) 이어서 하기 — 내려받은 결과를 다시 고르지 않고 다음 도구에 넣는다. 누를 때만 이 브라우저(IndexedDB)에 잠깐 두고, 다음 도구가 읽는 즉시 지운다.
 //  4) 결과가 화면 아래에 생기면 '결과 보기' 단추를 잠깐 띄운다.
+// 못 했을 때 보여 줄 말: 우리가 쓴 한글 안내면 그대로, 라이브러리가 낸 영어 오류면 준비한 말로(12/29. 예전엔 "Corrupted zip ?" 같은 말이 그대로 나왔음)
+window.toolErr = (e, ko)=>{ const t = String(e && e.message || ""); if(/[가-힣]/.test(t)) return t; if(e) console.warn(e); return ko; };
 (function(){
 "use strict";
 const m = /^\/tools\/([^\/]+)\//.exec(location.pathname); if(!m) return;

@@ -199,7 +199,7 @@ async function go(){
       else { const Z = await K.zip(), z = new Z(); const used = {}; res.forEach(r=>{ let n = r.name, k = 2; while(used[n]) n = r.name.replace(/(\.\w+)$/, `-${k++}$1`); used[n] = 1; z.file(n, r.blob); }); K.save(await z.generateAsync({type:"blob"}), "워터마크-사진.zip", "application/zip");
         $("wmHint").textContent = `사진 ${res.length}장을 ZIP으로 내려받았습니다. 하나씩 받으려면 위 목록을 쓰세요.`; }
     }
-  }catch(e){ $("wmHint").innerHTML = e.locked ? K.LOCKED : K.esc(e.message || "만들지 못했습니다."); }
+  }catch(e){ $("wmHint").innerHTML = e.locked ? K.LOCKED : K.esc(toolErr(e, "만들지 못했습니다.")); }
   busy = false; bar(null); $("wmGo").disabled = !mode || !ready(opt());
 }
 

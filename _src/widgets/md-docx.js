@@ -53,7 +53,7 @@ function update(){
     const v = $("mwIn").value;
     $("mwSave").disabled = $("mwPdf").disabled = !v.trim();
     if(!v.trim()){ B = []; $("mwPrev").innerHTML = '<p class="mwempty">붙여 넣은 답이 워드에서 어떻게 보일지 여기에 나옵니다.</p>'; $("mwStat").textContent = ""; return; }
-    try{ B = await (await DM()).fromMd(v, mo()); }catch(e){ $("mwStat").textContent = e.message; return; }
+    try{ B = await (await DM()).fromMd(v, mo()); }catch(e){ $("mwStat").textContent = toolErr(e, "문서로 바꾸지 못했습니다. 새로고침한 뒤 다시 해 보세요."); return; }
     $("mwPrev").innerHTML = preview(B);
     $("mwPrev").style.fontFamily = {gothic:"'Malgun Gothic','맑은 고딕',sans-serif", myeongjo:"Batang,'바탕',serif", nanum:"'NanumGothic','나눔고딕',sans-serif"}[$("mwFont").value];
     const n = k=>B.filter(b=>b.t===k).length;
@@ -78,7 +78,7 @@ async function save(kind){
       toast("워드 파일을 내려받았습니다");
     }
     if(window.__mw) window.__mw.last = blob;
-  }catch(e){ toast(e.message || "파일을 만들지 못했습니다"); }
+  }catch(e){ toast(toolErr(e, "파일을 만들지 못했습니다")); }
   finally{ btn.disabled = false; btn.textContent = lab; }
 }
 $("mwIn").addEventListener("input", update);

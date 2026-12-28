@@ -292,7 +292,7 @@ async function add(list){
   files.push(...items); run();
   for(const it of items){
     try{ it.sheets = await readFile(it.f); if(!it.sheets.length) it.err = "읽을 수 있는 시트가 없습니다."; }
-    catch(e){ it.err = e.message || "파일을 읽지 못했습니다."; }
+    catch(e){ it.err = toolErr(e, "파일을 읽지 못했습니다."); }
     delete it.f; run();
   }
 }
@@ -329,7 +329,7 @@ $("xmGo").addEventListener("click", async ()=>{
   try{
     const sheets = res.book ? res.book.map(s=>({name:s.name, rows:s.rows, head:false})) : [{name:"합친 표", rows:[res.head, ...res.rows], head:true}];
     save(await writeXlsx(sheets), fileBase() + ".xlsx"); toast("엑셀 파일을 내려받았습니다");
-  }catch(e){ toast("파일을 만들지 못했습니다: " + (e.message||e)); }
+  }catch(e){ toast(toolErr(e, "파일을 만들지 못했습니다")); }
   busy = false; $("xmGo").textContent = t; run();
 });
 $("xmCsv").addEventListener("click", ()=>{ if(!res || res.book) return; save(new Blob([csvOf([res.head, ...res.rows])], {type:"text/csv;charset=utf-8"}), fileBase() + ".csv"); toast("CSV 파일을 내려받았습니다"); });

@@ -62,7 +62,7 @@ async function convert(f){
     const dt = await DT(), buf = await f.file.arrayBuffer();
     let r;
     try{ r = await dt.parse(f.name, buf, {notes:true, hf:false, memo:false, img: imgOn, imgData: imgOn, fill:true}); }
-    catch(err){ throw new Error(err && err.message || "파일을 읽지 못했습니다."); }
+    catch(err){ throw new Error(toolErr(err, "파일을 읽지 못했습니다.")); }
     let lost = 0;
     for(const b of r.blocks) if(b.t==="img"){ if(!(await fixImg(b))){ lost++; b.data = null; } }
     B = dm.fromDT(r.blocks);
@@ -113,7 +113,7 @@ async function runAll(){
     if(my!==gen) return;
     if(f.out || f.err) continue;
     try{ const r = await convert(f); if(my!==gen) return; r.name = f.name.replace(/\.[^.]+$/,"") + ".pdf"; r.url = URL.createObjectURL(r.blob); r.img = await thumb(r.blob); f.out = r; }
-    catch(e){ f.err = e.message || "바꾸지 못했습니다."; }
+    catch(e){ f.err = toolErr(e, "바꾸지 못했습니다."); }
     draw();
   }
   if(my!==gen) return;
@@ -178,7 +178,7 @@ $("dpSample").addEventListener("click", async ()=>{
     const B = await dm.fromMd("# 2026년 4분기 업무 보고\n\n## 1. 주요 성과\n\n- 신규 고객 **1,240명** 확보(목표 대비 112%)\n- 고객 문의 응답 시간 평균 4시간 → 1.5시간\n- 사내 문서 양식 12종 정리\n\n## 2. 분기별 매출\n\n| 분기 | 매출(만 원) | 전 분기 대비 |\n|---|---:|---:|\n| 1분기 | 8,200 | - |\n| 2분기 | 9,050 | +10.4% |\n| 3분기 | 9,610 | +6.2% |\n| 4분기 | 10,480 | +9.1% |\n\n## 3. 다음 분기 계획\n\n1. 상담 챗봇 시범 운영(1월)\n2. 고객 만족도 조사(2월)\n3. 문서 양식 전자 결재 연동(3월)\n\n> 세부 일정은 1월 첫 주 회의에서 정합니다.", {});
     const blob = await dm.docxBlob(B, {font:"gothic", size:11, title:"4분기 업무 보고"});
     add([new File([blob], "4분기-업무보고-견본.docx", {type: blob.type})]);
-  }catch(e){ toast(e.message || "견본을 만들지 못했습니다"); }
+  }catch(e){ toast(toolErr(e, "견본을 만들지 못했습니다")); }
 });
 if(location.hash.startsWith("#bot")) window.__dp = {files:()=>files.map(f=>({name:f.name, err:f.err, out: f.out && {name:f.out.name, pages:f.out.pages, size:f.out.blob.size, note:f.out.note}})), busy:()=>busy, blob:i=>files[i].out.blob};
 draw();

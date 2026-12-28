@@ -195,7 +195,7 @@ async function go(){
     if(outs.length===1){ dl(outs[0].blob, outs[0].name); $("ieHint").textContent = "바꾼 사진을 내려받았습니다. 내려받기가 시작되지 않으면 위 버튼을 누르세요."; }
     else { await script(ZIP, ()=>!!window.JSZip); const z = new JSZip(); const used = {}; outs.forEach(r=>{ let n = r.name, k = 2; while(used[n]) n = r.name.replace(/(\.\w+)$/, `-${k++}$1`); used[n] = 1; z.file(n, r.blob); }); dl(await z.generateAsync({type:"blob"}), "편집한-사진.zip");
       $("ieHint").textContent = `사진 ${outs.length}장을 ZIP으로 내려받았습니다. 하나씩 받으려면 위 목록을 쓰세요.`; }
-  }catch(e){ $("ieHint").textContent = e.message || "만들지 못했습니다."; }
+  }catch(e){ $("ieHint").textContent = toolErr(e, "만들지 못했습니다."); }
   busy = false; $("ieBar").hidden = true; $("ieBar").firstElementChild.style.width = "0"; const m = $("ieHint").textContent; refresh(); $("ieHint").textContent = m;
 }
 // ---------- 이벤트 ----------
