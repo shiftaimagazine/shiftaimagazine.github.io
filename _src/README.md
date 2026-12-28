@@ -56,6 +56,8 @@ sh _src/build.sh           # 전체 빌드(Pillow, Node+Playwright 필요)
 - 두 명단 비교(12/14): /tools/excel-compare/, widgets/excel-compare.js — 엑셀·CSV 는 /assets/excel-csv.js(SHIFT_XL)로 읽음(읽을 때 합친 칸 `merges` 도 같이 내놓게 고침 → 합친 칸은 아래로 채워 비교). 머리글 줄·기준 열(이름·사번·전화…)·비교할 열은 말뭉치(GROUPS)로 짐작하고 고칠 수 있음. 결과 .xlsx 는 JSZip 으로 직접 씀(요약·A에만·B에만·값이 다름·둘 다·비슷한 값·겹침·A 전체·B 전체, 색 칸·첫 줄 고정·거르기). 표 글자가 바뀌지 않게 app.js fixBreaks SKIP 에 `.lctbl,.lcv,.lcprev` 를 넣음. 사용법 사진은 tool_guide_shots.py `g_excel_compare`.
 - 무료 도구 화면 다듬기(12/29, 57개 모두):
   - `widgets/tool-kit.js` — 도구 57쪽에 위젯보다 먼저 실리는 공통 동작. ① 견본으로 해 보기(`lib/samples/`, 23개 도구 · 모두 코드로 그린 견본이고 이름·번호는 지어낸 것) ② 점선 칸 밖에 놓은 파일도 첫 파일 칸으로(브라우저가 파일을 열며 하던 일이 사라지지 않게) ③ 이어서 하기: 내려받은 결과를 다음 도구로 넘김(브라우저 IndexedDB `shift-next`, 읽는 즉시 지우고 10분이 지나면 버림. 서버로 가는 것 없음) ④ 결과가 화면 밖이면 '결과 보기' 단추 ⑤ `.pdfset`·`.cvset`이 한 줄일 때 지금 도구가 보이게. 새 도구에 견본이나 다음 도구를 붙이려면 이 파일 위쪽 표에 한 줄 더하면 됨.
+  - 오류 말: 위젯의 `catch` 에서는 `e.message` 를 그대로 보이지 말고 `toolErr(e, "한글 안내")`(tool-kit.js)를 쓸 것 — 우리가 쓴 한글 안내면 그대로, 라이브러리의 영어 오류면 준비한 말이 나감.
+  - 찾기(`/tools/?q=`): 이어진 말("사진 용량")이 그대로 있는 도구가 먼저 나옴. 찾는 말은 tools.json `kw`.
   - 색: 결과 글자의 초록·주황·빨강은 `--goodb/--goodf/--warnf/--bad`·`--ok` 변수로 쓸 것(직접 쓴 색은 어두운 화면에서 명암이 2~4:1로 떨어졌음).
   - `build.py`: `<h1>이름 — 덧말</h1>`은 이름과 작은 덧말로 나눠 그림, 변환표는 휴대폰에서 지금 도구와 상관있는 줄만, 다른 도구 목록은 비슷한 6개 + 접힌 나머지.
   - '사용법' 사진 149장은 `tool_guide_shots.py`로 다시 찍음(AI 모델을 받는 배경 지우기·화질 올리기·받아쓰기·자막은 못 찍어서 예전 사진 그대로). 화면을 바꾸면 그 도구만 `python3 _src/tool_guide_shots.py <id>`.
