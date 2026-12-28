@@ -29,7 +29,7 @@ async function readPage(L, pg){
     const m = L.Util.transform(vp.transform, t.transform), sz = Math.hypot(m[2], m[3]) || 10;
     if(Math.abs(m[1]) > Math.abs(m[0])*0.2) continue;   // 세로로 돌린 글자(도장·여백 표시)는 뺀다
     const w = (t.width || 0) * (vp.scale || 1);
-    it.push({x0: m[4], x1: m[4] + w, y: m[5], sz, s: t.str});
+    it.push({x0: m[4], x1: m[4] + w, y: m[5], sz, s: t.str.replace(/[\uF0B7\uF0A7\uF0D8]/g, "•")});   // 워드 글머리표(Symbol·Wingdings 글꼴 자리)는 •로
   }
   it.sort((a,b)=>a.y - b.y || a.x0 - b.x0);
   const rows = [];
@@ -54,6 +54,8 @@ async function readPage(L, pg){
     cells.forEach(c=>c.s = c.s.replace(/\s+/g, " ").trim());
     const cs = cells.filter(c=>c.s);
     if(!cs.length) continue;
+    // 글머리표만 따로 떨어진 칸(• 다음 탭)은 뒤 글과 한 칸으로: 목록이 표로 잘못 묶이지 않게
+    if(cs.length >= 2 && /^[•◦▪●○■□◆◇▶▷►✓✔※·]$/.test(cs[0].s)){ cs[1].s = cs[0].s + " " + cs[1].s; cs[1].x0 = cs[0].x0; cs.shift(); }
     lines.push({y: r.y, sz: r.sz, x0: cs[0].x0, x1: cs[cs.length-1].x1, cells: cs, t: cs.map(c=>c.s).join(" ")});
   }
   return {w: vp.width, h: vp.height, lines, chars: it.reduce((s,t)=>s + t.s.trim().length, 0)};
@@ -72,6 +74,13 @@ function dropRepeats(P){
 
 // 표 찾기: 칸이 둘 이상인 줄이 3줄 넘게 이어지면, 칸 자리(세로 빈 띠)로 열을 나눈다
 function columnsOf(lines, pw){
+  // 칸 수가 가장 많은 줄이 절반 넘으면 그 줄들의 칸 순서로 열을 잡는다
+  // (머리 줄은 왼쪽 맞춤, 숫자는 오른쪽 맞춤이라 세로 빈 띠가 어긋나도 열이 한 칸씩 밀리지 않게)
+  const k = Math.max(...lines.map(l=>l.cells.length)), full = lines.filter(l=>l.cells.length===k);
+  if(k >= 2 && full.length*2 > lines.length){
+    const cols = Array.from({length:k}, (_,i)=>[Math.min(...full.map(l=>l.cells[i].x0)), Math.max(...full.map(l=>l.cells[i].x1))]);
+    if(cols.every((c,i)=>!i || c[0] >= cols[i-1][1] - 2)){ cols.byIdx = true; return cols; }
+  }
   const iv = [];
   lines.forEach(l=>l.cells.forEach(c=>{ if(c.x1 - c.x0 < pw*0.45) iv.push([c.x0, c.x1]); }));
   iv.sort((a,b)=>a[0]-b[0]);
@@ -81,6 +90,7 @@ function columnsOf(lines, pw){
 }
 function toRows(lines, cols){
   return lines.map(l=>{
+    if(cols.byIdx && l.cells.length===cols.length) return l.cells.map(c=>c.s);
     const row = Array(cols.length).fill("");
     l.cells.forEach(c=>{ const mid = (c.x0 + c.x1)/2; let k = cols.findIndex(([a,b])=>mid >= a - 2 && mid <= b + 2);
       if(k < 0){ let best = 1e9; cols.forEach(([a,b],i)=>{ const d = Math.min(Math.abs(mid-a), Math.abs(mid-b)); if(d < best){ best = d; k = i; } }); }

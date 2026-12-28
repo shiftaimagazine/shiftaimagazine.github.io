@@ -1935,7 +1935,7 @@ html[data-tpane="tool"] #tpGuide{display:none}
 html:not([data-tpane]) .ttabs{display:none}
 .ttabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:22px 0 6px;padding:4px;background:var(--bg2);border-radius:12px;scroll-margin-top:84px}
 .ttabs button{font:inherit;font-size:15.5px;font-weight:800;border:0;border-radius:9px;padding:11px 8px;background:transparent;color:var(--sub);cursor:pointer;line-height:1.25}
-.ttabs button small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-top:1px}
+.ttabs button small{display:block;font-size:12px;font-weight:600;margin-top:1px}   /* 12/21: opacity .8 를 빼서 글자 대비 4.5:1 이상(axe color-contrast 3.82) */
 .ttabs button[aria-selected="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .ttabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .tguide{margin-top:14px}
@@ -2043,6 +2043,8 @@ nav.main.ovf.end{-webkit-mask-image:none;mask-image:none}
 .cvset a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--sub);font-weight:600}
 .cvset a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cvset a.cvall{border-style:dashed;color:var(--ink)}
+/* 12/21~ 휴대폰에서는 칩을 가로로 미는 한 줄로(23개가 여러 줄로 쌓여 도구가 첫 화면 밖으로 밀리던 것) */
+@media (max-width:640px){.cvset{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}.cvset::-webkit-scrollbar{display:none}.cvset>*{flex:none;white-space:nowrap}}
 .cvtbl{margin:34px 0 0}
 .cvtbl h2{font-size:19px;margin:0 0 6px}
 .cvtbl > p{font-size:14px;color:var(--sub);margin:0 0 12px;line-height:1.6}
