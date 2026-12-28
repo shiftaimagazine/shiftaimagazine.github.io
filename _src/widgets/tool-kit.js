@@ -10,6 +10,7 @@ const id = m[1], pane = document.getElementById("tpTool") || document.querySelec
 const $ = s=>pane.querySelector(s), esc = s=>String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const el = (t,c,h)=>{ const e = document.createElement(t); if(c) e.className = c; if(h!=null) e.innerHTML = h; return e; };
 const shown = e=>!!(e && e.getClientRects().length);
+document.querySelectorAll(".tksample,.tknext,.tkgot,.tkpill").forEach(e=>e.remove());   // 미리 그려 저장한 HTML(prerender)에 이미 든 것 — 두 번 나오지 않게
 
 // 파일 칸에 넣기: 사람이 고른 것과 똑같이 change 를 보낸다
 function feed(input, files){
