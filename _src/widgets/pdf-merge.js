@@ -80,7 +80,7 @@ function syncSel(){
 async function thumbs(){
   const f = files.find(x=>!x.err); $("pmPages").innerHTML = ""; if(obs) obs.disconnect(); if(thumbDoc){ thumbDoc.destroy(); thumbDoc = null; }
   if(!f) return;
-  $("pmPages").innerHTML = Array.from({length:f.n},(_,i)=>`<button type="button" class="pmpg" data-p="${i+1}" aria-label="${i+1}쪽"><canvas></canvas><span>${i+1}</span></button>`).join("");
+  $("pmPages").innerHTML = Array.from({length:f.n},(_,i)=>`<button type="button" class="pmpg" data-p="${i+1}"><canvas></canvas><span>${i+1}<i class="sr">쪽</i></span></button>`).join("");
   syncSel();
   try{
     if(!pdfjs){ pdfjs = await import("/lib/pdfjs/pdf.min.js"); pdfjs.GlobalWorkerOptions.workerSrc = "/lib/pdfjs/pdf.worker.min.js"; }
