@@ -2673,9 +2673,10 @@ div.pmlist canvas{width:100%;height:100%;display:block}
   .trow>.seg.mini + .meta:has(+ .seg){margin-top:8px}
   .trow{margin:10px 0}
   /* PDF 도구 묶음은 옆으로 미는 한 줄로(세 줄을 차지해 도구가 아래로 밀렸음) */
-  .pdfset{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -18px 0;padding:0 18px 2px;position:relative;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
-  .pdfset::-webkit-scrollbar{display:none}
-  .pdfset>*{flex:none}
+  .pdfset,.cvset{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -18px 0;padding:0 18px 2px;position:relative;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+  .pdfset::-webkit-scrollbar,.cvset::-webkit-scrollbar{display:none}
+  .pdfset>*,.cvset>*{flex:none}
+  .cvset{margin-top:22px}.cvset a{padding:8px 13px;font-size:14px}
   /* 변환표는 지금 가진 파일 줄만, 나머지는 전체 변환표에서 */
   .cvtbl tr.cvoff{display:none}
   .cvmore{display:block;margin:4px 0 0;font-size:15px}
@@ -2720,3 +2721,7 @@ div.pmlist canvas{width:100%;height:100%;display:block}
 .tstep .seg+textarea,.tstep .seg+.ta,.tstep .seg+.hint{margin-top:10px}
 #poOut,#oOut{tab-size:12}
 .hitem:has(table){align-items:start}
+/* 표를 붙여 넣는 칸은 줄을 접지 않고 옆으로 밂 */
+#tcIn,#tmIn{white-space:pre;overflow:auto}
+#tcIn:placeholder-shown,#tmIn:placeholder-shown{white-space:pre-wrap}
+@media (max-width:640px){#pjSel{flex:1 0 100%}}

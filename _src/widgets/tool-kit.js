@@ -116,5 +116,5 @@ new MutationObserver(ms=>{
 addEventListener("scroll", ()=>{ if(pill){ const a = [...pane.querySelectorAll("a[download]")].filter(shown).pop(); if(a && a.getBoundingClientRect().top < innerHeight-20) hidePill(); } }, {passive:true});
 
 // 묶음 바로가기(.pdfset)가 한 줄로 밀리는 휴대폰에서 지금 도구가 보이게
-document.querySelectorAll(".pdfset").forEach(n=>{ const c = n.querySelector("[aria-current]"); if(c && n.scrollWidth>n.clientWidth) n.scrollLeft = c.offsetLeft-(n.clientWidth-c.offsetWidth)/2; });
+document.querySelectorAll(".pdfset,.cvset").forEach(n=>{ const c = n.querySelector("[aria-current]"); if(c && n.scrollWidth>n.clientWidth) n.scrollLeft = c.offsetLeft-(n.clientWidth-c.offsetWidth)/2; });
 })();
