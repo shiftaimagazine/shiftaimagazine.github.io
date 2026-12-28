@@ -89,7 +89,7 @@ function group(rs, minN){
   for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const a = rs[i], b = rs[j], d = 0.2*(Math.min(a[2],b[2]) + Math.min(a[3],b[3]))*0.5;
     if(Math.abs(a[0]-b[0])<=d && Math.abs(a[1]-b[1])<=d && Math.abs(a[0]+a[2]-b[0]-b[2])<=d && Math.abs(a[1]+a[3]-b[1]-b[3])<=d) par[find(i)] = find(j); }
   const g = new Map(); rs.forEach((r,i)=>{ const k = find(i); if(!g.has(k)) g.set(k, []); g.get(k).push(r); });
-  const out = []; for(const v of g.values()) if(v.length > minN){ const a = [0,0,0,0]; v.forEach(r=>r.forEach((x,i)=>a[i] += x)); out.push(a.map(x=>x/v.length)); }
+  const out = []; for(const v of g.values()) if(v.length > minN){ const a = [0,0,0,0]; v.forEach(r=>r.forEach((x,i)=>a[i] += x)); out.push([...a.map(x=>x/v.length), v.length]); }
   return out;
 }
 async function findFace(){
@@ -100,7 +100,8 @@ async function findFace(){
   const lo = cdf.find(v=>v>0), eq = new Uint8Array(g.length); for(let i=0;i<g.length;i++) eq[i] = Math.round((cdf[g[i]]-lo)/(g.length-lo || 1)*255);
   const rs = group(await detect(C, eq, W, H, Math.max(24, Math.round(Math.min(W,H)/10))), 1);
   if(!rs.length) return null;
-  rs.sort((p,q)=>q[2]*q[3]-p[2]*p[3]);
+  // 겹쳐 찾은 횟수(다섯째 값)가 많을수록 진짜 얼굴이다. 크기만 보고 고르면 두어 번 걸린 배경 무늬가 얼굴로 뽑혔다(12/29)
+  rs.sort((p,q)=>q[4]*q[2]-p[4]*p[2]);
   const r = rs[0]; return [r[0]/k, r[1]/k, r[2]/k, r[3]/k];
 }
 
@@ -119,10 +120,11 @@ function analyze(face){
   const row = y=>{ let n = 0; for(let x=x0;x<=x1;x++) if(fg(y*W+x)) n++; return n; };
   let crown = -1, run = 0;
   for(let y=0;y<lim;y++){ if(row(y) >= need){ if(++run >= 3){ crown = y-2; break; } } else run = 0; }
-  const cut = crown >= 0 && crown <= 2;
-  let chin, cx, how;
+  const top = crown >= 0 && crown <= 2;
+  let chin, cx, how, far = false;
   if(face){ chin = face[1] + face[3]*CHIN_K; cx = face[0] + face[2]/2; how = "face";
-    if(crown < 0) crown = Math.max(0, face[1] - face[3]*0.42); }
+    // 벽에 무늬가 있으면 정수리를 사진 맨 위로 잘못 보기 쉽다. 얼굴에서 너무 멀면 얼굴 크기로 짐작한 값을 쓴다(12/29)
+    if(crown < 0 || crown < face[1] - face[3]*0.85){ crown = Math.max(0, face[1] - face[3]*0.42); far = true; } }
   else if(crown >= 0){   // 얼굴을 못 찾으면 사람 모양: 머리 폭이 가장 넓은 곳 → 목에서 좁아지는 곳
     let maxW = 0, neck = -1, minW = 1e9, mid = W/2;
     for(let y=crown;y<H;y++){ let l = -1, r = -1; for(let x=Math.round(W*0.05);x<W*0.95;x++) if(fg(y*W+x)){ if(l<0) l = x; r = x; }
@@ -135,7 +137,7 @@ function analyze(face){
   else { crown = H*0.12; chin = H*0.55; cx = W/2; how = "guess"; }
   chin = Math.min(chin, H-1);
   if(chin - crown < 20) chin = crown + Math.max(20, H*0.3);
-  return {crown, chin, cx, face, how, bg, cut};
+  return {crown, chin, cx, face, how, bg, cut: top && !far};
 }
 
 // ---------- 자리 맞추기 ----------

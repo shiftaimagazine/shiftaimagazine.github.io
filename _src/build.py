@@ -813,6 +813,8 @@ def tool_tabs(v, t):
     # 12/28 휴대폰에서 도구가 첫 화면에 보이게: 설명은 첫 문장, 안내 딱지는 앞부분만 보이고(.dk2 · .tb2 는 휴대폰에서 숨김 — 같은 내용이 '사용법' 탭과 자주 묻는 질문에 있음),
     #  다른 파일 변환 바로가기(.cvset)는 도구 아래로 옮긴다.
     hd = v[:a]
+    # 12/29 제목은 도구 이름만 크게, 괄호·대시 뒤 덧말은 아래 작은 줄로(휴대폰에서 '문서 비교 (두 / 파일에서…'처럼 괄호 중간에서 갈라지던 것)
+    hd = re.sub(r'<h1>([^<(—]+?)\s*(?:\(([^<]+)\)|—\s*([^<]+))</h1>', lambda k: f'<h1>{k[1]} <small class="h1s">{k[2] or k[3]}</small></h1>', hd, count=1)
     hd = re.sub(r'(<p class="deck">)(.*?다\.)\s+(.+?)(</p>)', r'\1\2<span class="dk2"> \3</span>\4', hd, count=1, flags=re.S)
     hd = re.sub(r'(<div class="tbadges">.*<span>)([^<]*?)( · [^<]*)(</span></div>)', r'\1\2<span class="tb2">\3</span>\4', hd, count=1)
     cv = re.search(r'\s*<nav class="cvset".*?</nav>', hd, flags=re.S); cvn = ''
@@ -837,9 +839,10 @@ def cv_table(cur=None, h2='다른 파일로 바꾸기'):
             if ln: tds.append(f'<td{lab}>' + ''.join(f'<a href="{c["href"]}#use"{" aria-current=\"page\"" if c["href"] == cur else ""} data-ev="convert:{c["href"]}">{esc(c["label"])}</a>' for c in ln) + '</td>')
             elif cs and cs[0].get('tip'): tds.append(f'<td{lab} class="cvtip"><span>{esc(cs[0]["tip"])}</span></td>')
             else: tds.append('<td class="cvno"><span aria-label="없음">–</span></td>')
-        rows.append(f'<tr><th scope="row">{esc(f["name"])}{"<small>" + esc(f["sub"]) + "</small>" if f.get("sub") else ""}</th>{"".join(tds)}</tr>')
+        on = cur and any(c.get('href') == cur for t in CV['to'] for c in cell.get((f['k'], t['k']), []))
+        rows.append(f'<tr{"" if on or not cur else " class=\"cvoff\""}><th scope="row">{esc(f["name"])}{"<small>" + esc(f["sub"]) + "</small>" if f.get("sub") else ""}</th>{"".join(tds)}</tr>')
     return (f'<section class="cvtbl" id="convert" aria-label="파일 변환표">\n    <h2>{h2}</h2>\n    <p>가진 파일(왼쪽)과 바꾸고 싶은 결과(위)가 만나는 칸을 누르면 그 도구로 갑니다. 모두 설치·가입 없이 브라우저 안에서 처리합니다.</p>\n'
-            f'    <div class="cvwrap"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>\n  </section>\n')
+            f'    <div class="cvwrap"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>\n' + ('    <p class="cvmore"><a href="/tools/convert/">다른 파일 바꾸기, 전체 변환표 보기 →</a></p>\n' if cur else '') + '  </section>\n')
 def cv_fill(v, t):
     if t['href'] not in _CVH and '<!--CVNAV-->' not in v: return v
     v = re.sub(r'\s*<nav class="pdfset".*?</nav>', '\n  <!--CVNAV-->', v, flags=re.S) if '<!--CVNAV-->' not in v else v
@@ -867,15 +870,22 @@ for t in TOOLS:
     # 페이지 끝: 함께 보면 좋은 글 + 다른 무료 도구(사이트 안 링크)
     rels = [rel_item(r) for r in t.get('rel', [])]
     others = [o for o in TOOLS if o['id'] != t['id']]
-    nav = ('<nav class="trel" aria-label="함께 보면 좋은 글과 다른 무료 도구">\n'
+    # 12/29: 도구 56개를 다 늘어놓아 휴대폰에서 페이지 절반(약 7,000px)을 차지하던 것 → 같은 주제 6개만 먼저. '함께 보면 좋은 글'에 이미 걸린 도구는 뺀다. 나머지도 접힌 채 그대로 있어 검색엔진이 따라갈 수 있다.
+    _tc, _tw = set(t.get('cats') or []), set(re.split(r'[\s,·()→]+', t['title'] + ' ' + (t.get('kw') or '')))
+    near = sorted((o for o in others if o['href'] not in t.get('rel', [])), key=lambda o: (-len(_tc & set(o.get('cats') or [])), -len(_tw & set(re.split(r'[\s,·()→]+', o['title'] + ' ' + (o.get('kw') or ''))))))[:6]
+    tcard = lambda o: f'<a href="{o["href"]}"><b>{esc(o["title"])}</b><span>{esc(o["desc"])}</span></a>'
+    nav = ('<nav class="trel" aria-label="함께 보면 좋은 글과 비슷한 무료 도구">\n'
            + (('  <h2>함께 보면 좋은 글</h2>\n  <ul class="plain">' + ''.join(f'<li><a href="{u}">{esc(n)}</a> <span>{k}</span></li>' for u, n, k in rels) + '</ul>\n') if rels else '')
-           + '  <h2>다른 무료 도구</h2>\n  <div class="trel-tools">' + ''.join(f'<a href="{o["href"]}"><b>{esc(o["title"])}</b><span>{esc(o["desc"])}</span></a>' for o in others) + '</div>\n</nav>\n')
+           + '  <h2>비슷한 무료 도구</h2>\n  <div class="trel-tools">' + ''.join(map(tcard, near)) + '</div>\n'
+           + f'  <details class="trel-more"><summary>나머지 도구 {len(others) - len(near)}개 모두 보기</summary><div class="trel-tools">' + ''.join(tcard(o) for o in others if o not in near) + '</div></details>\n</nav>\n')
     assert v.count('</article>') == 1, t['id']
     v = v.replace('</article>', upd_box(t['href']) + nav + '</article>')
     fq = faq_of(v)
     extra = LD(*([ld, crumbs(('무료 도구', '/tools/'), (t['title'], t['href']))] + ([fq] if fq else [])))
     # AI 도구(받아쓰기·배경 지우기·화질 올리기)는 /assets/ai-worker.js 안에서 모델을 돌린다. 워커 주소에도 판 번호를 붙이려고 data-worker 로 넘긴다.
     #  모델 파일(Hugging Face)·계산용 .wasm(jsDelivr)은 그 워커가 받는다. URL 로 만든 워커는 이 페이지의 <meta> CSP 를 물려받지 않으므로 페이지 CSP 는 그대로 둔다.
+    # 도구 공통(12/29~): 견본으로 해 보기 · 화면 아무 데나 파일 놓기 · 결과를 다음 도구로 이어서 쓰기
+    if js: extra += f'<script defer src="/assets/tool-kit.js?v={WIDGET_VER.get("tool-kit.js", VER)}"></script>\n'
     if js: extra += f'<script defer src="/assets/{js}?v={WIDGET_VER.get(js, VER)}"' + (f' data-worker="/assets/ai-worker.js?v={WIDGET_VER.get("ai-worker.js", VER)}"' if js in AI_JS else '') + '></script>\n'
     page(t['href'], 'tool-' + t['id'], f"{S['title']} · SHIFT AI", S['desc'], v, og, 'website', extra, secmeta=SECMETA_EVAL if t['id'] in ('heic-to-jpg', 'ocr', 'jpg-to-pdf', 'table-ocr', 'photo-mosaic', 'bg-remove', 'upscale', 'id-photo') else None)
 # AI 서비스 비교(/vs/, 11/2~): news/vs.json — 요금제 칼럼(10/29 각 사 공식 페이지 확인)에 실린 사실만 쓴다. 칼럼을 고칠 때 같이 고칠 것.

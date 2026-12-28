@@ -67,7 +67,7 @@ function drawOriented(x, it, s, ox=0, oy=0){   // 돌린 사진을 배율 s 로,
 let stageK = 1;
 function refresh(){
   const has = items.length>0;
-  $("ieEdit").hidden = !has; $("ieSizeBox").hidden = !has;
+  $("ieEdit").hidden = !has; $("ieSizeBox").hidden = !has; $("ieSave").hidden = !has;
   $("ieGo").disabled = busy || !has;
   $("ieGo").textContent = items.length>1 ? `사진 ${items.length}장 바꿔 ZIP으로 받기` : "바꾼 사진 받기";
   if(!has){ $("ieThumbs").innerHTML = ""; return; }

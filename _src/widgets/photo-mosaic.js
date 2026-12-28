@@ -175,7 +175,7 @@ const val = n=>document.querySelector(`input[name=${n}]:checked`).value;
 const stage = $("pmStage"), view = $("pmView");
 let vs = 1;
 function paint(){
-  const p = photos[cur]; $("pmEdit").hidden = !p; $("pmSave").disabled = !p; if(!p){ thumbs(); return; }
+  const p = photos[cur]; $("pmEdit").hidden = !p; $("pmSaveBox").hidden = !p; $("pmSave").disabled = !p; if(!p){ thumbs(); return; }
   const maxW = stage.clientWidth || 600, maxH = Math.max(320, Math.min(window.innerHeight*0.72, 900));
   vs = Math.min(maxW/p.bmp.width, maxH/p.bmp.height, 1);
   const dpr = Math.min(2, window.devicePixelRatio||1), c = render(p, vs*dpr);

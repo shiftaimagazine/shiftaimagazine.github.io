@@ -270,8 +270,7 @@ function run(){
     const d = r.dropped, dn = [d.empty&&`빈 줄 ${d.empty}`, d.total&&`합계 줄 ${d.total}`, d.dup&&`겹친 줄 ${d.dup}`].filter(Boolean);
     $("xmSum").textContent = `시트 ${r.n}장 → ${r.rows.length.toLocaleString()}줄 × ${r.head.length}열${dn.length ? ` (뺀 것: ${dn.join(", ")})` : ""}`;
     const W = [];
-    if(r.partial.length) W.push(...r.partial.slice(0,6).map(x=>`'${esc(x.c)}' 열은 시트 ${r.n}장 가운데 ${x.n}장에만 있습니다. 없는 시트의 줄은 빈칸이 됩니다.`));
-    if(r.partial.length>6) W.push(`그 밖에 ${r.partial.length-6}개 열도 일부 시트에만 있습니다.`);
+    if(r.partial.length) W.push(`시트 ${r.n}장 가운데 일부에만 있는 열: ${r.partial.slice(0,8).map(x=>`'${esc(x.c)}'(${x.n}장)`).join(", ")}${r.partial.length>8 ? ` 외 ${r.partial.length-8}개` : ""}. 그 열이 없는 시트의 줄은 빈칸이 됩니다.`);
     if(r.partial.length && r.partial.length >= r.head.length/2) W.push("열 이름이 많이 다릅니다. 표 위에 제목 줄이 있다면 '열 이름이 있는 줄'을 직접 골라 보세요.");
     if(r.rows.length>=MAXROWS-1) W.push("엑셀 한 시트의 한도(1,048,576줄)에 닿아 그 뒤는 뺐습니다.");
     $("xmWarn").innerHTML = W.map(w=>`<li>${w}</li>`).join(""); $("xmWarn").hidden = !W.length;

@@ -1877,7 +1877,7 @@ main{overflow-wrap:break-word}
 .xmgrid select{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
 @media (max-width:640px){.xmgrid{grid-template-columns:1fr}}
 .xmlist li.xm{grid-template-columns:1fr auto}
-.xmwarn{margin:0 0 10px;padding:10px 14px;border-radius:10px;background:var(--bg2);border-left:4px solid var(--accent);font-size:14px;line-height:1.6}
+.xmwarn{margin:0 0 10px;padding:10px 14px 10px 30px;border-radius:10px;background:var(--bg2);border-left:4px solid var(--accent);font-size:14px;line-height:1.6}
 .xmwarn li+li{margin-top:4px}
 .xmprev{max-height:460px}
 .xmprev td{white-space:nowrap}
@@ -2620,3 +2620,80 @@ div.pmlist canvas{width:100%;height:100%;display:block}
 }
 /* 12/29 #주소로 찾아온 자리가 위에 붙어 있는 머리말에 가리지 않게(모든 페이지 바닥의 '어떤 메일인지 먼저 보기' → /subscribe/#sample 등). :where 라서 따로 정해 둔 값이 먼저다 */
 :where(main [id]){scroll-margin-top:132px}
+/* ---- 무료 도구 화면 다듬기(12/29) ---- */
+/* 고르기 줄 이름표가 글 정보 줄(.meta)의 위아래 여백 42px 을 물려받아 단추와 어긋나던 것 */
+.trow .meta{margin:0}
+.tool .odrop + .hint,.tool .odrop + .trow{margin-top:10px}
+/* 제목: 도구 이름만 크게, 덧말은 아랫줄 작게 */
+.article h1 .h1s{display:block;font-size:.62em;font-weight:600;line-height:1.45;color:var(--sub);letter-spacing:0;margin-top:4px}
+/* 확인 칸: 괄호 설명이 옆 칸으로 갈라지지 않고 이어서 흐르게 */
+.ochecks{gap:8px}
+.ochecks label{display:block;position:relative;padding-left:26px;line-height:1.55}
+.ochecks label>input[type=checkbox],.ochecks label>input[type=radio]{position:absolute;left:0;top:.2em;width:17px;height:17px;margin:0}
+.ochecks small{font-size:13px}
+/* 받을 파일 줄: 형식 이름표가 글자를 덮던 것, 받기 단추가 입력 칸처럼 보이던 것 */
+.hitem a.ghost[download]{background:var(--btn);color:var(--on-btn);border-color:var(--btn);text-align:center}
+.hlist:has(>.hitem+.hitem) .hitem a.ghost[download]{background:transparent;color:var(--ink);border-color:var(--ink)}
+@media (max-width:520px){
+  .hitem{grid-template-columns:56px minmax(0,1fr)}
+  .hitem .hthumb{width:56px;height:52px}
+  .hitem .hthumb.dpthumb{height:60px}
+  .hitem .ghost,.hitem a.ghost[download]{text-align:center;padding:11px 14px;font-size:15px}
+}
+/* 글을 읽고 쓰는 칸은 본문 글꼴로(마크다운·표·코드 칸은 고정폭 그대로) */
+#ccIn,#aIn,#dcA,#dcB,#oOut,#poOut,#pOut,#kcIn,#kcOut,#pdA,#pdB,#pbBody,#asText,#rAi,#rBack{font-family:inherit;font-size:15px;line-height:1.7}
+/* 다른 도구 목록: 비슷한 6개만 먼저 */
+.trel-more{margin-top:14px}
+.trel-more summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;color:var(--ink);text-align:center}
+.trel-more summary::-webkit-details-marker{display:none}
+.trel-more summary::after{content:" ↓";font-weight:500}
+.trel-more[open] summary::after{content:" ↑"}
+.trel-more summary:hover{background:var(--bg2)}
+.trel-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trel-more .trel-tools{margin-top:12px}
+.cvmore{display:none}
+/* 공통 도구(tool-kit.js): 견본 · 이어서 하기 · 결과 보기 */
+.tksample{gap:6px 10px}
+.tknext{margin:18px 0 0;padding:16px;border-radius:14px;background:var(--bg2)}
+.tknext>b{display:block;font-size:16px;color:var(--ink)}
+.tknext p{margin:4px 0 12px;font-size:14px;line-height:1.6;color:var(--sub)}
+.tknext p i{font-style:normal;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.tknext div{display:flex;flex-wrap:wrap;gap:8px}
+.tknext a{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}
+.tknext a:hover{border-color:var(--ink)}
+.tkgot{margin:0 0 10px;padding:10px 14px;border-radius:10px;background:#E8F5EC;color:#1d5b33;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.tkgot b{font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tkgot{background:#173022;color:#a6e3bb}}
+:root[data-theme="dark"] .tkgot{background:#173022;color:#a6e3bb}
+.tkpill{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.tkpill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:640px){
+  /* 이름표는 단추 묶음 바로 위 자기 줄에(앞 묶음 끝에 매달려 '문단 문장 표시'처럼 읽히던 것) */
+  .trow>.meta:has(+ .seg),.trow>.meta:has(+ .tcchips){flex:1 0 100%;font-size:14px;font-weight:600;color:var(--ink)}
+  .trow>.seg.mini + .meta:has(+ .seg){margin-top:8px}
+  .trow{margin:10px 0}
+  /* PDF 도구 묶음은 옆으로 미는 한 줄로(세 줄을 차지해 도구가 아래로 밀렸음) */
+  .pdfset{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -18px 0;padding:0 18px 2px;position:relative;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+  .pdfset::-webkit-scrollbar{display:none}
+  .pdfset>*{flex:none}
+  /* 변환표는 지금 가진 파일 줄만, 나머지는 전체 변환표에서 */
+  .cvtbl tr.cvoff{display:none}
+  .cvmore{display:block;margin:4px 0 0;font-size:15px}
+  .cvmore a{font-weight:700;color:var(--ink)}
+}
+.trow input[type=search]{flex:1;min-width:200px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.inl.wide{flex:1}.inl.wide input{flex:1;min-width:0;width:auto}
+@media (max-width:640px){
+  /* AI 요금 계산기: 이름 왼쪽, 한 달 금액 오른쪽(머리 줄의 '한 달'이 모델 이름 아래로 내려가던 것) */
+  .crow{position:relative;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 2px 14px}
+  .crow:not(.chead)>span:first-child{grid-row:1/3;align-self:start}
+  .crow:not(.chead) .cm{grid-column:2;grid-row:1;position:static;text-align:right}
+  .crow .cm b{font-size:17px}
+  .crow .cm small{display:inline;margin-left:6px}
+  .crow:not(.chead) .c1{grid-column:2;grid-row:2;text-align:right;font-size:13.5px;color:var(--sub)}
+  .crow:not(.chead) .c1::before{content:"한 번 "}
+  .crow .cm i{position:absolute;left:0;bottom:-1px;height:3px;margin:0}
+  .crow.chead span:nth-child(3){display:none}
+  .crow.chead span:last-child{text-align:right}
+}
+.sblist .empty,#sSum .empty{padding:10px 0}
