@@ -62,6 +62,7 @@ async function open(fs){
 function draw(){
   const j = job();
   $("pwLockBox").hidden = j!=="lock"; $("pwUnlockBox").hidden = j!=="unlock";
+  $(j==="lock" ? "pwNew2" : "pwOld").closest(".trow").after($("pwShowRow"));   // '암호 보이기'는 암호 칸 바로 아래에
   const restr = $("pwNoPrint").checked || $("pwNoCopy").checked || $("pwNoEdit").checked;
   $("pwOwnRow").hidden = !restr;
   $("pwGo").textContent = j==="lock" ? "암호 건 PDF 받기" : "암호 푼 PDF 받기";

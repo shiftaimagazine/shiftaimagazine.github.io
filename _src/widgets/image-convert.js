@@ -121,7 +121,7 @@ function draw(){
     : it.url ? `<div class="hitem">${/\.ico$/.test(it.out) ? '<div class="hthumb icico">ICO</div>' : `<img class="hthumb" src="${it.url}" alt="">`}<div><b>${esc(it.out)}</b><span>${it.w}×${it.h} · ${kb(it.blob.size)} · 원본 ${kb(it.size)}${it.note ? " · " + esc(it.note) : ""}</span></div><a class="ghost" href="${it.url}" download="${esc(it.out)}" data-ev="tool-done:/tools/image-convert/">내려받기</a></div>`
     : `<div class="hitem wait"><div class="hthumb"></div><div><b>${esc(it.name)}</b><span>바꾸는 중…</span></div></div>`).join("");
   const ok = items.filter(x=>x.blob).length;
-  $("icZip").disabled = !ok || busy;
+  $("icZip").disabled = !ok || busy; $("icZip").hidden = items.length < 2;
   $("icZip").textContent = ok>1 ? `${ok}장 모두 ZIP으로 내려받기` : "모두 ZIP으로 내려받기";
   $("icClear").hidden = !items.length;
   $("icSvgRow").hidden = !items.some(x=>x.svg);

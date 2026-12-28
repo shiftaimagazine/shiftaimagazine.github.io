@@ -381,7 +381,7 @@ async function convert(f, prog){
       if(/chart/.test(uri)) miss.chart++; else miss.other++;
       const mp_ = mapper(xf.X, xf.Y, xf.W, xf.H, xf.rot), o = mp_(0, 0);
       page.drawSvgPath(`M 0 0 L ${xf.W} 0 L ${xf.W} ${xf.H} L 0 ${xf.H} Z`, {x:o.x, y:o.y, rotate: L.degrees(-xf.rot), color: window.PDFLib.rgb(0.96,0.96,0.95), borderColor: window.PDFLib.rgb(0.75,0.75,0.75), borderWidth: 0.75, borderDashArray: [4, 3]});
-      const t = /chart/.test(uri) ? "차트 — 이 변환에서는 옮기지 못했습니다" : "이 개체는 옮기지 못했습니다", sz = Math.max(8, Math.min(16, xf.W/22)), w = F.r.widthOfTextAtSize(t, sz);
+      const t = /chart/.test(uri) ? "차트: 이 변환에서는 옮기지 못했습니다" : "이 개체는 옮기지 못했습니다", sz = Math.max(8, Math.min(16, xf.W/22)), w = F.r.widthOfTextAtSize(t, sz);
       const p = mp_((xf.W - w)/2, xf.H/2 + sz*0.35); page.drawText(t, {x: p.x, y: p.y, size: sz, font: F.r, color: window.PDFLib.rgb(0.45,0.45,0.45), rotate: L.degrees(-xf.rot)});
     }
     // 표: 열 너비·줄 높이(글이 넘치면 늘림), 칸 합치기, 칸 채우기·테두리, 기본 표 스타일(보통 스타일 2 - 강조 1)을 흉내

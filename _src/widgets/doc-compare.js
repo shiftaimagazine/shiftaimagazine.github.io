@@ -252,7 +252,7 @@ function run(){
 // ---------- 내보내기 ----------
 function listText(){
   const s = (last && last.sums) || [];
-  const head = `문서 비교 결과 — 원본: ${names.A||"붙여 넣은 글"} / 수정본: ${names.B||"붙여 넣은 글"} · 바뀐 곳 ${s.length}군데`;
+  const head = `문서 비교 결과 · 원본: ${names.A||"붙여 넣은 글"} / 수정본: ${names.B||"붙여 넣은 글"} · 바뀐 곳 ${s.length}군데`;
   return head + "\n\n" + s.map((x,k)=>`${k+1}. [${x.kind}]${x.num?" [숫자 바뀜]":""} ${x.where}` + (x.kind==="고침" ? (x.del && x.add ? `\n   '${x.del}' → '${x.add}'` : x.add ? `\n   더한 말: ${x.add}` : `\n   뺀 말: ${x.del}`) : x.kind==="더함" ? `\n   더한 말: ${x.add}` : `\n   뺀 말: ${x.del}`)).join("\n");
 }
 function diffText(){

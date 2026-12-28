@@ -19,6 +19,7 @@ function draw(){
     : it.url ? `<div class="hitem"><img class="hthumb" src="${it.url}" alt=""><div><b>${esc(it.out)}</b><span>${kb(it.blob.size)} · 원본 ${kb(it.size)}</span></div><a class="ghost" href="${it.url}" download="${esc(it.out)}">내려받기</a></div>`
     : `<div class="hitem wait"><div class="hthumb"></div><div><b>${esc(it.name)}</b><span>바꾸는 중…</span></div></div>`).join("");
   $("hZip").disabled = !items.some(it=>it.blob) || busy>0;
+  $("hZip").hidden = items.length < 2;   // 한 장이면 위 '내려받기' 하나로 충분
   if(total){ $("hBar").hidden = busy===0; $("hBar").firstElementChild.style.width = Math.round(done/total*100)+"%"; }
 }
 async function convert(it, file){

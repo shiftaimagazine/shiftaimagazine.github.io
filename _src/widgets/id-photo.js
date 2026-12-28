@@ -202,14 +202,14 @@ function checks(s, OW, OH){
   const [, cy] = map(an.cx, an.crown), [hx, hy] = map(an.cx, an.chin), [mx] = map(an.cx, (an.crown+an.chin)/2);
   const headCm = (hy-cy)/CM, topCm = cy/CM, off = (mx - OW/2)/CM, L = [];
   const okHead = headCm >= s.head[0]-0.02 && headCm <= s.head[1]+0.02;
-  L.push([okHead, `머리 길이 약 ${fmt(headCm)}cm (${fmt(s.head[0])}~${fmt(s.head[1])}cm 안${okHead ? "" : headCm < s.head[0] ? " — 크기를 키우세요" : " — 크기를 줄이세요"})`]);
+  L.push([okHead, `머리 길이 약 ${fmt(headCm)}cm (${fmt(s.head[0])}~${fmt(s.head[1])}cm 안${okHead ? "" : headCm < s.head[0] ? ". 크기를 키우세요" : ". 크기를 줄이세요"})`]);
   const okTop = topCm >= 0.15 && Math.abs(topCm - s.crown) <= 0.35;
-  L.push([okTop, `정수리 위 여백 약 ${fmt(Math.max(0, topCm))}cm${okTop ? "" : topCm < 0.15 ? " — 사진을 아래로 내리세요" : " — 사진을 위로 올리세요"}`]);
+  L.push([okTop, `정수리 위 여백 약 ${fmt(Math.max(0, topCm))}cm${okTop ? "" : topCm < 0.15 ? ". 사진을 아래로 내리세요" : ". 사진을 위로 올리세요"}`]);
   const okMid = Math.abs(off) <= 0.12;
-  L.push([okMid, okMid ? "얼굴이 가운데에 있음" : `얼굴이 가운데에서 ${fmt(Math.abs(off))}cm ${off > 0 ? "오른쪽" : "왼쪽"} — ${off > 0 ? "왼쪽" : "오른쪽"}으로 옮기세요`]);
+  L.push([okMid, okMid ? "얼굴이 가운데에 있음" : `얼굴이 가운데에서 ${fmt(Math.abs(off))}cm ${off > 0 ? "오른쪽" : "왼쪽"}에 있음. ${off > 0 ? "왼쪽" : "오른쪽"}으로 옮기세요`]);
   const cov = covered(OW, OH);
-  L.push([cov, cov ? "사진이 틀을 꽉 채움" : "틀 안에 사진 바깥(빈 곳)이 보임 — 크기를 키우거나 옮기세요"]);
-  if(an.cut) L.push([false, "찍은 사진에서 머리 위가 잘린 것 같습니다 — 머리 위로 여유를 두고 다시 찍으세요"]);
+  L.push([cov, cov ? "사진이 틀을 꽉 채움" : "틀 안에 사진 바깥(빈 곳)이 보임. 크기를 키우거나 옮기세요"]);
+  if(an.cut) L.push([false, "찍은 사진에서 머리 위가 잘린 것 같습니다. 머리 위로 여유를 두고 다시 찍으세요"]);
   if(s.official){ const lum = 0.299*an.bg[0] + 0.587*an.bg[1] + 0.114*an.bg[2], sat = Math.max(...an.bg) - Math.min(...an.bg);
     const white = lum >= 200 && sat <= 30; L.push([white, white ? "배경이 흰색에 가까움" : "배경이 흰색이 아닌 것 같습니다(여권은 균일한 흰 배경)"]); }
   lastChecks = L;

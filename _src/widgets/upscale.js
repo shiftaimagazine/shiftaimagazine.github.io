@@ -117,7 +117,7 @@ const say = (m, r)=>{ $("upStatus").textContent = m; $("upBar").hidden = r==null
 function draw(){
   const m = M[val("upScale")];
   $("upGo").disabled = busy || !src; $("upGo").textContent = busy ? "키우는 중…" : out ? "다시 키우기" : `${m.s}배로 키우기`;
-  $("upStop").hidden = !busy; $("upSaveRow").hidden = !out || busy; $("upSizeW").hidden = !out || out.s!==4;
+  $("upStop").hidden = !busy; $("upSaveRow").hidden = !out || busy; $("upSplit").parentElement.hidden = !out; $("upSizeW").hidden = !out || out.s!==4;
   if(out && out.s===4){ $("upSize").options[0].text = `키운 크기 그대로(${out.w}×${out.h})`; $("upSize").options[1].text = `절반으로(${Math.round(out.w/2)}×${Math.round(out.h/2)})`; }
   if(!src){ $("upEst").textContent = ""; return; }
   const lim = limit(m), big = Math.max(src.w, src.h) > lim, t = src.w*src.h*m.cpu*1.15/NW + 8;
