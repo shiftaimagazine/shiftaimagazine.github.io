@@ -163,8 +163,9 @@ function highlight(text, F){
 let last = null;
 function run(){
   const text = $("aIn").value;
-  $("aCount").textContent = `${text.replace(/\s/g,"").length.toLocaleString("ko-KR")}자`;
-  if(text.replace(/\s/g,"").length < 20){ $("aRes").hidden=true; last=null; return; }
+  const n = text.replace(/\s/g,"").length;
+  $("aCount").textContent = `${n.toLocaleString("ko-KR")}자` + (n>0 && n<20 ? " · 20자 이상 넣으면 검사합니다" : "");
+  if(n < 20){ $("aRes").hidden=true; last=null; return; }
   const r = scan(text); last = {text, r};
   const [lv, cls, msg] = levelOf(r);
   $("aRes").hidden=false;

@@ -439,7 +439,7 @@ async function loadFile(k, f, sheet){
     s.sheet = Math.min(sheet||0, sheets.length-1); s.head = "auto"; keysUser = false; colsUser = false; manual = [];
     if(!s.touched) setName(k, sheets.length>1 && sheet ? sheets[s.sheet].name : f.name.replace(/\.[^.]+$/, ""));
     return sheets;
-  }catch(e){ s.src = null; s.err = `${f.name}: ${e.message || "읽지 못했습니다."}`; return null; }
+  }catch(e){ s.src = null; s.err = `${f.name}: ${toolErr(e, "읽지 못했습니다.")}`; return null; }
   finally{ busy--; }
 }
 function setName(k, v){ v = String(v).replace(/\s+/g, " ").trim().slice(0, 20) || k+" 명단"; S[k].name = v; $("lcName"+k).value = v; }

@@ -17,8 +17,8 @@ const TYPES = [
    ok:m=>dateOk(m[1],m[2],m[3]), label:m=>(+m[4]>=5?"외국인등록번호":"주민번호"),
    part:v=>{ const d=digits(v); return d.slice(0,6)+"-"+d[6]+"******"; }},
   {k:"phone", name:"전화번호", tag:"전화번호", on:true,
-   re:/(?:\+82[-.\s]?(?:0?1[016789]|0?[2-6]\d?)[-.\s)]?\d{3,4}[-.\s]?\d{4}|(?<![\d-])(?:01[016789]|02|0[3-6][1-5]|070|050\d)[-.\s)]?\d{3,4}[-.\s]?\d{4})(?![\d-])/g,
-   part:v=>v.replace(/(\d{3,4})([-.\s)]?)(\d{4})$/,(a,b,c,d)=>"*".repeat(b.length)+c+d)},
+   re:/(?:\+82(?:[ \t]?[-.)][ \t]?|\s)?(?:\(0\)[ \t]?)?(?:0?1[016789]|0?[2-6]\d?)(?:[ \t]?[-.)][ \t]?|\s)?\d{3,4}(?:[ \t]?[-.)][ \t]?|\s)?\d{4}|(?<![\d-])(?:\((?:01[016789]|02|0[3-6][1-5]|070|050\d)\)[ \t]?|(?:01[016789]|02|0[3-6][1-5]|070|050\d)(?:[ \t]?[-.)][ \t]?|\s)?)\d{3,4}(?:[ \t]?[-.)][ \t]?|\s)?\d{4})(?![\d-])/g,
+   part:v=>v.replace(/(\d{3,4})(\D*)(\d{4})$/,(a,b,c,d)=>"*".repeat(b.length)+c+d)},   // 12/29 (02) 123-4567 · 010 - 1234 - 5678 · +82 (0)10 표기도 찾게
   {k:"email", name:"이메일", tag:"이메일", on:true,
    re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,
    part:v=>{ const [u,d]=v.split("@"); return u.slice(0,Math.min(2,u.length))+"*".repeat(Math.max(1,u.length-2))+"@"+d; }},
@@ -134,7 +134,7 @@ $("rIn").addEventListener("input", later); $("rWords").addEventListener("input",
 document.querySelectorAll('input[name=rmode]').forEach(r=>r.addEventListener("change", run));
 window.addEventListener("pagehide", ()=>{ ["rIn","rOut","rAi","rBack","rWords"].forEach(id=>{ $(id).value=""; }); $("rPrev").innerHTML=""; lastMap = new Map(); });
 window.addEventListener("pageshow", e=>{ if(e.persisted) run(); });
-$("rClear").onclick = ()=>{ $("rIn").value=""; $("rInfo").textContent=""; run(); $("rIn").focus(); };
+$("rClear").onclick = ()=>{ delete $("rIn").dataset.name; $("rIn").value=""; $("rInfo").textContent=""; run(); $("rIn").focus(); };
 $("rSample").onclick = ()=>{
   $("rIn").value = ["(가짜 예시) 고객 문의 정리","이름\t연락처\t이메일\t메모",
     "홍길동\t010-1234-5678\thong@example.com\t주민번호 900101-1234567, 환불 계좌 110-123-456789",
@@ -145,9 +145,13 @@ $("rSample").onclick = ()=>{
 $("rFile").addEventListener("change", async e=>{
   const f = e.target.files[0]; if(!f) return;
   if(f.size > 5*1024*1024){ $("rInfo").textContent = "5MB 이하 파일만 열 수 있습니다"; return; }
-  const buf = await f.arrayBuffer(); let text;
-  try{ text = new TextDecoder("utf-8",{fatal:true}).decode(buf); }catch(_){ text = new TextDecoder("euc-kr").decode(buf); }
-  $("rIn").value = text.replace(/^﻿/,""); $("rIn").dataset.name = f.name; $("rInfo").textContent = `${f.name} 열림`; run(); e.target.value = "";
+  const buf = await f.arrayBuffer(), u = new Uint8Array(buf); let text; e.target.value = "";
+  // 엑셀·워드·한글·PDF 는 글자 파일이 아니라서 그대로 읽으면 '개인정보 없음'으로 잘못 나온다(12/29)
+  const u16 = u[0]===0xFF && u[1]===0xFE ? "utf-16le" : u[0]===0xFE && u[1]===0xFF ? "utf-16be" : "";
+  if(!u16 && u.subarray(0, 4000).includes(0) || /\.(xls[xm]?|docx?|pptx?|hwpx?|pdf|zip)$/i.test(f.name) || (u[0]===0x50 && u[1]===0x4B) || (u[0]===0x25 && u[1]===0x50 && u[2]===0x44 && u[3]===0x46)){
+    $("rInfo").textContent = `${f.name}: 이 도구가 읽지 못하는 형식입니다. 엑셀·워드·한글은 내용을 복사해 붙여 넣고, PDF는 'PDF 개인정보 가리기'를 쓰세요`; return; }
+  try{ text = u16 ? new TextDecoder(u16).decode(buf) : new TextDecoder("utf-8",{fatal:true}).decode(buf); }catch(_){ text = new TextDecoder("euc-kr").decode(buf); }
+  $("rIn").value = text.replace(/^﻿/,""); $("rIn").dataset.name = f.name; $("rInfo").textContent = `${f.name} 열림`; run();
 });
 const copy = (txt, btn)=>{ if(!txt) return; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>{ const o=btn.textContent; btn.textContent="복사했습니다"; setTimeout(()=>btn.textContent=o,1400); }).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.append(ta); ta.select(); try{document.execCommand("copy");}catch(_){} ta.remove(); }); };
 $("rCopy").onclick = e=>copy($("rOut").value, e.currentTarget);

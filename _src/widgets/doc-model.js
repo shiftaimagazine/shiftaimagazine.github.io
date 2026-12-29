@@ -182,17 +182,21 @@ function fromDT(blocks){
   const out = [];
   const R = s=>[{x: String(s||"")}];
   for(const b of blocks||[]){
+    // 모양까지 읽은 블록(doc-text.js opt.rich)은 그대로 넘긴다
+    if(b.rich && b.t==="tbl"){ out.push({t:"tbl", align:[], rows:[], rich:{...b.rich, cells: b.rich.cells.map(c=>({...c, bl: fromDT(c.bl)}))}}); continue; }
+    if(b.rich){ const mk = String(b.mk||"").trim(); out.push(b.t==="li" ? {...b, mk: !mk || mk==="-" ? (b.bu || ["•","◦","▪"][(b.lv||0)%3]) : mk} : b); continue; }
+    if(b.t==="pb"){ out.push({t:"pb"}); continue; }
     if(b.t==="h") out.push({t:"h", lv: Math.min(4, b.lv||1), rs: R(b.s)});
     else if(b.t==="p") out.push({t:"p", rs: R(b.s)});
     else if(b.t==="li"){ const mk = String(b.mk||"").trim(); out.push({t:"li", lv: Math.min(6, b.lv||0), mk: !mk || mk==="-" ? ["•","◦","▪"][(b.lv||0)%3] : mk, rs: R(b.s)}); }   // 원래 번호·글머리 글자를 그대로
     else if(b.t==="tbl"){
-      const rows = (b.rows||[]).map(r=>{ const o = []; (r||[]).forEach(c=>{ o.push(R(c && c.s)); for(let k=1;k<(c && c.cs || 1);k++) o.push([]); }); return o; });
+      const rows = (b.rows||[]).map(r=>(r||[]).map(c=>c && !c.m ? R(c.s) : []));   // 합친 칸의 나머지 자리는 표 읽기가 이미 채워 넣었으므로 빈칸으로
       const n = Math.max(0, ...rows.map(r=>r.length)); rows.forEach(r=>{ while(r.length<n) r.push([]); });
       if(n) out.push({t:"tbl", align: Array(n).fill(null), rows});
     }
     else if(b.t==="slide"){ if(out.length) out.push({t:"pb"}); out.push({t:"h", lv:2, rs: R(`슬라이드 ${b.n}`)}); if(b.s) out.push({t:"p", rs: R(b.s)}); }
     else if(b.t==="memo" && b.s) out.push({t:"p", q:1, rs: R("발표자 메모: " + b.s)});
-    else if(b.t==="img" && b.data) out.push({t:"img", data:b.data, ext:b.ext, w:b.w, h:b.h});
+    else if(b.t==="img" && b.data) out.push({t:"img", data:b.data, ext:b.ext, w:b.w, h:b.h, al:b.al, pk:b.pk});
   }
   return out;
 }

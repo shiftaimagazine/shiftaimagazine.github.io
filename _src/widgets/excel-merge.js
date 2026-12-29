@@ -30,6 +30,8 @@ const keyOf = v=>isDate(v) ? "d"+v.d : typeof v + ":" + show(v);
 
 // ---------- 읽기: CSV ----------
 function decode(buf){
+  const b = new Uint8Array(buf, 0, Math.min(2, buf.byteLength)), u16 = b[0]===0xFF && b[1]===0xFE ? "utf-16le" : b[0]===0xFE && b[1]===0xFF ? "utf-16be" : "";
+  if(u16) return new TextDecoder(u16).decode(buf);   // 엑셀 '유니코드 텍스트'·메모장 'UTF-16' 저장본(12/29)
   try{ return new TextDecoder("utf-8", {fatal:true}).decode(buf); }catch(e){ return new TextDecoder("euc-kr").decode(buf); }
 }
 function parseDelim(s, tsv){
@@ -268,8 +270,7 @@ function run(){
     const d = r.dropped, dn = [d.empty&&`빈 줄 ${d.empty}`, d.total&&`합계 줄 ${d.total}`, d.dup&&`겹친 줄 ${d.dup}`].filter(Boolean);
     $("xmSum").textContent = `시트 ${r.n}장 → ${r.rows.length.toLocaleString()}줄 × ${r.head.length}열${dn.length ? ` (뺀 것: ${dn.join(", ")})` : ""}`;
     const W = [];
-    if(r.partial.length) W.push(...r.partial.slice(0,6).map(x=>`'${esc(x.c)}' 열은 시트 ${r.n}장 가운데 ${x.n}장에만 있습니다. 없는 시트의 줄은 빈칸이 됩니다.`));
-    if(r.partial.length>6) W.push(`그 밖에 ${r.partial.length-6}개 열도 일부 시트에만 있습니다.`);
+    if(r.partial.length) W.push(`시트 ${r.n}장 가운데 일부에만 있는 열: ${r.partial.slice(0,8).map(x=>`'${esc(x.c)}'(${x.n}장)`).join(", ")}${r.partial.length>8 ? ` 외 ${r.partial.length-8}개` : ""}. 그 열이 없는 시트의 줄은 빈칸이 됩니다.`);
     if(r.partial.length && r.partial.length >= r.head.length/2) W.push("열 이름이 많이 다릅니다. 표 위에 제목 줄이 있다면 '열 이름이 있는 줄'을 직접 골라 보세요.");
     if(r.rows.length>=MAXROWS-1) W.push("엑셀 한 시트의 한도(1,048,576줄)에 닿아 그 뒤는 뺐습니다.");
     $("xmWarn").innerHTML = W.map(w=>`<li>${w}</li>`).join(""); $("xmWarn").hidden = !W.length;
@@ -291,7 +292,7 @@ async function add(list){
   files.push(...items); run();
   for(const it of items){
     try{ it.sheets = await readFile(it.f); if(!it.sheets.length) it.err = "읽을 수 있는 시트가 없습니다."; }
-    catch(e){ it.err = e.message || "파일을 읽지 못했습니다."; }
+    catch(e){ it.err = toolErr(e, "파일을 읽지 못했습니다."); }
     delete it.f; run();
   }
 }
@@ -328,7 +329,7 @@ $("xmGo").addEventListener("click", async ()=>{
   try{
     const sheets = res.book ? res.book.map(s=>({name:s.name, rows:s.rows, head:false})) : [{name:"합친 표", rows:[res.head, ...res.rows], head:true}];
     save(await writeXlsx(sheets), fileBase() + ".xlsx"); toast("엑셀 파일을 내려받았습니다");
-  }catch(e){ toast("파일을 만들지 못했습니다: " + (e.message||e)); }
+  }catch(e){ toast(toolErr(e, "파일을 만들지 못했습니다")); }
   busy = false; $("xmGo").textContent = t; run();
 });
 $("xmCsv").addEventListener("click", ()=>{ if(!res || res.book) return; save(new Blob([csvOf([res.head, ...res.rows])], {type:"text/csv;charset=utf-8"}), fileBase() + ".csv"); toast("CSV 파일을 내려받았습니다"); });

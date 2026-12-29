@@ -243,6 +243,7 @@ def page(path, route, title, desc, main, og, typ='website', extra='', robots='in
     # 11/12 속도: 본문 끝 스크립트(data·app)는 defer 로 — 글과 그림이 먼저 그려지고 스크립트는 뒤에서 받는다(모바일 첫 그리기·LCP).
     # 도구 페이지처럼 머리에 defer 위젯 스크립트가 있는 페이지는 실행 순서(app.js → 위젯)가 바뀌면 안 되므로 예전 그대로 둔다.
     _df = '' if '<script defer src="/assets/' in extra else ' defer'
+    canon = '' if path == '/404-tmp/' else f'<link rel="canonical" href="{url}">\n'   # 12/21: 404 쪽은 canonical 없이(없는 주소 /404-tmp/ 를 가리키던 것)
     doc = f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -251,8 +252,7 @@ def page(path, route, title, desc, main, og, typ='website', extra='', robots='in
 <base href="/">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{url}">
-<meta property="og:site_name" content="SHIFT AI MAGAZINE">
+{canon}<meta property="og:site_name" content="SHIFT AI MAGAZINE">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="{typ}">
 <meta property="og:title" content="{esc(title)}">
@@ -516,17 +516,17 @@ TOOL_SEO = {
                 feat=['마크다운 → 워드(.docx)·PDF', '제목 1~4 스타일(목차·탐색 창)', '워드 자동 번호·글머리 목록', '테두리·머리 줄 있는 표', '굵게·기울임·취소선·코드·링크', '출처 표시·이모지 지우기', '맑은 고딕·바탕·나눔고딕, 10~12pt', 'PDF는 프리텐다드 글꼴로', '미리 보기']),
     # 12/12 PDF 양방향(사용자 요청): 워드·한글·엑셀 → PDF 는 한 위젯(doc-pdf.js), 검색어마다 한 쪽
     'word-to-pdf': dict(js='doc-pdf.js', title='워드 PDF 변환 무료 — DOCX PDF 변환, 워드 없이 여러 파일 한 번에(업로드 없이)',
-                desc='워드 문서(.docx)를 넣으면 바로 PDF로 바꿉니다. 제목·목록·표·그림을 옮겨 A4 PDF로 만들고, 워드가 없는 컴퓨터·휴대폰에서도 20개까지 한 번에 바꿉니다. 파일은 서버에 올리지 않고 브라우저 안에서 바꿉니다.',
+                desc='워드 문서(.docx)를 넣으면 바로 PDF로 바꿉니다. 글자 모양·목록·표·그림을 옮겨 A4 PDF로 만들고, 워드가 없는 컴퓨터·휴대폰에서도 20개까지 한 번에 바꿉니다. 파일은 서버에 올리지 않고 브라우저 안에서 바꿉니다.',
                 alt=['워드 PDF 변환', 'DOCX PDF 변환', '워드 파일 PDF로', '워드 없이 PDF 변환', 'DOCX to PDF'],
-                feat=['워드(.docx) → PDF', '제목·번호 목록·표·그림', '각주는 문서 끝에', 'A4 세로·가로, 글자 크기·여백', '한글·엑셀·텍스트 파일도', '20개 한 번에·ZIP', '첫 쪽 미리 보기', '프리텐다드 글꼴로 어느 기기에서나 같게']),
+                feat=['워드(.docx) → PDF', '글자 색·맞춤·번호 목록·표·그림', '각주는 문서 끝에', 'A4 세로·가로, 글자 크기·여백', '한글·엑셀·텍스트 파일도', '20개 한 번에·ZIP', '첫 쪽 미리 보기', '프리텐다드 글꼴로 어느 기기에서나 같게']),
     'hwp-to-pdf': dict(js='doc-pdf.js', title='한글 PDF 변환 무료 — HWP PDF 변환, HWPX PDF 변환(한글 프로그램 없이, 업로드 없이)',
                 desc='한글 문서(.hwp·.hwpx)를 넣으면 바로 PDF로 바꿉니다. 한컴오피스가 없는 회사 컴퓨터·맥·휴대폰에서도 되고, 표·번호 목록·문서 속 사진을 옮겨 A4 PDF로 만듭니다. 파일은 서버에 올리지 않고 브라우저 안에서 바꿉니다.',
                 alt=['한글 PDF 변환', 'HWP PDF 변환', 'HWPX PDF 변환', '한글 파일 PDF로', '한글 없이 PDF 변환', '맥 HWP PDF'],
                 feat=['HWP·HWPX → PDF', '표·번호 목록·각주', 'HWP·HWPX 속 사진', 'A4 세로·가로, 글자 크기·여백', '워드·엑셀·텍스트 파일도', '20개 한 번에·ZIP', '첫 쪽 미리 보기', '한컴오피스 없이']),
     'excel-to-pdf': dict(js='doc-pdf.js', title='엑셀 PDF 변환 무료 — XLSX PDF 변환, 표를 A4 한 장 너비에 맞춰(업로드 없이)',
-                desc='엑셀(.xlsx)·CSV 표를 A4 PDF로 바꿉니다. 열 너비를 글자에 맞춰 나누고, 열이 많으면 가로 용지로 돌리며, 쪽이 넘어가면 제목 줄을 다시 보여 줍니다. 시트가 여러 장이면 한 PDF에 모두 넣고, 파일은 서버에 올리지 않습니다.',
+                desc='엑셀(.xlsx)·CSV 표를 A4 PDF로 바꿉니다. 쉼표·원 표시·날짜 서식과 칸 색·테두리·합친 칸까지 옮기고, 표가 넓으면 가로 용지로 돌리며, 쪽이 넘어가면 제목 줄을 다시 보여 줍니다. 시트가 여러 장이면 한 PDF에 모두 넣고, 파일은 서버에 올리지 않습니다.',
                 alt=['엑셀 PDF 변환', 'XLSX PDF 변환', 'CSV PDF 변환', '엑셀 한 장에 PDF', '엑셀 표 PDF로'],
-                feat=['XLSX·CSV·TSV → PDF', '열 너비 자동·긴 글은 칸 안에서 줄 바꿈', '열 7개 이상이면 가로 용지', '쪽마다 제목 줄 다시', '숫자 열 오른쪽 맞춤', '시트마다 새 쪽', '20개 한 번에·ZIP', '첫 쪽 미리 보기']),
+                feat=['XLSX·CSV·TSV → PDF', '숫자 서식·색·테두리·합친 칸', '열 너비 자동', '넓은 표는 가로 용지', '쪽마다 제목 줄 다시', '시트마다 새 쪽', '20개 한 번에·ZIP', '첫 쪽 미리 보기']),
     # PDF → 워드·엑셀·PPT 는 한 위젯(pdf-out.js), 페이지마다 처음 고른 형식만 다름
     'pdf-to-word': dict(js='pdf-out.js', title='PDF 워드 변환 무료 — PDF DOCX 변환, 글자 고칠 수 있게(업로드 없이)',
                 desc='PDF를 넣으면 글자를 고칠 수 있는 워드(.docx) 파일로 바꿉니다. 글자 크기로 제목을, 줄 간격으로 문단을, 글자 자리로 표를 다시 짓고, 모양을 지켜야 하면 쪽마다 그림으로 넣습니다. 파일은 서버에 올리지 않고 브라우저 안에서 바꿉니다.',
@@ -813,6 +813,8 @@ def tool_tabs(v, t):
     # 12/28 휴대폰에서 도구가 첫 화면에 보이게: 설명은 첫 문장, 안내 딱지는 앞부분만 보이고(.dk2 · .tb2 는 휴대폰에서 숨김 — 같은 내용이 '사용법' 탭과 자주 묻는 질문에 있음),
     #  다른 파일 변환 바로가기(.cvset)는 도구 아래로 옮긴다.
     hd = v[:a]
+    # 12/29 제목은 도구 이름만 크게, 괄호·대시 뒤 덧말은 아래 작은 줄로(휴대폰에서 '문서 비교 (두 / 파일에서…'처럼 괄호 중간에서 갈라지던 것)
+    hd = re.sub(r'<h1>([^<(—]+?)\s*(?:\(([^<]+)\)|—\s*([^<]+))</h1>', lambda k: f'<h1>{k[1]} <small class="h1s">{k[2] or k[3]}</small></h1>', hd, count=1)
     hd = re.sub(r'(<p class="deck">)(.*?다\.)\s+(.+?)(</p>)', r'\1\2<span class="dk2"> \3</span>\4', hd, count=1, flags=re.S)
     hd = re.sub(r'(<div class="tbadges">.*<span>)([^<]*?)( · [^<]*)(</span></div>)', r'\1\2<span class="tb2">\3</span>\4', hd, count=1)
     cv = re.search(r'\s*<nav class="cvset".*?</nav>', hd, flags=re.S); cvn = ''
@@ -837,9 +839,10 @@ def cv_table(cur=None, h2='다른 파일로 바꾸기'):
             if ln: tds.append(f'<td{lab}>' + ''.join(f'<a href="{c["href"]}#use"{" aria-current=\"page\"" if c["href"] == cur else ""} data-ev="convert:{c["href"]}">{esc(c["label"])}</a>' for c in ln) + '</td>')
             elif cs and cs[0].get('tip'): tds.append(f'<td{lab} class="cvtip"><span>{esc(cs[0]["tip"])}</span></td>')
             else: tds.append('<td class="cvno"><span aria-label="없음">–</span></td>')
-        rows.append(f'<tr><th scope="row">{esc(f["name"])}{"<small>" + esc(f["sub"]) + "</small>" if f.get("sub") else ""}</th>{"".join(tds)}</tr>')
+        on = cur and any(c.get('href') == cur for t in CV['to'] for c in cell.get((f['k'], t['k']), []))
+        rows.append(f'<tr{"" if on or not cur else " class=\"cvoff\""}><th scope="row">{esc(f["name"])}{"<small>" + esc(f["sub"]) + "</small>" if f.get("sub") else ""}</th>{"".join(tds)}</tr>')
     return (f'<section class="cvtbl" id="convert" aria-label="파일 변환표">\n    <h2>{h2}</h2>\n    <p>가진 파일(왼쪽)과 바꾸고 싶은 결과(위)가 만나는 칸을 누르면 그 도구로 갑니다. 모두 설치·가입 없이 브라우저 안에서 처리합니다.</p>\n'
-            f'    <div class="cvwrap"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>\n  </section>\n')
+            f'    <div class="cvwrap"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>\n' + ('    <p class="cvmore"><a href="/tools/convert/">다른 파일 바꾸기, 전체 변환표 보기 →</a></p>\n' if cur else '') + '  </section>\n')
 def cv_fill(v, t):
     if t['href'] not in _CVH and '<!--CVNAV-->' not in v: return v
     v = re.sub(r'\s*<nav class="pdfset".*?</nav>', '\n  <!--CVNAV-->', v, flags=re.S) if '<!--CVNAV-->' not in v else v
@@ -867,15 +870,22 @@ for t in TOOLS:
     # 페이지 끝: 함께 보면 좋은 글 + 다른 무료 도구(사이트 안 링크)
     rels = [rel_item(r) for r in t.get('rel', [])]
     others = [o for o in TOOLS if o['id'] != t['id']]
-    nav = ('<nav class="trel" aria-label="함께 보면 좋은 글과 다른 무료 도구">\n'
+    # 12/29: 도구 56개를 다 늘어놓아 휴대폰에서 페이지 절반(약 7,000px)을 차지하던 것 → 같은 주제 6개만 먼저. '함께 보면 좋은 글'에 이미 걸린 도구는 뺀다. 나머지도 접힌 채 그대로 있어 검색엔진이 따라갈 수 있다.
+    _tc, _tw = set(t.get('cats') or []), set(re.split(r'[\s,·()→]+', t['title'] + ' ' + (t.get('kw') or '')))
+    near = sorted((o for o in others if o['href'] not in t.get('rel', [])), key=lambda o: (-len(_tc & set(o.get('cats') or [])), -len(_tw & set(re.split(r'[\s,·()→]+', o['title'] + ' ' + (o.get('kw') or ''))))))[:6]
+    tcard = lambda o: f'<a href="{o["href"]}"><b>{esc(o["title"])}</b><span>{esc(o["desc"])}</span></a>'
+    nav = ('<nav class="trel" aria-label="함께 보면 좋은 글과 비슷한 무료 도구">\n'
            + (('  <h2>함께 보면 좋은 글</h2>\n  <ul class="plain">' + ''.join(f'<li><a href="{u}">{esc(n)}</a> <span>{k}</span></li>' for u, n, k in rels) + '</ul>\n') if rels else '')
-           + '  <h2>다른 무료 도구</h2>\n  <div class="trel-tools">' + ''.join(f'<a href="{o["href"]}"><b>{esc(o["title"])}</b><span>{esc(o["desc"])}</span></a>' for o in others) + '</div>\n</nav>\n')
+           + '  <h2>비슷한 무료 도구</h2>\n  <div class="trel-tools">' + ''.join(map(tcard, near)) + '</div>\n'
+           + f'  <details class="trel-more"><summary>나머지 도구 {len(others) - len(near)}개 모두 보기</summary><div class="trel-tools">' + ''.join(tcard(o) for o in others if o not in near) + '</div></details>\n</nav>\n')
     assert v.count('</article>') == 1, t['id']
     v = v.replace('</article>', upd_box(t['href']) + nav + '</article>')
     fq = faq_of(v)
     extra = LD(*([ld, crumbs(('무료 도구', '/tools/'), (t['title'], t['href']))] + ([fq] if fq else [])))
     # AI 도구(받아쓰기·배경 지우기·화질 올리기)는 /assets/ai-worker.js 안에서 모델을 돌린다. 워커 주소에도 판 번호를 붙이려고 data-worker 로 넘긴다.
     #  모델 파일(Hugging Face)·계산용 .wasm(jsDelivr)은 그 워커가 받는다. URL 로 만든 워커는 이 페이지의 <meta> CSP 를 물려받지 않으므로 페이지 CSP 는 그대로 둔다.
+    # 도구 공통(12/29~): 견본으로 해 보기 · 화면 아무 데나 파일 놓기 · 결과를 다음 도구로 이어서 쓰기
+    if js: extra += f'<script defer src="/assets/tool-kit.js?v={WIDGET_VER.get("tool-kit.js", VER)}"></script>\n'
     if js: extra += f'<script defer src="/assets/{js}?v={WIDGET_VER.get(js, VER)}"' + (f' data-worker="/assets/ai-worker.js?v={WIDGET_VER.get("ai-worker.js", VER)}"' if js in AI_JS else '') + '></script>\n'
     page(t['href'], 'tool-' + t['id'], f"{S['title']} · SHIFT AI", S['desc'], v, og, 'website', extra, secmeta=SECMETA_EVAL if t['id'] in ('heic-to-jpg', 'ocr', 'jpg-to-pdf', 'table-ocr', 'photo-mosaic', 'bg-remove', 'upscale', 'id-photo') else None)
 # AI 서비스 비교(/vs/, 11/2~): news/vs.json — 요금제 칼럼(10/29 각 사 공식 페이지 확인)에 실린 사실만 쓴다. 칼럼을 고칠 때 같이 고칠 것.
@@ -888,6 +898,8 @@ _ymd = lambda d: f"{int(d[:4])}년 {int(d[5:7])}월 {int(d[8:])}일"
 def _mx(k): return f'<td class="mx-{"n" if k == "-" else "q" if k == "?" else k}"><span aria-hidden="true">{_MXL[k][0]}</span><span class="sr">{_MXL[k][1]}</span></td>'
 def _faq(qa): return '<section class="tfaq" id="faq">\n    <h2>자주 묻는 질문</h2>\n' + ''.join(f'    <details><summary>{q}</summary><p>{a}</p></details>\n' for q, a in qa) + '  </section>\n'
 def _vscard(q): return f'<a href="/vs/{q["id"]}/"><b>{esc(_VS[q["a"]]["name"])} vs {esc(_VS[q["b"]]["name"])}</b><span>{esc(q["deck"])}</span></a>'
+_FXP = json.load(open(SRC + 'news/ai_prices.json'))['fx']   # 12/21: 비교 페이지 원화 환산 환율도 요금 계산기와 같은 값(ai_prices.json fx)
+_fx_vs, _fx_vs_d = f"{_FXP['rate']:,}", f"{int(_FXP['date'][5:7])}월 {int(_FXP['date'][8:10])}일"
 _VSROWS = [('무료', 'free'), ('가장 싼 유료', 'low'), ('많이 쓰는 유료', 'pop'), ('최상위 개인 요금제', 'top'), ('팀 요금제 (1인 월)', 'team'), ('원화 결제', 'krw')]
 for pr in VS['pairs']:
     X, Y = _VS[pr['a']], _VS[pr['b']]; u = f"/vs/{pr['id']}/"; xn, yn = X['name'], Y['name']
@@ -908,7 +920,7 @@ for pr in VS['pairs']:
             f'  <div class="vspick"><div><b>{esc(xn)} 쪽이 맞는 사람</b><p>{esc(X["fit"])}</p></div><div><b>{esc(yn)} 쪽이 맞는 사람</b><p>{esc(Y["fit"])}</p></div></div>\n'
             f'  <h2>한 달 요금</h2>\n'
             f'  <div class="tbl"><table class="dtable"><thead><tr><th></th><th>{esc(xn)}</th><th>{esc(yn)}</th></tr></thead><tbody>{price}</tbody></table></div>\n'
-            f'  <p class="vsnote">각 사 공식 요금 페이지·도움말 기준({ck} 확인). 원화 금액은 1달러=1,324.3원(한국자금중개 10월 26일 매매기준율)으로 바꾼 값이고, 달러 요금에는 세금이 따로 붙을 수 있습니다.</p>\n'
+            f'  <p class="vsnote">각 사 공식 요금 페이지·도움말 기준({ck} 확인). 원화 금액은 1달러={_fx_vs}원(한국자금중개 {_fx_vs_d} 매매기준율)으로 바꾼 값이고, 달러 요금에는 세금이 따로 붙을 수 있습니다.</p>\n'
             f'  <h2>무료로 되는 기능</h2>\n'
             f'  <div class="tbl"><table class="dtable mx"><thead><tr><th></th><th>{esc(xn)}</th><th>{esc(yn)}</th></tr></thead><tbody>{mxr}</tbody></table></div>\n'
             f'  <p class="vsnote"><span class="vz-key"><i class="mk mk-o mx-o"></i> 무료로 됨 · <i class="mk mk-p mx-p"></i> 무료는 조금만 · <i class="mk mk-x mx-x"></i> 유료부터 · – 기능 없음 · ? 공식 자료로 확인 못 함.</span> {esc(VS["mxNote"])}</p>\n'
@@ -1051,7 +1063,7 @@ if TIPS:
          f'{FOLLOWBOX}\n</div></main>', OG_SITE, 'website',
          LD(crumbs(('실용 팁 모음', '/tips/')), {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'SHIFT AI 실용 팁 모음', 'url': SITE + '/tips/', 'inLanguage': 'ko', 'publisher': PUBLISHER,
             'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t['title'], 'url': f"{SITE}/tips/#{_tid(t)}"} for i, t in enumerate(TIPS[:100])]}}))
-page('/search/', 'search', '검색 · SHIFT AI', 'SHIFT의 AI 뉴스·데일리 이슈·튜토리얼·AI 사전을 한 번에 찾습니다.', STATIC['search'], OG_SITE, 'website', '', 'noindex,follow')
+page('/search/', 'search', '검색 · SHIFT AI', 'SHIFT의 무료 도구·AI 뉴스·데일리 이슈·튜토리얼·AI 사전을 한 번에 찾습니다.', STATIC['search'], OG_SITE, 'website', '', 'noindex,follow')
 
 # 파일 변환 모음(/tools/convert/, 11/5~): 변환표 + 변환 도구 카드 + 자주 묻는 질문. 변환표 칸은 news/convert.json.
 _cvtools = [x for x in TOOLS if x['href'] in _CVH]

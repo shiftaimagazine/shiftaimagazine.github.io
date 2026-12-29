@@ -29,7 +29,7 @@ async function readPage(L, pg){
     const m = L.Util.transform(vp.transform, t.transform), sz = Math.hypot(m[2], m[3]) || 10;
     if(Math.abs(m[1]) > Math.abs(m[0])*0.2) continue;   // 세로로 돌린 글자(도장·여백 표시)는 뺀다
     const w = (t.width || 0) * (vp.scale || 1);
-    it.push({x0: m[4], x1: m[4] + w, y: m[5], sz, s: t.str});
+    it.push({x0: m[4], x1: m[4] + w, y: m[5], sz, s: t.str.replace(/[\uF0B7\uF0A7\uF0D8]/g, "•")});   // 워드 글머리표(Symbol·Wingdings 글꼴 자리)는 •로
   }
   it.sort((a,b)=>a.y - b.y || a.x0 - b.x0);
   const rows = [];
@@ -54,6 +54,8 @@ async function readPage(L, pg){
     cells.forEach(c=>c.s = c.s.replace(/\s+/g, " ").trim());
     const cs = cells.filter(c=>c.s);
     if(!cs.length) continue;
+    // 글머리표만 따로 떨어진 칸(• 다음 탭)은 뒤 글과 한 칸으로: 목록이 표로 잘못 묶이지 않게
+    if(cs.length >= 2 && /^[•◦▪●○■□◆◇▶▷►✓✔※·]$/.test(cs[0].s)){ cs[1].s = cs[0].s + " " + cs[1].s; cs[1].x0 = cs[0].x0; cs.shift(); }
     lines.push({y: r.y, sz: r.sz, x0: cs[0].x0, x1: cs[cs.length-1].x1, cells: cs, t: cs.map(c=>c.s).join(" ")});
   }
   return {w: vp.width, h: vp.height, lines, chars: it.reduce((s,t)=>s + t.s.trim().length, 0)};
@@ -72,6 +74,13 @@ function dropRepeats(P){
 
 // 표 찾기: 칸이 둘 이상인 줄이 3줄 넘게 이어지면, 칸 자리(세로 빈 띠)로 열을 나눈다
 function columnsOf(lines, pw){
+  // 칸 수가 가장 많은 줄이 절반 넘으면 그 줄들의 칸 순서로 열을 잡는다
+  // (머리 줄은 왼쪽 맞춤, 숫자는 오른쪽 맞춤이라 세로 빈 띠가 어긋나도 열이 한 칸씩 밀리지 않게)
+  const k = Math.max(...lines.map(l=>l.cells.length)), full = lines.filter(l=>l.cells.length===k);
+  if(k >= 2 && full.length*2 > lines.length){
+    const cols = Array.from({length:k}, (_,i)=>[Math.min(...full.map(l=>l.cells[i].x0)), Math.max(...full.map(l=>l.cells[i].x1))]);
+    if(cols.every((c,i)=>!i || c[0] >= cols[i-1][1] - 2)){ cols.byIdx = true; return cols; }
+  }
   const iv = [];
   lines.forEach(l=>l.cells.forEach(c=>{ if(c.x1 - c.x0 < pw*0.45) iv.push([c.x0, c.x1]); }));
   iv.sort((a,b)=>a[0]-b[0]);
@@ -81,6 +90,7 @@ function columnsOf(lines, pw){
 }
 function toRows(lines, cols){
   return lines.map(l=>{
+    if(cols.byIdx && l.cells.length===cols.length) return l.cells.map(c=>c.s);
     const row = Array(cols.length).fill("");
     l.cells.forEach(c=>{ const mid = (c.x0 + c.x1)/2; let k = cols.findIndex(([a,b])=>mid >= a - 2 && mid <= b + 2);
       if(k < 0){ let best = 1e9; cols.forEach(([a,b],i)=>{ const d = Math.min(Math.abs(mid-a), Math.abs(mid-b)); if(d < best){ best = d; k = i; } }); }
@@ -257,7 +267,7 @@ async function runAll(){
     if(f.out || f.err) continue;
     f.prog = "";
     try{ const r = await convert(f, (a,b)=>{ if(my===gen){ f.prog = `${a}/${b}쪽`; drawSoon(); } }); if(my!==gen) return; r.url = URL.createObjectURL(r.blob); f.out = r; }
-    catch(e){ if(my!==gen) return; f.err = e.message || "바꾸지 못했습니다."; }
+    catch(e){ if(my!==gen) return; f.err = toolErr(e, "바꾸지 못했습니다."); }
     draw();
   }
   if(my!==gen) return;
@@ -278,7 +288,7 @@ function draw(){
   const n = files.filter(f=>f.out).length;
   $("poZip").hidden = n<2; $("poZip").disabled = busy; $("poZip").textContent = `${n}개 모두 ZIP으로 내려받기`;
   $("poClear").hidden = !files.length;
-  $("poStatus").textContent = !files.length ? "PDF를 넣으면 바로 바꿉니다." : busy ? "바꾸는 중…" : `${n}개를 바꿨습니다.`;
+  $("poStatus").textContent = !files.length ? "PDF를 넣으면 바로 바꿉니다." : busy ? "바꾸는 중…" : !n ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : `${n}개를 바꿨습니다.${files.length>n ? ` ${files.length-n}개는 바꾸지 못했습니다.` : ""}`;
   $("poDocOpt").hidden = to!=="docx"; $("poXlsOpt").hidden = to!=="xlsx";
   $("poPagesRow").hidden = to!=="docx" || val("poMode")==="img";
   $("poTip").textContent = {docx: val("poMode")==="img" ? "쪽마다 그림 한 장으로 넣어 모양은 PDF와 같고, 글자는 고칠 수 없습니다. 서명·도장이 든 서류를 워드에 붙일 때 좋습니다." : "글자를 고칠 수 있는 워드 문서로 바꿉니다. 제목·문단·표를 다시 짓고, 그림과 글상자 위치는 옮기지 않습니다.",
@@ -327,7 +337,7 @@ $("poSample").addEventListener("click", async ()=>{
     const B = await dm.fromMd("# 12월 지점별 매출 보고\n\n12월 첫 주 매출을 지점과 품목별로 정리했습니다. 홍대점 아메리카노 판매가 가장 많았고, 두 지점 모두 라테 판매가 전주보다 늘었습니다.\n\n## 지점별 매출\n\n| 날짜 | 지점 | 품목 | 수량 | 매출 |\n|---|---|---|---:|---:|\n| 12/1 | 강남점 | 아메리카노 | 128 | 576,000 |\n| 12/1 | 강남점 | 라테 | 86 | 430,000 |\n| 12/1 | 홍대점 | 아메리카노 | 142 | 639,000 |\n| 12/1 | 홍대점 | 라테 | 95 | 475,000 |\n| 12/2 | 강남점 | 아메리카노 | 131 | 589,500 |\n| 12/2 | 홍대점 | 라테 | 99 | 495,000 |\n\n## 다음 주 할 일\n\n- 겨울 한정 메뉴 가격 정하기\n- 홍대점 오후 인력 한 명 더 배치\n", {});
     const r = await window.SHIFT_PDFW.make(B, {title:"12월 매출 보고"});
     add([new File([r.bytes], "12월-매출보고-견본.pdf", {type:"application/pdf"})]);
-  }catch(e){ toast(e.message || "견본을 만들지 못했습니다"); }
+  }catch(e){ toast(toolErr(e, "견본을 만들지 못했습니다")); }
   finally{ $("poSample").disabled = false; }
 });
 if(location.hash.startsWith("#bot")) window.__po = {files:()=>files.map(f=>({name:f.name, err:f.err, out: f.out && {name:f.out.name, pages:f.out.pages, size:f.out.blob.size, note:f.out.note, what:f.out.what}})), busy:()=>busy, blob:i=>files[i].out.blob};

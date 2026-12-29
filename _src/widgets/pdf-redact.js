@@ -18,7 +18,7 @@ const bizOk = n=>{ const w=[1,3,7,1,3,7,1,3,5]; let s=0; for(let i=0;i<9;i++) s+
 const dateOk = (yy,mm,dd)=>{ const m=+mm, d=+dd; if(m<1||m>12||d<1) return false; return d<=[31,29,31,30,31,30,31,31,30,31,30,31][m-1]; };
 const TYPES = [
   {k:"rrn", name:"주민·외국인등록번호", re:/(?<![\d-])(\d{2})(\d{2})(\d{2})\s?[-–]?\s?([1-8])(\d{6})(?![\d-])/g, ok:m=>dateOk(m[1],m[2],m[3])},
-  {k:"phone", name:"전화번호", re:/(?:\+82[-.\s]?(?:0?1[016789]|0?[2-6]\d?)[-.\s)]?\d{3,4}[-.\s]?\d{4}|(?<![\d-])(?:01[016789]|02|0[3-6][1-5]|070|050\d)[-.\s)]?\d{3,4}[-.\s]?\d{4})(?![\d-])/g},
+  {k:"phone", name:"전화번호", re:/(?:\+82(?:[ \t]?[-.)][ \t]?|\s)?(?:\(0\)[ \t]?)?(?:0?1[016789]|0?[2-6]\d?)(?:[ \t]?[-.)][ \t]?|\s)?\d{3,4}(?:[ \t]?[-.)][ \t]?|\s)?\d{4}|(?<![\d-])(?:\((?:01[016789]|02|0[3-6][1-5]|070|050\d)\)[ \t]?|(?:01[016789]|02|0[3-6][1-5]|070|050\d)(?:[ \t]?[-.)][ \t]?|\s)?)\d{3,4}(?:[ \t]?[-.)][ \t]?|\s)?\d{4})(?![\d-])/g},
   {k:"email", name:"이메일", re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g},
   {k:"biz", name:"사업자등록번호", re:/(?<![\d-])(\d{3})-(\d{2})-(\d{5})(?![\d-])/g, ok:m=>bizOk(digits(m[0]))},
   {k:"lic", name:"운전면허번호", re:/(?<![\d-])(1[1-9]|2[0-8])-\d{2}-\d{6}-\d{2}(?![\d-])/g},
@@ -199,7 +199,7 @@ async function ocrScanned(){
       P.ocr = ocr; P.text = text; P.map = map; detect(P); drawBoxes(P);
     }
     $("rdOcrMsg").textContent = "";
-  }catch(e){ $("rdOcrMsg").textContent = "글자를 읽지 못했습니다: " + (e && e.message || e); }
+  }catch(e){ $("rdOcrMsg").textContent = "글자를 읽지 못했습니다. " + toolErr(e, "잠시 뒤 다시 해 보세요."); }
   busy = false; btn.disabled = false; summary();
 }
 // ---------- 저장 ----------
@@ -234,7 +234,7 @@ async function go(){
     $("rdBar").firstElementChild.style.width = "100%";
     $("rdHint").innerHTML = left.length ? `<b>주의:</b> 결과 PDF에 가린 글자 ${left.length}개가 아직 글자로 남아 있습니다(${left.map(K.esc).join(", ")}). 그 쪽의 칸을 확인해 주세요.`
       : `${flat}쪽을 그림으로 바꿔 가린 PDF를 내려받았습니다(${K.kb(data.length)}). 결과 PDF에서 가린 글자 ${vals.length}개를 다시 찾아봤고, 남아 있지 않습니다.`;
-  }catch(e){ $("rdHint").innerHTML = e.locked ? K.LOCKED : K.esc(e.message || "만들지 못했습니다."); }
+  }catch(e){ $("rdHint").innerHTML = e.locked ? K.LOCKED : K.esc(toolErr(e, "만들지 못했습니다.")); }
   busy = false; setTimeout(()=>{ $("rdBar").hidden = true; $("rdBar").firstElementChild.style.width = "0"; }, 600); summary();
 }
 // ---------- 이벤트 ----------

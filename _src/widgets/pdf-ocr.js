@@ -97,7 +97,7 @@ async function run(){
     bar(1);
     prog(stop ? `멈췄습니다. 읽은 ${pages.length}쪽까지 결과를 쓸 수 있습니다.` : `다 읽었습니다(${pages.length}쪽, ${((Date.now()-t0)/1000).toFixed(0)}초).`);
   }catch(e){
-    prog("읽지 못했습니다: " + (e && e.message || e)); try{ if(worker) await worker.terminate(); }catch(_){}
+    prog("읽지 못했습니다. " + toolErr(e, "잠시 뒤 다시 해 보세요.")); try{ if(worker) await worker.terminate(); }catch(_){}
     worker = null; wLang = "";
   }
   busy = false; draw(); setTimeout(()=>bar(null), 600);
@@ -132,7 +132,7 @@ async function makePdf(){
     const out = await doc.save(), name = K.safeName(file.name.replace(/\.pdf$/i, "") + "-글자검색", "스캔-글자검색") + ".pdf";
     K.save(out, name);
     $("poHint").textContent = `읽은 글 ${n.toLocaleString("ko-KR")}줄을 숨겨 깐 PDF를 내려받았습니다(${K.kb(out.length)}). 읽은 쪽(${res.pages.length}쪽)만 찾기가 됩니다.`;
-  }catch(e){ $("poHint").innerHTML = e.locked ? K.LOCKED : K.esc(e.message || "PDF를 만들지 못했습니다."); }
+  }catch(e){ $("poHint").innerHTML = e.locked ? K.LOCKED : K.esc(toolErr(e, "PDF를 만들지 못했습니다.")); }
   btn.textContent = t; btn.disabled = false;
 }
 async function copy(text, done){

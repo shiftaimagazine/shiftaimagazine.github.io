@@ -381,7 +381,7 @@ async function convert(f, prog){
       if(/chart/.test(uri)) miss.chart++; else miss.other++;
       const mp_ = mapper(xf.X, xf.Y, xf.W, xf.H, xf.rot), o = mp_(0, 0);
       page.drawSvgPath(`M 0 0 L ${xf.W} 0 L ${xf.W} ${xf.H} L 0 ${xf.H} Z`, {x:o.x, y:o.y, rotate: L.degrees(-xf.rot), color: window.PDFLib.rgb(0.96,0.96,0.95), borderColor: window.PDFLib.rgb(0.75,0.75,0.75), borderWidth: 0.75, borderDashArray: [4, 3]});
-      const t = /chart/.test(uri) ? "차트 — 이 변환에서는 옮기지 못했습니다" : "이 개체는 옮기지 못했습니다", sz = Math.max(8, Math.min(16, xf.W/22)), w = F.r.widthOfTextAtSize(t, sz);
+      const t = /chart/.test(uri) ? "차트: 이 변환에서는 옮기지 못했습니다" : "이 개체는 옮기지 못했습니다", sz = Math.max(8, Math.min(16, xf.W/22)), w = F.r.widthOfTextAtSize(t, sz);
       const p = mp_((xf.W - w)/2, xf.H/2 + sz*0.35); page.drawText(t, {x: p.x, y: p.y, size: sz, font: F.r, color: window.PDFLib.rgb(0.45,0.45,0.45), rotate: L.degrees(-xf.rot)});
     }
     // 표: 열 너비·줄 높이(글이 넘치면 늘림), 칸 합치기, 칸 채우기·테두리, 기본 표 스타일(보통 스타일 2 - 강조 1)을 흉내
@@ -574,7 +574,7 @@ async function go(){
       const m = []; if(r.miss.chart) m.push(`차트 ${r.miss.chart}개`); if(r.miss.img) m.push(`EMF·WMF 등 그림 ${r.miss.img}개`); if(r.miss.other) m.push(`기타 개체 ${r.miss.other}개`);
       if(m.length) notes.push(`${f.name}: ${m.join(", ")}는 옮기지 못해 자리만 표시했습니다.`);
       if(r.pages < r.slides) notes.push(`${f.name}: 숨긴 슬라이드 ${r.slides - r.pages}장은 넣지 않았습니다.`);
-    }catch(e){ notes.push(`${f.name}: ${e.message || "바꾸지 못했습니다."}`); }
+    }catch(e){ notes.push(`${f.name}: ${toolErr(e, "바꾸지 못했습니다.")}`); }
   }
   $("ppOut").innerHTML = outs.map(o=>`<div class="hitem"><div class="hthumb dpic">PDF</div><div><b>${K.esc(o.name)}</b><span>${o.pages}쪽 · ${K.kb(o.blob.size)}</span></div><a class="ghost" href="${o.url}" download="${K.esc(o.name)}">내려받기</a></div>`).join("");
   if(outs.length===1) K.save(outs[0].blob, outs[0].name);
