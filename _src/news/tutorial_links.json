@@ -20,7 +20,8 @@
   "t-skills-legal": "2026-10-22-anthropic-agent-skills-aaif",
   "t-skills-support": "2026-10-22-anthropic-agent-skills-aaif",
   "t-skills-teacher": "2026-10-22-anthropic-agent-skills-aaif",
-  "t-skills-officer": "2026-10-22-anthropic-agent-skills-aaif"
+  "t-skills-officer": "2026-10-22-anthropic-agent-skills-aaif",
+  "t-skills-ops": "2026-10-22-anthropic-agent-skills-aaif"
  },
  "TFIG": {
   "t-redact-before-upload": [
@@ -322,6 +323,10 @@
   "t-claude-writing-voice": [
    "img/ph/t-claude-writing-voice.webp",
    "내 글 3개 → 내 글투 규칙 → 새 글 예시 · SHIFT 가 만든 그림(실제 앱 화면 아님)"
+  ],
+  "t-skills-ops": [
+   "img/ph/t-skills-ops.webp",
+   "견적 비교표와 거래처 상태 조회 예시 · SHIFT가 만든 그림(실제 앱 화면 아님)"
   ]
  }
 }
