@@ -56,19 +56,21 @@ function sheetBlocks(XLm, sheets, many){
 // ---------- 한 파일 바꾸기 ----------
 async function convert(f){
   const e = ext(f.name), size = {s:9.5, m:10.5, l:12}[val("dpSize")], imgOn = $("dpImg").checked;
-  let B = [], note = [], land = val("dpOri")==="land", tableSize;
+  let B = [], note = [], land = val("dpOri")==="land", tableSize, meta = {};
   const dm = await DM();
   if(e==="docx" || e==="hwp" || e==="hwpx"){
     const dt = await DT(), buf = await f.file.arrayBuffer();
     let r;
-    try{ r = await dt.parse(f.name, buf, {notes:true, hf:false, memo:false, img: imgOn, imgData: imgOn, fill:true}); }
+    try{ r = await dt.parse(f.name, buf, {notes:true, hf:false, memo:false, img: imgOn, imgData: imgOn, fill:true, rich:true}); }
     catch(err){ throw new Error(toolErr(err, "파일을 읽지 못했습니다.")); }
     let lost = 0;
-    for(const b of r.blocks) if(b.t==="img"){ if(!(await fixImg(b))){ lost++; b.data = null; } }
+    for(const b of dt.imgs(r.blocks)) if(!(await fixImg(b))){ lost++; b.data = null; }
     B = dm.fromDT(r.blocks);
-    if(r.notes && r.notes.length){ B.push({t:"hr"}); r.notes.forEach((t,i)=>B.push({t:"p", rs:[{x:`[각주${i+1}] ${t}`}]})); }
+    if(r.notes && r.notes.length){ B.push({t:"hr"}); r.notes.forEach((t,i)=>B.push({t:"p", rich:1, il:12, fi:-12, lh:1.4, sa:2, rs:[{x:`${i+1}) ${t}`, rz: 0.86}]})); }
     if(imgOn && lost) note.push(`그림 ${lost}개는 넣지 못함(도형 · 차트 · WMF·EMF 그림 · 바깥 파일에 연결된 그림)`);
-    if(!B.length) throw new Error("문서에서 글을 찾지 못했습니다. 글이 그림으로만 된 문서일 수 있습니다.");
+    if(!B.some(b=>!b.blank && b.t!=="pb")) throw new Error("문서에서 글을 찾지 못했습니다. 글이 그림으로만 된 문서일 수 있습니다.");
+    while(B.length && (B[B.length-1].blank || B[B.length-1].t==="pb")) B.pop();   // 끝의 빈 줄·쪽 나눔 때문에 빈 쪽이 생기지 않게
+    meta = r.meta || {}; if(val("dpOri")==="auto" && meta.land) land = true;
   } else if(/^(xlsx|xlsm|csv|tsv)$/.test(e) || (e==="txt" && KIND==="excel")){
     const xl = await XL(), r = await xl.readAny(f.file);
     const many = r.sheets.filter(s=>s.rows.some(x=>x && x.some(v=>!xl.blank(v)))).length > 1;
@@ -85,7 +87,7 @@ async function convert(f){
     if(!B.length) throw new Error("빈 파일입니다.");
   }
   const pw = await PW();
-  const out = await pw.make(B, {size, landscape: land, title: f.name.replace(/\.[^.]+$/,""), tableSize, margin: val("dpMargin")==="narrow" ? 12 : 20});
+  const out = await pw.make(B, {size, landscape: land, title: f.name.replace(/\.[^.]+$/,""), tableSize, margin: val("dpMargin")==="narrow" ? 12 : 20, hdr: meta.hdr, ftr: meta.ftr});
   if(out.missing) note.push(`글꼴에 없는 글자 ${out.missing}개(이모지 등)는 빠짐`);
   if(out.skipped) note.push(`그림 ${out.skipped}개는 넣지 못함`);
   return {blob: new Blob([out.bytes], {type:"application/pdf"}), pages: out.pages, note: note.join(" · ")};
