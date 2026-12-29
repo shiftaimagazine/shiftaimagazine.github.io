@@ -1,5 +1,22 @@
 [
  {
+  "id": "2026-12-29-0737-howto",
+  "date": "2026-12-29",
+  "tag": "Copy Prompt",
+  "title": "재고 실사표 다른 줄만 보기",
+  "sub": "장부 수량과 실사 수량 맞추기",
+  "parts": [
+   "재고 실사는 끝났는데, 장부랑 한 줄씩 맞추는 일이 남았죠.\n\n장부와 실사표를 같이 올리면\n수량이 다른 품목만 남겨서\n차이가 큰 순서로 세워 줘요.\n한쪽에만 있는 품목도 따로 나오고요.\n\n왜 차이 났는지는 사람이 봐야 하니\n이유 칸은 비워 달라고 하세요.",
+   "회사 파일을 AI에 올리기 어렵다면, 브라우저 안에서 두 표를 비교해 주는 무료 도구도 있어요. 값이 다른 줄만 따로 볼 수 있고 가입은 없어요.\nhttps://shiftaimagazine.com/tools/excel-compare/?utm_source=threads"
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhgqQt_GTq_",
+  "sources": [
+   "https://shiftaimagazine.com/tools/excel-compare/"
+  ]
+ },
+ {
   "id": "2026-12-28-1137-howto",
   "date": "2026-12-28",
   "tag": "Copy Prompt",
