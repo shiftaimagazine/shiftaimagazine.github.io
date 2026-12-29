@@ -30,7 +30,7 @@ async function make(B, o={}){
   const {PDFDocument, rgb, PDFName, PDFString} = window.PDFLib;
   const doc = await PDFDocument.create(); doc.registerFontkit(window.fontkit);
   const needBold = B.some(b=>b.t==="h" || b.t==="tbl" || (b.rs||[]).some(r=>r.b) || (b.rows||[]).length);
-  const RICH = B.some(b=>b.rich), K = RICH ? docScale(B, o.size || 10.5) : 1;
+  const RICH = B.some(b=>b.rich), K = RICH ? o.k || docScale(B, o.size || 10.5) : 1;
   const [reg, bold] = await Promise.all([getFont("Regular"), needBold ? getFont("Bold") : null]);
   padFix(reg);
   const F = {r: await doc.embedFont(reg, {subset:true})}; F.b = bold ? await doc.embedFont(bold, {subset:true}) : F.r;
@@ -60,8 +60,8 @@ async function make(B, o={}){
     }
     if(buf) R.push({x:buf}); return R; };
   const [pw0, ph0] = SIZES[o.page||"A4"] || SIZES.A4, land = !!o.landscape;
-  const PW = (land ? ph0 : pw0)*PT, PH = (land ? pw0 : ph0)*PT, M = (o.margin ?? 18)*PT;
-  const base = o.size || 10.5, LH = o.lh || 1.6, W = PW - M*2;
+  let PW = (land ? ph0 : pw0)*PT, PH = (land ? pw0 : ph0)*PT; const M = (o.margin ?? 18)*PT;
+  const base = o.size || 10.5, LH = o.lh || 1.6; let W = PW - M*2;
   const hexc = new Map(), hex = h=>{ let c = hexc.get(h); if(!c){ const n = parseInt(h, 16); c = rgb((n>>16&255)/255, (n>>8&255)/255, (n&255)/255); hexc.set(h, c); } return c; };
   const lum = h=>{ const n = parseInt(h, 16); return (0.299*(n>>16&255) + 0.587*(n>>8&255) + 0.114*(n&255))/255; };
   // 글자색: 바탕과 거의 같으면(흰 글자인데 어두운 칸 색을 못 읽은 경우 등) 읽히는 색으로 바꾼다
@@ -70,6 +70,8 @@ async function make(B, o={}){
   let page, y;
   const pages = [];
   const newPage = ()=>{ page = doc.addPage([PW, PH]); pages.push(page); y = PH - M; };
+  // 쪽 나눔에 land 가 있으면 그 뒤로 용지 방향을 바꾼다(엑셀 시트마다 세로·가로)
+  const breakPage = b=>{ const flip = b.land!=null && b.land!==(PW > PH), top = y > PH - M - 1; if(flip){ [PW, PH] = [PH, PW]; W = PW - M*2; if(top){ page.setSize(PW, PH); y = PH - M; return; } } if(!top || flip) newPage(); };
   newPage();
   const room = h=>{ if(y - h < M){ newPage(); return true; } return false; };
   const width = (t, f, sz)=>f.widthOfTextAtSize(t, sz);
@@ -213,7 +215,7 @@ async function make(B, o={}){
       a.draw(x, y); y -= a.h; }
   }
   function richBlock(b, prev){
-    if(b.t==="pb"){ if(y < PH - M - 1) newPage(); return; }
+    if(b.t==="pb"){ breakPage(b); return; }
     if(b.t==="hr"){ room(12); y -= 6; page.drawLine({start:{x:M, y}, end:{x:PW-M, y}, thickness:0.6, color:line}); y -= 8; return; }
     const same = b.cx && prev && prev.cx && prev.sid===b.sid;   // 같은 스타일 문단 사이에는 간격 없음(워드)
     if(same && prev.sa){ y += lastGap; lastGap = 0; }
@@ -254,7 +256,8 @@ async function make(B, o={}){
     for(let i=a;i<b;i++) for(const k of T.row(i)){
       let w = 0, x = 0; for(let q=0;q<k.c;q++) x += T.cw[q]||0; for(let q=0;q<k.cs;q++) w += T.cw[k.c+q]||0;
       const iw = Math.max(6, w - T.pad*2); let shrink = 1;
-      if(!T.plain){   // 쪼개면 안 되는 숫자·영문이 칸보다 조금 길면 그 칸 글자만 줄인다
+      if(k.nw){ let lg = 0; for(const bl of k.bl){ let l = 0; for(const r of bl.rs||[]){ if(r.br) l = 0; else l += width(clean(r.x), r.b ? F.b : F.r, r.sz || base); lg = Math.max(lg, l); } } if(lg > iw) shrink = Math.max(0.6, iw/lg*0.985); }   // 줄 바꿈 안 하는 칸(엑셀): 조금 넘치면 글자를 줄여 한 줄에
+      else if(!T.plain){   // 쪼개면 안 되는 숫자·영문이 칸보다 조금 길면 그 칸 글자만 줄인다
         let lg = 0; for(const bl of k.bl) for(const r of bl.rs||[]) if(r.x){ const z = r.sz ? r.sz*K : base; for(const t of clean(r.x).match(/[0-9A-Za-z.,%₩$+\-:/~()]{3,}/g)||[]) lg = Math.max(lg, width(t, r.b ? F.b : F.r, z)); }
         if(lg > iw && lg < iw*1.8) shrink = Math.max(0.55, iw/lg*0.99); }
       const at = []; k.bl.forEach(bl=>{ const c = {cell:1, bg:k.bg, lh:T.lh, dsz: T.sz || Math.min(base, 10), shrink, is:T.is}; const A = atomsOf(bl, iw, c); at.push(...A); });
@@ -352,7 +355,7 @@ async function make(B, o={}){
     }
     else if(b.t==="code"){ const sz = base*0.9; (b.lines||[""]).forEach(l=>para([{x: l || " ", c:1}], {sz, bg: shade, after: 0, lh: 1.45, x: M + (b.ind||0)*14, w: W - (b.ind||0)*14})); y -= base*0.6; }
     else if(b.t==="hr"){ room(12); y -= 6; page.drawLine({start:{x:M, y}, end:{x:PW-M, y}, thickness:0.6, color:line}); y -= 8; }
-    else if(b.t==="pb"){ if(y < PH - M - 1) newPage(); }
+    else if(b.t==="pb") breakPage(b);
     else if(b.t==="tbl"){ y -= RICH ? (y > PH - M - 1 ? 0 : base*0.3) : base*0.4; table(b); y -= RICH ? base*0.5 : base*0.8; }
     else if(b.t==="img" && b.data){   // 그림: 원래 크기(pt)를 넘지 않게, 쪽 너비·높이에 맞춰 가운데
       let im = null; try{ im = b.ext==="png" ? await doc.embedPng(b.data) : await doc.embedJpg(b.data); }catch(_){ skipped++; continue; }
@@ -377,11 +380,11 @@ async function make(B, o={}){
   }
   // 원래 문서의 머리말·꼬리말(글자만, 한 줄)
   const hfLine = (t, al, yy)=>{ let z = 8; const x0 = clean(t).trim(); if(!x0) return; while(z > 5 && width(x0, F.r, z) > W) z -= 0.5;
-    const w = width(x0, F.r, z), x = al==="right" ? PW - M - w : al==="center" ? (PW - w)/2 : M; pages.forEach(p=>p.drawText(x0, {x, y:yy, size:z, font:F.r, color:sub})); };
-  if(o.hdr && o.hdr.s) hfLine(o.hdr.s, o.hdr.al, PH - M*0.55);
+    const w = width(x0, F.r, z), at = p=>al==="right" ? p.getWidth() - M - w : al==="center" ? (p.getWidth() - w)/2 : M; pages.forEach(p=>p.drawText(x0, {x: at(p), y: typeof yy==="function" ? yy(p) : yy, size:z, font:F.r, color:sub})); };
+  if(o.hdr && o.hdr.s) hfLine(o.hdr.s, o.hdr.al, p=>p.getHeight() - M*0.55);
   if(o.ftr && o.ftr.s) hfLine(o.ftr.s, o.ftr.al, o.pageNum!==false && pages.length>1 && o.ftr.al==="center" ? M*0.68 : M*0.45);
   // 쪽 번호
-  if(o.pageNum!==false && pages.length>1) pages.forEach((p,i)=>{ const t = `${i+1} / ${pages.length}`; p.drawText(t, {x: PW/2 - width(t, F.r, 8)/2, y: M*0.45, size: 8, font: F.r, color: sub}); });
+  if(o.pageNum!==false && pages.length>1) pages.forEach((p,i)=>{ const t = `${i+1} / ${pages.length}`; p.drawText(t, {x: p.getWidth()/2 - width(t, F.r, 8)/2, y: M*0.45, size: 8, font: F.r, color: sub}); });
   if(o.title) doc.setTitle(o.title);
   doc.setProducer("SHIFT AI 무료 도구"); doc.setCreator("SHIFT AI 무료 도구");
   const bytes = await doc.save();
