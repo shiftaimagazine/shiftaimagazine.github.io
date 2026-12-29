@@ -110,7 +110,7 @@ async function runAll(){
   if(my!==gen) return;
   busy = false; $("icBar").hidden = true;
   const ok = items.filter(x=>x.blob), a = items.reduce((s,x)=>s+(x.blob?x.size:0),0), b = ok.reduce((s,x)=>s+x.blob.size,0);
-  $("icStatus").textContent = items.length ? `${ok.length}장을 ${fmt().toUpperCase()}로 바꿨습니다${ok.length ? ` · 원본 ${kb(a)} → ${kb(b)}` : ""}.` : "그림을 넣으면 바로 바꿉니다.";
+  $("icStatus").textContent = items.length && !ok.length ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : items.length ? `${ok.length}장을 ${fmt().toUpperCase()}로 바꿨습니다${ok.length ? ` · 원본 ${kb(a)} → ${kb(b)}` : ""}.${items.length>ok.length ? ` ${items.length-ok.length}장은 바꾸지 못했습니다.` : ""}` : "그림을 넣으면 바로 바꿉니다.";
   draw();
 }
 let rt; const rerun = ()=>{ clearTimeout(rt); rt = setTimeout(runAll, 120); };
@@ -121,7 +121,7 @@ function draw(){
     : it.url ? `<div class="hitem">${/\.ico$/.test(it.out) ? '<div class="hthumb icico">ICO</div>' : `<img class="hthumb" src="${it.url}" alt="">`}<div><b>${esc(it.out)}</b><span>${it.w}×${it.h} · ${kb(it.blob.size)} · 원본 ${kb(it.size)}${it.note ? " · " + esc(it.note) : ""}</span></div><a class="ghost" href="${it.url}" download="${esc(it.out)}" data-ev="tool-done:/tools/image-convert/">내려받기</a></div>`
     : `<div class="hitem wait"><div class="hthumb"></div><div><b>${esc(it.name)}</b><span>바꾸는 중…</span></div></div>`).join("");
   const ok = items.filter(x=>x.blob).length;
-  $("icZip").disabled = !ok || busy;
+  $("icZip").disabled = !ok || busy; $("icZip").hidden = items.length < 2;
   $("icZip").textContent = ok>1 ? `${ok}장 모두 ZIP으로 내려받기` : "모두 ZIP으로 내려받기";
   $("icClear").hidden = !items.length;
   $("icSvgRow").hidden = !items.some(x=>x.svg);

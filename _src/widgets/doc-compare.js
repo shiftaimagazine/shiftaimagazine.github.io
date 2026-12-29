@@ -46,6 +46,8 @@ async function pdfText(buf){
   return out.join("\n");
 }
 function textOf(buf){
+  const b = new Uint8Array(buf, 0, Math.min(2, buf.byteLength)), u16 = b[0]===0xFF && b[1]===0xFE ? "utf-16le" : b[0]===0xFE && b[1]===0xFF ? "utf-16be" : "";
+  if(u16) return new TextDecoder(u16).decode(buf);   // 엑셀 '유니코드 텍스트'·메모장 'UTF-16' 저장본(12/29)
   try{ return new TextDecoder("utf-8", {fatal:true}).decode(buf).replace(/^﻿/,""); }
   catch(e){ return new TextDecoder("euc-kr").decode(buf); }
 }
@@ -71,7 +73,7 @@ async function load(side, f){
     if(r.pdf){ const s = document.querySelector('input[name=dcAlign][value=sent]'), c = document.querySelector('input[name=dcUnit][value=char]');
       if(!s.checked || !c.checked){ s.checked = c.checked = true; toast("PDF가 있어 '문장'으로 맞추고 '글자'로 표시합니다"); } }
     run();
-  }catch(e){ lab.textContent = ""; toast(e.message || "파일을 읽지 못했습니다"); $("dcStatus").textContent = (side==="A"?"원본":"수정본") + ": " + (e.message || "파일을 읽지 못했습니다"); }
+  }catch(e){ lab.textContent = ""; toast(toolErr(e, "파일을 읽지 못했습니다")); $("dcStatus").textContent = (side==="A"?"원본":"수정본") + ": " + (toolErr(e, "파일을 읽지 못했습니다")); }
 }
 
 // ---------- 비교 ----------
@@ -250,7 +252,7 @@ function run(){
 // ---------- 내보내기 ----------
 function listText(){
   const s = (last && last.sums) || [];
-  const head = `문서 비교 결과 — 원본: ${names.A||"붙여 넣은 글"} / 수정본: ${names.B||"붙여 넣은 글"} · 바뀐 곳 ${s.length}군데`;
+  const head = `문서 비교 결과 · 원본: ${names.A||"붙여 넣은 글"} / 수정본: ${names.B||"붙여 넣은 글"} · 바뀐 곳 ${s.length}군데`;
   return head + "\n\n" + s.map((x,k)=>`${k+1}. [${x.kind}]${x.num?" [숫자 바뀜]":""} ${x.where}` + (x.kind==="고침" ? (x.del && x.add ? `\n   '${x.del}' → '${x.add}'` : x.add ? `\n   더한 말: ${x.add}` : `\n   뺀 말: ${x.del}`) : x.kind==="더함" ? `\n   더한 말: ${x.add}` : `\n   뺀 말: ${x.del}`)).join("\n");
 }
 function diffText(){

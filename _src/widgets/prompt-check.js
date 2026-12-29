@@ -62,7 +62,7 @@ function check(s){
   if(!res.slots.task) add("fix", "할 일이 안 보입니다", SLOTS[3].tip);
   const needInput = /(요약|정리|번역|검토|고쳐|다듬|분석|비교|뽑아)/.test(t) && !res.slots.input;
   if(needInput) add("fix", "자료가 안 보입니다", "요약·정리·번역할 글을 프롬프트 안에 붙여 넣었는지 확인하세요. 파일을 함께 올렸다면 이 표시는 넘어가도 됩니다.");
-  SLOTS.forEach(sl=>{ if(!res.slots[sl.k] && !["task","input"].includes(sl.k)) add("tip", `${sl.name}이 안 보입니다 — ${sl.why}`, sl.tip); });
+  SLOTS.forEach(sl=>{ if(!res.slots[sl.k] && !["task","input"].includes(sl.k)) add("tip", `${sl.name}이 안 보입니다: ${sl.why}`, sl.tip); });
   // 흐린 말
   const vg = {};
   VAGUE.forEach(([re, name, fix])=>{ re.lastIndex = 0; let m; while((m = re.exec(t))){ const off = m[1] && name==="'좀'" ? m[1].length : 0; res.marks.push({a:m.index+off, b:m.index+m[0].length, k:"v", tip:fix}); vg[name] = vg[name] || {fix, n:0}; vg[name].n++; if(!m[0].length) re.lastIndex++; } });

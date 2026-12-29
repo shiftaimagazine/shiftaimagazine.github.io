@@ -27,6 +27,8 @@ function show(v){
 }
 // ---------- 읽기: CSV ----------
 function decode(buf){
+  const b = new Uint8Array(buf, 0, Math.min(2, buf.byteLength)), u16 = b[0]===0xFF && b[1]===0xFE ? "utf-16le" : b[0]===0xFE && b[1]===0xFF ? "utf-16be" : "";
+  if(u16) return new TextDecoder(u16).decode(buf);   // 엑셀 '유니코드 텍스트'·메모장 'UTF-16' 저장본(12/29)
   try{ return new TextDecoder("utf-8", {fatal:true}).decode(buf); }catch(e){ return new TextDecoder("euc-kr").decode(buf); }
 }
 function parseDelim(s, tsv){
@@ -149,7 +151,7 @@ async function readXlsx(buf){
     const rid = s.getAttribute("r:id") || s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
     let p = relMap[rid] || ""; p = p.startsWith("/") ? p.slice(1) : "xl/" + p.replace(/^\.\//,"");
     const sx2 = await get(p); if(!sx2) continue;
-    const D = xml(sx2), rows = [];
+    const D = xml(sx2), rows = []; let nf = 0;
     kids(D,"row").forEach((r, ri)=>{
       const rn = (+r.getAttribute("r") || ri+1) - 1; if(rn>=MAXROWS) return;
       const row = rows[rn] = rows[rn] || [];
@@ -157,6 +159,7 @@ async function readXlsx(buf){
         const ref = c.getAttribute("r"), col = ref ? colN(ref.replace(/\d+/g,"")) : ci, t = c.getAttribute("t"), sIdx = +(c.getAttribute("s")||0);
         let v = kids(c,"v")[0]; const is = kids(c,"is")[0]; let x = "";
         if(v && v.textContent==="") v = null;
+        if(!v && !is && kids(c,"f")[0]) nf++;   // 수식은 있는데 계산된 값이 저장 안 된 칸(엑셀 말고 다른 프로그램이 만든 파일)
         if(t==="s") x = v ? ss[+v.textContent] ?? "" : "";
         else if(t==="inlineStr") x = is ? kids(is,"t").map(y=>y.textContent).join("") : "";
         else if(t==="b") x = v ? v.textContent==="1" : "";
@@ -167,7 +170,7 @@ async function readXlsx(buf){
       });
     });
     // merges: 합친 칸 범위(예: "A2:A5"). 두 명단 비교가 세로로 합친 칸을 채울 때 쓴다(다른 도구는 rows 만 씀)
-    sheets.push({name: s.getAttribute("name") || `시트${sheets.length+1}`, rows: Array.from(rows, r=>trimRow(Array.from(r||[], x=>x??""))), merges: kids(D,"mergeCell").map(m=>m.getAttribute("ref")).filter(Boolean)});
+    sheets.push({name: s.getAttribute("name") || `시트${sheets.length+1}`, nf, rows: Array.from(rows, r=>trimRow(Array.from(r||[], x=>x??""))), merges: kids(D,"mergeCell").map(m=>m.getAttribute("ref")).filter(Boolean)});
   }
   return sheets;
 }
@@ -176,9 +179,10 @@ async function readAny(f){
   if(u[0]===0xD0 && u[1]===0xCF) throw new Error("옛 엑셀(.xls)이거나 암호가 걸린 파일입니다. 엑셀에서 .xlsx로 저장해 넣어 주세요.");
   if(u[0]===0x50 && u[1]===0x4B) return {kind:"xlsx", sheets: await readXlsx(buf)};
   const text = decode(buf);
-  if(ext==="json" || ext==="jsonl" || /^\s*[[{]/.test(text.slice(0, 200).replace(/^﻿/, ""))) return {kind:"json", sheets:[{name: base, rows: fromJson(text)}]};
+  if(ext==="json" || ext==="jsonl" || !["csv","tsv"].includes(ext) && /^\s*[[{]/.test(text.slice(0, 200).replace(/^﻿/, ""))) return {kind:"json", sheets:[{name: base, rows: fromJson(text)}]};
   if(["csv","tsv","txt"].includes(ext) || !ext) return {kind:"csv", sheets:[{name: base, rows: parseDelim(text, ext==="tsv").map(trimRow)}]};
   if(ext==="xls") throw new Error("옛 엑셀(.xls)은 읽지 못합니다. 엑셀에서 .xlsx로 저장해 넣어 주세요.");
+  if(/^xls[xm]$/.test(ext)) throw new Error("엑셀 파일을 열지 못했습니다. 손상됐거나 이름만 .xlsx인 파일입니다.");
   throw new Error(".xlsx·.csv·.tsv·.json 파일만 넣을 수 있습니다.");
 }
 
@@ -222,6 +226,7 @@ const safeSheet = n=>Array.from(String(n).replace(/[\\/?*[\]:]/g,"_").replace(/^
 // ---------- 바꾸기 ----------
 const files = [];   // {file, name, size, kind, sheets, outs:[{name, blob, url, rows, note}], err}
 const target = ()=>val("ecTo");
+const nfNote = n=>n ? `계산 결과가 저장 안 된 수식 칸 ${n.toLocaleString()}개는 빈칸(엑셀에서 한 번 열어 저장한 뒤 넣으면 채워짐)` : "";
 async function build(f){
   f.outs.forEach(o=>URL.revokeObjectURL(o.url)); f.outs = [];
   if(f.err) return;
@@ -232,13 +237,13 @@ async function build(f){
   if(t==="xlsx"){
     const used = new Set(), list = ss.map(s=>{ let n = safeSheet(s.name), k = 2; while(used.has(n.toLowerCase())) n = safeSheet(s.name).slice(0,27) + ` (${k++})`; used.add(n.toLowerCase()); return {name:n, rows:s.rows, head: !!$("ecHead").checked}; });
     const blob = await writeXlsx(list);
-    f.outs.push({name: base + ".xlsx", blob, rows: ss[0].rows, note: list.length>1 ? `시트 ${list.length}장` : ""});
+    f.outs.push({name: base + ".xlsx", blob, rows: ss[0].rows, note: [list.length>1 ? `시트 ${list.length}장` : "", nfNote(ss.reduce((n,s)=>n + (s.nf||0), 0))].filter(Boolean).join(" · ")});
     return;
   }
   for(const s of one){
     const r = t==="csv" ? csvBlob(s.rows) : jsonBlob(s.rows);
     const nm = base + (one.length>1 || (f.kind==="xlsx" && ss.length>1) ? "-" + s.name.replace(/[\\/:*?"<>|]/g,"_") : "") + (t==="csv" ? (val("ecSep")==="tab" ? ".tsv" : ".csv") : ".json");
-    f.outs.push({name: nm, blob: r.blob, rows: s.rows, note: r.miss ? `EUC-KR에 없는 글자 ${r.miss}개는 '?'로 바뀜` : t==="json" && val("ecJson")==="obj" ? `항목 ${r.n.toLocaleString()}개` : ""});
+    f.outs.push({name: nm, blob: r.blob, rows: s.rows, note: [r.miss ? `EUC-KR에 없는 글자 ${r.miss}개는 '?'로 바뀜` : t==="json" && val("ecJson")==="obj" ? `항목 ${r.n.toLocaleString()}개` : "", nfNote(s.nf)].filter(Boolean).join(" · ")});
   }
 }
 let gen = 0, busy = false;
@@ -247,7 +252,7 @@ async function runAll(){
   for(const f of files){
     if(my!==gen) return;
     try{ if(!f.sheets && !f.err){ const r = await readAny(f.file); f.kind = r.kind; f.sheets = r.sheets; } }
-    catch(e){ f.err = e.message || "파일을 읽지 못했습니다."; }
+    catch(e){ f.err = toolErr(e, "파일을 읽지 못했습니다."); }
     try{ await build(f); }catch(e){ f.err = "바꾸지 못했습니다. 파일이 너무 크거나 손상되었을 수 있습니다."; }
     f.outs.forEach(o=>{ if(o.blob && !o.url) o.url = URL.createObjectURL(o.blob); });
     draw();
@@ -279,7 +284,7 @@ function draw(){
   const n = files.reduce((s,f)=>s + f.outs.filter(o=>o.blob).length, 0);
   $("ecZip").hidden = n<2; $("ecZip").disabled = busy; $("ecZip").textContent = `${n}개 모두 ZIP으로 내려받기`;
   $("ecClear").hidden = !files.length;
-  $("ecStatus").textContent = !files.length ? "파일을 넣으면 바로 바꿉니다." : busy ? "바꾸는 중…" : `${n}개를 ${LBL[target()]} 파일로 바꿨습니다.`;
+  $("ecStatus").textContent = !files.length ? "파일을 넣으면 바로 바꿉니다." : busy ? "바꾸는 중…" : !n ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : `${n}개를 ${LBL[target()]} 파일로 바꿨습니다.`;
   const t = target(), anyX = files.some(f=>f.sheets && f.sheets.length>1);
   $("ecCsvOpt").hidden = t!=="csv"; $("ecJsonOpt").hidden = t!=="json"; $("ecXOpt").hidden = t!=="xlsx";
   $("ecSheetOpt").hidden = t==="xlsx" || !anyX;

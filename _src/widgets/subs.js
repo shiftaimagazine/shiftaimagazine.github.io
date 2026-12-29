@@ -13,6 +13,9 @@ let sel = [];   // {k: "svc:i" | "c:<n>", q, y(연간), n, usd|krw (직접 넣�
 try{ sel = JSON.parse(localStorage.getItem(KEY)||"[]").filter(x=>x&&x.k); }catch(_){ sel = []; }
 const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(sel)); }catch(_){} };
 const planOf = k=>{ const [s,i]=k.split(":"); const sv=D.services[s]; return sv&&sv.plans[+i] ? {svc:s, sv, p:sv.plans[+i]} : null; };
+// 저장해 둔 구독은 요금제 이름(pn)으로 다시 찾는다. 요금제가 늘거나 빠지면 순서가 밀려 다른 요금제로 바뀌거나 빈 줄이 남던 것(12/29)
+sel = sel.map(x=>{ if(x.k.startsWith("c:") || !x.pn) return x; const s = x.k.split(":")[0], sv = D.services[s], i = sv ? sv.plans.findIndex(p=>p.n===x.pn) : -1; return i<0 ? null : Object.assign(x, {k: s+":"+i}); })
+  .filter(x=>x && (x.k.startsWith("c:") || planOf(x.k)));
 // 한 달 원화(연간 결제를 켜면 연간 가격 기준)
 function monthly(x){
   if(x.k.startsWith("c:")) return (x.cur==="krw" ? x.price : x.price*FX) * (x.q||1);
@@ -65,7 +68,7 @@ function renderSum(){
 }
 const all = ()=>{ renderSvc(); renderList(); renderSum(); save(); };
 $("sSvc").addEventListener("click", e=>{ const b=e.target.closest("button[data-k]"); if(!b) return; const k=b.dataset.k, i=sel.findIndex(x=>x.k===k);
-  if(i>=0) sel.splice(i,1); else sel.push({k, q:1, y:false}); all(); });
+  if(i>=0) sel.splice(i,1); else sel.push({k, pn:planOf(k).p.n, q:1, y:false}); all(); });
 $("sList").addEventListener("click", e=>{ const b=e.target.closest("button[data-rm]"); if(!b) return; sel.splice(+b.dataset.rm,1); all(); });
 $("sList").addEventListener("change", e=>{ const t=e.target;
   if(t.dataset.y!=null){ sel[+t.dataset.y].y = t.checked; all(); }

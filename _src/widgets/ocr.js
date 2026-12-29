@@ -129,7 +129,7 @@ $("oRun").addEventListener("click", async ()=>{
     if(uniq.length){ $("oLow").hidden=false; $("oLow").innerHTML = `<b>확신이 낮은 글자 ${low.length}곳</b>(원본과 대조해 보세요): ${uniq.map(x=>`<span>${esc(x)}</span>`).join("")}`; }
     $("oStatus").textContent = "다 읽었습니다.";
   }catch(err){
-    $("oStatus").textContent = (err && err.message) ? `읽지 못했습니다: ${err.message}` : "읽지 못했습니다. 새로고침한 뒤 다시 해 보세요.";
+    $("oStatus").textContent = "읽지 못했습니다. " + toolErr(err, "새로고침한 뒤 다시 해 보세요.");
     try{ if(worker){ await worker.terminate(); } }catch(_){}
     worker = null; workerLang = "";
   }finally{

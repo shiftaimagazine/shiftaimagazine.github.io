@@ -19,6 +19,7 @@ function draw(){
     : it.url ? `<div class="hitem"><img class="hthumb" src="${it.url}" alt=""><div><b>${esc(it.out)}</b><span>${kb(it.blob.size)} · 원본 ${kb(it.size)}</span></div><a class="ghost" href="${it.url}" download="${esc(it.out)}">내려받기</a></div>`
     : `<div class="hitem wait"><div class="hthumb"></div><div><b>${esc(it.name)}</b><span>바꾸는 중…</span></div></div>`).join("");
   $("hZip").disabled = !items.some(it=>it.blob) || busy>0;
+  $("hZip").hidden = items.length < 2;   // 한 장이면 위 '내려받기' 하나로 충분
   if(total){ $("hBar").hidden = busy===0; $("hBar").firstElementChild.style.width = Math.round(done/total*100)+"%"; }
 }
 async function convert(it, file){
@@ -31,7 +32,7 @@ async function convert(it, file){
     it.blob = blob; it.url = URL.createObjectURL(blob);
     it.out = (it.name.replace(/\.(heic|heif)$/i,"") || "photo") + (t==="image/png" ? ".png" : ".jpg");
   }catch(e){ it.err = "바꾸지 못했습니다. HEIC 파일이 맞는지, 손상되지 않았는지 확인하세요."; }
-  finally{ done++; busy--; draw(); if(!busy) $("hStatus").textContent = `${items.filter(x=>x.blob).length}장을 바꿨습니다.`; }
+  finally{ done++; busy--; draw(); if(!busy) { const n = items.filter(x=>x.blob).length, bad = items.length - n; $("hStatus").textContent = !n ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : `${n}장을 바꿨습니다.${bad ? ` ${bad}장은 바꾸지 못했습니다.` : ""}`; } }
 }
 function add(list){
   let skipped = 0;

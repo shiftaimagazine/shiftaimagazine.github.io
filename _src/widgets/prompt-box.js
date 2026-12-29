@@ -81,7 +81,7 @@ function preview(){
   const vals = {...D.vals}; $("pbFields").querySelectorAll("[data-b]").forEach(el=>vals[el.dataset.b] = el.value);
   $("pbPrev").innerHTML = fillHtml(it.p, vals);
   const left = blanks(it.p).filter(n=>!(vals[n]||"").trim());
-  $("pbLeft").textContent = left.length ? `아직 안 채운 빈칸: ${left.join(", ")} — 비워 두면 [ ] 그대로 복사됩니다.` : "";
+  $("pbLeft").textContent = left.length ? `아직 안 채운 빈칸: ${left.join(", ")} · 비워 두면 [ ] 그대로 복사됩니다.` : "";
 }
 function curVals(){ const vals = {}; $("pbFields").querySelectorAll("[data-b]").forEach(el=>vals[el.dataset.b] = el.value); return vals; }
 

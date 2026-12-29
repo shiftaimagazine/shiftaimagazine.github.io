@@ -13,7 +13,7 @@ const val = n=>document.querySelector(`input[name=${n}]:checked`).value;
 let toastT; const toast = m=>{ const t=$("toast"); if(!t) return; t.textContent=m; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),2600); };
 const script = (src, test)=> test() ? Promise.resolve() : new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=()=>no(new Error("load")); document.head.appendChild(s); });
 const kb = n=>n>=1048576 ? (n/1048576).toFixed(1)+"MB" : Math.max(1,Math.round(n/1024))+"KB";
-const NAMES = {"utf-8-bom":"UTF-8(BOM 있음)", "utf-8":"UTF-8(BOM 없음)", "euc-kr":"EUC-KR(CP949)", "repair":"UTF-8 — 엑셀이 깨진 채 저장한 파일", "utf-16le":"UTF-16(유니코드 텍스트)", "utf-16be":"UTF-16(빅 엔디언)", "ascii":"영문·숫자만(어느 방식이든 같음)"};
+const NAMES = {"utf-8-bom":"UTF-8(BOM 있음)", "utf-8":"UTF-8(BOM 없음)", "euc-kr":"EUC-KR(CP949)", "repair":"UTF-8(엑셀이 깨진 채 저장한 파일)", "utf-16le":"UTF-16(유니코드 텍스트)", "utf-16be":"UTF-16(빅 엔디언)", "ascii":"영문·숫자만(어느 방식이든 같음)"};
 let files = [], cur = 0;
 
 // ---------- 읽기 ----------
@@ -94,7 +94,7 @@ function list(){
 function preview(){
   const f = files[cur]; if(!f) return;
   const r = readAs(f), sep = guessSep(r.text), rows = parse(r.text.slice(0, 200000), sep, PREV), cols = Math.max(1, ...rows.map(x=>x.length));
-  $("ckPrevName").textContent = `${f.name} — 앞 ${rows.length}줄 미리 보기 (${NAMES[r.enc] || r.enc}로 읽음)`;
+  $("ckPrevName").textContent = `${f.name} 앞 ${rows.length}줄 미리 보기 · ${NAMES[r.enc] || r.enc}로 읽음`;
   $("ckPrev").innerHTML = rows.map((x,i)=>`<tr>${Array.from({length:Math.min(cols, 12)}, (_,j)=>`<${i===0?"th":"td"}>${esc(x[j]??"")}</${i===0?"th":"td"}>`).join("")}</tr>`).join("");
   $("ckPrevNote").textContent = cols > 12 ? `열이 ${cols}개라 앞 12개만 보여 줍니다.` : "";
   $("ckSepNow").textContent = `지금 구분 기호: ${({",":"쉼표", "\t":"탭", ";":"세미콜론", "|":"세로선"})[sep]}`;
@@ -103,8 +103,8 @@ function preview(){
 function note(){
   const f = files[cur]; if(!f) return; const r = readAs(f), mode = val("ckTo"), L = [];
   if(r.enc==="utf-8-bom" && mode==="bom") L.push("이미 엑셀용 UTF-8(BOM 있음)입니다. 그래도 깨진다면 파일을 연 프로그램 쪽 문제일 수 있습니다.");
-  if(r.enc==="utf-8" && mode==="bom") L.push("UTF-8 파일에 BOM을 붙입니다 — 엑셀에서 한글 깨짐이 사라집니다.");
-  if(r.enc==="euc-kr" && mode==="bom") L.push("EUC-KR(CP949) 파일을 UTF-8로 바꿉니다 — 맥·구글 시트에서도 한글이 보입니다.");
+  if(r.enc==="utf-8" && mode==="bom") L.push("UTF-8 파일에 BOM을 붙입니다. 엑셀에서 한글이 깨지지 않습니다.");
+  if(r.enc==="euc-kr" && mode==="bom") L.push("EUC-KR(CP949) 파일을 UTF-8로 바꿉니다. 맥·구글 시트에서도 한글이 보입니다.");
   if(r.enc==="repair") L.push(r.broken ? `엑셀이 한글이 깨진 채로 저장해서 글자 대부분이 지워진 파일입니다(되살릴 수 없는 곳 ${r.lost}곳). 이 파일은 고칠 수 없으니 처음 받은 원래 파일(다운로드한 그대로)로 다시 해 보세요.`
     : `엑셀이 잘못 열고 저장한 UTF-8 파일로 보입니다. 되살리지 못한 ${r.lost}곳은 '�'로 남습니다. 원래 파일이 있으면 그것으로 하세요.`);
   if(mode==="cp949"){ const {miss} = toCP949(r.text.slice(0, 2000000)); L.push(miss ? `EUC-KR(CP949)에 없는 글자 ${miss}개가 '?'로 바뀝니다(이모지 등).` : "모든 글자를 EUC-KR(CP949)로 바꿀 수 있습니다."); }
@@ -115,8 +115,10 @@ async function add(fs){
   fs = [...fs].filter(f=>/\.(csv|tsv|txt)$/i.test(f.name) || /csv|text\/plain/.test(f.type));
   if(!fs.length){ toast("CSV·TSV·TXT 파일만 넣을 수 있습니다"); return; }
   if(files.length + fs.length > MAX){ toast(`한 번에 ${MAX}개까지 넣을 수 있습니다`); fs = fs.slice(0, MAX - files.length); }
-  for(const f of fs){ if(f.size > MAXB){ toast(`${f.name}: 50MB보다 큰 파일은 넣을 수 없습니다`); continue; }
+  for(const f of fs){ if(!f.size){ toast(`${f.name}: 내용이 없는 빈 파일입니다`); continue; }
+    if(f.size > MAXB){ toast(`${f.name}: 50MB보다 큰 파일은 넣을 수 없습니다`); continue; }
     const bytes = new Uint8Array(await f.arrayBuffer()); files.push({name:f.name, bytes, auto:sniff(bytes)}); }
+  if(!files.length) return;
   cur = files.length - 1; $("ckForce").value = "auto";
   $("ckStatus").textContent = `${files.length}개 파일의 글자 방식을 알아냈습니다. 미리 보기에서 한글이 제대로 보이는지 확인하세요.`;
   refresh();

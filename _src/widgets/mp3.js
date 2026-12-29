@@ -191,7 +191,7 @@ async function pump(){
   }
   running = false;
   const ok = items.filter(x=>x.state==="ok");
-  $("m3Status").textContent = items.length ? `${ok.length}개를 MP3로 바꿨습니다.` : "파일을 넣으면 바로 MP3로 바꿉니다.";
+  $("m3Status").textContent = items.length && !ok.length ? "바꾸지 못했습니다. 목록에 적힌 이유를 확인하세요." : items.length ? `${ok.length}개를 MP3로 바꿨습니다.${items.length>ok.length ? ` ${items.length-ok.length}개는 바꾸지 못했습니다.` : ""}` : "파일을 넣으면 바로 MP3로 바꿉니다.";
   draw();
 }
 
