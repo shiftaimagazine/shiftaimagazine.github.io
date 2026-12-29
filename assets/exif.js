@@ -212,7 +212,7 @@ async function handle(it, file){
     it.blob = new Blob([out], {type: file.type || {jpg:"image/jpeg",png:"image/png",webp:"image/webp"}[k]});
     it.url = URL.createObjectURL(it.blob); it.size = u.length; it.ok = true;
     it.thumbUrl = URL.createObjectURL(it.blob);
-  }catch(e){ it.err = e.message || "읽지 못했습니다."; }
+  }catch(e){ it.err = toolErr(e, "읽지 못했습니다."); }
   draw();
 }
 function draw(){

@@ -104,7 +104,7 @@ async function go(){
     const out = await doc.save(), name = K.safeName($("pnName").value, "문서-쪽번호") + ".pdf";
     K.save(out, name);
     $("pnHint").textContent = `${m.size}쪽에 번호를 넣었습니다(${K.kb(out.length)}). 내려받기가 시작되지 않으면 버튼을 다시 누르세요.`;
-  }catch(e){ $("pnHint").innerHTML = e.locked ? K.LOCKED : K.esc(e.message || "만들지 못했습니다."); }
+  }catch(e){ $("pnHint").innerHTML = e.locked ? K.LOCKED : K.esc(toolErr(e, "만들지 못했습니다.")); }
   busy = false; $("pnBar").hidden = true; $("pnBar").firstElementChild.style.width = "0"; draw();
 }
 

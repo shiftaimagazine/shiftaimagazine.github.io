@@ -110,7 +110,7 @@ async function render(){
   const off = document.createElement("canvas"); off.width = off.height = 720; drawQR(off.getContext("2d"), 720);
   const ok = await readBack(off, text); if(my !== busy) return;
   read.className = "qcread " + (ok ? "ok" : ok===false ? "no" : "");
-  read.textContent = ok ? "✓ 읽힘 — 다시 읽어 보니 넣은 내용과 똑같이 나옵니다." : ok===false ? "! 이 브라우저의 확인 도구로는 읽지 못했습니다. 휴대폰 카메라로 꼭 비춰 보고, 안 읽히면 로고를 빼거나 네모 점을 고르거나 색 차이를 키우세요." : "읽힘 확인 도구를 불러오지 못했습니다. 휴대폰 카메라로 직접 비춰 확인하세요.";
+  read.textContent = ok ? "✓ 읽힘 · 다시 읽어 보니 넣은 내용과 똑같이 나옵니다." : ok===false ? "! 이 브라우저의 확인 도구로는 읽지 못했습니다. 휴대폰 카메라로 꼭 비춰 보고, 안 읽히면 로고를 빼거나 네모 점을 고르거나 색 차이를 키우세요." : "읽힘 확인 도구를 불러오지 못했습니다. 휴대폰 카메라로 직접 비춰 확인하세요.";
 }
 let t0; const later = ()=>{ clearTimeout(t0); t0 = setTimeout(render, 180); };
 

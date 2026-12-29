@@ -13,7 +13,7 @@ const kind = ()=>document.querySelector("input[name=wmKind]:checked").value;
 const say = m=>{ $("wmStatus").innerHTML = m; };
 const toast = m=>K ? K.toast(m) : null;
 const today = ()=>{ const d = new Date(); return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`; };
-const opt = ()=>({kind: kind(), text: $("wmText").value.trim(), pos: $("wmPos").value, ang: $("wmPos").value==="center"||$("wmPos").value==="tile" ? +$("wmAngle").value : 0,
+const opt = ()=>({kind: kind(), text: $("wmText").value.trim().replace(/ⓒ/g,"©").replace(/ⓡ/gi,"®"), pos: $("wmPos").value, ang: $("wmPos").value==="center"||$("wmPos").value==="tile" ? +$("wmAngle").value : 0,
   color: $("wmColor").value, size: +$("wmSize").value/100, alpha: +$("wmAlpha").value/100});
 const ready = o=>o.kind==="text" ? !!o.text : !!logo;
 
@@ -58,6 +58,9 @@ function paint(x, W, H, k, o){
 // PDF 쪽 위에 얹기
 async function stampPdf(doc, L, o){
   const font = o.kind==="text" ? await K.font(doc, "Bold") : null;
+  // 글꼴에 없는 글자(이모지 등)는 PDF 에 빈 네모로 찍힌다. 미리 보기에는 보여서 모르고 넘어가던 것을 만들기 전에 알린다(12/29)
+  const fk = font && font.embedder && font.embedder.font, miss = fk ? [...new Set(o.text)].filter(c=>!/\s/.test(c) && !fk.hasGlyphForCodePoint(c.codePointAt(0))) : [];
+  if(miss.length) throw new Error(`PDF에 넣을 수 없는 글자가 있습니다(${miss.join(" ")}). 이 글자를 빼거나 '지우기 어렵게'를 켜 주세요.`);
   const img = o.kind==="logo" ? (logo.png ? await doc.embedPng(logo.bytes) : await doc.embedJpg(logo.bytes)) : null;
   const color = K.hex(o.color), n = doc.getPageCount();
   for(let i=0;i<n;i++){
@@ -193,10 +196,10 @@ async function go(){
       outs = res;
       $("wmOut").innerHTML = res.map(r=>`<div class="hitem"><img class="hthumb" src="${r.url}" alt=""><div><b>${K.esc(r.name)}</b><span>${K.kb(r.blob.size)}</span></div><a class="ghost" href="${r.url}" download="${K.esc(r.name)}">내려받기</a></div>`).join("");
       if(res.length===1){ K.save(res[0].blob, res[0].name); $("wmHint").textContent = "워터마크를 넣은 사진을 내려받았습니다."; }
-      else { const Z = await K.zip(), z = new Z(); res.forEach(r=>z.file(r.name, r.blob)); K.save(await z.generateAsync({type:"blob"}), "워터마크-사진.zip", "application/zip");
+      else { const Z = await K.zip(), z = new Z(); const used = {}; res.forEach(r=>{ let n = r.name, k = 2; while(used[n]) n = r.name.replace(/(\.\w+)$/, `-${k++}$1`); used[n] = 1; z.file(n, r.blob); }); K.save(await z.generateAsync({type:"blob"}), "워터마크-사진.zip", "application/zip");
         $("wmHint").textContent = `사진 ${res.length}장을 ZIP으로 내려받았습니다. 하나씩 받으려면 위 목록을 쓰세요.`; }
     }
-  }catch(e){ $("wmHint").innerHTML = e.locked ? K.LOCKED : K.esc(e.message || "만들지 못했습니다."); }
+  }catch(e){ $("wmHint").innerHTML = e.locked ? K.LOCKED : K.esc(toolErr(e, "만들지 못했습니다.")); }
   busy = false; bar(null); $("wmGo").disabled = !mode || !ready(opt());
 }
 
@@ -210,7 +213,7 @@ document.querySelectorAll(".wmchips button").forEach(b=>b.addEventListener("clic
 }));
 function posChanged(){ const p = $("wmPos").value; $("wmAngle").disabled = !(p==="center"||p==="tile"); $("wmSize").value = SIZE0[p]; $("wmSizeV").textContent = SIZE0[p] + "%"; preview(); }
 $("wmPos").addEventListener("change", posChanged);
-["wmText","wmAngle","wmColor","wmFlat"].forEach(id=>{ $(id).addEventListener("input", preview); $(id).addEventListener("change", preview); });
+["wmText","wmAngle","wmColor","wmFlat"].forEach(id=>{ $(id).addEventListener("input", preview); if(id!=="wmText") $(id).addEventListener("change", preview); });   // 글자 칸의 change 는 받기 버튼을 누르는 순간 와서 안내 문구를 지웠음
 $("wmSize").addEventListener("input", ()=>{ $("wmSizeV").textContent = $("wmSize").value + "%"; preview(); });
 $("wmAlpha").addEventListener("input", ()=>{ $("wmAlphaV").textContent = $("wmAlpha").value + "%"; preview(); });
 $("wmGo").addEventListener("click", go);

@@ -190,7 +190,7 @@ if($("pjDrop")) (function(){
       const L = await lib();
       doc = await L.getDocument({data: new Uint8Array(await f.arrayBuffer()), cMapUrl:"/lib/pdfjs/cmaps/", cMapPacked:true, isEvalSupported:false}).promise;
       n = doc.numPages; say(`${n}쪽`); $("pjDropS").textContent = `${f.name} · 다른 PDF를 넣으면 바뀝니다`; $("pjPickRow").hidden = false;
-      $("pjPages").innerHTML = Array.from({length:n}, (_,i)=>`<button type="button" class="pmpg" data-p="${i+1}" aria-label="${i+1}쪽"><canvas></canvas><span>${i+1}</span></button>`).join("");
+      $("pjPages").innerHTML = Array.from({length:n}, (_,i)=>`<button type="button" class="pmpg" data-p="${i+1}"><canvas></canvas><span>${i+1}<i class="sr">쪽</i></span></button>`).join("");
       thumbs(); sync();
     }catch(e){ doc = null; say(/password/i.test(e && e.name || "") ? "암호가 걸린 PDF라 열 수 없습니다." : "PDF를 열지 못했습니다. 손상되었거나 PDF가 아닌 파일입니다."); sync(); }
   }

@@ -54,7 +54,7 @@ async function add(list){
       if(cur < 0) cur = 0;
     }catch(e){ console.warn(e); toast(isHeic(f) ? "HEIC 사진을 열지 못했습니다. HEIC → JPG 변환 도구로 먼저 바꿔 보세요" : "열 수 없는 사진이 있습니다"); }
   }
-  $("bgWork").hidden = !photos.length; thumbs(); paint(); run();
+  $("bgWork").hidden = $("bgOut").hidden = !photos.length; thumbs(); paint(); run();
 }
 async function run(){
   if(running) return; running = true;
@@ -164,7 +164,7 @@ $("bgZip").addEventListener("click", async ()=>{ await script(ZIP, ()=>!!window.
 $("bgRetry").addEventListener("click", ()=>{ photos.forEach(p=>{ if(p.state==="err") p.state = "wait"; }); run(); });
 $("bgUndo").addEventListener("click", ()=>{ const p = photos[cur]; if(p && p.undo.length){ p.alpha = p.undo.pop(); p.dirty = true; paint(); } });
 $("bgReset").addEventListener("click", ()=>{ const p = photos[cur]; if(p && p.first){ p.undo.push(p.alpha); p.alpha = p.first.slice(); p.dirty = true; paint(); } });
-$("bgRemove").addEventListener("click", ()=>{ if(cur<0 || photos[cur].state==="run") return; photos.splice(cur,1); cur = Math.min(cur, photos.length-1); cutFor = null; $("bgWork").hidden = !photos.length; thumbs(); paint(); });
+$("bgRemove").addEventListener("click", ()=>{ if(cur<0 || photos[cur].state==="run") return; photos.splice(cur,1); cur = Math.min(cur, photos.length-1); cutFor = null; $("bgWork").hidden = $("bgOut").hidden = !photos.length; thumbs(); paint(); });
 $("bgList").addEventListener("click", e=>{ const b = e.target.closest("[data-pick]"); if(b){ cur = +b.dataset.pick; thumbs(); paint(); } });
 document.querySelectorAll("input[name=bgBg]").forEach(r=>r.addEventListener("change", paint));
 $("bgColor").addEventListener("input", ()=>{ document.querySelector("input[name=bgBg][value=color]").checked = true; paint(); });

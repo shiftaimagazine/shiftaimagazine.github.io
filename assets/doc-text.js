@@ -12,11 +12,32 @@ const kids = (el, name)=>el ? Array.from(el.children).filter(c=>c.localName===na
 const kid = (el, name)=>kids(el, name)[0] || null;
 const desc = (el, name)=>el ? Array.from(el.getElementsByTagNameNS("*", name)) : [];
 const attr = (el, name)=>{ if(!el) return null; if(el.hasAttribute(name)) return el.getAttribute(name); for(const a of el.attributes) if(a.localName===name) return a.value; return null; };
-const clean = s=>String(s||"").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/g,"").replace(/[  　]+/g," ");
+// 한글 전용 글자(사용자 정의 영역): 옛 따옴표·낫표·네모 번호를 보통 글자로
+const HPUA = {"\u{F0850}":"‘","\u{F0851}":"’","\u{F0852}":"“","\u{F0853}":"”","\u{F0854}":"『","\u{F0855}":"』"};
+const hpua = s=>/[\uDB80-\uDBBF]/.test(s) ? s.replace(/[\u{F0850}-\u{F0855}\u{F02B1}-\u{F02BA}]/gu, c=>HPUA[c] || `[${c.codePointAt(0) - 0xF02B0}]`) : s;
+const clean = s=>hpua(String(s||"").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/g,"").replace(/[  　]+/g," "));
 class DocErr extends Error {}
 
 // ---------- 결과 모양(블록) ----------
 // {t:"h", lv, s} 제목 · {t:"p", s} 문단 · {t:"li", s, lv, mk} 목록 · {t:"tbl", rows:[[{s,cs,rs}]]} 표 · {t:"slide", n, s, hide} · {t:"memo", s} 발표자 메모 · {t:"img"} 그림 자리
+
+// ---------- 모양 살리기(opt.rich: 문서 → PDF 도구에서만. 글자만 쓰는 다른 도구의 결과는 그대로) ----------
+// 문단·제목·목록 블록에 rich:1 과 rs:[{x, b, i, un, s, col, hl, v, sz, u}]·al·il·fi·ir·sb·sa·lh·blank 를, 표에 rich:{nr, nc, cells:[{r,c,rs,cs,bl,bg,va,bd}], w, tw, pw, hd, mh, al} 를 덧붙인다(길이는 모두 pt).
+function runBag(){
+  const R = [];
+  return {R, put(x, f){ if(!x || (f && f.hide)) return; const l = R[R.length-1]; if(l && l.f===f) l.x += x; else R.push({x, f}); },
+    take(lead){ const L = []; for(const r of R.splice(0)){ const x = hpua(r.x.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"").replace(/\u00a0/g," ").replace(/\u3000/g,"  ")); if(!x) continue; const f = r.f || {}, l = L[L.length-1]; if(l && l.k===(r.k = JSON.stringify(f))) l.o.x += x; else L.push({k: r.k ?? JSON.stringify(f), o:{...f, x}}); }
+      const O = L.map(l=>l.o); if(lead) while(O.length){ O[0].x = O[0].x.replace(/^\s+/, ""); if(O[0].x) break; O.shift(); }
+      while(O.length){ const e = O[O.length-1]; if(e.un && !lead && /^[ _]+$/.test(e.x)) break; e.x = e.x.replace(/\s+$/, ""); if(e.x) break; O.pop(); }
+      return O; }};
+}
+const allImg = L=>L.flatMap(b=>b.t==="img" ? [b] : b.t==="tbl" && b.rich ? b.rich.cells.flatMap(c=>allImg(c.bl)) : []);
+const hex6 = v=>{ const m = /^#?([0-9A-F]{6})$/i.exec(v||""); return m ? m[1].toUpperCase() : null; };
+// 칸 너비 목록에서 열 너비 풀기: 안 합친 칸 먼저, 나머지는 합친 칸에서 남은 만큼 나눈다
+function colWidths(cells, nc, tw){
+  const w = Array(nc).fill(0); cells.forEach(c=>{ if(c.cs===1 && c.w > 0) w[c.c] = Math.max(w[c.c], c.w); });
+  cells.filter(c=>c.cs > 1 && c.w > 0).sort((a,b)=>a.cs-b.cs).forEach(c=>{ let have = 0, no = []; for(let i=c.c;i<c.c+c.cs && i<nc;i++){ if(w[i]) have += w[i]; else no.push(i); } if(no.length && c.w > have) no.forEach(i=>w[i] = (c.w - have)/no.length); });
+  const known = w.filter(Boolean), avg = known.length ? known.reduce((a,v)=>a+v,0)/known.length : (tw || 400)/nc; return w.map(v=>v || Math.min(avg, 20)); }
 
 // 한글 문단 번호 모양(HWPX 이름 = HWP 5.0 번호 모양 순서)
 const HSHAPE = ["DIGIT","CIRCLED_DIGIT","ROMAN_CAPITAL","ROMAN_SMALL","LATIN_CAPITAL","LATIN_SMALL","CIRCLED_LATIN_CAPITAL","CIRCLED_LATIN_SMALL","HANGUL_SYLLABLE","CIRCLED_HANGUL_SYLLABLE","HANGUL_JAMO","CIRCLED_HANGUL_JAMO","HANGUL_PHONETIC","IDEOGRAPH","CIRCLED_IDEOGRAPH"];
@@ -107,7 +128,7 @@ function records(u8){
   }
   return root;
 }
-const T_BIN = 18, T_NUM = 23, T_BULLET = 24, T_PSHAPE = 25, T_STYLE = 26, T_PARA = 66, T_TEXT = 67, T_CTRL = 71, T_LIST = 72, T_TABLE = 77, T_PIC = 85, T_EQ = 88;
+const T_BIN = 18, T_BORDER = 20, T_CSHAPE = 21, T_PCS = 68, T_PAGE = 73, T_NUM = 23, T_BULLET = 24, T_PSHAPE = 25, T_STYLE = 26, T_PARA = 66, T_TEXT = 67, T_CTRL = 71, T_LIST = 72, T_TABLE = 77, T_PIC = 85, T_EQ = 88;
 const u16 = (d,o)=>o+2<=d.length ? d[o] | (d[o+1]<<8) : 0, u32 = (d,o)=>o+4<=d.length ? (d[o] | (d[o+1]<<8) | (d[o+2]<<16) | (d[o+3]<<24))>>>0 : 0;
 const ctrlId = d=>{ const v = u32(d,0); return String.fromCharCode((v>>>24)&255, (v>>>16)&255, (v>>>8)&255, v&255); };
 const wstr = (d,o,n)=>{ let s = ""; for(let i=0;i<n && o+i*2+1<d.length;i++) s += String.fromCharCode(u16(d,o+i*2)); return s; };
@@ -130,10 +151,14 @@ async function parseHwp(buf, opt){
     throw new DocErr("배포용(읽기 전용) 한글 문서라 글자를 꺼낼 수 없습니다.");
   }
   // DocInfo: 스타일 이름(제목·개요) · 문단 모양(문단 머리 종류) · 문단 번호 · 글머리표
-  const styles = [], pshapes = [], nums = [], bullets = [], bins = [];
+  const styles = [], pshapes = [], nums = [], bullets = [], bins = [], cshapes = [], fills = [], rich = !!opt.rich;
+  const rgbOf = (d,o)=>[d[o], d[o+1], d[o+2]].map(v=>(v||0).toString(16).padStart(2,"0")).join("").toUpperCase(), i32 = (d,o)=>u32(d,o) | 0;
+  const BW = [0.28,0.34,0.43,0.57,0.71,0.85,1.13,1.42,1.7,1.98,2.83,4.25,5.67,8.5,11.3,14.2];   // 테두리 굵기 번호(0.1~5mm) → pt
   try{ const di = await getS("DocInfo"); if(di){ const walkS = r=>{ for(const k of r.kids){ const d = k.data;
       if(k.tag===T_STYLE){ const n = u16(d,0); styles.push(wstr(d,2,n)); }
-      else if(k.tag===T_PSHAPE){ const a = u32(d,0); pshapes.push({head:(a>>>23)&3, lv:(a>>>25)&7, ref:u16(d,30)}); }
+      else if(k.tag===T_PSHAPE){ const a = u32(d,0); pshapes.push({head:(a>>>23)&3, lv:(a>>>25)&7, ref:u16(d,30), ...(rich ? hwpParaFmt([0,0,"right","center"][(a>>>2)&7] || null, i32(d,4)/200, i32(d,8)/200, i32(d,12)/200, i32(d,16)/200, i32(d,20)/200, (a&3)===0 ? i32(d,24) : 0) : {})}); }
+      else if(k.tag===T_CSHAPE && rich){ const a = u32(d,46), bg = u32(d,60); cshapes.push({sz: i32(d,42)/100*((d[28]||100)/100) || 10, ...(a&2 ? {b:1} : {}), ...(a&1 ? {i:1} : {}), ...((a>>>2&3)===1 ? {un:1} : {}), ...((a>>>18&7) ? {s:1} : {}), ...(a>>>15&1 ? {v:1} : a>>>16&1 ? {v:-1} : {}), ...(u32(d,52)&0xFFFFFF ? {col: rgbOf(d,52)} : {}), ...(bg<0x1000000 && (bg&0xFFFFFF)!==0xFFFFFF && d.length >= 64 ? {hl: rgbOf(d,60)} : {})}); }
+      else if(k.tag===T_BORDER && rich){ const S = i=>d[2+i*6] ? {w: BW[d[3+i*6]] || 0.4, c: rgbOf(d,4+i*6)} : null, bc = u32(d,36); fills.push({bd:[S(2), S(1), S(3), S(0)], bg: (u32(d,32)&1) && bc < 0x1000000 && bc!==0xFFFFFF ? rgbOf(d,36) : null}); }
       else if(k.tag===T_BULLET) bullets.push(bulletChar(String.fromCharCode(u16(d,12))));
       else if(k.tag===T_BIN){ const a = u16(d,0), type = a & 15;   // 그림 목록: 0 = 바깥 파일 연결(못 읽음) · 1 = 파일 안 BinData · 2 = OLE
         bins.push(type===1 || type===2 ? {id:u16(d,2), ext: type===1 ? wstr(d,6,u16(d,4)).toLowerCase() : "ole", comp:(a>>>4)&3} : null); }
@@ -144,14 +169,20 @@ async function parseHwp(buf, opt){
       walkS(k); } }; walkS(records(di)); } }catch(_){}
   const secs = f.list().filter(p=>/^BodyText\/Section\d+$/.test(p)).sort((a,b)=>+a.match(/\d+$/)[0] - +b.match(/\d+$/)[0]);
   if(!secs.length) throw new DocErr("한글 파일에서 본문을 찾지 못했습니다.");
-  const blocks = [], notes = [];
+  const blocks = [], notes = [], meta = {sections: secs.length}, pg = {};
   for(const sp of secs){
     let raw; try{ raw = await getS(sp); }catch(e){ warn.push(`${sp.replace("BodyText/Section","")}번째 구역을 읽지 못했습니다.`); continue; }
-    hwpList(records(raw).kids, blocks, {opt, styles, pshapes, nums, bullets, heads:{}, notes, depth:0});
+    if(rich && blocks.length) blocks.push({t:"pb"});
+    hwpList(records(raw).kids, blocks, {opt, styles, pshapes, nums, bullets, heads:{}, notes, depth:0, rich, cshapes, fills, pg, meta});
   }
+  if(rich) meta.land = !!pg.land;
   if(opt.imgData) await hwpImgData(f, blocks, bins, zipped);
-  return {blocks, notes, warn, meta:{sections: secs.length}};
+  return {blocks, notes, warn, meta};
 }
+// 한글 문단 모양 → 블록에 덧붙일 값. 첫 줄 들여쓰기가 음수(내어쓰기)면 둘째 줄부터 들어간다
+function hwpParaFmt(al, left, right, ind, sb, sa, pct){
+  const f = {}; if(al) f.al = al; const il = left + Math.max(0, -ind); if(il > 0.5) f.il = Math.min(il, 400); if(Math.abs(ind) > 0.5) f.fi = Math.max(-400, Math.min(ind, 400)); if(right > 0.5) f.ir = right;
+  if(sb > 0.2) f.sb = sb; if(sa > 0.2) f.sa = sa; f.lh = pct >= 60 && pct <= 500 ? Math.max(1.15, Math.min(pct/100, 2.4)) : 1.6; return {pf: f}; }
 // HWP 그림 바이트 붙이기(opt.imgData): 그림 개체의 BinItem 번호 → DocInfo 그림 목록(1부터) → BinData/BIN000N.확장자 스트림.
 // 압축은 그림마다(0 = 문서 설정 따름 · 1 = 압축 · 2 = 안 함). 실제 바이트 앞부분으로 형식을 다시 정한다(확장자가 틀린 파일이 있어서).
 const sniff = d=>d[0]===0x89 && d[1]===0x50 ? "png" : d[0]===0xFF && d[1]===0xD8 ? "jpg" : d[0]===0x47 && d[1]===0x49 && d[2]===0x46 ? "gif" : d[0]===0x42 && d[1]===0x4D ? "bmp"
@@ -172,7 +203,7 @@ async function hwpImgData(f, blocks, bins, zipped){
     }
     return cache[key] = out ? {data: out, ext: sniff(out) || it.ext} : null;
   };
-  const pics = blocks.filter(b=>b.t==="img" && b.bin);
+  const pics = allImg(blocks).filter(b=>b.bin);
   for(const b of pics){ try{ const r = await load(b.bin); if(r){ b.data = r.data; b.ext = r.ext; } }catch(_){} }
   // 번호로 하나도 못 찾았으면(드문 저장 방식) 그림 목록 차례대로 붙인다
   if(pics.length && !pics.some(b=>b.data)){ let i = 0;
@@ -191,56 +222,69 @@ function hwpList(recs, out, ctx){
 function hwpPara(pr, out, ctx){
   const text = pr.kids.find(k=>k.tag===T_TEXT), ctrls = pr.kids.filter(k=>k.tag===T_CTRL);
   const styleId = pr.data[10], style = ctx.styles[styleId] || "", ps = ctx.pshapes[u16(pr.data, 8)];
-  let s = "", ci = 0, head = null;
+  let s = "", ci = 0, head = null, any = false;
+  // 글자 모양: 문단 안 글자 자리(16비트 단위)마다 모양 번호
+  const bag = ctx.rich ? runBag() : null, pcs = ctx.rich ? pr.kids.find(k=>k.tag===T_PCS) : null, pf = ctx.rich ? {rich:1, ...((ps && ps.pf) || {})} : null, spans = [];
+  if(pcs) for(let o=0; o+8<=pcs.data.length; o+=8) spans.push([u32(pcs.data,o), ctx.cshapes[u32(pcs.data,o+4)]]);
+  let sp = 0; const fmtAt = pos=>{ while(sp+1 < spans.length && spans[sp+1][0] <= pos) sp++; return spans[sp] ? spans[sp][1] : null; };
+  const putS = (x, o)=>{ s += x; if(bag) bag.put(x, fmtAt(o>>1)); };
+  if(bag && (pr.data[11] & 4) && !ctx.depth && out.length) out.push({t:"pb"});
   const flush = ()=>{ let t = clean(s).replace(/[ \t]+$/gm,""); s = "";
-    if(!t.trim()) return;
+    if(!t.trim()){ if(bag) bag.R.length = 0; return; }
+    any = true; const first = head==null;
     if(head==null){ head = "";   // 문단 머리(자동 번호·글머리표)는 문단의 첫 줄에 한 번만
       if(ps && ps.head===3) head = ctx.bullets[ps.ref-1] || "•";
       else if(ps && (ps.head===1 || ps.head===2)) head = headMark(ctx.heads, ps.head===1 ? "o" : "n"+ps.ref, ctx.nums[ps.head===1 ? 0 : ps.ref-1], ps.lv);
     }
     const lv = ctx.depth ? 0 : headOf(style), body = t.replace(/^\s+/, "");
-    if(lv && t.length <= 120 && !t.includes("\n")) out.push({t:"h", lv, s:(head ? head + " " : "") + body.trim()});
-    else if(head){ out.push({t:"li", s:body, lv: ps ? ps.lv : 0, mk: head}); head = ""; }
-    else out.push({t:"p", s:t}); };
+    let R = {}; if(bag){ const rs = bag.take(!!(lv || head)); if(lv && head && rs.length) rs.unshift({...rs[0], x: head + " "}); R = {...pf, rs, ...(first ? {} : {fi:0})}; }
+    if(lv && t.length <= 120 && !t.includes("\n")) out.push({t:"h", lv, s:(head ? head + " " : "") + body.trim(), ...R});
+    else if(head){ out.push({t:"li", s:body, lv: ps ? ps.lv : 0, mk: head, ...R, ...(bag ? {bu: head, il: (R.il||0) + (ps ? ps.lv : 0)*4} : {})}); head = ""; }
+    else out.push({t:"p", s:t, ...R}); };
   if(text){
     const d = text.data;
     for(let o=0; o+1<d.length; ){
       const c = u16(d, o);
       if(c < 32){
-        if(CHAR1.has(c)){ if(c===10) s += "\n"; else if(c===24) s += "-"; else if(c===30||c===31) s += " "; o += 2; continue; }
-        if(c===9){ s += "\t"; o += 16; continue; }
+        if(CHAR1.has(c)){ if(c===10) putS("\n", o); else if(c===24) putS("-", o); else if(c===30||c===31) putS(" ", o); o += 2; continue; }
+        if(c===9){ putS("\t", o); if(bag && d[o+7]===2){ pf.rt = 1; pf.lead = d[o+6] > 0; } o += 16; continue; }   // 오른쪽 맞춤 탭(차례의 쪽 번호)
         if(EXT.has(c)){
           const cr = ctrls[ci++];
           if(cr){ const id = ctrlId(cr.data);
-            if(id==="tbl "){ flush(); hwpTable(cr, out, ctx); }
-            else if(id==="fn  " || id==="en  "){ if(ctx.opt.notes){ const sub = []; hwpBody(cr, sub, {...ctx, depth:ctx.depth+1}); const k = ctx.notes.push(plain(sub, ctx.opt).trim()); s += `[각주${k}]`; } }
+            if(id==="tbl "){ flush(); any = true; hwpTable(cr, out, ctx, pf); }
+            else if(id==="secd" && ctx.rich){ const pd = cr.kids.find(k=>k.tag===T_PAGE); if(pd && !ctx.pg.w){ const d2 = pd.data, land = u32(d2,36) & 1; ctx.pg.land = land ? u32(d2,4) > u32(d2,0) : u32(d2,0) > u32(d2,4); ctx.pg.w = ((land ? Math.max(u32(d2,0),u32(d2,4)) : u32(d2,0)) - u32(d2,8) - u32(d2,12))/100; } }
+            else if((id==="head" || id==="foot") && ctx.rich){ const sub = []; hwpBody(cr, sub, {...ctx, rich:false, depth:ctx.depth+1}); const t = plain(sub, {}).replace(/\s+/g," ").trim(); const k = id==="head" ? "hdr" : "ftr"; if(/[^\d\s\-–—/.()]/.test(t) && !ctx.meta[k]){ const p1 = findTag(cr, T_PARA), q = p1 && ctx.pshapes[u16(p1.data, 8)]; ctx.meta[k] = {s:t, al: q && q.pf ? q.pf.al : null}; } }
+            else if(id==="fn  " || id==="en  "){ if(ctx.opt.notes){ const sub = []; hwpBody(cr, sub, {...ctx, depth:ctx.depth+1}); const k = ctx.notes.push(plain(sub, ctx.opt).trim()); s += `[각주${k}]`; if(bag) bag.put(k + ")", {...(fmtAt(o>>1)||{}), v:1}); } }
             else if(id==="head" || id==="foot"){ if(ctx.opt.hf){ const sub = []; hwpBody(cr, sub, {...ctx, depth:ctx.depth+1}); const t = plain(sub, ctx.opt).trim(); if(t && !ctx.hfSeen?.has(t)){ (ctx.hfSeen = ctx.hfSeen || new Set()).add(t); flush(); out.push({t:"p", s:(id==="head"?"[머리말] ":"[꼬리말] ")+t}); } } }
-            else if(id==="gso ") hwpGso(cr, out, ctx, flush);
-            else if(id==="eqed"){ const eq = findTag(cr, T_EQ); if(eq){ const n = u16(eq.data, 4); const sc = wstr(eq.data, 6, n).trim(); if(sc) s += ` [수식: ${sc}] `; } }
+            else if(id==="gso "){ const n0 = out.length, m = hwpGso(cr, out, ctx, flush, pf); if(m && bag) bag.put(m, fmtAt(o>>1)); if(out.length > n0) any = true; }
+            else if(id==="eqed"){ const eq = findTag(cr, T_EQ); if(eq){ const n = u16(eq.data, 4); const sc = wstr(eq.data, 6, n).trim(); if(sc){ s += ` [수식: ${sc}] `; if(bag) bag.put(` [수식: ${sc}] `, fmtAt(o>>1)); } } }
           }
           o += 16; continue;
         }
         o += 16; continue;   // 나머지 인라인 조절 문자(필드 끝 등)
       }
-      s += String.fromCharCode(c); o += 2;
+      putS(String.fromCharCode(c), o); o += 2;
     }
   } else {
     // 글자는 없고 표·그림만 있는 문단
     for(const cr of ctrls){ const id = ctrlId(cr.data);
-      if(id==="tbl ") hwpTable(cr, out, ctx);
-      else if(id==="gso ") hwpGso(cr, out, ctx, ()=>{}); }
+      if(id==="tbl "){ any = true; hwpTable(cr, out, ctx, pf); }
+      else if(id==="gso "){ any = true; hwpGso(cr, out, ctx, ()=>{}, pf); } }
   }
   flush();
+  if(bag && !any){ const f0 = spans[0] && spans[0][1]; out.push({t:"p", s:"", blank:1, ...pf, rs:[], sz: f0 ? f0.sz : 10}); }   // 빈 줄도 간격으로 남긴다
 }
 // 그리기 개체(gso): 그림이면 그림 블록(BinItem 번호 · 크기 pt) 뒤에 캡션 글, 글상자면 그 안 글, 둘 다 없으면 그림 자리만
-function hwpGso(cr, out, ctx, flush){
+function hwpGso(cr, out, ctx, flush, pf){
   const pics = [], find = r=>{ for(const k of r.kids){ if(k.tag===T_PIC) pics.push(k); else if(k.tag!==T_PARA) find(k); } };
   if(ctx.opt.img) find(cr);
   const sub = []; hwpBody(cr, sub, {...ctx, depth:ctx.depth+1});
+  const tiny = ctx.rich && !pics.length && !sub.length && (u32(cr.data,4) & 1) && u32(cr.data,16) > 0 && u32(cr.data,16) <= 1600 && u32(cr.data,20) <= 1600;
+  if(tiny){ const sc = cr.kids[0] && cr.kids[0].data, k = sc ? ctrlId(sc) : ""; if(k==="$ell" || k==="$rec") return k==="$rec" ? "▪" : "•"; }   // 글머리표처럼 쓴 작은 도형
   if(pics.length || sub.length || ctx.opt.img) flush();
   // 크기: 개체 공통 속성의 너비·높이(HWPUNIT, 1/7200인치 → pt 는 ÷100). 묶음 개체 속 그림 여러 개는 원래 픽셀 크기로
   const W = u32(cr.data, 16) / 100, H = u32(cr.data, 20) / 100, one = pics.length===1 && W > 0 && H > 0 && W < 5000 && H < 5000;
-  pics.forEach(p=>out.push({t:"img", bin: u16(p.data, 71), w: one ? W : 0, h: one ? H : 0}));
+  pics.forEach(p=>out.push({t:"img", bin: u16(p.data, 71), w: one ? W : 0, h: one ? H : 0, ...(pf ? {al: pf.al || (ctx.depth ? "left" : "center"), pk:pf} : {})}));
   if(!pics.length && !sub.length && ctx.opt.img) out.push({t:"img"});
   out.push(...sub);
 }
@@ -250,7 +294,7 @@ function hwpBody(r, out, ctx){
   const go = rec=>{ for(const k of rec.kids){ if(k.tag===T_PARA) hwpPara(k, out, ctx); else go(k); } };
   go(r);
 }
-function hwpTable(cr, out, ctx){
+function hwpTable(cr, out, ctx, pf){
   const ti = cr.kids.findIndex(k=>k.tag===T_TABLE), tb = cr.kids[ti];
   let nr = tb ? u16(tb.data, 4) : 0, nc = tb ? u16(tb.data, 6) : 0;
   const cells = [], cap = []; let cur = null, seq = 0;
@@ -261,12 +305,19 @@ function hwpTable(cr, out, ctx){
       const d = k.data, at = o=>({c:u16(d,o), r:u16(d,o+2), cs:u16(d,o+4), rs:u16(d,o+6)});
       let a = at(8); if(!ok(a)) a = at(6);
       if(!ok(a)) a = {c: nc ? seq % nc : seq, r: nc ? Math.floor(seq / nc) : 0, cs:1, rs:1};   // 칸 주소를 못 읽으면 차례대로
-      seq++; cur = {...a, blocks:[]}; cells.push(cur);
+      seq++; cur = {...a, blocks:[], d}; cells.push(cur);
     } else if(k.tag===T_PARA && cur) hwpPara(k, cur.blocks, {...ctx, depth:ctx.depth+1});
   });
   if(cells.length){
     nr = Math.max(nr, ...cells.map(c=>c.r + c.rs)); nc = Math.max(nc, ...cells.map(c=>c.c + c.cs));
-    out.push(grid(cells.map(c=>({r:c.r, c:c.c, rs:c.rs, cs:c.cs, s:cellText(c.blocks, ctx.opt)})), nr, nc));
+    const G = grid(cells.map(c=>({r:c.r, c:c.c, rs:c.rs, cs:c.cs, s:cellText(c.blocks, ctx.opt)})), nr, nc);
+    if(ctx.rich && nr <= 3000 && nc <= 200){
+      const O = cells.map(c=>{ const d = c.d, b0 = d.length >= 34 && u16(d,8)===c.c && u16(d,10)===c.r ? 8 : 6, bf = ctx.fills[u16(d, b0+24) - 1] || {}; return {r:c.r, c:c.c, rs:c.rs, cs:c.cs, bl:c.blocks, w:u32(d, b0+8)/100, h:u32(d, b0+12)/100, va:[null,"center","bottom"][(u32(d, 4)>>>5)&3] || null, bg:bf.bg, bd:bf.bd}; });
+      const tw = u32(cr.data, 16)/100, mh = Array(nr).fill(0); O.forEach(c=>{ if(c.rs===1 && c.h < 2000) mh[c.r] = Math.max(mh[c.r], c.h); });
+      const at = u32(cr.data, 4), al = at & 1 ? pf && pf.al : null;   // 글자처럼 취급하는 표는 문단 맞춤을 따른다
+      G.rich = {nr, nc, cells:O, w: colWidths(O, nc, tw), tw, pw: ctx.depth ? 0 : ctx.pg.w || 0, hd: tb && (u32(tb.data,0) & 4) ? 1 : 0, mh, al};
+    }
+    out.push(G);
   }
   const ct = plain(cap, ctx.opt).trim(); if(ct) out.push({t:"p", s:ct});
 }
@@ -288,7 +339,7 @@ const cellText = (blocks, opt)=>plain(blocks, opt).trim().replace(/\n{2,}/g,"\n"
 // =====================================================================
 // 그림 바이트 붙이기(opt.imgData, 워드·한글 → PDF 도구에서만): {t:"img", ref, w, h(pt)} → data(Uint8Array)·ext
 async function imgData(blocks, z, path){
-  for(const b of blocks){ if(b.t!=="img" || !b.ref) continue;
+  for(const b of allImg(blocks)){ if(!b.ref) continue;
     const p = path(b.ref), f = p && (z.file(p) || z.file(decodeURIComponent(p))); if(!f) continue;
     try{ b.data = await f.async("uint8array"); b.ext = (p.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase() || ""; }catch(_){} }
 }
@@ -297,21 +348,32 @@ async function parseHwpx(buf, opt){
   try{ z = await JSZip.loadAsync(buf); }catch(_){ throw new DocErr("HWPX 파일을 열지 못했습니다. 손상되었거나 HWPX가 아닌 파일입니다."); }
   const names = Object.keys(z.files), secs = names.filter(n=>/^Contents\/section\d+\.xml$/i.test(n)).sort((a,b)=>+a.match(/(\d+)\.xml$/i)[1] - +b.match(/(\d+)\.xml$/i)[1]);
   if(!secs.length){ if(z.file("META-INF/manifest.xml") && names.some(n=>/encrypt/i.test(n))) throw new DocErr("암호가 걸린 HWPX 파일이라 열 수 없습니다."); throw new DocErr("HWPX 파일에서 본문을 찾지 못했습니다."); }
-  const styles = {}, paraPr = {}, nums = {}, bullets = {};
+  const styles = {}, paraPr = {}, nums = {}, bullets = {}, rich = !!opt.rich, charPr = {}, fills = {}, meta = {sections: secs.length}, pg = {};
   const hx = z.file("Contents/header.xml");
   if(hx){ try{ const H = xml(await hx.async("string"));
     desc(H, "style").forEach(s=>styles[attr(s,"id")] = attr(s,"name") || attr(s,"engName") || "");
-    desc(H, "paraPr").forEach(p=>{ const h = desc(p, "heading")[0]; if(h) paraPr[attr(p,"id")] = {type:attr(h,"type"), ref:attr(h,"idRef"), lv:+(attr(h,"level")||0)}; });
+    desc(H, "paraPr").forEach(p=>{ const h = desc(p, "heading")[0]; if(h) paraPr[attr(p,"id")] = {type:attr(h,"type"), ref:attr(h,"idRef"), lv:+(attr(h,"level")||0)};
+      if(rich){ const id = attr(p,"id"), al = (attr(kid(p,"align") || desc(p,"align")[0], "horizontal")||"").toLowerCase(), mg = desc(p,"margin")[0], u = mg && mg.parentElement.localName==="case" ? 100 : 200, g = n=>mg ? +(attr(desc(mg,n)[0],"value")||0)/u : 0, ls = desc(p,"lineSpacing")[0];
+        paraPr[id] = {...(paraPr[id]||{}), ...hwpParaFmt(al==="center" || al==="right" ? al : null, g("left"), g("right"), g("intent"), g("prev"), g("next"), ls && /PERCENT/i.test(attr(ls,"type")||"") ? +attr(ls,"value") : 0)}; } });
+    if(rich){
+      desc(H, "charPr").forEach(c=>{ const f = {sz: (+attr(c,"height") || 1000)/100}, col = hex6(attr(c,"textColor")), sh = hex6(attr(c,"shadeColor")), un = kid(c,"underline"), st = kid(c,"strikeout");
+        if(kid(c,"bold")) f.b = 1; if(kid(c,"italic")) f.i = 1; if(un && /BOTTOM/i.test(attr(un,"type")||"")) f.un = 1; if(st && !/^(NONE|3D)$/i.test(attr(st,"shape")||"NONE")) f.s = 1; if(kid(c,"supscript")) f.v = 1; else if(kid(c,"subscript")) f.v = -1;
+        if(col && col!=="000000") f.col = col; if(sh && sh!=="FFFFFF") f.hl = sh; charPr[attr(c,"id")] = f; });
+      desc(H, "borderFill").forEach(b=>{ const S = n=>{ const e = kid(b,n); if(!e || /NONE/i.test(attr(e,"type")||"NONE")) return null; return {w: parseFloat(attr(e,"width")||"0.12")*2.835, c: hex6(attr(e,"color")) || "000000"}; }, wb = desc(b,"winBrush")[0], bg = wb && hex6(attr(wb,"faceColor"));
+        fills[attr(b,"id")] = {bd:[S("topBorder"), S("rightBorder"), S("bottomBorder"), S("leftBorder")], bg: bg && bg!=="FFFFFF" ? bg : null}; });
+    }
     desc(H, "numbering").forEach(n=>{ const L = []; kids(n, "paraHead").forEach(ph=>{ L[(+attr(ph,"level")||1)-1] = {fmt:ph.textContent, shape:attr(ph,"numFormat")||"DIGIT", start:+(attr(ph,"start")||1)}; }); nums[attr(n,"id")] = L; });
     desc(H, "bullet").forEach(b=>bullets[attr(b,"id")] = bulletChar(attr(b,"char")));
   }catch(_){} }
-  const blocks = [], notes = [], ctx = {opt, styles, paraPr, nums, bullets, heads:{}, notes, depth:0};
+  const blocks = [], notes = [], ctx = {opt, styles, paraPr, nums, bullets, heads:{}, notes, depth:0, rich, charPr, fills, pg, meta};
   for(const sp of secs){ const D = xml(await z.file(sp).async("string")); const root = D.documentElement;
     ctx.outline = attr(desc(root, "secPr")[0], "outlineShapeIDRef") || ctx.outline || "1";
+    if(rich){ const pp = desc(root, "pagePr")[0], mg = pp && kid(pp,"margin"); if(pp && !pg.w){ const w = +attr(pp,"width"), h = +attr(pp,"height"), nar = /NARROWLY/i.test(attr(pp,"landscape")||""), W = nar ? Math.max(w,h) : w; pg.w = (W - (+attr(mg,"left")||0) - (+attr(mg,"right")||0))/100; meta.land = nar ? true : w > h; }
+      if(blocks.length) blocks.push({t:"pb"}); }
     hxList(kids(root, "p"), blocks, ctx); }
   if(opt.imgData){ const M = {}, hpf = z.file("Contents/content.hpf"); if(hpf) desc(xml(await hpf.async("string")), "item").forEach(i=>M[attr(i,"id")] = attr(i,"href"));
     await imgData(blocks, z, ref=>M[ref] || null); }
-  return {blocks, notes, warn:[], meta:{sections: secs.length}};
+  return {blocks, notes, warn:[], meta};
 }
 function hxList(ps, out, ctx){ for(const p of ps) hxPara(p, out, ctx); }
 // el 아래의 subList 가운데 다른 subList 안에 들어 있지 않은 것만(안쪽 표·글상자는 그 문단을 읽을 때 따로 읽는다)
@@ -321,38 +383,48 @@ function hxSub(el, out, ctx){
 }
 function hxPara(p, out, ctx){
   const style = ctx.styles[attr(p,"styleIDRef")] || "", ph = ctx.paraPr[attr(p,"paraPrIDRef")];
-  let s = "", head = null;
-  const flush = ()=>{ let t = clean(s).replace(/[ \t]+$/gm,""); s = ""; if(!t.trim()) return;
+  const bag = ctx.rich ? runBag() : null, pf = ctx.rich ? {rich:1, ...((ph && ph.pf) || {})} : null;
+  let s = "", head = null, f = null, any = false;
+  const add = x=>{ s += x; if(bag) bag.put(x, f); };
+  if(bag && !ctx.depth && out.length && attr(p,"pageBreak")==="1") out.push({t:"pb"});
+  const flush = ()=>{ let t = clean(s).replace(/[ \t]+$/gm,""); s = ""; if(!t.trim()){ if(bag) bag.R.length = 0; return; }
+    any = true; const first = head==null;
     if(head==null){ head = "";
       if(ph && ph.type==="BULLET") head = ctx.bullets[ph.ref] || "•";
       else if(ph && ph.type==="OUTLINE") head = headMark(ctx.heads, "o", ctx.nums[ctx.outline], ph.lv);
       else if(ph && ph.type==="NUMBER") head = headMark(ctx.heads, "n"+ph.ref, ctx.nums[ph.ref], ph.lv);
     }
     const lv = ctx.depth ? 0 : headOf(style), body = t.replace(/^\s+/, "");
-    if(lv && t.length <= 120 && !t.includes("\n")) out.push({t:"h", lv, s:(head ? head + " " : "") + body.trim()});
-    else if(head){ out.push({t:"li", s:body, lv: ph ? ph.lv : 0, mk: head}); head = ""; }
-    else out.push({t:"p", s:t}); };
+    let R = {}; if(bag){ const rs = bag.take(!!(lv || head)); if(lv && head && rs.length) rs.unshift({...rs[0], x: head + " "}); R = {...pf, rs, ...(first ? {} : {fi:0})}; }
+    if(lv && t.length <= 120 && !t.includes("\n")) out.push({t:"h", lv, s:(head ? head + " " : "") + body.trim(), ...R});
+    else if(head){ out.push({t:"li", s:body, lv: ph ? ph.lv : 0, mk: head, ...R, ...(bag ? {bu: head, il: (R.il||0) + (ph ? ph.lv||0 : 0)*4} : {})}); head = ""; }
+    else out.push({t:"p", s:t, ...R}); };
   for(const run of kids(p, "run")){
+    if(bag) f = ctx.charPr[attr(run,"charPrIDRef")] || null;
     for(const el of run.children){
       const n = el.localName;
-      if(n==="t") s += hxText(el);
-      else if(n==="tbl"){ flush(); hxTable(el, out, ctx); }
+      if(n==="t"){ add(hxText(el)); if(bag) for(const tb of kids(el,"tab")) if(attr(tb,"type")==="2"){ pf.rt = 1; pf.lead = +attr(tb,"leader") > 0; } }
+      else if(n==="tbl"){ flush(); any = true; hxTable(el, out, ctx, pf); }
       else if(n==="ctrl"){
         for(const c of el.children){ const cn = c.localName;
-          if((cn==="footNote" || cn==="endNote") && ctx.opt.notes){ const sub = []; hxSub(c, sub, ctx); const k = ctx.notes.push(plain(sub, ctx.opt).trim()); s += `[각주${k}]`; }
+          if((cn==="footNote" || cn==="endNote") && ctx.opt.notes){ const sub = []; hxSub(c, sub, ctx); const k = ctx.notes.push(plain(sub, ctx.opt).trim()); s += `[각주${k}]`; if(bag) bag.put(k + ")", {...(f||{}), v:1}); }
+          else if((cn==="header" || cn==="footer") && ctx.rich){ const sub = []; hxSub(c, sub, {...ctx, rich:false}); const t = plain(sub, {}).replace(/\s+/g," ").trim(), k = cn==="header" ? "hdr" : "ftr"; if(/[^\d\s\-–—/.()]/.test(t) && !ctx.meta[k]){ const q = ctx.paraPr[attr(desc(c,"p")[0],"paraPrIDRef")]; ctx.meta[k] = {s:t, al: q && q.pf ? q.pf.al : null}; } }
           else if((cn==="header" || cn==="footer") && ctx.opt.hf){ const sub = []; hxSub(c, sub, ctx); const t = plain(sub, ctx.opt).trim(); if(t && !ctx.hfSeen?.has(t)){ (ctx.hfSeen = ctx.hfSeen || new Set()).add(t); flush(); out.push({t:"p", s:(cn==="header"?"[머리말] ":"[꼬리말] ")+t}); } }
         }
       }
-      else if(n==="equation"){ const sc = (desc(el,"script")[0]||{}).textContent || ""; if(sc.trim()) s += ` [수식: ${sc.trim()}] `; }
-      else if(n==="dutmal"){ const mt = (kid(el,"mainText")||{}).textContent || "", st = (kid(el,"subText")||{}).textContent || ""; s += mt + (st.trim() ? `(${st.trim()})` : ""); }   // 덧말
-      else if(n==="compose"){ s += attr(el,"composeText") || ""; }   // 글자 겹치기
-      else if(n==="textart"){ const ta = (attr(el,"text")||"").replace(/\u240d?\u240a|\u240d/g, "\n"); if(ta.trim()){ flush(); out.push({t:"p", s:clean(ta).trim()}); } }   // 글맵시
+      else if(n==="equation"){ const sc = (desc(el,"script")[0]||{}).textContent || ""; if(sc.trim()) add(` [수식: ${sc.trim()}] `); }
+      else if(n==="dutmal"){ const mt = (kid(el,"mainText")||{}).textContent || "", st = (kid(el,"subText")||{}).textContent || ""; add(mt + (st.trim() ? `(${st.trim()})` : "")); }   // 덧말
+      else if(n==="compose"){ add(attr(el,"composeText") || ""); }   // 글자 겹치기
+      else if(n==="textart"){ const ta = (attr(el,"text")||"").replace(/\u240d?\u240a|\u240d/g, "\n"); if(ta.trim()){ flush(); out.push({t:"p", s:clean(ta).trim(), ...(bag ? {...pf, rs:[{...(f||{}), x:clean(ta).trim()}]} : {})}); } }   // 글맵시
       else if(["rect","ellipse","polygon","curve","arc","container","textart","line","connectLine"].includes(n)){
-        const sub = []; hxSub(el, sub, ctx); if(sub.length){ flush(); out.push(...sub); } }
-      else if(n==="pic" || n==="ole"){ if(ctx.opt.img){ flush(); const im = n==="pic" ? desc(el,"img")[0] : null, sz = kid(el,"curSz") || kid(el,"sz"); out.push({t:"img", ref: im ? attr(im,"binaryItemIDRef") : null, w: sz ? +attr(sz,"width")/100 : 0, h: sz ? +attr(sz,"height")/100 : 0}); } }
+        const sub = []; hxSub(el, sub, ctx);
+        if(bag && !sub.length && (n==="ellipse" || n==="rect")){ const z = kid(el,"curSz") || kid(el,"sz"), ps = kid(el,"pos"), w = +attr(z,"width"), h = +attr(z,"height"); if(w > 0 && w <= 1600 && h <= 1600 && attr(ps,"treatAsChar")!=="0") bag.put(n==="rect" ? "▪" : "•", f); }   // 글머리표처럼 쓴 작은 동그라미·네모 도형
+        if(sub.length && (!bag || sub.some(b=>!b.blank))){ flush(); any = true; out.push(...sub); } }
+      else if(n==="pic" || n==="ole"){ if(ctx.opt.img){ flush(); const im = n==="pic" ? desc(el,"img")[0] : null, sz = kid(el,"curSz") || kid(el,"sz"); out.push({t:"img", ref: im ? attr(im,"binaryItemIDRef") : null, w: sz ? +attr(sz,"width")/100 : 0, h: sz ? +attr(sz,"height")/100 : 0, ...(pf ? {al: pf.al || (ctx.depth ? "left" : "center"), pk:pf} : {})}); any = true; } }
     }
   }
   flush();
+  if(bag && !any) out.push({t:"p", s:"", blank:1, ...pf, rs:[], sz: f ? f.sz : 10});
 }
 function hxText(t){
   let s = "";
@@ -364,16 +436,20 @@ function hxText(t){
   }
   return s;
 }
-function hxTable(tb, out, ctx){
+function hxTable(tb, out, ctx, pf){
   const cells = [];
   for(const tr of kids(tb, "tr")) for(const tc of kids(tr, "tc")){
     const ad = kid(tc, "cellAddr"), sp = kid(tc, "cellSpan"), sub = [];
     for(const sl of kids(tc, "subList")) hxList(kids(sl, "p"), sub, {...ctx, depth:ctx.depth+1});
-    cells.push({r:+attr(ad,"rowAddr")||0, c:+attr(ad,"colAddr")||0, rs:+attr(sp,"rowSpan")||1, cs:+attr(sp,"colSpan")||1, s:cellText(sub, ctx.opt)});
+    const cell = {r:+attr(ad,"rowAddr")||0, c:+attr(ad,"colAddr")||0, rs:+attr(sp,"rowSpan")||1, cs:+attr(sp,"colSpan")||1, s:cellText(sub, ctx.opt)}; cells.push(cell);
+    if(ctx.rich){ const z = kid(tc,"cellSz"), bf = ctx.fills[attr(tc,"borderFillIDRef")] || {}, va = (attr(kid(tc,"subList"),"vertAlign")||"").toLowerCase(); Object.assign(cell, {bl:sub, w:+attr(z,"width")/100||0, h:+attr(z,"height")/100||0, va: va==="center" || va==="bottom" ? va : null, bg:bf.bg, bd:bf.bd, hd:attr(tc,"header")==="1"}); }
   }
   if(!cells.length) return;
   const nr = Math.max(+attr(tb,"rowCnt")||0, ...cells.map(c=>c.r+c.rs)), nc = Math.max(+attr(tb,"colCnt")||0, ...cells.map(c=>c.c+c.cs));
-  out.push(grid(cells, nr, nc));
+  const G = grid(cells, nr, nc);
+  if(ctx.rich && nr <= 3000 && nc <= 200){ const tw = +attr(kid(tb,"sz"),"width")/100 || 0, mh = Array(nr).fill(0), pos = kid(tb,"pos"); cells.forEach(c=>{ if(c.rs===1 && c.h < 2000) mh[c.r] = Math.max(mh[c.r], c.h); });
+    G.rich = {nr, nc, cells: cells.map(({s, ...c})=>c), w: colWidths(cells, nc, tw), tw, pw: ctx.depth ? 0 : ctx.pg.w || 0, hd: attr(tb,"repeatHeader")==="1" ? 1 : 0, mh, al: pos && attr(pos,"treatAsChar")==="1" ? pf && pf.al : (attr(pos,"horzAlign")||"").toLowerCase()==="center" ? "center" : null}; }
+  out.push(G);
 }
 
 // =====================================================================
@@ -394,11 +470,11 @@ async function parseDocx(buf, opt){
   // 스타일: id → {name, basedOn, numPr, outline}
   const S = {};
   desc(st, "style").forEach(s=>{ const pPr = kid(s,"pPr"), np = kid(pPr,"numPr");
-    S[attr(s,"styleId")] = {name:(attr(kid(s,"name"),"val")||"").toLowerCase(), base:attr(kid(s,"basedOn"),"val"), num: np ? {id:attr(kid(np,"numId"),"val"), lv:+(attr(kid(np,"ilvl"),"val")||0)} : null, ol: kid(pPr,"outlineLvl") ? +attr(kid(pPr,"outlineLvl"),"val") : null}; });
+    S[attr(s,"styleId")] = {name:(attr(kid(s,"name"),"val")||"").toLowerCase(), base:attr(kid(s,"basedOn"),"val"), el:s, type:attr(s,"type"), num: np ? {id:attr(kid(np,"numId"),"val"), lv:+(attr(kid(np,"ilvl"),"val")||0)} : null, ol: kid(pPr,"outlineLvl") ? +attr(kid(pPr,"outlineLvl"),"val") : null}; });
   const sty = (id, k, g=0)=>{ const s = S[id]; if(!s || g>8) return null; return s[k]!=null ? s[k] : sty(s.base, k, g+1); };
   // 번호 매기기: numId → abstract 의 단계별 {fmt, text, start}
   const ABS = {}, NUM = {};
-  desc(nm, "abstractNum").forEach(a=>{ const L = {}; kids(a,"lvl").forEach(l=>L[+attr(l,"ilvl")] = {fmt:attr(kid(l,"numFmt"),"val")||"decimal", text:attr(kid(l,"lvlText"),"val")||"", start:+(attr(kid(l,"start"),"val")||1)}); ABS[attr(a,"abstractNumId")] = L; });
+  desc(nm, "abstractNum").forEach(a=>{ const L = {}; kids(a,"lvl").forEach(l=>L[+attr(l,"ilvl")] = {fmt:attr(kid(l,"numFmt"),"val")||"decimal", text:attr(kid(l,"lvlText"),"val")||"", start:+(attr(kid(l,"start"),"val")||1), el:l}); ABS[attr(a,"abstractNumId")] = L; });
   desc(nm, "num").forEach(n=>{ if(n.parentElement && n.parentElement.localName!=="numbering") return; NUM[attr(n,"numId")] = attr(kid(n,"abstractNumId"),"val"); });
   const counters = {};
   const listMark = (numId, lv)=>{ const L = ABS[NUM[numId]]; if(!L || numId==="0") return null; const def = L[lv] || {fmt:"bullet", text:"•"};
@@ -409,62 +485,147 @@ async function parseDocx(buf, opt){
   // 각주
   const FN = {};
   for(const [d, tag] of [[fn,"footnote"],[en,"endnote"]]) desc(d, tag).forEach(n=>{ const sub = []; kids(n,"p").forEach(p=>dxPara(p, sub, null)); FN[tag+":"+attr(n,"id")] = plain(sub, opt).trim(); });
-  const notes = [], blocks = [];
+  const notes = [], blocks = [], rich = !!opt.rich, meta = {};
   const ctx = {opt, sty, listMark, FN, notes};
+  const REL = {}; if(rich || opt.imgData) desc(await get("word/_rels/document.xml.rels"), "Relationship").forEach(r=>{ REL[attr(r,"Id")] = {t:attr(r,"Target"), ext:attr(r,"TargetMode")==="External"}; });
+  // ---- 모양(rich): 문서 기본값 → 표 스타일 → 문단 스타일 → 글자 스타일 → 직접 서식 순서로 겹친다 ----
+  const on = v=>v==null || !/^(0|false|off|none)$/i.test(v), tw20 = v=>(+v||0)/20;
+  const HL = {yellow:"FFFF00",green:"00FF00",cyan:"00FFFF",magenta:"FF00FF",blue:"0000FF",red:"FF0000",darkBlue:"000080",darkCyan:"008080",darkGreen:"008000",darkMagenta:"800080",darkRed:"800000",darkYellow:"808000",darkGray:"808080",lightGray:"C0C0C0",black:"000000"};
+  const shadeOf = el=>{ if(!el) return undefined; const v = attr(el,"val"), f = hex6(attr(el,"fill")); if(v==="solid") return hex6(attr(el,"color")) || f; return f && f!=="FFFFFF" ? f : null; };
+  function rpr(el, f){ if(!el) return f; const g = {...f};
+    for(const n of el.children){ const v = attr(n,"val"); switch(n.localName){
+      case "b": if(on(v)) g.b = 1; else delete g.b; break; case "i": if(on(v)) g.i = 1; else delete g.i; break;
+      case "strike": case "dstrike": if(on(v)) g.s = 1; else delete g.s; break; case "u": if(v && v!=="none") g.un = 1; else delete g.un; break;
+      case "color": { const h = hex6(v); if(h && h!=="000000") g.col = h; else delete g.col; break; }
+      case "highlight": if(HL[v]) g.hl = HL[v]; else delete g.hl; break; case "shd": { const h = shadeOf(n); if(h) g.hl = h; break; }
+      case "vertAlign": if(v==="superscript") g.v = 1; else if(v==="subscript") g.v = -1; else delete g.v; break;
+      case "sz": if(+v) g.sz = +v/2; break; case "vanish": if(on(v)) g.hide = 1; else delete g.hide; break; } }
+    return g; }
+  const chainR = (id, f, g=0)=>{ const x = S[id]; if(!x || g>10) return f; return rpr(kid(x.el,"rPr"), x.base ? chainR(x.base, f, g+1) : f); };
+  const bdr = el=>{ if(!el) return undefined; const v = attr(el,"val"); if(!v || v==="nil" || v==="none") return null; return {w:(+attr(el,"sz")||4)/8, c:hex6(attr(el,"color")) || "000000"}; };
+  function ppr(el, q){ if(!el) return q; const g = {...q};
+    for(const n of el.children){ switch(n.localName){
+      case "jc": { const v = attr(n,"val"); if(v==="center") g.al = "center"; else if(v==="right" || v==="end") g.al = "right"; else delete g.al; break; }
+      case "ind": { const l = attr(n,"left") ?? attr(n,"start"), r = attr(n,"right") ?? attr(n,"end"), h = attr(n,"hanging"), fl = attr(n,"firstLine"), lc = attr(n,"leftChars") ?? attr(n,"startChars"); if(l!=null) g.il = tw20(l); else if(lc!=null) g.il = +lc/100*10; if(r!=null) g.ir = tw20(r); if(h!=null) g.fi = -tw20(h); else if(fl!=null) g.fi = tw20(fl); break; }
+      case "spacing": { const b1 = attr(n,"before"), a1 = attr(n,"after"), l = attr(n,"line"), lr = attr(n,"lineRule"); if(b1!=null) g.sb = tw20(b1); if(a1!=null) g.sa = tw20(a1); if(l!=null && (!lr || lr==="auto")) g.lh = Math.max(1.2, Math.min(2.4, +l/240*1.45)); break; }
+      case "contextualSpacing": g.cx = on(attr(n,"val")) ? 1 : 0; break; case "pageBreakBefore": g.pb = on(attr(n,"val")) ? 1 : 0; break;
+      case "shd": { const h = shadeOf(n); if(h) g.bg = h; else delete g.bg; break; }
+      case "pBdr": { const t = bdr(kid(n,"top")), b1 = bdr(kid(n,"bottom")); if(t) g.bt = t; if(b1) g.bb = b1; break; }
+      case "tabs": kids(n,"tab").forEach(t=>{ const v = attr(t,"val"); if((v==="right" || v==="end") && tw20(attr(t,"pos")) > 250){ g.rt = 1; g.lead = /dot|hyphen|underscore/i.test(attr(t,"leader")||""); } else if(v==="clear") delete g.rt; }); break; } }
+    return g; }
+  const chainP = (id, q, g=0)=>{ const x = S[id]; if(!x || g>10) return q; return ppr(kid(x.el,"pPr"), x.base ? chainP(x.base, q, g+1) : q); };
+  const defP = rich ? (Object.entries(S).find(([,x])=>x.type==="paragraph" && attr(x.el,"default")==="1") || [])[0] : null;
+  const dd = rich ? desc(st, "docDefaults")[0] : null, F0 = rich ? rpr(kid(kid(dd,"rPrDefault"),"rPr"), {sz:10}) : null, P0 = rich ? ppr(kid(kid(dd,"pPrDefault"),"pPr"), {lh:1.45}) : null;
+  const BUL = {"\uf0b7":"•","\uf0a7":"▪","\uf0d8":"▸","\uf0fc":"✓","\uf076":"◆","\uf0e0":"→","\uf06e":"■","\uf06c":"●","\uf0a8":"□","\uf071":"□","o":"◦","·":"•"};
+  if(rich){ const SP = desc(doc,"sectPr"), last = kid(kid(doc.documentElement,"body"),"sectPr") || SP[SP.length-1], z = kid(last,"pgSz"), m = kid(last,"pgMar");
+    if(z) meta.pw = tw20(attr(z,"w")) - tw20(attr(m,"left")) - tw20(attr(m,"right"));
+    const wide = SP.map(x=>kid(x,"pgSz")).filter(Boolean); meta.land = wide.length > 0 && wide.every(x=>+attr(x,"w") > +attr(x,"h"));
+    // 머리말·꼬리말: 쪽 번호 칸은 빼고 글자만
+    for(const [tag, key] of [["headerReference","hdr"],["footerReference","ftr"]]){ const r = SP.flatMap(x=>kids(x,tag)).find(x=>attr(x,"type")==="default" || !attr(x,"type")); const t = r && REL[attr(r,"id")]; if(!t) continue;
+      const D = await get("word/" + t.t.replace(/^\/?word\//,"").replace(/^\.\//,"")); if(!D) continue;
+      let depth = 0, cut = false; const strip = el=>{ for(const n of Array.from(el.children)){ if(n.localName==="fldSimple" && /PAGE/i.test(attr(n,"instr")||"")){ n.remove(); continue; }
+        if(n.localName==="r"){ const fc = kid(n,"fldChar"), it = kid(n,"instrText"); if(fc){ const ty = attr(fc,"fldCharType"); if(ty==="begin") depth++; if(ty==="end"){ depth--; if(!depth) cut = false; } } if(it && /PAGE/i.test(it.textContent)) cut = true; if(cut && depth) kids(n,"t").forEach(x=>x.remove()); }
+        else strip(n); } }; strip(D.documentElement);
+      const ps = desc(D,"p").filter(p=>desc(p,"t").some(x=>x.textContent.trim())), txt = ps.map(p=>Array.from(p.getElementsByTagNameNS("*","*")).map(x=>x.localName==="t" ? x.textContent : x.localName==="tab" && x.parentElement.localName==="r" ? "   " : "").join("")).join("   ").replace(/\s{4,}/g,"   ").trim();
+      if(/[^\d\s\-–—/.()|]/.test(txt)){ const pp = kid(ps[0],"pPr"); meta[key] = {s:txt, al: ppr(pp, chainP(attr(kid(pp,"pStyle"),"val") || defP, {})).al || null}; } } }
   function dxPara(p, out, c){
     let s = "", extra = [];
+    const pPr = kid(p,"pPr"), sid = attr(kid(pPr,"pStyle"),"val"), name = (S[sid]||{}).name || "", np = kid(pPr,"numPr"), R = rich && c ? runBag() : null;
+    let f = null, q = null, link = null, any = false;
+    const num = np ? {id:attr(kid(np,"numId"),"val"), lv:+(attr(kid(np,"ilvl"),"val")||0)} : c ? c.sty(sid, "num") : null;
+    if(R){ f = chainR(defP, F0); if(c.tf) f = c.tf.reduce((a,e)=>rpr(e,a), f); if(sid && sid!==defP) f = chainR(sid, f);
+      const L = num && num.id && num.id!=="0" && ABS[NUM[num.id]] && ABS[NUM[num.id]][num.lv], lp = L && kid(L.el,"pPr");
+      q = P0; if(c.tp) q = c.tp.reduce((a,e)=>ppr(e,a), q); if(!np && lp) q = ppr(lp, q); q = chainP(sid || defP, q); if(np && lp) q = ppr(lp, q); q = ppr(pPr, q);
+      if(num && (!num.id || num.id==="0")) q = {...q};
+      if(q.pb && !c.depth && out.length) out.push({t:"pb"}); }
+    const put = (x, g)=>{ s += x; if(R) R.put(x, g===undefined ? f1 : g); }; let f1 = f;
     const walk = el=>{ for(const n of el.children){ const ln = n.localName;
-      if(ln==="r" || ln==="hyperlink" || ln==="ins" || ln==="smartTag" || ln==="fldSimple" || ln==="sdt" || ln==="sdtContent" || ln==="customXml" || ln==="moveTo") walk(n);
-      else if(ln==="t") s += n.textContent;
-      else if(ln==="tab" && el.localName==="r") s += "\t";
-      else if(ln==="br"){ if(attr(n,"type")!=="page" && attr(n,"type")!=="column") s += "\n"; }
-      else if(ln==="cr") s += "\n";
-      else if(ln==="noBreakHyphen") s += "-";
-      else if(ln==="sym"){ const ch = attr(n,"char"); if(ch && /^[0-9A-F]{4}$/i.test(ch) && parseInt(ch,16) < 0xF000) s += String.fromCharCode(parseInt(ch,16)); }
-      else if((ln==="footnoteReference" || ln==="endnoteReference") && c && c.opt.notes){ const t = c.FN[(ln==="footnoteReference"?"footnote:":"endnote:")+attr(n,"id")]; if(t){ const k = c.notes.push(t); s += `[각주${k}]`; } }
+      if(ln==="r"){ const f0 = f1; if(R){ const rp = kid(n,"rPr"), rs = rp && attr(kid(rp,"rStyle"),"val"); f1 = rp ? rpr(rp, rs ? chainR(rs, f) : f) : f; if(link) f1 = {...f1, u:link}; } walk(n); f1 = f0; }
+      else if(ln==="hyperlink"){ const l0 = link, r = R && REL[attr(n,"id")]; if(r && r.ext && /^(https?:|mailto:)/i.test(r.t||"")) link = r.t; walk(n); link = l0; }
+      else if(ln==="ins" || ln==="smartTag" || ln==="fldSimple" || ln==="sdt" || ln==="sdtContent" || ln==="customXml" || ln==="moveTo") walk(n);
+      else if(ln==="t") put(n.textContent);
+      else if(ln==="tab" && el.localName==="r") put("\t");
+      else if(ln==="br"){ const ty = attr(n,"type"); if(ty!=="page" && ty!=="column") put("\n"); else if(ty==="page" && R && !c.depth){ fin(); out.push(...extra.splice(0), {t:"pb"}); any = true; } }
+      else if(ln==="cr") put("\n");
+      else if(ln==="noBreakHyphen") put("-");
+      else if(ln==="sym"){ const ch = attr(n,"char"); if(ch && /^[0-9A-F]{4}$/i.test(ch) && parseInt(ch,16) < 0xF000) put(String.fromCharCode(parseInt(ch,16))); else if(R && ch){ const m = BUL[String.fromCharCode(parseInt(ch,16)).toLowerCase()]; if(m) R.put(m, f1); } }
+      else if((ln==="footnoteReference" || ln==="endnoteReference") && c && c.opt.notes){ const t = c.FN[(ln==="footnoteReference"?"footnote:":"endnote:")+attr(n,"id")]; if(t){ const k = c.notes.push(t); s += `[각주${k}]`; if(R) R.put(k + ")", {...f, v:1}); } }
       else if(ln==="AlternateContent"){ const ch = kid(n,"Choice") || kid(n,"Fallback"); if(ch) walk(ch); }
-      else if(ln==="drawing" || ln==="pict" || ln==="object"){ const tx = desc(n,"txbxContent"); if(tx.length){ tx.forEach(b=>kids(b,"p").forEach(q=>dxPara(q, extra, c))); } else if(c && c.opt.img){ const bl = desc(n,"blip")[0], ex = desc(n,"extent")[0]; extra.push({t:"img", ref: bl ? attr(bl,"embed") : null, w: ex ? +attr(ex,"cx")/12700 : 0, h: ex ? +attr(ex,"cy")/12700 : 0}); } }
+      else if(ln==="drawing" || ln==="pict" || ln==="object"){ const tx = desc(n,"txbxContent"); if(tx.length){ tx.forEach(b=>kids(b,"p").forEach(q=>dxPara(q, extra, c))); } else if(c && c.opt.img){ const bl = desc(n,"blip")[0], ex = desc(n,"extent")[0], ha = R && desc(n,"positionH")[0], hv = ha && (kid(ha,"align")||{}).textContent; extra.push({t:"img", ref: bl ? attr(bl,"embed") : null, w: ex ? +attr(ex,"cx")/12700 : 0, h: ex ? +attr(ex,"cy")/12700 : 0, ...(R ? {al: /^(center|right|left)$/.test(hv||"") ? hv : q.al || "left", pk:R} : {})}); } }
       else if(ln==="txbxContent"){ kids(n,"p").forEach(q=>dxPara(q, extra, c)); }
     } };
-    walk(p);
-    const t = clean(s).replace(/[ \t]+$/gm,"");
-    if(t.trim() && c){
-      const pPr = kid(p,"pPr"), sid = attr(kid(pPr,"pStyle"),"val"), name = (S[sid]||{}).name || "";
-      const np = kid(pPr,"numPr"), num = np ? {id:attr(kid(np,"numId"),"val"), lv:+(attr(kid(np,"ilvl"),"val")||0)} : c.sty(sid, "num");
-      const ol = kid(pPr,"outlineLvl") ? +attr(kid(pPr,"outlineLvl"),"val") : c.sty(sid, "ol");
-      const hm = /^heading (\d)$/.exec(name) || /^제목 (\d)$/.exec(name);
-      const lv = name==="title" || name==="제목" ? 1 : hm ? +hm[1] : (ol!=null && ol < 9 ? ol+1 : 0);
-      if(lv && t.length <= 150 && !t.includes("\n")) out.push({t:"h", lv:Math.min(6,lv), s:t.trim()});
-      else if(num && num.id){ const mk = c.listMark(num.id, num.lv); if(mk!=null && mk!=="") out.push({t:"li", s:t.trim(), lv:num.lv, mk}); else out.push({t:"p", s:t}); }
-      else out.push({t:"p", s:t});
-    } else if(t.trim()) out.push({t:"p", s:t});
+    let head = false;
+    const fin = ()=>{
+      const t = clean(s).replace(/[ \t]+$/gm,""); s = "";
+      if(t.trim() && c){ any = true;
+        const ol = kid(pPr,"outlineLvl") ? +attr(kid(pPr,"outlineLvl"),"val") : c.sty(sid, "ol");
+        const hm = /^heading (\d)$/.exec(name) || /^제목 (\d)$/.exec(name);
+        const lv = name==="title" || name==="제목" ? 1 : hm ? +hm[1] : (ol!=null && ol < 9 ? ol+1 : 0);
+        const X = trim=>R ? {...q, rich:1, sid: sid || "", rs: R.take(trim), ...(head ? {fi:0} : {})} : {};
+        if(lv && t.length <= 150 && !t.includes("\n")){ const x = X(true); if(R && num && num.id){ const mk = c.listMark(num.id, num.lv); if(mk && mk!=="-" && x.rs.length) x.rs.unshift({...x.rs[0], x: mk + " "}); } out.push({t:"h", lv:Math.min(6,lv), s:t.trim(), ...x}); }
+        else if(num && num.id && !head){ const mk = c.listMark(num.id, num.lv); if(mk!=null && mk!==""){ const x = X(true); if(R){ const L = (ABS[NUM[num.id]]||{})[num.lv]; x.hg = Math.max(0, -(x.fi||0)); delete x.fi; if(mk==="-" && L) x.bu = BUL[(L.text||"").toLowerCase()] || (/^[^\ue000-\uf8ff]{1,2}$/.test(L.text||"") ? L.text : "•"); x.mf = L ? {...(kid(L.el,"rPr") && rpr(kid(L.el,"rPr"), {}).col ? {col: rpr(kid(L.el,"rPr"), {}).col} : {})} : {}; } out.push({t:"li", s:t.trim(), lv:num.lv, mk, ...x}); } else out.push({t:"p", s:t, ...X(false)}); }
+        else out.push({t:"p", s:t, ...X(false)});
+        head = true;
+      } else if(t.trim()) out.push({t:"p", s:t});
+      else if(R) R.R.length = 0;
+    };
+    walk(p); fin();
+    if(R && !any && !extra.length){ const mf = rpr(kid(pPr,"rPr"), f); out.push({t:"p", s:"", blank:1, ...q, rich:1, rs:[], sid: sid || "", sz: mf.sz}); }   // 빈 줄도 간격으로 남긴다
     out.push(...extra);
+    if(R && !c.depth){ const sp = kid(pPr,"sectPr"); if(sp && attr(kid(sp,"type"),"val")!=="continuous") out.push({t:"pb"}); }
+  }
+  // 표 모양: 표 스타일(첫 줄·끝 줄·첫 열·줄무늬 포함)과 직접 서식을 합친다
+  function tblFmt(tb){
+    const pr = kid(tb,"tblPr"), ch = []; for(let id = attr(kid(pr,"tblStyle"),"val"), g = 0; id && S[id] && g < 8; id = S[id].base, g++) ch.unshift(S[id].el);
+    const lk = kid(pr,"tblLook"), hv = parseInt(attr(lk,"val")||"04A0", 16), flag = (n, bit)=>{ const v = lk && attr(lk,n); return v!=null ? on(v) : !!(hv & bit); };
+    const look = {fr:flag("firstRow",0x20), lr:flag("lastRow",0x40), fc:flag("firstColumn",0x80), lc:flag("lastColumn",0x100), hb:!flag("noHBand",0x200)};
+    const B4 = {}; const addB = el=>{ if(el) for(const k of ["top","left","start","bottom","right","end","insideH","insideV"]){ const v = bdr(kid(el,k)); if(v!==undefined) B4[k==="start"?"left":k==="end"?"right":k] = v; } };
+    ch.forEach(e=>addB(kid(kid(e,"tblPr"),"tblBorders"))); addB(kid(pr,"tblBorders"));
+    const cond = {}; ch.forEach(e=>kids(e,"tblStylePr").forEach(x=>(cond[attr(x,"type")] = cond[attr(x,"type")] || []).push(x)));
+    return {ch, look, B4, cond, jc:attr(kid(pr,"jc"),"val"), ix:tw20(attr(kid(pr,"tblInd"),"w")),
+      at(r, c1, c2, nr, nc){ const T = [], add = n=>cond[n] && T.push(...cond[n]);
+        if(look.hb && !(look.fr && r===0)) add((r - (look.fr ? 1 : 0)) % 2 ? "band2Horz" : "band1Horz");
+        if(look.fc && c1===0) add("firstCol"); if(look.lc && c2>=nc) add("lastCol"); if(look.fr && r===0) add("firstRow"); if(look.lr && r===nr-1) add("lastRow"); return T; }};
   }
   function dxTable(tb, out, c){
     const cells = [], col = {}; let r = 0;
-    for(const tr of kids(tb, "tr")){
-      let ci = 0;
+    const TF = rich && c ? tblFmt(tb) : null, trs = kids(tb, "tr"), gw = TF ? kids(kid(tb,"tblGrid"),"gridCol").map(g=>tw20(attr(g,"w"))) : [], mh = []; let hd = 0;
+    for(const tr of trs){
+      const trp = kid(tr,"trPr"); let ci = TF ? +(attr(kid(trp,"gridBefore"),"val")||0) : 0;
+      if(TF){ mh.push(tw20(attr(kid(trp,"trHeight"),"val"))); if(hd===r && kid(trp,"tblHeader") && on(attr(kid(trp,"tblHeader"),"val"))) hd++; }
       for(const tc of kids(tr, "tc")){
         const pr = kid(tc,"tcPr"), cs = +(attr(kid(pr,"gridSpan"),"val")||1), vm = kid(pr,"vMerge");
         if(vm && attr(vm,"val")!=="restart"){ const top = col[ci]; if(top){ top.rs++; } ci += cs; continue; }
-        const sub = []; dxBody(tc, sub, c);
+        const sub = []; let c2 = c, CT = null;
+        if(TF){ CT = TF.at(r, ci, ci+cs, trs.length, gw.length || 99); c2 = {...c, depth:(c.depth||0)+1, tf:[...TF.ch, ...CT].map(e=>kid(e,"rPr")).filter(Boolean), tp:[...TF.ch, ...CT].map(e=>kid(e,"pPr")).filter(Boolean)}; }
+        dxBody(tc, sub, c2);
         const cell = {r, c:ci, rs:1, cs, s:cellText(sub, c.opt)}; cells.push(cell);
+        if(TF){ let bg = null; const own = [...TF.ch, ...CT].map(e=>kid(e,"tcPr")).concat(pr).filter(Boolean), bb = {};
+          own.forEach(e=>{ const h = shadeOf(kid(e,"shd")); if(h!==undefined) bg = h; const tb2 = kid(e,"tcBorders"); if(tb2) for(const k of ["top","right","bottom","left"]){ const v = bdr(kid(tb2,k) || (k==="left" ? kid(tb2,"start") : k==="right" ? kid(tb2,"end") : null)); if(v!==undefined) bb[k] = v; } });
+          const va = attr(kid(pr,"vAlign"),"val"), W = kid(pr,"tcW"); Object.assign(cell, {bl:sub, bg, bb, va: va==="center" || va==="bottom" ? va : null, w: attr(W,"type")==="dxa" ? tw20(attr(W,"w")) : 0}); }
         for(let k=0;k<cs;k++) col[ci+k] = vm ? cell : null;
         if(vm) col[ci] = cell;
         ci += cs;
       }
       r++;
     }
-    if(cells.length) out.push(grid(cells, r, Math.max(...cells.map(x=>x.c+x.cs))));
+    if(!cells.length) return;
+    const nc = Math.max(...cells.map(x=>x.c+x.cs)), G = grid(cells, r, nc);
+    if(TF && r <= 3000 && nc <= 200){
+      const w = gw.length===nc && gw.every(v=>v>0) ? gw : colWidths(cells, nc, 0), B4 = TF.B4, pick = (a, d)=>a!==undefined ? a : d;
+      const O = cells.map(({s:_, bb, ...k})=>({...k, bd:[pick(bb.top, k.r===0 ? B4.top : B4.insideH), pick(bb.right, k.c+k.cs>=nc ? B4.right : B4.insideV), pick(bb.bottom, k.r+k.rs>=r ? B4.bottom : B4.insideH), pick(bb.left, k.c===0 ? B4.left : B4.insideV)].map(v=>v||null)}));
+      G.rich = {nr:r, nc, cells:O, w, tw:w.reduce((a,v)=>a+v,0), pw: c.depth ? 0 : meta.pw || 0, hd: hd < r ? hd : 0, mh, al: TF.jc==="center" ? "center" : TF.jc==="right" || TF.jc==="end" ? "right" : null, ix: TF.ix};
+    }
+    out.push(G);
   }
   function dxBody(el, out, c){ for(const n of el.children){ const ln = n.localName;
     if(ln==="p") dxPara(n, out, c); else if(ln==="tbl") dxTable(n, out, c); else if(ln==="sdt"){ const sc = kid(n,"sdtContent"); if(sc) dxBody(sc, out, c); } else if(ln==="customXml") dxBody(n, out, c); } }
   if(opt.hf){ const hf = Object.keys(z.files).filter(n=>/^word\/(header|footer)\d*\.xml$/.test(n)).sort(), seen = new Set();
     for(const h of hf){ const sub = []; const D = await get(h); dxBody(D.documentElement, sub, ctx); const t = plain(sub, opt).trim(); if(t && !seen.has(t)){ seen.add(t); blocks.push({t:"p", s:(/header/.test(h)?"[머리말] ":"[꼬리말] ")+t}); } } }
   dxBody(kid(doc.documentElement, "body"), blocks, ctx);
-  if(opt.imgData){ const R = {}; desc(await get("word/_rels/document.xml.rels"), "Relationship").forEach(r=>{ if(attr(r,"TargetMode")!=="External") R[attr(r,"Id")] = attr(r,"Target"); });
-    await imgData(blocks, z, ref=>{ const t = R[ref]; return t ? (t.startsWith("/") ? t.slice(1) : "word/" + t.replace(/^\.\//,"")) : null; }); }
-  return {blocks, notes, warn:[], meta:{}};
+  if(opt.imgData){
+    await imgData(blocks, z, ref=>{ const t = REL[ref] && !REL[ref].ext ? REL[ref].t : null; return t ? (t.startsWith("/") ? t.slice(1) : "word/" + t.replace(/^\.\//,"")) : null; }); }
+  return {blocks, notes, warn:[], meta};
 }
 
 // =====================================================================
@@ -611,7 +772,7 @@ async function parse(name, buf, opt){
   if(z.file("xl/workbook.xml")) throw new DocErr("엑셀 파일은 '엑셀·CSV → 마크다운 표 변환' 도구에서 바로 표로 바꿀 수 있습니다.");
   throw new DocErr("한글·워드·파워포인트 문서가 아닙니다.");
 }
-const SHIFT_DT = {parse, plain, md, DocErr};
+const SHIFT_DT = {parse, plain, md, DocErr, imgs: allImg};
 if(typeof window!=="undefined") window.SHIFT_DT = SHIFT_DT;
 
 // =====================================================================

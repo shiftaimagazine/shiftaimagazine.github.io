@@ -325,7 +325,7 @@ $("tcSeries").addEventListener("change", e=>{ const c = e.target.closest("input[
 document.querySelectorAll("input[name=tcType],input[name=tcSize]").forEach(r=>r.addEventListener("change", render));
 ["tcVal","tcSort","tcBig","tcGray","tcClearBg"].forEach(id=>$(id).addEventListener("change", render));
 ["tcTitle","tcUnit"].forEach(id=>$(id).addEventListener("input", render));
-$("tcPng").addEventListener("click", async ()=>{ if(!lastSvg) return; try{ save(await png(2), fname("png")); }catch(e){ toast(e.message); } });
+$("tcPng").addEventListener("click", async ()=>{ if(!lastSvg) return; try{ save(await png(2), fname("png")); }catch(e){ toast(toolErr(e, "그림을 만들지 못했습니다")); } });
 $("tcSvg").addEventListener("click", ()=>{ if(lastSvg) save(new Blob([lastSvg], {type:"image/svg+xml"}), fname("svg")); });
 $("tcCopy").addEventListener("click", async ()=>{ if(!lastSvg) return;
   if(!(navigator.clipboard && window.ClipboardItem)){ toast("이 브라우저는 그림 복사를 지원하지 않습니다. PNG로 받아 주세요"); return; }

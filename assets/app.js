@@ -168,12 +168,16 @@ function dataTable(t){
 }
 // 긴 목록 나눠 보기(12/28~): 처음엔 n개만 보이고 '더 보기'로 n개씩 편다. 글은 모두 페이지 안에 그대로 있어 검색엔진은 전부 읽는다
 // (미리 그리기 때는 가리지 않음). 주소 끝 #항목 으로 들어오거나 목차를 누르면 그 항목까지 편다. 다시 그리면 처음부터.
+const mxReveal = [];   // 접어 둔 항목을 펴는 함수들(같은 페이지 안 링크가 부름)
 function pageList(items, n, unit){
-  items = [...items]; const prev = items[0] && items[0].parentElement.querySelector(":scope > .mx-more"); if(prev) prev.remove();
+  items = [...items]; const box = items[0] && items[0].parentElement, dl = box && box.tagName==="DL";   // dl 안에는 버튼을 둘 수 없어 바로 뒤에 붙인다
+  const prev = box && (dl ? (box.nextElementSibling && box.nextElementSibling.matches(".mx-more") ? box.nextElementSibling : null) : box.querySelector(":scope > .mx-more")); if(prev) prev.remove();
   if(window.__PRE || items.length <= n + 5) return;
-  let shown = n; const b = document.createElement("button"); b.type = "button"; b.className = "mx-more"; items[items.length-1].after(b);
+  let shown = n; const b = document.createElement("button"); b.type = "button"; b.className = "mx-more"; (dl ? box : items[items.length-1]).after(b);
   const draw = ()=>{ items.forEach((x,i)=>x.classList.toggle("mx-h", i >= shown)); const left = items.length - shown; if(left <= 0) b.remove(); else b.textContent = `더 보기 (남은 ${left}${unit})`; };
-  const reveal = ()=>{ let h = ""; try{ h = decodeURIComponent(location.hash.slice(1)); }catch(_){} if(!h) return; const i = items.findIndex(x=>x.id===h); if(i >= shown){ shown = Math.ceil((i+1)/n)*n; draw(); items[i].scrollIntoView(); } };
+  const open = id=>{ const i = items.findIndex(x=>x.id===id); if(i < shown) return false; shown = Math.ceil((i+1)/n)*n; draw(); return true; };
+  const reveal = ()=>{ let h = ""; try{ h = decodeURIComponent(location.hash.slice(1)); }catch(_){} if(h && open(h)) document.getElementById(h).scrollIntoView(); };
+  mxReveal.push(open);
   b.addEventListener("click", ()=>{ const at = shown; shown += n; draw(); const f = items[at] && (items[at].matches("a[href]") ? items[at] : items[at].querySelector("a[href],button")); if(f) f.focus({preventScroll:true}); });
   window.addEventListener("hashchange", reveal); draw(); reveal();
 }
@@ -208,6 +212,7 @@ function renderDict(){
   const list = TERMS_SORTED.filter(t=>(dictFilter==="all"||t.i===dictFilter) && (grpFilter==="all"||t.g===grpFilter) && (!q || norm(t.t+" "+t.en+" "+t.d).includes(q)));
   $("#terms").innerHTML = list.map(t=>`<div class="term"><dt><a href="${TP(t)}">${esc(t.t)}</a><small>${esc(t.en)}</small>${t.g?`<span class="tg">${esc(t.g)}</span>`:""}</dt><dd>${esc(t.d)}${t.rel&&byId[t.rel]?`<br><a href="${P("a-"+t.rel)}">관련 기사: ${esc(byId[t.rel].title)}</a>`:""}</dd></div>`).join("");
   $("#dictEmpty").hidden = list.length>0;
+  const mb = $("#terms").nextElementSibling; if(mb && mb.matches(".mx-more")) mb.remove();   // 결과가 0개일 때 옛 '더 보기'가 남지 않게
   pageList($("#terms").children, 40, "개");
 }
 $("#idx") && $("#idx").addEventListener("click",e=>{const b=e.target.closest("button[data-i]"); if(!b||b.disabled) return; dictFilter=b.dataset.i; renderDict();});
@@ -221,7 +226,7 @@ const _tq = new URLSearchParams(ROUTE==="tutorial" ? location.search : "");
 let tutFilter = _tq.get("cat") || "all", tutTool = _tq.get("tool") || "all", tutQ = _tq.get("q") || "";
 const TOOL_TAG = "무료 도구";  // 주제 줄 맨 앞: 무료 도구만 모아 보기
 const TUT_TOOLS = (()=>{ const c={}; TUTORIALS.forEach(t=>(t.tool||[]).forEach(x=>c[x]=(c[x]||0)+1)); return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,n]); })();
-const tutMatch = (t,q)=>{ if(!q) return true; const n=s=>String(s||"").toLowerCase().replace(/\s/g,""); const h=n([t.title,t.deck,t.cat,(t.tool||[]).join(" "),tutText(t)].join(" ")); return n(q).split(/[,]/).every(w=>!w||h.includes(w)); };
+const tutMatch = (t,q)=>{ if(!q) return true; const n=s=>String(s||"").toLowerCase().replace(/\s/g,""); const h=n([t.title,t.deck,t.cat,(t.tool||[]).join(" "),tutText(t)].join(" ")); return q.split(/[\s,]+/).map(n).every(w=>!w||h.includes(w)); };
 function renderTutList(){
   if(!$("#tutGrid")) return;
   if($("#tutTools")) $("#tutTools").innerHTML = `<span class="flbl">도구</span><button aria-pressed="${tutTool==="all"}" data-tt="all">전체</button>`
@@ -229,14 +234,14 @@ function renderTutList(){
   if($("#tutFilters")) $("#tutFilters").innerHTML = `<span class="flbl">주제</span><button aria-pressed="${tutFilter==="all"}" data-tc="all">전체</button>`
     +(tutFilter===TOOL_TAG?`<button class="tooltag" aria-pressed="true" data-tc="${TOOL_TAG}">${TOOL_TAG} ${TOOLS.length}</button>`:"")   // 12/28 튜토리얼 주제가 아니라서 줄에서는 뺌(옛 주소 ?cat=무료 도구 로 들어오면 보임)
     +TUT_CATS.filter(c=>TUTORIALS.some(t=>t.cat===c)).map(c=>`<button aria-pressed="${tutFilter===c}" data-tc="${esc(c)}">${esc(c)} ${TUTORIALS.filter(t=>t.cat===c).length}</button>`).join("");
-  if($("#tutQ") && $("#tutQ").value!==tutQ) $("#tutQ").value = tutQ;
+  if($("#tutQ") && $("#tutQ").value.trim()!==tutQ) $("#tutQ").value = tutQ;   // trim: 띄어쓰기를 치자마자 지워지지 않게(12/29)
   let html, n;
   if(tutFilter===TOOL_TAG){ const ts=TOOLS.filter(t=>!tutQ||[t.title,t.desc,t.tag].join(" ").includes(tutQ)); html=ts.map(toolHTML).join(""); n=ts.length; }
   else { const list = TUTORIALS.filter(t=>(tutFilter==="all"||t.cat===tutFilter)&&(tutTool==="all"||(t.tool||[]).includes(tutTool))&&tutMatch(t,tutQ)); html=list.map(tutHTML).join(""); n=list.length; }
   if($("#tutStart")){ $("#tutStart").hidden = tutFilter!=="all"||tutTool!=="all"||!!tutQ; if(!$("#tutStartL").innerHTML) $("#tutStartL").innerHTML = startHTML(); }
   $("#tutGrid").innerHTML = n ? html : `<div class="empty">조건에 맞는 글이 없습니다. 검색어나 버튼을 바꿔 보세요.</div>`;
-  if($("#tutCount")) $("#tutCount").textContent = `${n}편`;
-  pageList($("#tutGrid").children, 24, "편");
+  if($("#tutCount")) $("#tutCount").textContent = `${n}${tutFilter===TOOL_TAG?"개":"편"}`;
+  pageList($("#tutGrid").children, 24, tutFilter===TOOL_TAG?"개":"편");
 }
 function tutURL(){ const q=new URLSearchParams(); if(tutFilter!=="all") q.set("cat",tutFilter); if(tutTool!=="all") q.set("tool",tutTool); if(tutQ) q.set("q",tutQ);
   try{ history.replaceState(null,"", "/tutorial/"+(q.toString()?"?"+q:"")); }catch(_){} }
@@ -275,10 +280,10 @@ function renderTools(){
   const cats = TOOL_CATS.filter(c=>TOOLS.some(t=>(t.cats||[]).includes(c)));
   $("#tlCats").innerHTML = `<span class="flbl">주제</span><button aria-pressed="${tlCat==="all"}" data-tl="all">전체 ${TOOLS.length}</button>`
     + cats.map(c=>`<button aria-pressed="${tlCat===c}" data-tl="${esc(c)}">${esc(c)} ${TOOLS.filter(t=>(t.cats||[]).includes(c)).length}</button>`).join("");
-  if($("#tlQ").value!==tlQ) $("#tlQ").value = tlQ;
+  if($("#tlQ").value.trim()!==tlQ) $("#tlQ").value = tlQ;
   const words = tlQ.split(/[\s,]+/).map(n).filter(Boolean);
   const hay = t=>n([t.title,t.desc,t.tag,(t.cats||[]).join(" "),t.kw].join(" "));
-  const score = t=>words.reduce((a,w)=>a+(n(t.title).includes(w)?3:0)+(n(t.tag+t.kw).includes(w)?2:0),0);
+  const score = t=>words.reduce((a,w)=>a+(n(t.title).includes(w)?3:0)+(n(t.tag+t.kw).includes(w)?2:0),0) + (words.length>1 && hay(t).includes(words.join("")) ? 5 : 0);   // 이어진 말("사진 용량")이 그대로 있으면 먼저
   let list = TOOLS.filter(t=>(tlCat==="all"||(t.cats||[]).includes(tlCat)) && words.every(w=>hay(t).includes(w)));
   if(words.length) list = list.map((t,i)=>[t,score(t),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0]);
   $("#tlCount").textContent = `${list.length}개`;
@@ -301,8 +306,8 @@ function renderPrompts(){
   const cats = TUT_CATS.filter(c=>PROMPTS.some(x=>x.t.cat===c));
   $("#prCats").innerHTML = `<span class="flbl">주제</span><button aria-pressed="${prCat==="all"}" data-pc="all">전체 ${PROMPTS.length}</button>`
     + cats.map(c=>`<button aria-pressed="${prCat===c}" data-pc="${esc(c)}">${esc(c)} ${PROMPTS.filter(x=>x.t.cat===c).length}</button>`).join("");
-  if($("#prQ").value!==prQ) $("#prQ").value = prQ;
-  const list = PROMPTS.filter(x=>(prCat==="all"||x.t.cat===prCat) && (!prQ || n(prQ).split(",").every(w=>!w||n([x.h,x.d,x.p,x.t.title,x.t.cat].join(" ")).includes(w))));
+  if($("#prQ").value.trim()!==prQ) $("#prQ").value = prQ;
+  const list = PROMPTS.filter(x=>(prCat==="all"||x.t.cat===prCat) && (!prQ || prQ.split(/[\s,]+/).map(n).every(w=>!w||n([x.h,x.d,x.p,x.t.title,x.t.cat].join(" ")).includes(w))));
   $("#prCount").textContent = `${list.length}개`;
   $("#prList").innerHTML = list.length ? list.map(x=>`<article class="prc" id="${x.id}">
     <div class="prh"><span class="cat">${esc(x.t.cat)}</span><h2>${esc(x.h)}</h2>${x.d?`<p>${esc(x.d)}</p>`:""}</div>
@@ -333,7 +338,10 @@ function renderAbout(){
 if($("#searchForm")) $("#searchForm").addEventListener("submit",e=>{e.preventDefault(); const q=$("#q").value.trim();
   if(ROUTE==="search"){ $("#sq").value=q; renderSearch(true); return; } location.href="/search/"+(q?"?q="+encodeURIComponent(q):"");});
 const norm = s=>String(s??"").toLowerCase().replace(/\s+/g,"");
-const SKINDS = ["기사","칼럼","데일리 이슈","튜토리얼","AI 사전"];
+const SKINDS = ["무료 도구","기사","칼럼","데일리 이슈","튜토리얼","AI 사전"];
+// 12/21~ 같은 서비스를 한글·영문 어느 쪽으로 찾아도 같은 결과가 나오게(검색어 안의 이름을 서로 바꿔서도 찾음)
+const SALIAS = [["챗gpt","chatgpt"],["클로드","claude"],["제미나이","gemini"],["그록","grok"],["오픈ai","openai"],["앤트로픽","anthropic"],["코파일럿","copilot"],["노트북lm","notebooklm"],["퍼플렉시티","perplexity"],["딥시크","deepseek"],["미드저니","midjourney"],["피그마","figma"],["캔바","canva"],["엑셀","excel"],["파워포인트","powerpoint"],["워드","word"],["노션","notion"],["구글","google"],["마이크로소프트","microsoft"],["메타","meta"],["엔비디아","nvidia"],["어도비","adobe"]];
+const sVariants = w=>{ const out=[w]; for(const g of SALIAS) for(const a of g) if(w.includes(a)) for(const b of g) if(b!==a){ const v=w.split(a).join(b); if(!out.includes(v)) out.push(v); } return out; };
 let SIDX = null;
 function buildIndex(){
   const it = (k,o,date,title,meta,body)=>({k,o,date,title:norm(title),meta:norm(meta),body:norm(body)});
@@ -343,6 +351,7 @@ function buildIndex(){
     ...DAILY.map(d=>it("데일리 이슈",d,d.date,d.title,[d.summary,(d.three||[]).join(" "),korDate(d.date)].join(" "),dayItems(d).map(a=>a.title).join(" "))),
     ...TUTORIALS.map(t=>it("튜토리얼",t,t.date,t.title,[t.deck,t.cat,t.tools].join(" "),[t.why,t.intro,...t.items.map(x=>[x.h,x.d,x.how,x.prompt].join(" "))].join(" "))),
     ...TERMS.map(x=>it("AI 사전",x,"",x.t+" "+(x.en||""),x.d,"")),
+    ...(typeof TOOLS!=="undefined"?TOOLS:[]).map(t=>it("무료 도구",t,t.date||"",t.title,[t.tag,(t.cats||[]).join(" "),t.kw].join(" "),t.desc)),
   ];
 }
 function searchAll(q){
@@ -350,8 +359,8 @@ function searchAll(q){
   SIDX = SIDX || buildIndex(); const whole = norm(q); const out = [];
   for(const x of SIDX){
     let score = 0, ok = true;
-    for(const w of words){ const s = x.title.includes(w)?10 : x.meta.includes(w)?4 : x.body.includes(w)?1 : 0; if(!s){ ok=false; break; } score += s; }
-    if(!ok && words.length>1 && (x.title+x.meta+x.body).includes(whole)){ ok = true; score = 2; }
+    for(const w of words){ const vs = sVariants(w), has = f=>vs.some(v=>f.includes(v)); const s = has(x.title)?10 : has(x.meta)?4 : has(x.body)?1 : 0; if(!s){ ok=false; break; } score += s; }
+    if(!ok && words.length>1 && sVariants(whole).some(v=>(x.title+x.meta+x.body).includes(v))){ ok = true; score = 2; }
     if(ok){ if(x.title===whole) score += 20; out.push([score,x]); }
   }
   return out.sort((a,b)=>b[0]-a[0] || b[1].date.localeCompare(a[1].date)).map(p=>p[1]);
@@ -360,7 +369,7 @@ const termCard = t=>`<a class="sterm" href="${TP(t)}"><b>${esc(t.t)}</b>${t.en?`
 function groupHTML(k, xs){
   if(k==="AI 사전") return `<div class="sterms">${xs.map(x=>termCard(x.o)).join("")}</div>`;
   if(k==="데일리 이슈") return `<div class="dlist">${xs.map(x=>drowHTML(x.o)).join("")}</div>`;
-  const f = k==="기사"?postHTML : k==="칼럼"?colHTML : tutHTML;
+  const f = k==="기사"?postHTML : k==="칼럼"?colHTML : k==="무료 도구"?toolHTML : tutHTML;
   return `<div class="list">${xs.map(x=>f(x.o)).join("")}</div>`;
 }
 let sTab = "all";
@@ -382,7 +391,7 @@ function renderSearch(push){
     $("#sResults").innerHTML = SKINDS.filter(cnt).map(k=>{ const xs = all.filter(x=>x.k===k);
       return `<section class="sgroup"><div class="sec"><h2>${k} <small>${xs.length}</small></h2>${xs.length>4?`<button class="more" type="button" data-st="${k}">${k} ${xs.length}개 모두 보기</button>`:""}</div>${groupHTML(k, xs.slice(0,4))}</section>`; }).join("");
   } else {
-    $("#sResults").innerHTML = groupHTML(sTab, all.filter(x=>x.k===sTab).slice(0,80));
+    $("#sResults").innerHTML = groupHTML(sTab, all.filter(x=>x.k===sTab)); pageList($("#sResults").firstElementChild.children, 40, "개");   // 12/29 80개에서 잘리던 것을 '더 보기'로
   }
 }
 if($("#sForm")){
@@ -653,9 +662,13 @@ document.addEventListener("click",e=>{
   const a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a||a.dataset.nav||a.hasAttribute("data-copy")) return;
   const h=a.getAttribute("href"), id=decodeURIComponent(h.slice(1)); if(!id) return;
   const el = id==="top" ? document.body : document.getElementById(id); if(!el) return;
+  if(el.classList.contains("mx-h")) mxReveal.forEach(f=>f(id));   // '더 보기'로 접어 둔 항목이면 먼저 편다(12/29, 팁 목차 40개 중 25개가 안 움직이던 것)
   e.preventDefault(); const bh = RM ? "auto" : "smooth";
   if(id==="top"){ scrollTo({top:0,behavior:bh}); setTimeout(()=>{ if(scrollY>12) scrollTo(0,0); }, bh==="smooth"?900:200); } else { el.scrollIntoView({behavior:bh,block:"start"}); if(!el.hasAttribute("tabindex")) el.setAttribute("tabindex","-1"); el.focus({preventScroll:true});
-    setTimeout(()=>{ const want=parseFloat(getComputedStyle(el).scrollMarginTop)||0, top=el.getBoundingClientRect().top; if(Math.abs(top-want)>12) el.scrollIntoView({block:"start"}); }, bh==="smooth"?900:200); }
+    // 가는 길에 늦게 뜬 그림이 글을 밀어 제목이 머리말에 가리면 자리를 다시 맞춘다. 그 사이 사람이 직접 움직이면 그만둔다(12/29 한 번에서 세 번으로)
+    let stop=false; const halt=()=>{ stop=true; }; ["wheel","touchstart","keydown","mousedown"].forEach(k=>addEventListener(k,halt,{once:true,passive:true}));
+    (bh==="smooth"?[900,1600,2600]:[200,900,1800]).forEach(ms=>setTimeout(()=>{ if(stop) return; const want=parseFloat(getComputedStyle(el).scrollMarginTop)||0, top=el.getBoundingClientRect().top;
+      if(Math.abs(top-want)>6 && !(top>want && scrollY+innerHeight>=document.documentElement.scrollHeight-2)) el.scrollIntoView({block:"start"}); }, ms)); }
   try{ history.replaceState(history.state,"",location.pathname+location.search+(id==="top"?"":h)); }catch(_){}
 });
 // 무료 도구: 페이지를 연 뒤 처음으로 무언가를 넣거나 누르면 '사용'으로 한 번 센다
@@ -753,7 +766,7 @@ function init(){
     else if(r.startsWith("w-") && termBySlug[r]) renderTerm(termBySlug[r]);
     // 화면 맨 위 그림은 바로 받는다(가장 큰 그림이 늦게 뜨지 않게): 첫 그림의 지연 로딩을 끔
     const lcp = document.querySelector("main img[loading=lazy]"); if(lcp){ lcp.removeAttribute("loading"); lcp.setAttribute("fetchpriority","high"); }
-  } else if(q0 || dq0 || catFilter!=="all"){ renderNews(); renderDict(); renderTutList(); }
+  } else if(q0 || dq0 || catFilter!=="all" || tutTool!=="all"){ renderNews(); renderDict(); renderTutList(); }
   // 글·소개·비교 페이지에 손으로 적은 표도 휴대폰에서 카드로 쌓이게(미리 그릴 때 한 번 달아 두면 HTML 에 남는다)
   if(!PRE) document.querySelectorAll("main .tbl > .dtable:not(.mx):not(.stk)").forEach(t=>{
     if(t.closest(".policy") || (t.tHead && t.tHead.rows[0].cells.length<2)) return;
@@ -768,7 +781,7 @@ function init(){
   document.querySelectorAll("[data-nav]").forEach(a=>a.setAttribute("aria-current", a.dataset.nav===NAV(r) ? "true":"false"));
   themeSync();
   // (11/6~) 홈 검색창 안내는 .hs2-hint 가 맡는다. placeholder 는 빈칸(" ")으로 두어야 안내가 겹치지 않는다
-  if(PRE) [["#newsList",30,"편"],["#terms",40,"개"],["#prList",20,"개"],["#tutGrid",24,"편"],["#dailyList",14,"일"]].forEach(([q,n,u])=>{ const x=$(q); if(x && !x.querySelector(":scope > .mx-more")) pageList(x.children, n, u); });
+  if(PRE) [["#newsList",30,"편"],["#terms",40,"개"],["#prList",20,"개"],["#tutGrid",24,"편"],["#dailyList",14,"일"]].forEach(([q,n,u])=>{ const x=$(q); if(x && !x.querySelector(":scope > .mx-more") && !(x.nextElementSibling && x.nextElementSibling.matches(".mx-more"))) pageList(x.children, n, u); });
   if(PRE && $(".tips > .tip")) pageList(document.querySelectorAll(".tips > .tip"), 15, "개");
   if(PRE) motion();  // 미리 그리는 중(PRE 아님)에는 숨김·0 이 HTML에 박히지 않게 돌리지 않는다
 }
@@ -822,7 +835,7 @@ init();
     if(!(navigator.maxTouchPoints>0 && sw<700 && innerWidth>=800 && z>1.6)) return;
     if(localStorage.getItem("shift-pd-off")) return; }catch(_){ if(!z) return; }
   const n=document.createElement("div"); n.className="pdnote"; n.setAttribute("role","note"); n.style.setProperty("--z", z.toFixed(2));
-  n.innerHTML='<p><b>PC 화면으로 열려 있어 글자가 작게 보여요.</b> 브라우저 메뉴(⋮)에서 <b>‘데스크톱 사이트’</b>를 끄면 휴대폰 화면으로 바뀝니다.</p><button type="button">닫기</button>';
+  n.innerHTML='<p><b>PC 화면으로 열려 있어 글자가 작게 보입니다.</b> 브라우저 메뉴(⋮)에서 <b>‘데스크톱 사이트’</b>를 끄면 휴대폰 화면으로 바뀝니다.</p><button type="button">닫기</button>';
   n.querySelector("button").addEventListener("click",()=>{ n.remove(); try{ localStorage.setItem("shift-pd-off","1"); }catch(_){} track("pd-note-close","PC 화면 알림 닫기"); });
   document.body.prepend(n); track("pd-note","PC 화면 알림");
 })();
@@ -874,8 +887,28 @@ init();
       const w2=document.createTreeWalker(c,NodeFilter.SHOW_TEXT); let x; while((x=w2.nextNode())) { const v=x.data.replace(/ /g,"\u00a0").replace(/·(?!\u2060)/g,"·\u2060").replace(/([^\s\u2060])\(/g,"$1\u2060(").replace(/-(?!\u2060)(?=\S)/g,"-\u2060"); if(v!==x.data) x.data=v; } });
   }
   window.fixBreaks=run;
+  // 화면에만 넣은 이음표(U+2060)와 붙임 빈칸이 끌어서 복사한 글에 섞이지 않게(12/29): '--transport' 를 터미널에 붙이면 오류가 나던 것
+  const clean=s=>s.replace(/\u2060/g,"").replace(/\u00a0/g," ");
+  document.addEventListener("copy",e=>{
+    if(e.defaultPrevented||!e.clipboardData||(e.target.closest&&e.target.closest("input,textarea,[contenteditable]"))) return;
+    const s=getSelection(); if(!s||s.isCollapsed||!s.rangeCount) return; const t=s.toString(); const box=document.createElement("div");
+    for(let i=0;i<s.rangeCount;i++) box.append(s.getRangeAt(i).cloneContents()); if(!/[\u2060\u00a0]/.test(box.textContent)) return;
+    const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())) n.data=clean(n.data);
+    box.querySelectorAll("a[href]").forEach(x=>x.setAttribute("href",x.href)); box.querySelectorAll("img[src]").forEach(x=>x.setAttribute("src",x.src));
+    e.clipboardData.setData("text/plain",clean(t)); e.clipboardData.setData("text/html",box.innerHTML); e.preventDefault(); });
   const go=()=>{ run(document.body); };
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go); else go();
   let q=[]; const mo=new MutationObserver(ms=>{ for(const m of ms) m.addedNodes.forEach(x=>q.push(x.nodeType===3?x.parentElement:x)); requestAnimationFrame(()=>{ const xs=q; q=[]; xs.forEach(x=>x&&x.isConnected&&run(x)); }); });
   mo.observe(document.body,{childList:true,subtree:true});
+})();
+
+// 가로·세로로 밀리는 칸(표 .tbl, 프롬프트 .pt)을 키보드로도 밀 수 있게(12/21~, axe scrollable-region-focusable). 넘칠 때만 tabindex 를 붙이고 넘치지 않으면 뗌
+(function(){
+  let t=null;
+  const fix=()=>{ t=null; document.querySelectorAll(".tbl,.pt").forEach(el=>{ const over=el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1;
+    if(over&&!el.hasAttribute("tabindex")){ el.tabIndex=0; el.dataset.sf="1"; } else if(!over&&el.dataset.sf){ el.removeAttribute("tabindex"); delete el.dataset.sf; } }); };
+  const soon=()=>{ if(!t) t=setTimeout(fix,200); };
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",soon); else soon();
+  addEventListener("load",soon); addEventListener("resize",soon);
+  new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});
 })();

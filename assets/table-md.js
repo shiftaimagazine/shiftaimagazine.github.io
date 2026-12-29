@@ -164,9 +164,11 @@ async function fromFile(f){
       $("tmSheet").value = first; $("tmSheetW").hidden = book.sheets.length<2;
       grid = sheetGrid(book.sheets[first]); $("tmIn").value = ""; $("tmFound").textContent = `${f.name} · 시트 ${book.sheets.length}개`; run(); return;
     }
-    let s; try{ s = new TextDecoder("utf-8", {fatal:true}).decode(u); }catch(_){ s = new TextDecoder("euc-kr").decode(u); toast("EUC-KR(한국어 엑셀) 파일로 읽었습니다"); }
+    if(/\.xls[xm]?$/i.test(f.name) || u.subarray(0,5).every((x,i)=>x===[0x25,0x50,0x44,0x46,0x2D][i]) && u.length>5) throw new Error("파일을 읽지 못했습니다. .xlsx·.csv 파일인지, 손상되지 않았는지 확인하세요.");
+    const u16 = u[0]===0xFF && u[1]===0xFE ? "utf-16le" : u[0]===0xFE && u[1]===0xFF ? "utf-16be" : "";
+    let s; try{ s = new TextDecoder(u16 || "utf-8", {fatal:!u16}).decode(u); }catch(_){ s = new TextDecoder("euc-kr").decode(u); toast("EUC-KR(한국어 엑셀) 파일로 읽었습니다"); }
     $("tmIn").value = s; fromText(); $("tmFound").textContent = f.name;
-  }catch(e){ grid = null; book = null; $("tmFound").textContent = ""; $("tmStatus").textContent = e.message || "파일을 읽지 못했습니다."; run(); $("tmStatus").textContent = e.message || "파일을 읽지 못했습니다."; }
+  }catch(e){ grid = null; book = null; $("tmFound").textContent = ""; $("tmStatus").textContent = toolErr(e, "파일을 읽지 못했습니다."); run(); $("tmStatus").textContent = toolErr(e, "파일을 읽지 못했습니다."); }
 }
 const SAMPLE = "지점\t담당자\t10월 매출(만원)\t전월 대비\t메모\n강남점\t김민지\t4,820\t12%\t신메뉴 반응 좋음\n홍대점\t이준호\t3,150\t-4%\t\n판교점\t박서연\t5,310\t8%\t평일 점심 붐빔\n\n수원점\t최지훈\t2,740\t3%\t리모델링 | 11월 재개장";
 
