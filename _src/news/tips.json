@@ -1,5 +1,19 @@
 [
  {
+  "id": "2026-12-29-1138-howto",
+  "date": "2026-12-29",
+  "tag": "Copy Prompt",
+  "title": "내년 단가표 인상률까지 한 번에",
+  "sub": "거래처 안내문도 같이 받기",
+  "parts": [
+   "내년 단가표, 품목마다 계산기 두드리고 있나요?\n\n올해 단가와 내년 단가, 두 열만 붙이면\n인상 금액과 인상률이 채워진 표로 돌려줘요.\n거래처에 보낼 안내문까지 같이요.\n\n10% 넘게 오른 품목을 맨 위로 모아 두면\n문의가 올 만한 품목이 먼저 보여요."
+  ],
+  "label": "",
+  "steps": [],
+  "link": "https://www.threads.com/@shift_ai_magazine/post/DhhCDOuDZCK",
+  "sources": []
+ },
+ {
   "id": "2026-12-29-0737-howto",
   "date": "2026-12-29",
   "tag": "Copy Prompt",
