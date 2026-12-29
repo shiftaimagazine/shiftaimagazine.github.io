@@ -290,7 +290,8 @@ async function make(B, o={}){
   // 표를 쪽에 흘린다: 묶음째 넘기되, 큰 묶음·긴 칸은 쪽 끝에서 잘라 다음 쪽에 잇는다. 쪽이 넘어가면 머리 줄을 되풀이한다
   function table(b){
     const T = norm(b, W); if(!T.nr) return;
-    if(b.rich && T.nr===1 && y < PH - M - 1){ const h1 = layG(T, 0, 1).H; if(h1 < 46 && y - h1 - base*3 < M) newPage(); }   // 제목처럼 쓴 한 줄 표가 쪽 끝에 혼자 남지 않게 const x0 = M + T.dx, full = PH - M*2, gs = groups(T); let hdr = 0;
+    if(b.rich && T.nr===1 && y < PH - M - 1){ const h1 = layG(T, 0, 1).H; if(h1 < 46 && y - h1 - base*3 < M) newPage(); }   // 제목처럼 쓴 한 줄 표가 쪽 끝에 혼자 남지 않게
+    const x0 = M + T.dx, full = PH - M*2, gs = groups(T); let hdr = 0;
     while(hdr < gs.length && gs[hdr][0] < T.hd) hdr++;
     const hr = hdr ? [0, gs[hdr-1][1]] : null; let hh = 0;
     if(hr){ const h = layG(T, hr[0], hr[1]); hh = h.H; if(hh > full*0.3) hh = 0; }
