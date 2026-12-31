@@ -858,5 +858,29 @@
   "credit": "이미지: Google Research",
   "alt": "구글 리서치 NMR 분자 구조 분석 글 이미지",
   "auto": true
+ },
+ "2027-01-01-gemini-cryptanalysis-safeguards": {
+  "src": "img/ph/2027-01-01-gemini-cryptanalysis-safeguards.webp",
+  "credit": "이미지: Google DeepMind",
+  "alt": "구글 딥마인드 제미나이 암호 해독 안전장치 글 이미지",
+  "auto": true
+ },
+ "2027-01-01-anthropic-speed-limit": {
+  "src": "img/ph/2027-01-01-anthropic-speed-limit.webp",
+  "credit": "이미지: Anthropic",
+  "alt": "앤트로픽 AI 자기 개선 속도 제한 글 이미지",
+  "auto": true
+ },
+ "2027-01-01-mistral-discovery": {
+  "src": "img/ph/2027-01-01-mistral-discovery.webp",
+  "credit": "이미지: Mistral AI",
+  "alt": "미스트랄 디스커버리 소개 이미지",
+  "auto": true
+ },
+ "2027-01-01-openai-voyager-gpt-ada": {
+  "src": "img/ph/2027-01-01-openai-voyager-gpt-ada.webp",
+  "credit": "이미지: OpenAI",
+  "alt": "오픈AI 보이저 프로그램 소개 이미지",
+  "auto": true
  }
 }
