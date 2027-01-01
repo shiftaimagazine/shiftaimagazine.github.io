@@ -149,6 +149,16 @@
   },
   {
    "provider": "Anthropic",
+   "name": "Claude Opus 5.6",
+   "id": "claude-opus-5-6",
+   "tier": "상위",
+   "in": 4,
+   "cached": 0.2,
+   "out": 20,
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+{
+   "provider": "Anthropic",
    "name": "Claude Opus 5.5",
    "id": "claude-opus-5-5",
    "tier": "상위",
@@ -158,6 +168,16 @@
    "url": "https://platform.claude.com/docs/en/about-claude/pricing"
   },
   {
+   "provider": "Anthropic",
+   "name": "Claude Sonnet 5.6",
+   "id": "claude-sonnet-5-6",
+   "tier": "중간",
+   "in": 2,
+   "cached": 0.1,
+   "out": 10,
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+{
    "provider": "Anthropic",
    "name": "Claude Sonnet 5.5",
    "id": "claude-sonnet-5-5",
